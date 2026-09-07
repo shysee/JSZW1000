@@ -78,7 +78,7 @@
 
 ### 2.5 作业数据、参数与 SWIFolder 借鉴类
 
-本节来自 `文档/SWIFolder_reverse_report.md` 的静态分析结论，只作为 JSZW 后续设计参考，不表示当前工程已经具备这些功能。
+本节来自 `docs/project/SWIFolder_reverse_report.md` 的静态分析结论，只作为 JSZW 后续设计参考，不表示当前工程已经具备这些功能。
 
 | 编号 | 功能 | 当前状态 | 下一步 |
 | --- | --- | --- | --- |
@@ -305,12 +305,12 @@
 
 - PLC `fbMachine` 新增 `iWholeRstStatus`，通过 `Hmi_iArray[23]` 回传整机复位状态：`0` 待命、`1` 请求已接收、`2` 执行中、`3` 完成、`4` 失败/中断、`5` 超时。
 - HMI 手动页 `SubOPManual` 改为消费 `Hmi_iArray[23]`，执行中继续锁定整机复位和相关单工位复位按钮；完成、失败、超时只按 PLC 状态码写入 `PLC消息/richMsgInfo`。
-- 已同步 `Strings` 中英文、法语、俄语资源和 `文档/localization/jszw1000a-texts.csv`，完成/超时文案已从“离线判定”改为“PLC 确认”。
+- 已同步 `Strings` 中英文、法语、俄语资源和 `docs/project/localization/jszw1000a-texts.csv`，完成/超时文案已从“离线判定”改为“PLC 确认”。
 - 离线验证已通过：`dotnet build .\HMI\JSZW1000A\JSZW1000A\JSZW1000A.csproj -c Debug` 结果 `0 warning / 0 error`；PLC `.TcPOU/.TcDUT` XML 结构检查通过。当前 PATH 未找到 `MSBuild.exe`，尚未做 TwinCAT 编译。
 
 建议文件：
 
-- `26.4/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
 - `HMI/JSZW1000A/JSZW1000A/SubWindows/SubOPManual.cs`
 - `HMI/JSZW1000A/JSZW1000A/Strings.resx`
 - `HMI/JSZW1000A/JSZW1000A/Strings.en-US.resx`
@@ -475,7 +475,7 @@ SWIFolder 参考结论：
 当前已落地（2026-04-24）：
 
 - 已新增导出/导入工具：`tools/localization/resx_translations.py`。
-- 已导出翻译表：`文档/localization/jszw1000a-texts.csv`，列结构为 `scope,key,zh-CN,en-US,fr-FR,ru-RU,comment`。
+- 已导出翻译表：`docs/project/localization/jszw1000a-texts.csv`，列结构为 `scope,key,zh-CN,en-US,fr-FR,ru-RU,comment`。
 - 已生成法语/俄语资源：
   - `HMI/JSZW1000A/JSZW1000A/MainFrm.fr-FR.resx`
   - `HMI/JSZW1000A/JSZW1000A/MainFrm.ru-RU.resx`
@@ -518,8 +518,8 @@ SWIFolder 参考结论：
 
 - `HMI/JSZW1000A/JSZW1000A/MainFrm.cs`
 - `HMI/JSZW1000A/JSZW1000A/SubWindows/SubOPLibrary.cs`
-- `文档/JSZW400改进优化计划_重整版.md`
-- 后续新增 `文档/作业数据库与模板结构.md`
+- `docs/project/JSZW400改进优化计划_重整版.md`
+- 后续新增 `docs/project/作业数据库与模板结构.md`
 
 实现要点：
 
@@ -544,7 +544,7 @@ SWIFolder 参考结论：
 - `HMI/JSZW1000A/JSZW1000A/MainFrm.SemiAuto.cs`
 - `HMI/JSZW1000A/JSZW1000A/MainFrm.SemiAuto.DerivedState.cs`
 - `HMI/JSZW1000A/JSZW1000A/SubWindows/SubOPAutoView.cs`
-- `文档/折弯预览生成规则.md`
+- `docs/project/折弯预览生成规则.md`
 
 实现要点：
 

@@ -36,7 +36,7 @@
 
 文件：
 
-- `26.4/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
 
 现状：
 
@@ -88,7 +88,7 @@
 
 文件：
 
-- `26.4/Tc_JSZW400/JSZW/Untitled1/GVLs/GVL_IO.TcGVL`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/GVLs/GVL_IO.TcGVL`
 
 现状：
 

@@ -14,7 +14,7 @@ python tools\localization\resx_translations.py export
 默认输出：
 
 ```text
-文档\localization\jszw1000a-texts.csv
+docs\project\localization\jszw1000a-texts.csv
 ```
 
 CSV 列：

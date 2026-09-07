@@ -1995,7 +1995,7 @@ Important practical conclusion:
 
 Comparison source:
 
-- `E:\_Work\JSZW双向智能折边机\JSZW400\文档\折弯预览生成规则.md`
+- `E:\_Work\JSZW双向智能折边机\JSZW400\docs\project\折弯预览生成规则.md`
 
 That document defines several strong rules:
 

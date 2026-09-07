@@ -6,7 +6,7 @@
     <Node>
       <Title>Scope Project1</Title>
       <Expanded>True</Expanded>
-      <FileName>E:\_Work\JSZW双向智能折边机\JSZW400\26.4\Tc_JSZW400\TwinCAT Measurement Project1\Scope Project1.tcscopex</FileName>
+      <FileName>E:\_Work\JSZW双向智能折边机\JSZW\PLC\Tc_JSZW400\TwinCAT Measurement Project1\Scope Project1.tcscopex</FileName>
       <Children>
         <Node>
           <Title>DataPool</Title>
@@ -38,7 +38,7 @@
     <Node>
       <Title>ScopeWizard</Title>
       <Expanded>True</Expanded>
-      <FileName>E:\_Work\JSZW双向智能折边机\JSZW400\26.4\Tc_JSZW400\TwinCAT Measurement Project1\ScopeWizard.tcscopex</FileName>
+      <FileName>E:\_Work\JSZW双向智能折边机\JSZW\PLC\Tc_JSZW400\TwinCAT Measurement Project1\ScopeWizard.tcscopex</FileName>
       <Children>
         <Node>
           <Title>DataPool</Title>

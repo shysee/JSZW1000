@@ -1,6 +1,6 @@
 # JSZW400 改进优化执行计划
 
-> 说明：本文保留为历史详案和过程记录。后续日常推进请优先查看 `文档/JSZW400改进优化计划_重整版.md`，该文件已按“当前状态、待实现功能、实施批次、任务卡、验收门禁”重新整理。
+> 说明：本文保留为历史详案和过程记录。后续日常推进请优先查看 `docs/project/JSZW400改进优化计划_重整版.md`，该文件已按“当前状态、待实现功能、实施批次、任务卡、验收门禁”重新整理。
 
 ## 1. 目标概述
 
@@ -28,14 +28,14 @@
 
 ### 2.1 PLC 侧现状
 
-当前 PLC 主线工程建议以 `26.4/Tc_JSZW400` 为准。
+当前 PLC 主线工程建议以 `PLC/Tc_JSZW400` 为准。
 
 关键入口：
 
-- `26.4/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/E_UnitTask.TcDUT`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/ST_FolderCom.TcDUT`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/GVLs/GVL_CONST.TcGVL`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/E_UnitTask.TcDUT`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/ST_FolderCom.TcDUT`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/GVLs/GVL_CONST.TcGVL`
 
 已确认的现有基础：
 
@@ -122,9 +122,9 @@ HMI：
 
 PLC：
 
-- `26.4/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/ST_FolderCom.TcDUT`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/E_UnitTask.TcDUT`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/ST_FolderCom.TcDUT`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/E_UnitTask.TcDUT`
 
 ### 3.3 执行方案
 
@@ -607,10 +607,10 @@ PLC：
 
 ### 5.2 主要改造入口
 
-- `26.4/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/GVLs/GVL_CONST.TcGVL`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/POUs/Lib/FB_HydLinearRamp.TcPOU`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/Untitled1.plcproj`（新增 POU 时同步挂载）
+- `PLC/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/GVLs/GVL_CONST.TcGVL`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/POUs/Lib/FB_HydLinearRamp.TcPOU`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/Untitled1.plcproj`（新增 POU 时同步挂载）
 
 ### 5.3 当前问题判断
 
@@ -751,10 +751,10 @@ PLC：
 
 建议下一轮的最小改动文件：
 
-- `26.4/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/GVLs/GVL_CONST.TcGVL`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/POUs/Lib/FB_HydLinearRamp.TcPOU`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/Untitled1.plcproj`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/GVLs/GVL_CONST.TcGVL`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/POUs/Lib/FB_HydLinearRamp.TcPOU`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/Untitled1.plcproj`
 
 ## 6. 推荐实施阶段
 
@@ -1055,11 +1055,11 @@ HMI：
 
 PLC（第一阶段以核对边界为主，尽量不改协议）：
 
-- `26.4/Tc_JSZW400/JSZW/Untitled1/GVLs/GVL.TcGVL`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/ST_OneJob.TcDUT`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/ST_FolderCom.TcDUT`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/ST_FolderPara.TcDUT`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/GVLs/GVL.TcGVL`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/ST_OneJob.TcDUT`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/ST_FolderCom.TcDUT`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/ST_FolderPara.TcDUT`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
 
 ### 9.6 执行方案
 
@@ -1376,7 +1376,7 @@ PLC（第一阶段以核对边界为主，尽量不改协议）：
 
 ### 11.6 本轮已执行产出（2026-04-23）
 
-围绕“设备各工位复位至初始状态”，本轮已按角色完成首批前置核查，产出位于 `文档/角色任务输出/2026-04-22/`：
+围绕“设备各工位复位至初始状态”，本轮已按角色完成首批前置核查，产出位于 `docs/project/角色任务输出/2026-04-22/`：
 
 - `00_负责人-整机复位任务协调单.md`
 - `01_电气自动化总工-整机复位前置核查.md`
@@ -1412,10 +1412,10 @@ PLC（第一阶段以核对边界为主，尽量不改协议）：
 
 本轮已按“批次 1A + 1B”把首批 PLC 代码落地到主工作区，范围仅限以下文件：
 
-- `26.4/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/E_UnitTask.TcDUT`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/POUs/UNIT/fb_Slitter/FB_SlitterAct.TcPOU`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/POUs/UNIT/fb_Slitter/fb_Slitter.TcPOU`
-- `26.4/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/DUTs/DUTs/E_UnitTask.TcDUT`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/POUs/UNIT/fb_Slitter/FB_SlitterAct.TcPOU`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/POUs/UNIT/fb_Slitter/fb_Slitter.TcPOU`
+- `PLC/Tc_JSZW400/JSZW/Untitled1/POUs/fbMachine.TcPOU`
 
 已落地内容：
 
