@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="fb_OutFeed" Id="{5f905cbe-69b7-441f-86d0-e47b010479ca}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fb_OutFeed EXTENDS FB_Generic
+VAR_INPUT
+	bReset			:BOOL;
+	bAxisEnable		:BOOL;
+	bHydAreaClear	:BOOL;
+END_VAR
+VAR
+	fbPush				:CYLINDER;
+	Axis_OutFeedLift	:Axis_PTPV3_CoE;
+	Axis_OutFeedRoller	:Axis_PTPV3_CoE;
+	sigLiftUp,	sigLiftDown	:INPUT;
+
+	rtManualEntry	:R_TRIG;
+	rtCmdPush,	rtCmdLiftAbs,	rtCmdSlope,	rtCmdRoller	:R_TRIG;
+	tonLiftTimeout,	tonRollerTimeout,	tonRollerRun	:TON;
+	tonSlopeUp,	tonSlopeDown,	tonDoneHold	:TON;
+
+	xManualPermit,	xAxisPowerPermit,	xAvailable	:BOOL;
+	xReqPushWork,	xReqPushBase	:BOOL;
+	xReqLiftJogUp,	xReqLiftJogDown,	xReqLiftAbs	:BOOL;
+	xReqSlopeUp,	xReqSlopeSingle,	xSlopeHold	:BOOL;
+	xReqRollerJogFwd,	xReqRollerJogRev,	xReqRollerSingle	:BOOL;
+
+	xLiftUpLimit,	xLiftDownLimit,	xLimitConflict	:BOOL;
+	xLiftAtLow,	xLiftAtWork,	xMaterialClear	:BOOL;
+	xPermitPushWork,	xPermitPushBase	:BOOL;
+	xPermitLiftUp,	xPermitLiftDown,	xPermitLiftAbs	:BOOL;
+	xPermitSlopeUp,	xPermitRollerFwd,	xPermitRollerRev,	xPermitRollerSingle	:BOOL;
+	xSlopeUpStable,	xSlopeDownStable	:BOOL;
+
+	xPushBusy,	xLiftBusy,	xSlopeBusy,	xRollerBusy	:BOOL;
+	xPushDone,	xLiftDone,	xSlopeDone,	xRollerDone	:BOOL;
+	xPushFault,	xLiftFault,	xSlopeFault,	xRollerFault,	xCommandFault	:BOOL;
+	xTaskDonePulse,	xDoneLatch,	xFault,	xClearConfirmRequired	:BOOL;
+
+	xPushWorkCmd,	xPushBaseCmd	:BOOL;
+	rLiftActPos,	rLiftTarget,	rLiftVelo	:LREAL;
+	rRollerTarget,	rRollerVelo	:LREAL;
+	rRollerTime	:REAL;
+	iPushStep,	iLiftStep,	iSlopeStep,	iRollerStep,	iRollerType,	iErrCode	:INT;
+END_VAR
+VAR CONSTANT
+	cOF01_PushWorkTimeout	:INT := 1;
+	cOF02_PushBaseTimeout	:INT := 2;
+	cOF03_PushLogic		:INT := 3;
+	cOF04_LiftFault		:INT := 4;
+	cOF05_RollerFault	:INT := 5;
+	cOF07_SlopeConfig	:INT := 7;
+	cOF08_Interlock		:INT := 8;
+	cOF09_Parameter		:INT := 9;
+	cOF10_LimitLogic	:INT := 10;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[SUPER^();
+
+rtManualEntry(CLK := eMode = ePMLProtUnitMode_Manual AND eState = ePMLState_Execute);
+IF rtManualEntry.Q THEN
+	stFolderCom.TaskOutFeed := eTask_NULL;
+	iPushStep := 0;
+	iLiftStep := 0;
+	iSlopeStep := 0;
+	iRollerStep := 0;
+	xSlopeHold := FALSE;
+	Axis_OutFeedLift.NoAction();
+	Axis_OutFeedRoller.NoAction();
+END_IF
+
+IF eState <> ePMLState_Execute THEN
+	M_ClearRequests();
+	stFolderCom.TaskOutFeed := eTask_NULL;
+	iPushStep := 0;
+	iLiftStep := 0;
+	iSlopeStep := 0;
+	iRollerStep := 0;
+	xSlopeHold := FALSE;
+	Axis_OutFeedLift.NoAction();
+	Axis_OutFeedRoller.NoAction();
+END_IF
+
+M_CommandIntake();
+M_ReadIO();
+M_Interlock();
+M_PushCtrl();
+M_LiftCtrl();
+M_SlopeCtrl();
+M_RollerCtrl();
+M_Publish();]]></ST>
+    </Implementation>
+    <Action Name="A_ManualRun" Id="{3786a10d-cf5b-4677-bc66-51ae0a0c8d40}">
+      <Implementation>
+        <ST><![CDATA[xManualPermit := stFolderPara.swOutFeedEnable
+				 AND NOT xFault
+				 AND eMode = ePMLProtUnitMode_Manual
+				 AND eState = ePMLState_Execute;
+
+IF xManualPermit THEN
+	xReqPushWork := stFolderCom.bOutFeedManPushWork AND NOT stFolderCom.bOutFeedManPushBase;
+	xReqPushBase := stFolderCom.bOutFeedManPushBase AND NOT stFolderCom.bOutFeedManPushWork;
+	xReqLiftJogUp := stFolderCom.bOutFeedManLiftUp AND NOT stFolderCom.bOutFeedManLiftDown;
+	xReqLiftJogDown := stFolderCom.bOutFeedManLiftDown AND NOT stFolderCom.bOutFeedManLiftUp;
+	xReqSlopeUp := stFolderCom.bOutFeedManSlopeUp;
+	xReqRollerJogFwd := stFolderCom.bOutFeedManRollerFwd AND NOT stFolderCom.bOutFeedManRollerRev;
+	xReqRollerJogRev := stFolderCom.bOutFeedManRollerRev AND NOT stFolderCom.bOutFeedManRollerFwd;
+END_IF]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="A_SingleRun" Id="{7b4c5705-6817-4069-b1e9-86b15e73b970}">
+      <Implementation>
+        <ST><![CDATA[CASE stFolderCom.TaskOutFeed OF
+	eTask_OutFeed_Push:
+		xReqPushWork := stFolderCom.paraOutFeed_PushToWork;
+		xReqPushBase := NOT stFolderCom.paraOutFeed_PushToWork;
+	eTask_OutFeed_LiftAbs:
+		xReqLiftAbs := TRUE;
+	eTask_OutFeed_Slope:
+		xReqSlopeSingle := TRUE;
+	eTask_OutFeed_Roller:
+		xReqRollerSingle := TRUE;
+	eTask_OutFeed_Cycle,
+	eTask_OutFeed_Home:
+		stFolderCom.TaskOutFeed := eTask_NULL;
+		xCommandFault := TRUE;
+		iErrCode := cOF08_Interlock;
+END_CASE]]></ST>
+      </Implementation>
+    </Action>
+    <Method Name="M_ClearRequests" Id="{9e57f1b4-eec1-4ff1-ac29-a97406bf8356}">
+      <Declaration><![CDATA[METHOD M_ClearRequests
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[xManualPermit := FALSE;
+xReqPushWork := FALSE;
+xReqPushBase := FALSE;
+xReqLiftJogUp := FALSE;
+xReqLiftJogDown := FALSE;
+xReqLiftAbs := FALSE;
+xReqSlopeUp := FALSE;
+xReqSlopeSingle := FALSE;
+xReqRollerJogFwd := FALSE;
+xReqRollerJogRev := FALSE;
+xReqRollerSingle := FALSE;
+xPushDone := FALSE;
+xLiftDone := FALSE;
+xSlopeDone := FALSE;
+xRollerDone := FALSE;
+xTaskDonePulse := FALSE;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_CommandIntake" Id="{ab710404-020c-4051-b294-80ec1137a23c}">
+      <Declaration><![CDATA[METHOD M_CommandIntake
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[rtCmdPush(CLK := stFolderCom.bOutFeedCmdPush);
+rtCmdLiftAbs(CLK := stFolderCom.bOutFeedCmdLiftAbs);
+rtCmdSlope(CLK := stFolderCom.bOutFeedCmdSlope);
+rtCmdRoller(CLK := stFolderCom.bOutFeedCmdRoller);
+
+IF bReset THEN
+	stFolderCom.TaskOutFeed := eTask_NULL;
+	xPushFault := FALSE;
+	xLiftFault := FALSE;
+	xSlopeFault := FALSE;
+	xRollerFault := FALSE;
+	xCommandFault := FALSE;
+	iErrCode := 0;
+END_IF
+
+IF eState = ePMLState_Execute
+	AND eMode = ePMLUnitMode_SemiAuto
+	AND stFolderPara.swOutFeedEnable
+	AND stFolderCom.TaskOutFeed = eTask_NULL
+	AND NOT xDoneLatch
+	AND NOT xFault THEN
+	IF rtCmdPush.Q THEN
+		stFolderCom.TaskOutFeed := eTask_OutFeed_Push;
+	ELSIF rtCmdLiftAbs.Q THEN
+		stFolderCom.TaskOutFeed := eTask_OutFeed_LiftAbs;
+	ELSIF rtCmdSlope.Q THEN
+		stFolderCom.TaskOutFeed := eTask_OutFeed_Slope;
+	ELSIF rtCmdRoller.Q THEN
+		stFolderCom.TaskOutFeed := eTask_OutFeed_Roller;
+	END_IF
+END_IF
+
+IF eMode = ePMLProtUnitMode_Manual AND stFolderCom.bOutFeedClearConfirm THEN
+	xClearConfirmRequired := FALSE;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_Execute" Id="{fb7a3929-95ab-4ec5-ad13-8a36bf7f6c61}">
+      <Declaration><![CDATA[{attribute 'object_name' := 'M_Execute'}
+METHOD M_Execute
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[M_ClearRequests();
+
+CASE eMode OF
+	ePMLProtUnitMode_Manual:
+		A_ManualRun();
+	ePMLProtUnitMode_Production,
+	ePMLUnitMode_Auto,
+	ePMLUnitMode_SemiAuto:
+		A_SingleRun();
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_ReadIO" Id="{87dd51d9-c9f3-4327-bf8c-5e8a74be2266}">
+      <Declaration><![CDATA[METHOD M_ReadIO
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[sigLiftUp(
+	INPUT := In_OutFeedLift_UpLimit,
+	PT_ON := stFolderPara.OF_SensorConfirmTime);
+sigLiftDown(
+	INPUT := In_OutFeedLift_DownLimit,
+	PT_ON := stFolderPara.OF_SensorConfirmTime);
+
+xLiftUpLimit := sigLiftUp.Q;
+xLiftDownLimit := sigLiftDown.Q;
+
+fbPush.SIG_WORKPOS.INPUT := In_OutFeedPush_Work;
+fbPush.SIG_BASEPOS.INPUT := In_OutFeedPush_Base;
+
+rLiftActPos := Axis_OutFeedLift.ref.NcToPlc.ActPos;
+xLiftAtLow := Axis_OutFeedLift.ref.Status.NotMoving
+	AND ABS(rLiftActPos - stFolderPara.OF_LiftLow) <= stFolderPara.OF_LiftInPosTol;
+xLiftAtWork := Axis_OutFeedLift.ref.Status.NotMoving
+	AND ABS(rLiftActPos - stFolderPara.OF_LiftWork) <= stFolderPara.OF_LiftInPosTol;
+
+xLimitConflict := (xLiftUpLimit AND xLiftDownLimit)
+	OR (fbPush.I_WorkPos AND fbPush.I_BasePos);
+IF xLimitConflict THEN
+	xCommandFault := TRUE;
+	iErrCode := cOF10_LimitLogic;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_Interlock" Id="{e01f6875-b6bb-4989-873e-03df80a57c19}">
+      <Declaration><![CDATA[METHOD M_Interlock
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[xAxisPowerPermit := bAxisEnable AND stFolderPara.swOutFeedEnable AND NOT bReset;
+xMaterialClear := NOT xClearConfirmRequired OR stFolderCom.bOutFeedClearConfirm;
+
+xAvailable := stFolderPara.swOutFeedEnable
+	AND stFolderPara.OF_SlopeValveValidated
+	AND bAxisEnable
+	AND Axis_OutFeedLift.Admin.Ready
+	AND Axis_OutFeedRoller.Admin.Ready
+	AND stFolderPara.OF_LiftSoftMin < stFolderPara.OF_LiftSoftMax
+	AND stFolderPara.OF_LiftVelo > 0.0
+	AND stFolderPara.OF_LiftJogVelo > 0.0
+	AND stFolderPara.OF_RollerJogVelo > 0.0
+	AND NOT xLimitConflict;
+
+xPermitPushWork := xAxisPowerPermit
+	AND bHydAreaClear
+	AND xLiftAtLow
+	AND NOT Out_OutFeedSlopeLift
+	AND NOT xLimitConflict;
+xPermitPushBase := xAxisPowerPermit
+	AND xLiftAtLow
+	AND xSlopeDownStable
+	AND xMaterialClear
+	AND NOT xLimitConflict;
+xPermitLiftUp := xAxisPowerPermit
+	AND fbPush.I_WorkPos
+	AND bHydAreaClear
+	AND NOT xLiftUpLimit
+	AND NOT xLimitConflict;
+xPermitLiftDown := xAxisPowerPermit
+	AND NOT xLiftDownLimit
+	AND NOT Axis_OutFeedRoller.Motion.Busy
+	AND NOT Out_OutFeedSlopeLift
+	AND xMaterialClear
+	AND NOT xLimitConflict;
+
+IF stFolderCom.paraOutFeed_Lift > rLiftActPos THEN
+	xPermitLiftAbs := xPermitLiftUp;
+ELSIF stFolderCom.paraOutFeed_Lift < rLiftActPos THEN
+	xPermitLiftAbs := xPermitLiftDown;
+ELSE
+	xPermitLiftAbs := TRUE;
+END_IF
+
+xPermitSlopeUp := xAxisPowerPermit
+	AND fbPush.I_WorkPos
+	AND xLiftAtWork
+	AND stFolderPara.OF_SlopeValveValidated
+	AND NOT xLimitConflict;
+xPermitRollerFwd := xAxisPowerPermit AND fbPush.I_WorkPos AND xLiftAtWork;
+xPermitRollerRev := xPermitRollerFwd AND xManualPermit;
+xPermitRollerSingle := xPermitRollerFwd AND NOT xLimitConflict;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_PushCtrl" Id="{e9487e6d-7dea-4d9d-99f9-83ac9b750ba1}">
+      <Declaration><![CDATA[METHOD M_PushCtrl
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[xPushWorkCmd := xReqPushWork AND NOT xReqPushBase AND xPermitPushWork;
+xPushBaseCmd := xReqPushBase AND NOT xReqPushWork AND xPermitPushBase;
+
+fbPush(
+	InAck := bReset OR stFolderCom.bOutFeedAlarmAck,
+	ToWorkPos := xPushWorkCmd,
+	ToBasePos := xPushBaseCmd,
+	Options := 2#00000000,
+	FeedWorkPos := xPermitPushWork,
+	FeedBasePos := xPermitPushBase,
+	PT_Timeout := stFolderPara.OF_PushTimeout,
+	PT_Feedback := stFolderPara.OF_SensorConfirmTime);
+
+Out_OutFeedPush_Work := fbPush.Q_WorkPos;
+Out_OutFeedPush_Base := fbPush.Q_BasePos;
+
+xPushBusy := stFolderCom.TaskOutFeed = eTask_OutFeed_Push AND fbPush.Busy;
+xPushDone := stFolderCom.TaskOutFeed = eTask_OutFeed_Push AND fbPush.Done;
+IF xPushBusy THEN iPushStep := 10; ELSE iPushStep := 0; END_IF
+
+IF fbPush.ErrLogic THEN
+	xPushFault := TRUE;
+	iErrCode := cOF03_PushLogic;
+ELSIF fbPush.ErrWorkPos THEN
+	xPushFault := TRUE;
+	iErrCode := cOF01_PushWorkTimeout;
+ELSIF fbPush.ErrBasePos THEN
+	xPushFault := TRUE;
+	iErrCode := cOF02_PushBaseTimeout;
+END_IF
+
+IF xPushDone THEN
+	stFolderCom.TaskOutFeed := eTask_NULL;
+	xTaskDonePulse := TRUE;
+ELSIF stFolderCom.TaskOutFeed = eTask_OutFeed_Push
+	AND ((stFolderCom.paraOutFeed_PushToWork AND NOT xPermitPushWork)
+		OR (NOT stFolderCom.paraOutFeed_PushToWork AND NOT xPermitPushBase)) THEN
+	stFolderCom.TaskOutFeed := eTask_NULL;
+	xPushFault := TRUE;
+	iErrCode := cOF08_Interlock;
+ELSIF xPushFault THEN
+	stFolderCom.TaskOutFeed := eTask_NULL;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_LiftCtrl" Id="{f9ca1641-a4b8-476c-8f67-78fd0d9c4f6f}">
+      <Declaration><![CDATA[METHOD M_LiftCtrl
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Axis_OutFeedLift.Admin.RST := bReset;
+Axis_OutFeedLift.Admin.Enable := xAxisPowerPermit AND NOT xFault;
+Axis_OutFeedLift.Admin.EnablePos := NOT xLiftUpLimit;
+Axis_OutFeedLift.Admin.EnableNeg := NOT xLiftDownLimit;
+Axis_OutFeedLift.Admin.Override := 100;
+Axis_OutFeedLift.Motion.Velo := stFolderPara.OF_LiftJogVelo;
+Axis_OutFeedLift.HMI.Enable := xManualPermit AND stFolderCom.TaskOutFeed = eTask_NULL;
+Axis_OutFeedLift.HMI.JogPos := xReqLiftJogUp AND xPermitLiftUp;
+Axis_OutFeedLift.HMI.JogNeg := xReqLiftJogDown AND xPermitLiftDown;
+
+CASE iLiftStep OF
+	0:
+		IF xReqLiftAbs THEN
+			IF NOT xPermitLiftAbs THEN
+				xLiftFault := TRUE;
+				iErrCode := cOF08_Interlock;
+				stFolderCom.TaskOutFeed := eTask_NULL;
+			ELSIF stFolderCom.paraOutFeed_Lift < stFolderPara.OF_LiftSoftMin
+				OR stFolderCom.paraOutFeed_Lift > stFolderPara.OF_LiftSoftMax
+				OR stFolderCom.paraOutFeed_LiftVelo <= 0.0 THEN
+				xLiftFault := TRUE;
+				iErrCode := cOF09_Parameter;
+				stFolderCom.TaskOutFeed := eTask_NULL;
+			ELSE
+				rLiftTarget := stFolderCom.paraOutFeed_Lift;
+				rLiftVelo := stFolderCom.paraOutFeed_LiftVelo;
+				Axis_OutFeedLift.NoAction();
+				iLiftStep := 10;
+			END_IF
+		END_IF
+	10:
+		Axis_OutFeedLift.HMI.Enable := FALSE;
+		Axis_OutFeedLift.Motion.Target := rLiftTarget;
+		Axis_OutFeedLift.Motion.Velo := rLiftVelo;
+		Axis_OutFeedLift.Motion.Acc := stFolderPara.OF_LiftAcc;
+		Axis_OutFeedLift.Motion.Dec := stFolderPara.OF_LiftDec;
+		Axis_OutFeedLift.Motion.MoveAbs(TRUE);
+		IF Axis_OutFeedLift.Motion.Done
+			OR (Axis_OutFeedLift.ref.Status.NotMoving
+				AND ABS(Axis_OutFeedLift.ref.NcToPlc.ActPos - rLiftTarget) <= stFolderPara.OF_LiftInPosTol) THEN
+			iLiftStep := 20;
+		ELSIF Axis_OutFeedLift.Motion.Error OR tonLiftTimeout.Q THEN
+			Axis_OutFeedLift.Motion.Halt(TRUE);
+			xLiftFault := TRUE;
+			iErrCode := cOF04_LiftFault;
+			stFolderCom.TaskOutFeed := eTask_NULL;
+			iLiftStep := 900;
+		END_IF
+	20:
+		Axis_OutFeedLift.Motion.MoveAbs(FALSE);
+		Axis_OutFeedLift.NoAction();
+		stFolderCom.TaskOutFeed := eTask_NULL;
+		xTaskDonePulse := TRUE;
+		xLiftDone := TRUE;
+		iLiftStep := 0;
+	900:
+		Axis_OutFeedLift.Motion.Halt(TRUE);
+		IF bReset THEN
+			Axis_OutFeedLift.NoAction();
+			iLiftStep := 0;
+		END_IF
+END_CASE
+
+tonLiftTimeout(IN := iLiftStep = 10, PT := stFolderPara.OF_LiftTimeout);
+xLiftBusy := iLiftStep = 10;
+Axis_OutFeedLift();]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_SlopeCtrl" Id="{6f12c1dc-f964-4482-a1f2-2433aac0138a}">
+      <Declaration><![CDATA[METHOD M_SlopeCtrl
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF bReset OR eState <> ePMLState_Execute THEN
+	xSlopeHold := FALSE;
+	iSlopeStep := 0;
+END_IF
+
+IF xReqSlopeSingle AND iSlopeStep = 0 THEN
+	IF stFolderCom.paraOutFeed_SlopeUp THEN
+		IF NOT stFolderPara.OF_SlopeValveValidated THEN
+			xSlopeFault := TRUE;
+			iErrCode := cOF07_SlopeConfig;
+			stFolderCom.TaskOutFeed := eTask_NULL;
+		ELSIF NOT xPermitSlopeUp THEN
+			xSlopeFault := TRUE;
+			iErrCode := cOF08_Interlock;
+			stFolderCom.TaskOutFeed := eTask_NULL;
+		ELSE
+			xSlopeHold := TRUE;
+			iSlopeStep := 10;
+		END_IF
+	ELSE
+		xSlopeHold := FALSE;
+		iSlopeStep := 20;
+	END_IF
+END_IF
+
+IF xManualPermit THEN
+	Out_OutFeedSlopeLift := xReqSlopeUp AND xPermitSlopeUp;
+ELSE
+	Out_OutFeedSlopeLift := xSlopeHold AND xPermitSlopeUp;
+END_IF
+
+tonSlopeUp(IN := Out_OutFeedSlopeLift, PT := stFolderPara.OF_SlopeUpDelay);
+tonSlopeDown(IN := NOT Out_OutFeedSlopeLift, PT := stFolderPara.OF_SlopeDownDelay);
+xSlopeUpStable := tonSlopeUp.Q;
+xSlopeDownStable := tonSlopeDown.Q;
+
+CASE iSlopeStep OF
+	10:
+		IF xSlopeUpStable THEN
+			xSlopeDone := TRUE;
+			stFolderCom.TaskOutFeed := eTask_NULL;
+			xTaskDonePulse := TRUE;
+			iSlopeStep := 0;
+		END_IF
+	20:
+		IF xSlopeDownStable THEN
+			xSlopeDone := TRUE;
+			stFolderCom.TaskOutFeed := eTask_NULL;
+			xTaskDonePulse := TRUE;
+			iSlopeStep := 0;
+		END_IF
+END_CASE
+xSlopeBusy := iSlopeStep = 10 OR iSlopeStep = 20;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_RollerCtrl" Id="{425f527e-e782-46c3-955a-233ed453ae17}">
+      <Declaration><![CDATA[METHOD M_RollerCtrl
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Axis_OutFeedRoller.Admin.RST := bReset;
+Axis_OutFeedRoller.Admin.Enable := xAxisPowerPermit AND NOT xFault;
+Axis_OutFeedRoller.Admin.EnablePos := TRUE;
+Axis_OutFeedRoller.Admin.EnableNeg := eMode = ePMLProtUnitMode_Manual;
+Axis_OutFeedRoller.Admin.Override := 100;
+Axis_OutFeedRoller.Motion.Velo := stFolderPara.OF_RollerJogVelo;
+Axis_OutFeedRoller.HMI.Enable := xManualPermit AND stFolderCom.TaskOutFeed = eTask_NULL;
+Axis_OutFeedRoller.HMI.JogPos := xReqRollerJogFwd AND xPermitRollerFwd;
+Axis_OutFeedRoller.HMI.JogNeg := xReqRollerJogRev AND xPermitRollerRev;
+
+CASE iRollerStep OF
+	0:
+		IF xReqRollerSingle THEN
+			IF NOT xPermitRollerSingle THEN
+				xRollerFault := TRUE;
+				iErrCode := cOF08_Interlock;
+				stFolderCom.TaskOutFeed := eTask_NULL;
+			ELSIF stFolderCom.paraOutFeed_RollerVelo <= 0.0
+				OR (stFolderCom.paraOutFeed_RollerType = 1 AND stFolderCom.paraOutFeed_RollerDist <= 0.0)
+				OR (stFolderCom.paraOutFeed_RollerType = 2 AND stFolderCom.paraOutFeed_RollerTime <= 0.0)
+				OR (stFolderCom.paraOutFeed_RollerType <> 1 AND stFolderCom.paraOutFeed_RollerType <> 2)
+				OR (stFolderCom.paraOutFeed_RollerType = 2
+					AND REAL_TO_TIME(stFolderCom.paraOutFeed_RollerTime * 1000.0) >= stFolderPara.OF_RollerTimeout) THEN
+				xRollerFault := TRUE;
+				iErrCode := cOF09_Parameter;
+				stFolderCom.TaskOutFeed := eTask_NULL;
+			ELSE
+				iRollerType := stFolderCom.paraOutFeed_RollerType;
+				rRollerTarget := stFolderCom.paraOutFeed_RollerDist;
+				rRollerTime := stFolderCom.paraOutFeed_RollerTime;
+				rRollerVelo := stFolderCom.paraOutFeed_RollerVelo;
+				Axis_OutFeedRoller.NoAction();
+				iRollerStep := 10;
+			END_IF
+		END_IF
+	10:
+		Axis_OutFeedRoller.HMI.Enable := FALSE;
+		Axis_OutFeedRoller.Motion.Velo := rRollerVelo;
+		Axis_OutFeedRoller.Motion.Target := rRollerTarget;
+		IF iRollerType = 1 THEN
+			Axis_OutFeedRoller.Motion.MoveRel(TRUE);
+			IF Axis_OutFeedRoller.Motion.Done THEN iRollerStep := 20; END_IF
+		ELSE
+			Axis_OutFeedRoller.Motion.Direction := MC_POSITIVE_DIRECTION;
+			Axis_OutFeedRoller.Motion.MoveVelo(TRUE);
+			IF tonRollerRun.Q THEN iRollerStep := 20; END_IF
+		END_IF
+		IF Axis_OutFeedRoller.Motion.Error OR tonRollerTimeout.Q THEN
+			Axis_OutFeedRoller.Motion.Halt(TRUE);
+			xRollerFault := TRUE;
+			xClearConfirmRequired := TRUE;
+			iErrCode := cOF05_RollerFault;
+			stFolderCom.TaskOutFeed := eTask_NULL;
+			iRollerStep := 900;
+		END_IF
+	20:
+		Axis_OutFeedRoller.Motion.MoveRel(FALSE);
+		Axis_OutFeedRoller.Motion.MoveVelo(FALSE);
+		Axis_OutFeedRoller.Motion.Halt(TRUE);
+		IF Axis_OutFeedRoller.ref.Status.NotMoving THEN iRollerStep := 30; END_IF
+	30:
+		Axis_OutFeedRoller.Motion.Halt(FALSE);
+		Axis_OutFeedRoller.NoAction();
+		stFolderCom.TaskOutFeed := eTask_NULL;
+		xTaskDonePulse := TRUE;
+		xRollerDone := TRUE;
+		iRollerStep := 0;
+	900:
+		Axis_OutFeedRoller.Motion.Halt(TRUE);
+		IF bReset THEN
+			Axis_OutFeedRoller.NoAction();
+			iRollerStep := 0;
+		END_IF
+END_CASE
+
+tonRollerRun(
+	IN := iRollerStep = 10 AND iRollerType = 2,
+	PT := REAL_TO_TIME(rRollerTime * 1000.0));
+tonRollerTimeout(IN := iRollerStep = 10, PT := stFolderPara.OF_RollerTimeout);
+xRollerBusy := iRollerStep = 10 OR iRollerStep = 20;
+Axis_OutFeedRoller();]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_Publish" Id="{11491ceb-c80a-4200-8c69-9b677a0ac13e}">
+      <Declaration><![CDATA[METHOD M_Publish
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[xFault := xPushFault OR xLiftFault OR xSlopeFault OR xRollerFault OR xCommandFault;
+IF xFault AND NOT fbPush.I_BasePos THEN xClearConfirmRequired := TRUE; END_IF
+
+IF xTaskDonePulse THEN xDoneLatch := TRUE; END_IF
+tonDoneHold(IN := xDoneLatch, PT := T#500MS);
+
+stFolder.Status.OutFeed_Available := xAvailable;
+stFolder.Status.OutFeed_Ready := xAvailable
+	AND NOT xFault
+	AND NOT xDoneLatch
+	AND stFolderCom.TaskOutFeed = eTask_NULL
+	AND fbPush.I_BasePos
+	AND xLiftAtLow
+	AND xSlopeDownStable
+	AND xMaterialClear;
+stFolder.Status.OutFeed_ReadyToReceive := fbPush.I_WorkPos
+	AND xLiftAtWork
+	AND Out_OutFeedSlopeLift
+	AND xSlopeUpStable
+	AND NOT xFault;
+stFolder.Status.OutFeedPush_AtBase := fbPush.I_BasePos;
+stFolder.Status.OutFeedPush_AtWork := fbPush.I_WorkPos;
+stFolder.Status.OutFeedLift_AtLow := xLiftAtLow;
+stFolder.Status.OutFeedLift_AtWork := xLiftAtWork;
+stFolder.Status.OutFeedSlope_CommandedUp := Out_OutFeedSlopeLift;
+stFolder.Status.OutFeedRoller_Running := Axis_OutFeedRoller.Motion.Busy;
+stFolder.Status.OutFeed_Busy := xPushBusy OR xLiftBusy OR xSlopeBusy OR xRollerBusy;
+stFolder.Status.OutFeed_Done := xDoneLatch;
+stFolder.Status.OutFeed_Fault := xFault;
+stFolder.Status.OutFeed_ClearConfirmRequired := xClearConfirmRequired;
+
+stFolder.OutFeedLift_ActPos := LREAL_TO_REAL(Axis_OutFeedLift.ref.NcToPlc.ActPos);
+stFolder.OutFeedRoller_ActPos := LREAL_TO_REAL(Axis_OutFeedRoller.ref.NcToPlc.ActPos);
+stFolder.OutFeedRoller_ActSpd := LREAL_TO_REAL(Axis_OutFeedRoller.ref.NcToPlc.ActVelo);
+stFolder.OutFeed_ErrCode := iErrCode;
+stFolder.OutFeed_CurrentTask := stFolderCom.TaskOutFeed;
+
+CASE stFolderCom.TaskOutFeed OF
+	eTask_OutFeed_Push:		stFolder.OutFeed_Step := iPushStep;
+	eTask_OutFeed_LiftAbs:	stFolder.OutFeed_Step := iLiftStep;
+	eTask_OutFeed_Slope:	stFolder.OutFeed_Step := iSlopeStep;
+	eTask_OutFeed_Roller:	stFolder.OutFeed_Step := iRollerStep;
+ELSE
+	stFolder.OutFeed_Step := 0;
+END_CASE
+
+IF tonDoneHold.Q THEN xDoneLatch := FALSE; END_IF]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,4433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="fbMachine" Id="{9b5b41b1-bffa-4f3d-a529-a4397e82e585}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fbMachine EXTENDS FB_Generic
+VAR_INPUT
+END_VAR
+	
+VAR_OUTPUT
+	SAuto_Token		:E_UnitName;
+	SAuto_Task		:E_UnitTask;
+END_VAR
+
+VAR_IN_OUT
+	
+END_VAR
+
+VAR
+	
+	fbBackGauge: fb_BackGauge;		
+	fbApron: fb_Apron;
+	fbClamp: fb_Clamp;
+	fbSlitter: fb_Slitter;
+	fbOutFeed: fb_OutFeed;
+	
+	
+	fbPumpA	:ANALOG_OUT;
+	fbPumpB	:ANALOG_OUT;
+
+	fbHydRamp_PumpA	: FB_HydLinearRamp;
+	fbHydRamp_PumpB	: FB_HydLinearRamp;
+	fbHydRamp_PressA	: FB_HydLinearRamp;
+	fbHydRamp_PressB	: FB_HydLinearRamp;
+
+	fbFoldPID_Top	: FB_FoldPID;
+	fbFoldPID_Btm	: FB_FoldPID;
+	fbHydShadow		: FB_HydShadowCoordinator;
+
+	(*--- 折弯过程流量/压力监控 ---*)
+	gvl_FoldFlow_Top	: REAL;		(*上折弯PID流量*)
+	gvl_FoldFlow_Btm	: REAL;		(*下折弯PID流量*)
+	gvl_FoldPress_Top	: REAL;		(*上折弯压力*)
+	gvl_FoldPress_Btm	: REAL;		(*下折弯压力*)
+	stHydShadowCmd		: ST_HydCommand;
+	eHydShadowAction	: E_HydAction;
+	eHydShadowState		: E_HydState;
+	eHydShadowPump		: E_HydPumpSelect;
+
+	ton1,ton2,ton3,ton4	:TON;
+	
+	SemiAuto,SlitterAuto,Auto	:PML_UnitModeConfig;
+	
+	
+	stSubModuleInfo		: ARRAY [1..5] OF ST_PMLSubUnitInfo;	//Informations about the Subunits
+	iBootSeq: INT;
+	iBootState: INT;
+	ActType: INT;
+	iSemiAutoJob: INT;
+	
+	
+	
+	iSemiAutoStp: INT;
+	iSemiAuto_JobId: INT;
+	
+	iSlitterAutoStp: INT;
+	SlitterAuto_rWidthOdd: REAL;
+	SlitterAuto_rBGTarget: REAL;
+	SlitterAuto_iPieceNum: INT;
+	SlitterAuto_iJobId: INT;
+	rtSlitterMode	:R_TRIG;
+	Hmi_rSlitterAuto: INT;
+	SlitterAuto_JobId: INT;
+	SlitterAuto_rNextBackGauge: REAL;
+	
+	SA_Ton1	:TON;
+	
+	SA_s1: BOOL;
+	SA_s2: BOOL;
+	SA_Top_Target,SA_Btm_Target: REAL;
+	
+	Ton_DP0: Ton;
+	Ton_DP1: TON;
+	THEM: INT;
+	override: REAL;
+	rtOperatorSW 	:R_trig;
+	
+	ledtest1,ledtest2,ledtest3,ledtest4,ledtest5 	:BOOL;
+	EMG_RopeStop	:BOOL;
+	tonRope1,tonRope2	:TON;
+	iRopeStep	 :INT;
+	iPumpA_SetVal: REAL;
+	iPumpB_SetVal: REAL;
+	rPumpA_PressTarget: REAL;
+	rPumpB_PressTarget: REAL;
+	rPumpA_PressSet: REAL;
+	rPumpB_PressSet: REAL;
+	(*--- 压力闭环 PID 状态变量（路线B）---*)
+	rPumpA_PressFb      : REAL;  (*A泵压力反馈，换算到 0..1000*)
+	rPumpB_PressFb      : REAL;  (*B泵压力反馈，换算到 0..1000*)
+	rPumpA_PressErr     : REAL;  (*A泵压力误差 = 设定 - 反馈*)
+	rPumpB_PressErr     : REAL;  (*B泵压力误差*)
+	rPumpA_PressInt     : REAL;  (*A泵压力积分项*)
+	rPumpB_PressInt     : REAL;  (*B泵压力积分项*)
+	rPumpA_PressOut     : REAL;  (*A泵压力PID输出，0..1000*)
+	rPumpB_PressOut     : REAL;  (*B泵压力PID输出，0..1000*)
+	bTopFoldHydraulicActive: BOOL;
+	bBtmFoldHydraulicActive: BOOL;
+	bHydTopSlideFwdReq: BOOL;
+	bHydTopSlideBwdReq: BOOL;
+	bHydBtmSlideFwdReq: BOOL;
+	bHydBtmSlideBwdReq: BOOL;
+	bHydTopFoldFwdReq: BOOL;
+	bHydTopFoldBwdReq: BOOL;
+	bHydBtmFoldFwdReq: BOOL;
+	bHydBtmFoldBwdReq: BOOL;
+	bHydClampUpReq: BOOL;
+	bHydClampDownReq: BOOL;
+	bHydGaugingReq: BOOL;
+	bTopValvePreClose: BOOL;
+	bBtmValvePreClose: BOOL;
+	bOutFeedHydAreaClear: BOOL;
+	
+	Ton_Fst5Min	:TON;
+	SA_Ton2: Ton;
+	iStpTemp: INT;
+	ton372: Ton;
+	angleAddit: REAL;
+	i1: INT;
+	iSemiCount: INT;
+
+	rtPdlFold: R_trig;
+	bSlitterHead: BOOL;
+	_override: REAL;
+	_PumpA_SetVal: REAL;
+	_PumpB_SetVal: REAL;
+
+	rtEnAuto	:R_TRIG;
+	rtEnSemiAuto: R_trig;
+	rtEnManual: R_trig;
+	i111: INT;
+	i112: INT;
+	i114: INT;
+	tonRopeStop: Ton;
+	tmp1: REAL;
+	inLoadRst: INPUT;
+	ftLoadRst: f_trig;
+
+	iAdd: INT := 0;
+	tonArray60: Ton;
+	aa: REAL;
+	iWholeRst: INT;
+	tmp2: INT;
+	ton181: TON;
+	TON162: Ton;
+	_iHeavyGauge: INT;
+	_ActBG_Target: REAL;
+	tonSlipPatch_BtmSlide: Ton;
+	tonSlipPatch_BtmFold: Ton;
+	_bSlipPatch_BtmSlide: BOOL;
+	_bSlipPatch_BtmFold: BOOL;
+	tonSlipPatch_BtmSlidex: Ton;
+	tonSlipPatch_BtmFoldx: Ton;
+	rtSlipPatch_BtmSlide: R_trig;
+	rtSlipPatch_BtmFold: R_trig;
+	ftSlipPatch_BtmSlide,ftSlipPatch_BtmFold	:F_TRIG;
+	tonUnClamp3s: TON;
+	rtUnClamp3s: R_trig;
+	i113: INT;
+	_Contius: BOOL;
+	rtLubePumpCount: R_trig;
+	tonLubePump: Ton;
+	_tmp0: REAL;
+	bGripperDatumBack: BOOL;
+	ton112: Ton;
+	Tpr_T1,Tpr_T2,Tpr_T3,Tpr_T4,Tpr_T5,Tpr_T6,Tpr_T7,Tpr_T8,Tpr_T9: REAL;
+	Tpr_M: REAL;
+	r1: REAL;
+	r2: REAL;
+	ton541: TON;
+	bBtmSlide2: BOOL;
+	
+	tonGripper: Ton;
+	tmp_ALoad: INPUT;
+	tmp_BLoad: INPUT;
+	
+	ClampFeedHight: REAL;
+	FeedDone:BOOL;
+	FeedEnable: BOOL;
+	iFeedAutoStep: INT;
+	Feed_Target: REAL;
+	tonFeed: Ton;
+	tonFeed1,tonFeed2,tonFeed3,tonFeed4: TON;
+	tonFeed5,tonFeed6,tonFeed7,tonFeed8: TON;
+	TONDELAY: Ton;
+	FeedDemoMode: BOOL;
+	
+	Ton_Free5Min: TON;
+	tpPulse: TP;
+	fbR_TRIG: R_TRIG;
+	bTriggerPulse: BOOL;
+	bAHydraulicActive,bBHydraulicActive: BOOL;
+	fbPulseEnd: F_TRIG;
+	
+	ton101: Ton;
+	ParaMaxDeltaTpr: REAL;
+	ParaMaxDeltaS: REAL;
+	deltaS_T1, deltaS_T2, deltaS_T3, deltaS_T4, deltaS_T5, deltaS_T6, deltaS_T7, deltaS_T8 :REAL;
+	deltaS_T9: REAL;
+	isInitialState: BOOL;
+	LUBE_DURATION_WORK: TIME;
+	CNST_GRIP_AUTOOPEN_TIME: REAL;
+	GRIP_AUTOOPEN_TIME: TIME;
+	RemainingQuantity: INT;
+	
+	ton812,Ton813,ton814,ton822,Ton823,ton825: Ton;
+	Tonagain: Ton;
+	Tpr_W: REAL;
+	_override1: INT;
+	PumpSlow: BOOL;
+	rFlipTablePickupTarget: REAL;
+	rFlipTablePickupReadyPos: REAL;
+END_VAR
+
+VAR CONSTANT
+	
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[SUPER^();
+(* ********************* User Select ********************** *)
+rtOperatorSW(CLK:=In_swOperator);
+IF rtOperatorSW.Q THEN
+	Operators := SEL(Operators >= 2,Operators + 1,1);
+END_IF
+pedal_UnClamp	:= (Operators<=1 AND In_pedal1_UnClamp)
+				OR (Operators=2 AND (In_pedal1_UnClamp OR  In_pedal2_UnClamp));
+pedal_Clamp		:=(Operators<=1 AND In_pedal1_Clamp)
+				OR (Operators=2 AND (In_pedal1_Clamp OR  In_pedal2_Clamp));
+pedal_Slitter	:=(Operators<=1 AND In_pedal1_Slitter)
+				OR (Operators>=2 AND (In_pedal1_Slitter OR  In_pedal2_Slitter));
+pedal_SlitterBack	:=(Operators<=1 AND In_pedal1_SlitterBack)
+				OR (Operators>=2 AND (In_pedal1_SlitterBack OR  In_pedal2_SlitterBack));
+pedal_Fold		:=In_pedal1_Fold;
+pedal_Gripper 	:=(Operators<=1 AND In_pedal1_Gripper)
+				OR (Operators>=2 AND (In_pedal1_Gripper OR  In_pedal2_Gripper));
+rtPdlFold(CLK:=In_pedal1_Fold , Q=> );
+(* ************************************************** *)
+IF Hmi_bArray[65] THEN
+	iSemiCount	:=0;
+END_IF
+Hmi_iArray[62]	:=TO_UINT(iSemiCount);
+
+tonArray60(IN:=Hmi_bArray[60] OR Hmi_bArray[80] , PT:=T#50MS);
+IF tonArray60.Q THEN
+	Hmi_bArray[60]	:= Hmi_bArray[80] :=FALSE;
+END_IF
+
+//gvl_rtEnSemiAuto(CLK:=Hmi_bArray[60] , Q=> );
+
+gvl_rtEnSlitter(CLK:=Hmi_bArray[80] , Q=> );
+gvl_rtEnManual(CLK:=fbUnitModeManager.eModeStatus=ePMLProtUnitMode_Manual , Q=> );
+
+IF gvl_rtEnSemiAuto.Q THEN	
+	i113	:=i113+1;
+END_IF
+
+
+
+bReset	:=Hmi_bArray[41];
+rtReset(CLK:=bReset, Q=> );
+IF rtReset.Q OR gvl_rtEnSemiAuto.Q OR gvl_rtEnSlitter.Q OR gvl_rtEnManual.Q THEN
+	stFolderCom.TaskClamp		:=eTask_NULL;
+	stFolderCom.TaskBackGauge	:=eTask_NULL;
+	stFolderCom.TaskApron		:=eTask_NULL;
+	stFolderCom.TaskSlitter		:=eTask_NULL;
+	stFolderCom.TaskTable		:=eTask_NULL;
+	stFolderCom.TaskFeed		:=eTask_NULL;
+	stFolderCom.TaskOutFeed	:=eTask_NULL;
+END_IF
+
+stFolder.Status.FoldRunning	:=(fbUnitModeManager.eModeStatus=ePMLUnitMode_SemiAuto OR fbUnitModeManager.eModeStatus=ePMLUnitMode_Auto) 
+								AND (iSemiAutoStp>=100);
+
+fbApron(
+	eModeCommand:=eModeCommand , 
+	eCommand:= eCommand, 
+	eMode=> , 
+	eState=> , 
+	bUndefinedDone=> , 
+	bInvalidModeCommandOut=> , 
+	bChangeIntoProduction=>   );
+stSubModuleInfo[1].Active:=TRUE;
+stSubModuleInfo[1].eState:=fbApron.eState;
+
+
+fbBackGauge(
+	eModeCommand:=eModeCommand , 
+	eCommand:=eCommand , 
+	eMode=> , 
+	eState=> , 
+	bUndefinedDone=> , 
+	bInvalidModeCommandOut=> , 
+	bChangeIntoProduction=> , 
+	
+	bReset:= , 
+	bAxisEnable:=TRUE );
+stSubModuleInfo[2].Active:=TRUE;
+stSubModuleInfo[2].eState:=fbBackGauge.eState;
+	
+fbClamp(
+	eModeCommand:=eModeCommand , 
+	eCommand:=eCommand , 
+	eMode=> , 
+	eState=> , 
+	bUndefinedDone=> , 
+	bInvalidModeCommandOut=> , 
+	bChangeIntoProduction=> );
+stSubModuleInfo[3].Active:=TRUE;
+stSubModuleInfo[3].eState:=fbClamp.eState;
+
+fbSlitter(
+	eModeCommand:=eModeCommand , 
+	eCommand:=eCommand , 
+	eMode=> , 
+	eState=> , 
+	bUndefinedDone=> , 
+	bInvalidModeCommandOut=> , 
+	bChangeIntoProduction=> );
+stSubModuleInfo[4].Active:=TRUE;
+stSubModuleInfo[4].eState:=fbSlitter.eState;
+
+
+DualPump();
+
+bOutFeedHydAreaClear := eHydShadowAction = E_HydAction.eHydAct_None
+	AND NOT stFolder.Status.TopFoldHoldActive
+	AND NOT stFolder.Status.BtmFoldHoldActive
+	AND In_EMG_RopeStop;
+
+fbOutFeed(
+	eModeCommand:=eModeCommand,
+	eCommand:=eCommand,
+	eMode=>,
+	eState=>,
+	bUndefinedDone=>,
+	bInvalidModeCommandOut=>,
+	bChangeIntoProduction=>,
+	bReset:=bReset,
+	bAxisEnable:=TRUE,
+	bHydAreaClear:=bOutFeedHydAreaClear);
+stSubModuleInfo[5].Active:=stFolderPara.swOutFeedEnable;
+stSubModuleInfo[5].eState:=fbOutFeed.eState;
+
+
+//The fbStateMachine from FB_Machine gets the Information about the states and activity from the subunits
+fbStateMachine.stSubUnitInfoRef.ArraySize		:= SIZEOF(stSubModuleInfo);
+fbStateMachine.stSubUnitInfoRef.NoOfSubUnits	:= 5;
+fbStateMachine.stSubUnitInfoRef.pArray			:= ADR(stSubModuleInfo);
+
+
+//SUPER^();
+M_SetUnitInfo();
+
+	
+Auto(
+	eMode:= ePMLUnitMode_Auto, 
+	sName:= 'Auto', 
+	bDisableClearing:= , 
+	bDisableStarting:= , 
+	bDisableSuspended:= , 
+	bDisableStopping:= , 
+	bDisableAborting:= , 
+	bDisableHolding:= , 
+	bDisableHeld:= , 
+	bDisableUnholding:= , 
+	bDisableSuspending:= , 
+	bDisableUnsuspending:= , 
+	bDisableResetting:= , 
+	bDisableIdle:= , 
+	bDisableCompleting:= , 
+	bDisableComplete:= , 
+	bEnableUnitModeChangeStopped:= TRUE, 
+	bEnableUnitModeChangeIdle:= , 
+	bEnableUnitModeChangeSuspended:= , 
+	bEnableUnitModeChangeExecute:= , 
+	bEnableUnitModeChangeAborted:= TRUE, 
+	bEnableUnitModeChangeHeld:= , 
+	bEnableUnitModeChangeComplete:= , 
+	bError=> , 
+	nErrorId=> );
+	
+SemiAuto(
+	eMode:=ePMLUnitMode_SemiAuto, 
+	sName:='SemiAuto' , 
+	bDisableClearing:= , 
+	bDisableStarting:= , 
+	bDisableSuspended:= , 
+	bDisableStopping:= , 
+	bDisableAborting:= , 
+	bDisableHolding:= , 
+	bDisableHeld:= , 
+	bDisableUnholding:= , 
+	bDisableSuspending:= , 
+	bDisableUnsuspending:= , 
+	bDisableResetting:= , 
+	bDisableIdle:= , 
+	bDisableCompleting:= , 
+	bDisableComplete:= , 
+	bEnableUnitModeChangeStopped:= TRUE , 
+	bEnableUnitModeChangeIdle:= , 
+	bEnableUnitModeChangeSuspended:= , 
+	bEnableUnitModeChangeExecute:= , 
+	bEnableUnitModeChangeAborted:=TRUE , 
+	bEnableUnitModeChangeHeld:= , 
+	bEnableUnitModeChangeComplete:= , 
+	bError=> , 
+	nErrorId=> );
+
+SlitterAuto(
+	eMode:=ePMLUnitMode_AutoSlitter , 
+	sName:='AutoSlitter' , 
+	bDisableClearing:= , 
+	bDisableStarting:= , 
+	bDisableSuspended:= , 
+	bDisableStopping:= , 
+	bDisableAborting:= , 
+	bDisableHolding:= , 
+	bDisableHeld:= , 
+	bDisableUnholding:= , 
+	bDisableSuspending:= , 
+	bDisableUnsuspending:= , 
+	bDisableResetting:= , 
+	bDisableIdle:= , 
+	bDisableCompleting:= , 
+	bDisableComplete:= , 
+	bEnableUnitModeChangeStopped:=TRUE , 
+	bEnableUnitModeChangeIdle:= , 
+	bEnableUnitModeChangeSuspended:= , 
+	bEnableUnitModeChangeExecute:= , 
+	bEnableUnitModeChangeAborted:=TRUE , 
+	bEnableUnitModeChangeHeld:= , 
+	bEnableUnitModeChangeComplete:= , 
+	bError=> , 
+	nErrorId=> );
+
+HMI();
+A_CNSTVar();
+
+
+Out_OpLed_Red		:= NOT In_EMG_RopeStop;
+Out_OpLed_Yellow	:= TRUE;
+Out_OpLed_Green		:= In_pedal1_UnClamp OR In_pedal1_Clamp OR In_pedal1_Slitter OR In_pedal1_SlitterBack
+				OR In_pedal1_Fold OR In_pedal1_Gripper 
+				OR In_pedal2_UnClamp OR In_pedal2_Clamp OR In_pedal2_Slitter OR In_pedal2_Gripper;
+Out_OpLed_Beep		:= ledtest4;
+
+Out_ClampLed_Red	:=stFolder.ClampHt_ActPos<stFolderPara.ClampHalfPos;
+Out_ClampLed_Yellow	:=NOT Out_ClampLed_Red AND NOT Out_ClampLed_Green;
+Out_ClampLed_Green	:=stFolder.ClampHt_ActPos>200;
+
+
+(*
+-------------------------------------------EMG_RopeStop-----------------------------------------
+*)
+CASE iRopeStep OF
+0:
+//	iRopeStep	:=SEL(In_EMG_RopeStop,0,1);
+1:
+	Out_ClampUp		:=TRUE;
+	Out_ClampDown	:=FALSE;
+	iRopeStep	:=SEL(tonRope1.Q,1,2);
+2:
+	Out_EMG_RopeStop	:=TRUE;
+	Out_ClampUp		:=Out_ClampDown	:=FALSE;
+	iRopeStep	:=SEL(tonRope2.Q,2,3);
+3:
+	Out_EMG_RopeStop	:=FALSE;
+END_CASE
+tonRope1(IN:=Out_ClampUp , PT:=T#5S);
+tonRope2(IN:=Out_EMG_RopeStop , PT:=T#2S);
+(*------------------------------------------- LubePump Count -----------------------------------------*)
+(*****************************所有阀累计工作3000次时，润滑泵工作10分钟*********************************)
+rtLubePumpCount(CLK:=Out_PumpA OR Out_PumpB , Q=> );
+IF rtLubePumpCount.Q THEN
+	LubePumpCount	:=LubePumpCount+1;
+END_IF
+Out_LubePump	:=LubePumpCount>CNST_LUBE_HYP_COUNTS;
+LUBE_DURATION_WORK := REAL_TO_TIME(CNST_LUBE_DURATION_WORK);
+tonLubePump(IN:=Out_LubePump , PT:=LUBE_DURATION_WORK , Q=> , ET=> );
+IF tonLubePump.Q THEN
+	LubePumpCount:=0;
+END_IF
+
+//Out_LubePump	:=TRUE;
+
+aWarning();
+
+
+
+]]></ST>
+    </Implementation>
+    <Action Name="A_CNSTVar" Id="{bda1942d-277e-44ef-a138-97837cdcf184}">
+      <Implementation>
+        <ST><![CDATA[CNST_HYD_IDLE_SPD					:=AdvPara[0];
+	
+CNST_APRON_TOPSLIDE_FWD_SPD			:=AdvPara[2];
+CNST_APRON_TOPSLIDE_FWD_CREEP_SPD	:=AdvPara[3];
+CNST_APRON_TOPSLIDE_BWD_SPD			:=AdvPara[4];
+CNST_APRON_TOPSLIDE_BWD_CREEP_SPD	:=AdvPara[5];
+CNST_APRON_BTMSLIDE_FWD_SPD			:=AdvPara[6];
+CNST_APRON_BTMSLIDE_FWD_CREEP_SPD	:=AdvPara[7];
+CNST_APRON_BTMSLIDE_BWD_SPD			:=AdvPara[8];
+CNST_APRON_BTMSLIDE_BWD_CREEP_SPD	:=AdvPara[9];
+CNST_APRON_TOPSLIDE_FWD_DecDis		:=AdvPara[10];
+CNST_APRON_TOPSLIDE_BWD_DecDis		:=AdvPara[11];
+CNST_APRON_BTMSLIDE_FWD_DecDis		:=AdvPara[12];
+CNST_APRON_BTMSLIDE_BWD_DecDis		:=AdvPara[13];
+CNST_APRON_SLIDE_WINDOWS			:=AdvPara[14];
+CNST_APRON_TOPSLIDE_POS0			:=AdvPara[15];
+CNST_APRON_TOPSLIDE_POS1			:=AdvPara[16];
+CNST_APRON_TOPSLIDE_POS2			:=AdvPara[17];
+CNST_APRON_TOPSLIDE_POS3			:=AdvPara[18];
+CNST_APRON_BTMSLIDE_POS0			:=AdvPara[19];
+CNST_APRON_BTMSLIDE_POS1			:=AdvPara[20];
+CNST_APRON_BTMSLIDE_POS2			:=AdvPara[21];
+CNST_APRON_BTMSLIDE_POS3			:=AdvPara[22];
+	
+CNST_APRON_TOPFOLD_FWD_SPD			:=AdvPara[24];
+CNST_APRON_TOPFOLD_FWD_CREEP_SPD	:=AdvPara[25];
+CNST_APRON_TOPFOLD_BWD_SPD			:=AdvPara[26];
+CNST_APRON_TOPFOLD_BWD_CREEP_SPD	:=AdvPara[27];
+CNST_APRON_BTMFOLD_FWD_SPD			:=AdvPara[28];
+CNST_APRON_BTMFOLD_FWD_CREEP_SPD	:=AdvPara[29];
+CNST_APRON_BTMFOLD_BWD_SPD			:=AdvPara[30];
+CNST_APRON_BTMFOLD_BWD_CREEP_SPD	:=AdvPara[31];
+CNST_APRON_TOPFOLD_FWD_DecDis_GT110	:=AdvPara[32];
+CNST_APRON_TOPFOLD_FWD_DecDis_LE110	:=AdvPara[33];
+CNST_APRON_TOPFOLD_BWD_DecDis		:=AdvPara[34];
+CNST_APRON_BTMFOLD_FWD_DecDis_GT110	:=AdvPara[35];
+CNST_APRON_BTMFOLD_FWD_DecDis_LE110	:=AdvPara[36];
+CNST_APRON_BTMFOLD_BWD_DecDis		:=AdvPara[37];
+CNST_APRON_FOLD_WINDOWS				:=AdvPara[38];
+CNST_APRON_TOPFOLD_MIN				:=AdvPara[39];
+CNST_APRON_TOPFOLD_MAX				:=AdvPara[40];
+CNST_APRON_BTMFOLD_MIN				:=AdvPara[41];
+CNST_APRON_BTMFOLD_MAX				:=AdvPara[42];
+	
+CNST_CLAMP_OPEN_SPD_LT_HALF			:=AdvPara[44];
+CNST_CLAMP_OPEN_SPD_GT_HALF			:=AdvPara[45];
+CNST_CLAMP_CLOSE_SPD_LT_HALF		:=AdvPara[46];
+CNST_CLAMP_CLOSE_SPD_GT_HALF		:=AdvPara[47];
+CNST_CLAMP_LIGHT_PRESSURE_SETPOINT	:=AdvPara[48];
+CNST_CLAMP_HEAVY_PRESSURE_SETPOINT	:=AdvPara[49];
+CNST_CLAMP_POS_CLOSED				:=AdvPara[50];
+
+CNST_BACKGAUGE_SPEED_HIGH			:=AdvPara[52];
+CNST_BACKGAUGE_SPEED_LOW			:=AdvPara[53];
+CNST_BACKGAUGE_ATTACH_PUSH			:=AdvPara[54];
+CNST_BACKGAUGE_ATTACH_GRIP			:=AdvPara[55];
+CNST_BACKGAUGE_ATTACH_OVERGRIP		:=AdvPara[56];
+CNST_BACKGAUGE_ATTACH_BACK			:=AdvPara[57];
+
+CNST_TABLE_SPEED_HIGH				:=AdvPara[59];
+CNST_TABLE_POS_MAX					:=AdvPara[60];
+CNST_TABLE_POS_MIN					:=AdvPara[61];
+	
+CNST_SLITTER_FWD_SPD				:=AdvPara[63];
+CNST_SLITTER_FWD_CREEP_SPD			:=AdvPara[64];
+CNST_SLITTER_BWD_SPD				:=AdvPara[65];
+CNST_SLITTER_BWD_CREEP_SPD			:=AdvPara[66];
+	
+CNST_ANGLE_LIMIT_HEAVY				:=AdvPara[68];
+CNST_ANGLE_LIMIT_LIGHT				:=AdvPara[69];
+	
+CNST_LUBE_HYP_COUNTS				:=AdvPara[71];
+CNST_LUBE_DURATION_WORK				:=AdvPara[72];
+
+CNST_GRIP_AUTOOPEN_TIME				:=AdvPara[74];
+
+CNST_HYD_PRESS_IDLE_SET				:= SEL(AdvPara[80] > 0.0, 5.0, AdvPara[80]);
+CNST_HYD_PRESS_TOPSLIDE_WORK		:= SEL(AdvPara[81] > 0.0, 450.0, AdvPara[81]);
+CNST_HYD_PRESS_TOPSLIDE_SLOW		:= SEL(AdvPara[82] > 0.0, 320.0, AdvPara[82]);
+CNST_HYD_PRESS_BTMSLIDE_WORK		:= SEL(AdvPara[83] > 0.0, 600.0, AdvPara[83]);
+CNST_HYD_PRESS_BTMSLIDE_SLOW		:= SEL(AdvPara[84] > 0.0, 450.0, AdvPara[84]);
+CNST_HYD_PRESS_TOPFOLD_WORK			:= SEL(AdvPara[85] > 0.0, 820.0, AdvPara[85]);
+CNST_HYD_PRESS_TOPFOLD_SLOW			:= SEL(AdvPara[86] > 0.0, 780.0, AdvPara[86]);
+CNST_HYD_PRESS_TOPFOLD_HOLD			:= SEL(AdvPara[87] > 0.0, 700.0, AdvPara[87]);
+CNST_HYD_PRESS_BTMFOLD_WORK			:= SEL(AdvPara[88] > 0.0, 920.0, AdvPara[88]);
+CNST_HYD_PRESS_BTMFOLD_SLOW			:= SEL(AdvPara[89] > 0.0, 880.0, AdvPara[89]);
+CNST_HYD_PRESS_BTMFOLD_HOLD			:= SEL(AdvPara[90] > 0.0, 800.0, AdvPara[90]);
+CNST_HYD_PRESS_ACC_STEP_SET			:= SEL(AdvPara[91] > 0.0, 25.0, AdvPara[91]);
+CNST_HYD_PRESS_DEC_STEP_SET			:= SEL(AdvPara[92] > 0.0, 40.0, AdvPara[92]);
+CNST_FOLD_VALVE_CLOSE_DIST_SET		:= SEL(AdvPara[93] > 0.0, 0.5, AdvPara[93]);
+CNST_HYD_PUMP_ACC_STEP				:= SEL(AdvPara[94] > 0.0, 100.0, AdvPara[94]);
+CNST_HYD_PUMP_DEC_STEP				:= SEL(AdvPara[95] > 0.0, 200.0, AdvPara[95]);
+
+(*--- 分段压力扩展：回程段 + 折弯接近段（AdvPara 96..102）---*)
+CNST_HYD_PRESS_TOPSLIDE_RETURN		:= SEL(AdvPara[96] > 0.0, 380.0, AdvPara[96]);
+CNST_HYD_PRESS_BTMSLIDE_RETURN		:= SEL(AdvPara[97] > 0.0, 520.0, AdvPara[97]);
+CNST_HYD_PRESS_TOPFOLD_APPROACH		:= SEL(AdvPara[98] > 0.0, 700.0, AdvPara[98]);
+CNST_HYD_PRESS_TOPFOLD_RETURN		:= SEL(AdvPara[99] > 0.0, 480.0, AdvPara[99]);
+CNST_HYD_PRESS_BTMFOLD_APPROACH		:= SEL(AdvPara[100] > 0.0, 820.0, AdvPara[100]);
+CNST_HYD_PRESS_BTMFOLD_RETURN		:= SEL(AdvPara[101] > 0.0, 560.0, AdvPara[101]);
+CNST_HYD_PRESS_FOLD_APPROACH_DIST	:= SEL(AdvPara[102] > 0.0, 30.0, AdvPara[102]);
+
+(*--- 压力闭环 PID 参数（AdvPara 103..106）---*)
+CNST_HYD_PRESS_PID_KP				:= SEL(AdvPara[103] > 0.0, 0.5, AdvPara[103]);
+CNST_HYD_PRESS_PID_KI				:= SEL(AdvPara[104] > 0.0, 0.05, AdvPara[104]);
+CNST_HYD_PRESS_PID_INT_MAX			:= SEL(AdvPara[105] > 0.0, 200.0, AdvPara[105]);
+CNST_HYD_PRESS_PID_ENABLE			:= AdvPara[106] > 0.0;
+
+///////////后挡块间距////////////////////////////
+CNST_TAPER_REF_T1					:=200.0;	//	锥度折弯 基准-T1距离
+CNST_TAPER_REF_T2					:=775.0;	//	锥度折弯 基准-T2距离
+CNST_TAPER_REF_T3					:=1715.0;	//	锥度折弯 基准-T3距离
+CNST_TAPER_REF_T4					:=2290.0;	//	锥度折弯 基准-T4距离
+CNST_TAPER_REF_T5					:=3301.5;	//	锥度折弯 基准-T5距离
+CNST_TAPER_REF_T6					:=4616.5;	//	锥度折弯 基准-T6距离
+CNST_TAPER_REF_T7					:=5931.5;	//	锥度折弯 基准-T7距离
+CNST_TAPER_REF_T8					:=6975.0;	//	锥度折弯 基准-T8距离
+CNST_TAPER_REF_T9					:=8290.0;	//	锥度折弯 基准-T9距离
+
+CNST_FEED_SPEED_HIGH				:=500;
+CNST_FEED_SPEED_LOW					:=300;
+CNST_FEED_SPEED_CREEP				:=20;
+CNST_FEED_POS_ZERO					:=0;
+CNST_FEED_POS_NegPlus				:=-20;
+CNST_FEED_POS_Window				:=2.0;
+CNST_FEED_POS_MAX					:=10000;
+CNST_FEED_POS_MIN					:=-640;
+
+GRIP_AUTOOPEN_TIME	:=REAL_TO_TIME(CNST_GRIP_AUTOOPEN_TIME);
+]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="A_FeedAuto" Id="{599913f2-237b-4a17-9953-ba8ba9072a90}">
+      <Implementation>
+        <ST><![CDATA[
+RemainingQuantity := MAX(TO_INT(FeedAuto_Job.Quantity) - iSemiCount, 0);
+ClampFeedHight := stFolderPara.Clamp_FeedPos + FeedAuto_Job.Thickness * RemainingQuantity;
+//ClampFeedHight := stFolderPara.Clamp_FeedPos;
+
+tonFeed1(IN:=iFeedAutoStep=20 , PT:=T#300MS , Q=> , ET=> );
+tonFeed2(IN:=iFeedAutoStep=60 , PT:=T#300MS , Q=> , ET=> );
+tonFeed3(IN:=iFeedAutoStep=70 , PT:=T#300MS , Q=> , ET=> );
+tonFeed4(IN:=iFeedAutoStep=80 , PT:=T#300MS , Q=> , ET=> );
+tonFeed5(IN:=iFeedAutoStep=90 , PT:=T#300MS , Q=> , ET=> );
+//tonFeed6(IN:=iFeedAutoStep=50 , PT:=T#300MS , Q=> , ET=> );
+//tonFeed7(IN:=iFeedAutoStep=60 , PT:=T#300MS , Q=> , ET=> );
+//tonFeed8(IN:=iFeedAutoStep=70 , PT:=T#300MS , Q=> , ET=> );
+
+CASE iFeedAutoStep  OF
+	0: // 待机状态
+	FeedDone:=FALSE;
+    IF FeedEnable THEN
+		iFeedAutoStep := 10;
+		FeedAuto_Job.CurrentBatchCount := 0;
+    END_IF
+	10: // 设备初始化
+   		stFolderCom.TaskClamp	:=eTask_ClampUnlock;// 钳口打开到最大
+		stFolderCom.paraClamp	:=2;
+		iFeedAutoStep := 11;
+	11:
+	IF stFolderCom.TaskClamp = eTask_NULL THEN
+		stFolderCom.TaskBackGauge	:=eTask_BackGauge_AbsPos;
+		_ActBG_Target:=1200;
+		stFolderCom.paraBG_T1		:=_ActBG_Target;
+		stFolderCom.paraBackGauge_Grip  	:=1;
+		stFolderCom.paraBackGauge_GripType	:=1;
+		stFolderCom.paraBackGaugeVelo	:=CNST_BACKGAUGE_SPEED_HIGH;
+		iFeedAutoStep	:=12;
+	END_IF
+	12:
+  	IF stFolderCom.TaskBackGauge=eTask_NULL AND stFolderCom.TaskClamp = eTask_NULL THEN
+		stFolderCom.TaskFeed	:=eTask_Feed_AbsPos;
+		stFolderCom.paraFeedPos	:=0;
+		stFolderCom.paraFeedVelo:=CNST_Feed_SPEED_LOW;
+		stFolderCom.paraFeed_SuctionCup1 := 0;
+		stFolderCom.paraFeed_SuctionCup2 := 0;
+		stFolderCom.paraFeed_SuctionCup3 := 0;
+		IF ABS(stFolder.Feed_ActPos) < 5 THEN
+			iFeedAutoStep	:=13;
+		END_IF		
+	END_IF		
+	13:
+    IF ABS(stFolder.Feed_ActPos) < 5  AND stFolder.ClampHt_ActPos > stFolderPara.Clamp_HighPos AND stFolder.BackGauge_T1_ActPos > 1000 THEN
+		iFeedAutoStep	:=14;
+	END_IF	
+	14:
+	IF FeedEnable AND rtPdlFold.Q THEN
+		iFeedAutoStep	:=20;
+    END_IF	
+	20: // 取板准备
+  	IF stFolder.ClampHt_ActPos >= ClampFeedHight + 50 THEN
+    	stFolderCom.TaskFeed	:=eTask_Feed_AbsPos;
+		stFolderCom.paraFeedPos	:=stFolderPara.FeedPosition;
+		stFolderCom.paraFeedVelo:=CNST_FEED_SPEED_HIGH;
+		IF tonFeed1.Q THEN
+			iFeedAutoStep := 21;
+		END_IF	
+	END_IF
+	21:// 钳口慢速下降
+    IF stFolderCom.TaskFeed=eTask_NULL  THEN
+		Out_ClampDown	:= TRUE;
+		stFolder.Status.Clamp_Slow := TRUE;
+		iFeedAutoStep	:=22;
+	END_IF		
+	22: // 检测板材
+	IF pedal_UnClamp THEN
+		Out_ClampDown	:= FALSE;
+	END_IF
+	IF stFolder.ClampHt_ActPos <= ClampFeedHight THEN
+		Out_ClampDown	:= FALSE;
+		stFolder.Status.Clamp_Slow := FALSE;
+		iFeedAutoStep	:=23;
+	END_IF
+
+	23:// 吸取板材
+  	IF 	  FeedAuto_Job.Groups = 1 THEN 
+		iFeedAutoStep	:=30;
+	ELSIF FeedAuto_Job.Groups = 2 THEN 
+		iFeedAutoStep	:=40;
+	ELSIF FeedAuto_Job.Groups = 3 THEN 
+		iFeedAutoStep	:=50;
+	END_IF
+ 	30:
+	stFolderCom.paraFeed_SuctionCup1 := 1;
+	IF FeedAuto_Job.Width >= 350  THEN
+		stFolderCom.paraFeed_SuctionCup2 := 1;
+		IF FeedAuto_Job.Width >= 500 THEN
+			stFolderCom.paraFeed_SuctionCup3 := 1;
+		END_IF
+	END_IF
+	TONDELAY(IN:= TRUE , PT:=T#3000MS , Q=> , ET=> );
+	IF stFolder.Status.SuctionCup1 AND TONDELAY.Q THEN
+	  iFeedAutoStep	:=59;
+	  TONDELAY(IN := FALSE);
+    END_IF
+	40:
+	stFolderCom.paraFeed_SuctionCup1 := 1;
+	stFolderCom.paraFeed_SuctionCup3 := 1;
+	TONDELAY(IN:= TRUE , PT:=T#3000MS , Q=> , ET=> );
+	IF stFolder.Status.SuctionCup1 AND stFolder.Status.SuctionCup3 AND TONDELAY.Q THEN
+	  iFeedAutoStep	:=59;
+	  TONDELAY(IN := FALSE);
+    END_IF
+	50:
+	stFolderCom.paraFeed_SuctionCup1 := 1;
+	stFolderCom.paraFeed_SuctionCup2 := 1;
+	stFolderCom.paraFeed_SuctionCup3 := 1;
+	TONDELAY(IN:= TRUE , PT:=T#3000MS , Q=> , ET=> );
+	IF stFolder.Status.SuctionCup1 AND stFolder.Status.SuctionCup2 AND stFolder.Status.SuctionCup3 AND TONDELAY.Q THEN
+	  iFeedAutoStep	:=59;
+	  TONDELAY(IN := FALSE);
+    END_IF
+	59:// 提升钳口
+		Out_ClampUp	:= TRUE;
+	 	iFeedAutoStep:=60;
+ 	60: // 定位进料装置
+	Feed_Target:=FeedAuto_Job.FeedPos[FeedAuto_Job.CurrentBatchCount+1]+stFolderPara.FeedOffset-stFolderPara.SetMoveFeed;
+    IF  stFolder.ClampHt_ActPos >= (ClampFeedHight + 100)  THEN
+		Out_ClampUp	:= FALSE;
+     	stFolderCom.TaskFeed		:=eTask_Feed_AbsPos;
+	 	stFolderCom.paraFeedPos		:=Feed_Target;
+	 	stFolderCom.paraFeedVelo	:=CNST_FEED_SPEED_HIGH;
+	 	IF tonFeed2.Q THEN
+			iFeedAutoStep	:=61;
+	 	END_IF
+    END_IF
+    61: // 释放板材
+	IF stFolderCom.TaskFeed = eTask_NULL THEN
+    	stFolderCom.paraFeed_SuctionCup1 := 0;
+    	IF FeedAuto_Job.Width >= 350 THEN
+       		stFolderCom.paraFeed_SuctionCup2 := 0;
+        	IF FeedAuto_Job.Width >= 500 THEN
+            	stFolderCom.paraFeed_SuctionCup3 := 0;
+        	END_IF;
+    	END_IF;
+	END_IF; 
+		IF FeedAuto_Job.Groups = 1  THEN 
+
+			IF FeedAuto_Job.CurrentBatchCount < FeedAuto_Job.Batch AND NOT stFolder.Status.SuctionCup1 THEN
+				FeedAuto_Job.CurrentBatchCount := FeedAuto_Job.CurrentBatchCount + 1;
+        		iFeedAutoStep := 20;  // 返回初始化重新取板
+    		ELSIF NOT stFolder.Status.SuctionCup1  THEN
+				FeedAuto_Job.CurrentBatchCount := FeedAuto_Job.CurrentBatchCount + 1;
+       			iFeedAutoStep := 90;  // 完成所有批次
+    		END_IF
+		ELSE
+			iFeedAutoStep	:=70;
+		END_IF	
+  	70:
+	Feed_Target:=FeedAuto_Job.FeedPos[FeedAuto_Job.CurrentBatchCount+2]+stFolderPara.FeedOffset-stFolderPara.SetMoveFeed;
+	IF  stFolder.ClampHt_ActPos >= ClampFeedHight  THEN
+     	stFolderCom.TaskFeed		:=eTask_Feed_AbsPos;
+	 	stFolderCom.paraFeedPos		:=Feed_Target;
+	 	stFolderCom.paraFeedVelo	:=CNST_FEED_SPEED_HIGH;
+	 	IF tonFeed3.Q THEN
+			iFeedAutoStep	:=71;
+	 	END_IF
+    END_IF
+  	71: 
+	IF FeedAuto_Job.Groups = 3 AND stFolderCom.TaskFeed=eTask_NULL THEN
+		stFolderCom.paraFeed_SuctionCup2 := 0;
+	END_IF
+	IF FeedAuto_Job.Groups = 2 AND stFolderCom.TaskFeed=eTask_NULL THEN
+		stFolderCom.paraFeed_SuctionCup3 := 0;
+	END_IF 
+	IF ( FeedAuto_Job.Groups = 3 AND NOT stFolder.Status.SuctionCup2 ) OR (FeedAuto_Job.Groups = 2 AND NOT stFolder.Status.SuctionCup3) AND stFolderCom.TaskFeed=eTask_NULL THEN
+		IF FeedAuto_Job.Groups = 2 THEN 
+//			FeedAuto_Job.CurrentBatchCount := FeedAuto_Job.CurrentBatchCount + 1;
+			IF FeedAuto_Job.CurrentBatchCount < FeedAuto_Job.Batch AND NOT stFolder.Status.SuctionCup2  THEN
+				FeedAuto_Job.CurrentBatchCount := FeedAuto_Job.CurrentBatchCount + 1;
+        		iFeedAutoStep := 20;  // 返回初始化重新取板
+    		ELSIF NOT stFolder.Status.SuctionCup2 THEN
+				FeedAuto_Job.CurrentBatchCount := FeedAuto_Job.CurrentBatchCount + 1;
+       			iFeedAutoStep := 90;  // 完成所有批次
+    		END_IF
+		ELSE
+			iFeedAutoStep	:= 80;
+		END_IF
+	END_IF	
+	80:
+	Feed_Target:=FeedAuto_Job.FeedPos[FeedAuto_Job.CurrentBatchCount+3]+stFolderPara.FeedOffset-stFolderPara.SetMoveFeed;
+	IF  stFolder.ClampHt_ActPos >= ClampFeedHight  THEN
+     	stFolderCom.TaskFeed		:=eTask_Feed_AbsPos;
+	 	stFolderCom.paraFeedPos		:=Feed_Target;
+	 	stFolderCom.paraFeedVelo	:=CNST_FEED_SPEED_HIGH;
+	 	IF tonFeed4.Q THEN
+			iFeedAutoStep	:=81;
+	 	END_IF
+    END_IF
+  	81: 
+	IF stFolder.Status.SuctionCup3 AND stFolderCom.TaskFeed=eTask_NULL THEN
+		stFolderCom.paraFeed_SuctionCup3 := 0;
+	END_IF 
+	IF NOT stFolder.Status.SuctionCup3 THEN
+		FeedAuto_Job.CurrentBatchCount := FeedAuto_Job.CurrentBatchCount + 1;
+		iFeedAutoStep	:=90;
+		TONDELAY(IN := FALSE);
+	END_IF	
+  	90: // 返回停机位
+    IF NOT stFolder.Status.SuctionCup1 AND NOT stFolder.Status.SuctionCup2 AND FeedAuto_Job.CurrentBatchCount = FeedAuto_Job.Batch  THEN
+    	stFolderCom.TaskFeed		:=eTask_Feed_AbsPos;
+	 	stFolderCom.paraFeedPos		:=0;
+	 	stFolderCom.paraFeedVelo	:=CNST_FEED_SPEED_HIGH;
+	 	IF tonFeed5.Q THEN
+			iFeedAutoStep	:=100;
+		END_IF
+    END_IF
+   
+  	99: // 错误处理
+        // 关闭所有输出，返回初始位置
+	;
+	100: //完成进料，返回半自动
+	IF stFolderCom.TaskFeed=eTask_NULL THEN 
+		tonFeed1(IN:=FALSE);
+		tonFeed2(IN:=FALSE);
+		tonFeed3(IN:=FALSE);
+		tonFeed4(IN:=FALSE);
+		tonFeed5(IN:=FALSE);
+		FeedDone:=TRUE;
+//		IF iSemiAutoStp	<> 0 THEN
+//			iFeedAutoStep:=0;
+//		END_IF
+	END_IF
+END_CASE
+
+//----------- 超时保护 -----------
+
+]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="A_ManualRun" Id="{c7fc7f47-4726-4b04-944c-9f8f5b2b372d}">
+      <Implementation>
+        <ST><![CDATA[
+CASE iWholeRst OF
+	0:
+		IF rtReset.Q THEN
+			iWholeRst	:=1;
+		END_IF
+	1:
+
+	;
+	
+	2:
+	
+	;
+END_CASE]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="A_SemiAuto" Id="{c726e1c0-99ee-4b3c-81d0-ddffcdd045bf}">
+      <Implementation>
+        <ST><![CDATA[ //rtEnSemiAuto(CLK:=fbUnitModeManager.eModeStatus=ePMLUnitMode_SemiAuto , Q=> );
+//rtEnSemiAuto(CLK:=Hmi_bArray[60] , Q=> );
+
+
+//IF rtEnSemiAuto.Q THEN
+_Contius	:=(Hmi_iArray[20]=4 AND Hmi_bArray[61]) OR (Hmi_iArray[20]=6 AND Hmi_bArray[71]);
+
+IF rtEnSemiAuto.Q OR rtEnAuto.Q THEN	
+	i112	:=i112+1;
+END_IF
+
+IF rtEnSemiAuto.Q OR rtEnAuto.Q THEN
+	iSemiAutoStp		:=0;
+	iFeedAutoStep		:=0;
+	iSemiAuto_JobId		:=LIMIT(0, UINT_TO_INT(Hmi_iArray[60]-1),100);
+	Hmi_iArray[70]	:=0;
+	SA_s1:=SA_s2:=FALSE;
+	stFolder.SlitterRef		:=FALSE;
+	Hmi_iArray[22]:=0 ;
+	stFolderCom.TaskClamp	:=eTask_NULL;
+	stFolderCom.TaskBackGauge	:=eTask_NULL;
+	stFolderCom.TaskApron	:=eTask_NULL;
+	stFolderCom.TaskSlitter	:=eTask_NULL;
+	stFolderCom.TaskTable	:=eTask_NULL;
+	bGripperDatumBack:=FALSE;
+END_IF
+
+stFolder.Taper_SW:=Hmi_bArray[15];
+
+
+IF Hmi_bArray[75] THEN
+	Hmi_iArray[71]	:=0;
+END_IF
+
+tonUnClamp3s(IN:=pedal_UnClamp  , PT:=T#300MS , Q=> , ET=> );
+rtUnClamp3s(CLK:=tonUnClamp3s.Q , Q=> );
+
+//连续时，踩一脚变成单步
+IF  _Contius AND (rtPdlFold.Q OR rtUnClamp3s.Q) AND ((iSemiAutoStp>=100 AND iSemiAutoStp<=171) OR (iSemiAutoStp>=173 AND  iSemiAuto_JobId<600))THEN
+	Hmi_bArray[61]	:=Hmi_bArray[71]	:=FALSE;
+END_IF;
+
+
+Hmi_iArray[61]	:=DINT_TO_UINT(iSemiAuto_JobId);			//Next Step
+
+(*******************************************************************************)
+(***************************** Start Semi-Auto Job *****************************)
+(*******************************************************************************)
+IF iSemiAuto_JobId =0 THEN
+	SemiAuto_LastJob.GripType	:=Hmi_iSemiAuto[5];
+	SemiAuto_LastJob.ApronRetract:=4;
+ELSE
+	SemiAuto_LastJob.GripType	:=Hmi_iSemiAuto[5+(iSemiAuto_JobId-1)*10];
+	SemiAuto_LastJob.ApronRetract:=Hmi_iSemiAuto[7+(iSemiAuto_JobId-1)*10];
+END_IF
+
+SemiAuto_ActJob.ActType		:=Hmi_iSemiAuto[0+iSemiAuto_JobId*10];
+SemiAuto_ActJob.FoldDir		:=Hmi_iSemiAuto[1+iSemiAuto_JobId*10];
+SemiAuto_ActJob.FoldAngle	:=INT_TO_REAL(Hmi_iSemiAuto[2+iSemiAuto_JobId*10])/10;
+SemiAuto_ActJob.SpringBack	:=INT_TO_REAL(Hmi_iSemiAuto[3+iSemiAuto_JobId*10])/10;
+SemiAuto_ActJob.BackGaugePos:=INT_TO_REAL(Hmi_iSemiAuto[4+iSemiAuto_JobId*10])/10;
+SemiAuto_ActJob.GripType	:=Hmi_iSemiAuto[5+iSemiAuto_JobId*10];
+SemiAuto_ActJob.UnClampHt	:=Hmi_iSemiAuto[6+iSemiAuto_JobId*10];
+SemiAuto_ActJob.ApronRetract:=LIMIT(0,Hmi_iSemiAuto[7+iSemiAuto_JobId*10],3);		//must to Add 1
+SemiAuto_ActJob.ReGrip		:=Hmi_iSemiAuto[8+iSemiAuto_JobId*10];
+SemiAuto_ActJob.TaperScal	:=Hmi_iSemiAuto[9+iSemiAuto_JobId*10];
+
+SemiAuto_NextJob.ActType	:=Hmi_iSemiAuto[0+(iSemiAuto_JobId+1)*10];
+SemiAuto_NextJob.FoldDir	:=Hmi_iSemiAuto[1+(iSemiAuto_JobId+1)*10];
+SemiAuto_NextJob.GripType	:=Hmi_iSemiAuto[5+(iSemiAuto_JobId+1)*10];
+SemiAuto_NextJob.BackGaugePos:=INT_TO_REAL(Hmi_iSemiAuto[4+(iSemiAuto_JobId+1)*10])/10;
+SemiAuto_NextJob.FoldAngle	:=INT_TO_REAL(Hmi_iSemiAuto[2+(iSemiAuto_JobId+1)*10]);
+(******************************   angleAddit   *********************************************)
+i1	:= LIMIT(0, TO_INT(TRUNC((180-SemiAuto_ActJob.FoldAngle)/10)),14);
+IF SemiAuto_ActJob.FoldDir=0 THEN
+	angleAddit	:=stFolderPara.BtmAngleAddit[i1];
+ELSE
+	angleAddit	:=stFolderPara.TopAngleAddit[i1];
+END_IF
+(********************************   Heavy / Light  *******************************************)
+IF SemiAuto_ActJob.ActType=0 AND SemiAuto_ActJob.FoldDir=0 THEN
+	stFolderCom.paraClampMove	:=-1;
+ELSIF SemiAuto_ActJob.ActType=0 AND SemiAuto_ActJob.FoldDir=1 THEN
+	stFolderCom.paraClampMove	:=+1;
+ELSE
+	stFolderCom.paraClampMove	:=0;
+END_IF
+(********************************   Taper   ***********************************************)
+(*-----------------------------------------------------------
+
+------------------------------------------------------------*)
+Tpr_W:=SemiAuto_ActJob.BackGaugePos*SemiAuto_ActJob.TaperScal/100000;
+
+Tpr_T1:=(CNST_TAPER_REF_T1-Tpr_W)*SemiAuto_ActJob.TaperScal/100000.0;
+Tpr_T2:=(CNST_TAPER_REF_T2-Tpr_W)*SemiAuto_ActJob.TaperScal/100000.0;
+Tpr_T3:=(CNST_TAPER_REF_T3-Tpr_W)*SemiAuto_ActJob.TaperScal/100000.0;
+Tpr_T4:=(CNST_TAPER_REF_T4-Tpr_W)*SemiAuto_ActJob.TaperScal/100000.0;
+Tpr_T5:=(CNST_TAPER_REF_T5-Tpr_W)*SemiAuto_ActJob.TaperScal/100000.0;
+Tpr_T6:=(CNST_TAPER_REF_T6-Tpr_W)*SemiAuto_ActJob.TaperScal/100000.0;
+Tpr_T7:=(CNST_TAPER_REF_T7-Tpr_W)*SemiAuto_ActJob.TaperScal/100000.0;
+Tpr_T8:=(CNST_TAPER_REF_T8-Tpr_W)*SemiAuto_ActJob.TaperScal/100000.0;
+Tpr_T9:=(CNST_TAPER_REF_T9-Tpr_W)*SemiAuto_ActJob.TaperScal/100000.0;
+stFolderCom.paraBG_T1 :=stFolderCom.paraBG_T2 :=stFolderCom.paraBG_T3 :=stFolderCom.paraBG_T4 :=
+stFolderCom.paraBG_T5 :=stFolderCom.paraBG_T6 :=stFolderCom.paraBG_T7 :=stFolderCom.paraBG_T8 :=stFolderCom.paraBG_T9 :=1220.0;
+
+IF Hmi_bArray[15] AND (FeedAuto_Job.Groups = 1 AND FeedAuto_Job.Batch = 1 AND stFolderPara.swFeedMechanism) OR NOT stFolderPara.swFeedMechanism THEN// 首先检查Hmi_bArray[15]是否为真，避免每个条件都重复判断   
+    IF Hmi_rArray[0] >= 900 AND Hmi_rArray[0] <= 1700 THEN// 根据Hmi_rArray[0]的值范围设置不同的Taper_Type和参数
+        IF isInitialState THEN
+            stFolderCom.paraBG_T1 := _ActBG_Target;
+            stFolderCom.paraBG_T2 := _ActBG_Target;
+        ELSE
+            stFolderCom.paraBG_T1 := _ActBG_Target + Tpr_T1;
+            stFolderCom.paraBG_T2 := _ActBG_Target + Tpr_T2;
+        END_IF;  
+    ELSIF Hmi_rArray[0] <= 2200 THEN // 隐含了 >= 1700 条件
+		IF isInitialState THEN
+            stFolderCom.paraBG_T1 := _ActBG_Target;
+            stFolderCom.paraBG_T3 := _ActBG_Target;
+        ELSE
+        	stFolderCom.paraBG_T1 := _ActBG_Target + Tpr_T1;
+        	stFolderCom.paraBG_T3 := _ActBG_Target + Tpr_T3;
+        END_IF;      
+    ELSIF Hmi_rArray[0] <= 3200 THEN // 隐含了 >= 2200 条件
+		IF isInitialState THEN
+            stFolderCom.paraBG_T1 := _ActBG_Target;
+            stFolderCom.paraBG_T4 := _ActBG_Target;
+        ELSE
+        	stFolder.Taper_Type := 3;
+        	stFolderCom.paraBG_T1 := _ActBG_Target + Tpr_T1;
+//          stFolderCom.paraBG_T3 := _ActBG_Target + Tpr_T3;
+        	stFolderCom.paraBG_T4 := _ActBG_Target + Tpr_T4; 
+        END_IF;  
+    ELSIF Hmi_rArray[0] <= 4500 THEN // 隐含了 >= 3200 条件
+		IF isInitialState THEN
+            stFolderCom.paraBG_T1 := _ActBG_Target;
+            stFolderCom.paraBG_T5 := _ActBG_Target;
+        ELSE
+      	  	stFolder.Taper_Type := 3;
+        	stFolderCom.paraBG_T1 := _ActBG_Target + Tpr_T1;
+//          stFolderCom.paraBG_T3 := _ActBG_Target + Tpr_T3;
+        	stFolderCom.paraBG_T5 := _ActBG_Target + Tpr_T5; 
+        END_IF;  
+       
+    ELSIF Hmi_rArray[0] <= 5800 THEN // 隐含了 >= 4500 条件
+		IF isInitialState THEN
+            stFolderCom.paraBG_T1 := _ActBG_Target;
+            stFolderCom.paraBG_T6 := _ActBG_Target;
+        ELSE
+        	stFolder.Taper_Type := 3;
+        	stFolderCom.paraBG_T1 := _ActBG_Target + Tpr_T1;
+//          stFolderCom.paraBG_T4 := _ActBG_Target + Tpr_T4;
+        	stFolderCom.paraBG_T6 := _ActBG_Target + Tpr_T6; 
+        END_IF;  
+     
+    ELSIF Hmi_rArray[0] <= 6800 THEN // 隐含了 >= 5800 条件
+		IF isInitialState THEN
+            stFolderCom.paraBG_T1 := _ActBG_Target;
+            stFolderCom.paraBG_T7 := _ActBG_Target;
+        ELSE
+        	stFolder.Taper_Type := 3;
+        	stFolderCom.paraBG_T1 := _ActBG_Target + Tpr_T1;
+//        	stFolderCom.paraBG_T5 := _ActBG_Target + Tpr_T5;
+        	stFolderCom.paraBG_T7 := _ActBG_Target + Tpr_T7; 
+        END_IF;  
+    ELSE // 隐含了 > 6800 条件
+		IF isInitialState THEN
+            stFolderCom.paraBG_T1 := _ActBG_Target;
+            stFolderCom.paraBG_T8 := _ActBG_Target;
+        ELSE
+        	stFolder.Taper_Type := 3;
+        	stFolderCom.paraBG_T1 := _ActBG_Target + Tpr_T1;
+//        	stFolderCom.paraBG_T5 := _ActBG_Target + Tpr_T5;
+        	stFolderCom.paraBG_T8 := _ActBG_Target + Tpr_T8;
+        END_IF;  
+    END_IF;		
+ELSIF Hmi_bArray[15] AND FeedAuto_Job.Groups = 2 OR FeedAuto_Job.Batch = 2 THEN// 根据Hmi_rArray[0]的值范围设置不同的Taper_Type和参数
+	IF Hmi_rArray[0] >= 1500 AND Hmi_rArray[0] <= 4000 THEN
+        IF isInitialState THEN
+            stFolderCom.paraBG_T2 := stFolderCom.paraBG_T6 := _ActBG_Target;
+            stFolderCom.paraBG_T4 := stFolderCom.paraBG_T7 := _ActBG_Target;
+        ELSE
+            stFolderCom.paraBG_T2 := stFolderCom.paraBG_T6 := _ActBG_Target + Tpr_T2;
+            stFolderCom.paraBG_T4 := stFolderCom.paraBG_T7 := _ActBG_Target + Tpr_T4;
+        END_IF; 
+ 	END_IF;
+ELSE // 如果Hmi_bArray[15]为假，设置默认值
+    stFolder.Taper_Type := 0;
+    stFolderCom.paraBG_T1 := stFolderCom.paraBG_T2 := stFolderCom.paraBG_T3 := 
+    stFolderCom.paraBG_T4 := stFolderCom.paraBG_T5 := stFolderCom.paraBG_T6 := 
+    stFolderCom.paraBG_T7 := stFolderCom.paraBG_T8 := stFolderCom.paraBG_T9 := _ActBG_Target;
+END_IF;
+
+IF NOT stFolder.Taper_SW THEN
+	stFolderCom.SpeedRatio_T1:=stFolderCom.SpeedRatio_T2:=
+	stFolderCom.SpeedRatio_T3:=stFolderCom.SpeedRatio_T4:=
+	stFolderCom.SpeedRatio_T5:=stFolderCom.SpeedRatio_T6:=
+	stFolderCom.SpeedRatio_T7:=stFolderCom.SpeedRatio_T8:=
+	stFolderCom.SpeedRatio_T9:=1;
+END_IF
+
+
+ton112(IN:=iSemiAutoStp=112 , PT:=T#0.3S , Q=> , ET=> );
+ton541(IN:=iSemiAutoStp=541 , PT:=T#300MS , Q=> , ET=> );
+CASE iSemiAutoStp OF
+	0:
+		IF rtEnSemiAuto.Q OR rtEnAuto.Q THEN		(*SemiAuto Switch*)
+			IF stFolderPara.swFeedMechanism THEN
+				iSemiAutoStp	:=700;
+			ELSE
+				iSemiAutoStp	:=1;
+			END_IF
+		END_IF
+	1:			(*Clamp FIRST OPEN*)
+		tonFeed(IN:=FALSE);
+		isInitialState:=TRUE;
+		stFolderCom.paraBackGauge_Grip := 1;
+		stFolderCom.TaskClamp	:=eTask_ClampUnlock;
+		stFolderCom.paraClamp	:=2;
+		IF NOT stFolder.Status.Clamp_LtHalfPoint THEN
+			iSemiAutoStp	:=2000;
+		END_IF
+	2000:
+		IF NOT stFolder.Taper_SW AND stFolder.Status.BG_Coupled THEN		//Hmi_bArray[15] is Taper S.W.
+			iSemiAutoStp	:=4;
+		ELSIF NOT stFolder.Taper_SW AND NOT stFolder.Status.BG_Coupled THEN
+			stFolderCom.TaskBackGauge	:=eTask_BackGauge_GearIn;
+			iSemiAutoStp	:=2001;
+		ELSE
+			//stFolderCom.TaskBackGauge	:=eTask_BackGauge_GearOut;
+			iSemiAutoStp	:=4;
+		END_IF
+		
+	2001:
+		IF stFolderCom.TaskBackGauge=eTask_NULL THEN
+			iSemiAutoStp	:=4;
+		END_IF
+	4:
+		
+		stFolder.SlitterRef			:=SEL(SemiAuto_ActJob.ActType=3,FALSE,TRUE);
+		stFolderCom.TaskBackGauge	:=eTask_BackGauge_AbsPos;
+		_ActBG_Target				:=SemiAuto_ActJob.BackGaugePos;
+		stFolderCom.paraBackGauge_GripType	:=SemiAuto_ActJob.GripType;
+		stFolderCom.paraBackGaugeVelo	:= CNST_BACKGAUGE_SPEED_HIGH;
+		iSemiAutoStp	:=5;
+	5:	
+		tonGripper(IN:=TRUE , PT:=T#1S , Q=> , ET=> );
+		IF tonGripper.Q  THEN
+			bGripperDatumBack	:=FALSE;
+		END_IF
+		IF stFolderCom.TaskBackGauge=eTask_NULL AND stFolderCom.TaskClamp = eTask_NULL AND NOT bGripperDatumBack THEN
+			iSemiAutoStp	:=10;
+			tonGripper(IN:=FALSE);
+		END_IF
+	10:
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		IF Hmi_bArray[66] THEN		//Table SW  桌板开关
+			iSemiAutoStp	:=12;
+		ELSE
+			iSemiAutoStp	:=20;
+		END_IF
+
+(******************************** Table Function **********************************)
+	12:
+		Hmi_iArray[22]:=5 ;	//msg: Table OUT
+		IF rtPdlFold.Q THEN
+			Hmi_iArray[22]:=0;
+			stFolderCom.TaskTable	:=eTask_Table_AbsPos;
+			stFolderCom.paraTablePos	:=750;
+			iSemiAutoStp	:=13;
+		END_IF
+	13:
+		IF stFolderCom.TaskTable=eTask_NULL THEN
+			iSemiAutoStp	:=14;
+		END_IF
+	14:
+	  	Hmi_iArray[22]:=6 ;	//msg： Table Back
+		IF rtPdlFold.Q THEN
+			Hmi_iArray[22]:=0;
+			stFolderCom.TaskTable	:=eTask_Table_AbsPos;
+			stFolderCom.paraTablePos	:=0;
+			iSemiAutoStp	:=15;
+		END_IF
+	15:
+		IF stFolderCom.TaskTable=eTask_NULL THEN
+			iSemiAutoStp	:=20;
+		END_IF
+(*********************************************************************************)
+	20:
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		IF (NOT stFolder.Status.Clamp_LtHalfPoint) THEN
+			IF Hmi_bArray[67] THEN					//Load Material S.W.
+				iSemiAutoStp	:=22;
+			END_IF;
+		END_IF;
+		Hmi_iArray[22]:=2 ;				//msg： Lock Grip
+		IF _Contius AND stFolderPara.swFeedMechanism THEN
+			stFolderCom.paraBackGauge_Grip := 0;
+			Hmi_iArray[22]:=0;	
+			iSemiAutoStp	:=50;
+		END_IF
+		IF rtPdlFold.Q AND stFolder.Status.Gripper THEN
+			Hmi_iArray[22]:=0;	
+			iSemiAutoStp	:=50;
+		END_IF;
+(*************************** Load Material Function *******************************)
+	22:
+		stFolderCom.ParaApronBtmSlide := 0;
+		stFolderCom.ParaApronTopSlide := 3;
+		stFolderCom.TaskApron	:=eTask_ApronDaulSlide_AbsPos;
+		iSemiAutoStp	:=23;
+	23:
+		IF stFolderCom.TaskApron = eTask_NULL THEN
+			iSemiAutoStp	:=24;
+		END_IF
+	24:
+		stFolderCom.TaskApron			:=eTask_ApronBtmFold_AbsPos;
+		stFolderCom.ParaApronBtmFold	:=90;
+		stFolderCom.paraApronFold_Auto	:=FALSE;
+		iSemiAutoStp	:=25;
+	25:
+		IF stFolderCom.TaskApron = eTask_NULL THEN
+			iSemiAutoStp	:=26;
+		END_IF
+	26:
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		IF Hmi_bArray[67] OR stFolder.Status.Gripper THEN					//Load Material S.W.
+			stFolderCom.TaskApron			:=eTask_ApronBtmFold_AbsPos;
+			stFolderCom.ParaApronBtmFold	:=180;
+			stFolderCom.paraApronFold_Auto	:=FALSE;
+			iSemiAutoStp	:=27;
+		END_IF;
+	27:
+		IF stFolderCom.TaskApron = eTask_NULL THEN
+			iSemiAutoStp	:=20;
+		END_IF
+(*********************************************************************************)
+	50:
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		isInitialState :=FALSE;
+		IF SemiAuto_ActJob.FoldAngle<=0 THEN
+			iStpTemp	:=600;
+		ELSIF SemiAuto_ActJob.ActType=1 OR SemiAuto_ActJob.ActType=2 THEN	//CLOSE Squash or OPEN Squash
+			iStpTemp:=300;
+		ELSIF SemiAuto_ActJob.ActType=3  THEN		//Slitter	
+			iStpTemp:=400;
+		ELSIF SemiAuto_ActJob.ActType=8  THEN		//Flip	
+			iStpTemp:=800;
+		ELSE
+			iStpTemp:=100;
+		END_IF
+		iSemiAutoStp	:=iStpTemp;
+(*-----------------------------------------------------------------------------------*)
+(*-------------------------------------------常规折弯开始----------------------------*)
+(*-----------------------------------------------------------------------------------*)
+	100:
+		stFolder.SlitterRef		:=FALSE;
+		IF stFolder.Taper_SW THEN
+			iSemiAutoStp			:=101;
+		ELSE
+			iSemiAutoStp			:=110;
+		END_IF
+	101:
+		_ActBG_Target						:=SemiAuto_ActJob.BackGaugePos;
+		ton101(IN:=iSemiAutoStp	=101  , PT:=T#200MS , Q=> , ET=> );
+		IF ton101.Q THEN
+			iSemiAutoStp			:=102;
+			ton101(IN:=FALSE);
+		END_IF
+	102:
+		deltaS_T1 := ABS(stFolderCom.paraBG_T1 - stFolder.BackGauge_T1_ActPos);
+		deltaS_T2 := ABS(stFolderCom.paraBG_T2 - stFolder.BackGauge_T2_ActPos);
+		deltaS_T3 := ABS(stFolderCom.paraBG_T3 - stFolder.BackGauge_T3_ActPos);
+		deltaS_T4 := ABS(stFolderCom.paraBG_T4 - stFolder.BackGauge_T4_ActPos);
+		deltaS_T5 := ABS(stFolderCom.paraBG_T5 - stFolder.BackGauge_T5_ActPos);
+		deltaS_T6 := ABS(stFolderCom.paraBG_T6 - stFolder.BackGauge_T6_ActPos);
+		deltaS_T7 := ABS(stFolderCom.paraBG_T7 - stFolder.BackGauge_T7_ActPos);
+		deltaS_T8 := ABS(stFolderCom.paraBG_T8 - stFolder.BackGauge_T8_ActPos);
+		deltaS_T9 := ABS(stFolderCom.paraBG_T9 - stFolder.BackGauge_T9_ActPos);
+	
+		ParaMaxDeltaS := MAX(deltaS_T1, deltaS_T2, deltaS_T3, deltaS_T4, deltaS_T5, deltaS_T6, deltaS_T7, deltaS_T8, deltaS_T9);
+		
+		IF ParaMaxDeltaS<>0 THEN
+			stFolderCom.SpeedRatio_T1:=SEL(deltaS_T1>1, 1, deltaS_T1/ParaMaxDeltaS);
+			stFolderCom.SpeedRatio_T2:=SEL(deltaS_T2>1, 1, deltaS_T2/ParaMaxDeltaS);
+			stFolderCom.SpeedRatio_T3:=SEL(deltaS_T3>1, 1, deltaS_T3/ParaMaxDeltaS);
+			stFolderCom.SpeedRatio_T4:=SEL(deltaS_T4>1, 1, deltaS_T4/ParaMaxDeltaS);
+			stFolderCom.SpeedRatio_T5:=SEL(deltaS_T5>1, 1, deltaS_T5/ParaMaxDeltaS);
+			stFolderCom.SpeedRatio_T6:=SEL(deltaS_T6>1, 1, deltaS_T6/ParaMaxDeltaS);
+			stFolderCom.SpeedRatio_T7:=SEL(deltaS_T7>1, 1, deltaS_T7/ParaMaxDeltaS);
+			stFolderCom.SpeedRatio_T8:=SEL(deltaS_T8>1, 1, deltaS_T8/ParaMaxDeltaS);
+			stFolderCom.SpeedRatio_T9:=SEL(deltaS_T9>1, 1, deltaS_T9/ParaMaxDeltaS);
+		ELSE
+			stFolderCom.SpeedRatio_T1:=stFolderCom.SpeedRatio_T2:=
+			stFolderCom.SpeedRatio_T3:=stFolderCom.SpeedRatio_T4:=
+			stFolderCom.SpeedRatio_T5:=stFolderCom.SpeedRatio_T6:=
+			stFolderCom.SpeedRatio_T7:=stFolderCom.SpeedRatio_T8:=stFolderCom.SpeedRatio_T9:=1;
+		END_IF
+		
+		IF stFolder.Taper_SW THEN
+			iSemiAutoStp			:=110;
+		END_IF
+	110:
+		stFolderCom.TaskBackGauge			:=eTask_BackGauge_AbsPos;
+		_ActBG_Target						:=SemiAuto_ActJob.BackGaugePos;
+		stFolderCom.paraBackGaugeVelo		:= CNST_BACKGAUGE_SPEED_HIGH;
+		stFolderCom.paraBackGauge_GripType	:=SemiAuto_ActJob.GripType;
+		stFolderCom.paraBackGauge_GripOPEN	:=FALSE;
+		iSemiAutoStp	:=111;
+	111:
+		IF stFolderCom.TaskBackGauge=eTask_NULL THEN
+			iSemiAutoStp	:=112;
+		END_IF
+	112:
+		IF ton112.Q THEN
+			iSemiAutoStp	:=120;
+		END_IF
+	120:
+		IF Hmi_bArray[1] AND In_sigGaugingMid THEN
+			iSemiAutoStp	:=130;
+		ELSE
+			stFolderCom.TaskClamp	:=eTask_ClampMove;
+			iSemiAutoStp	:=121;
+		END_IF
+	121:
+		IF stFolderCom.TaskClamp=eTask_NULL 
+			AND NOT Hmi_bArray[1] 
+			AND ( (SemiAuto_ActJob.FoldDir=0 AND In_sigGaugingRear) OR (SemiAuto_ActJob.FoldDir=1 AND In_sigGaugingFrnt) ) THEN
+			iSemiAutoStp	:=130;
+		END_IF
+(*
+		//	Hmi_bArray[1]	:1 Light 0:Heavy
+		IF (NOT Hmi_bArray[1] AND ((stFolder.Status.ApronTopSlide_AtWork AND In_sigGaugingFrnt) OR (stFolder.Status.ApronBtmSlide_AtWork AND In_sigGaugingRear)))
+			//OR ((Hmi_bArray[1] AND  In_sigGaugingFrnt) ) THEN
+			OR ((Hmi_bArray[1] ) ) THEN
+			iSemiAutoStp	:=130;
+		END_IF
+*)
+	130:
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		IF SemiAuto_ActJob.GripType=0 THEN 		//为推动
+			stFolderCom.paraBackGauge_Grip := 0;
+			iSemiAutoStp	:=140;
+		ELSE
+			Hmi_iArray[22]:=2 ;				//msg： Lock Grip
+			IF stFolder.Status.Gripper THEN
+				Hmi_iArray[22]:=0 ;
+				iSemiAutoStp	:=150;
+			END_IF
+		END_IF;
+	140:
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		Hmi_iArray[22]:=3;				//msg： Lock Clamp 
+		IF stFolder.Status.Clamp_AtPressPoint THEN
+			Hmi_iArray[22]:=0;
+			iSemiAutoStp	:=150;
+		END_IF
+	150:
+		Hmi_iArray[22]:=4;		//msg: Pedal to Start
+		IF _Contius OR (NOT _Contius AND rtPdlFold.Q) THEN
+			Hmi_iArray[22]:=0;
+			iSemiAutoStp	:=160;
+		END_IF
+	160:	//钳口主动夹紧定位
+		//Out_GripperDatum_S0	:=Out_GripperDatum_S1	:=TRUE;		//insert to UNIT
+		bGripperDatumBack:=TRUE;
+		stFolderCom.TaskClamp	:=eTask_ClampLock;
+		stFolderCom.paraClamp	:=6;
+		iSemiAutoStp	:=161;
+	161:
+		IF stFolderCom.TaskClamp = eTask_NULL THEN
+			iSemiAutoStp	:=170;
+			stFolderCom.TaskApron	:=eTask_NULL;
+		END_IF;
+	170:
+		IF stFolder.Status.Clamp_LtHalfPoint AND SemiAuto_ActJob.FoldDir = 0 THEN
+			stFolderCom.ParaApronBtmSlide := 0;
+			stFolderCom.ParaApronTopSlide := SemiAuto_ActJob.ApronRetract;
+			stFolderCom.TaskApron	:=eTask_ApronDaulSlide_AbsPos;
+			iSemiAutoStp	:=171;
+		ELSIF stFolder.Status.Clamp_LtHalfPoint AND SemiAuto_ActJob.FoldDir = 1 THEN
+			stFolderCom.ParaApronTopSlide :=0;
+			stFolderCom.ParaApronBtmSlide :=SemiAuto_ActJob.ApronRetract;
+			stFolderCom.TaskApron	:=eTask_ApronDaulSlide_AbsPos;
+			iSemiAutoStp	:=171;
+		END_IF
+	171:
+		Ton162(IN:=stFolderCom.TaskApron = eTask_NULL , PT:=T#50MS , Q=> , ET=> );
+	
+		IF stFolderCom.TaskApron = eTask_NULL AND TON162.Q
+			AND ((semiAuto_ActJob.FoldDir = 0 AND In_sigBtmApron_SlideFWD) OR (semiAuto_ActJob.FoldDir = 1 AND In_sigTopApron_SlideFWD))
+ 		THEN
+			Ton162(IN:=FALSE );
+			iSemiAutoStp	:=172;
+		END_IF
+	172:
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		IF (_Contius AND SemiAuto_ActJob.GripType>0)
+			OR (_Contius AND (SemiAuto_ActJob.GripType=0 AND NOT Hmi_bArray[64]))
+			OR (_Contius AND SemiAuto_ActJob.GripType=0 AND Hmi_bArray[64] AND rtPdlFold.Q )
+			OR (NOT _Contius AND rtPdlFold.Q) THEN
+			iSemiAutoStp	:=180;
+		END_IF
+	180:
+		IF SemiAuto_ActJob.FoldDir=0 THEN
+			stFolderCom.TaskApron			:=eTask_ApronBtmFold_AbsPos;
+			IF SemiAuto_ActJob.FoldAngle=180.0 THEN		//180作为特殊,不动作
+				stFolderCom.ParaApronBtmFold	:=SemiAuto_ActJob.FoldAngle;
+			ELSE
+				stFolderCom.ParaApronBtmFold	:=SemiAuto_ActJob.FoldAngle - SemiAuto_ActJob.SpringBack - angleAddit;
+			END_IF
+			stFolderCom.paraApronFold_Auto	:=TRUE;
+		ELSIF SemiAuto_ActJob.FoldDir=1 THEN
+			stFolderCom.TaskApron			:=eTask_ApronTopFold_AbsPos;
+			IF SemiAuto_ActJob.FoldAngle=180.0 THEN		//180作为特殊,不动作
+				stFolderCom.ParaApronTopFold	:=SemiAuto_ActJob.FoldAngle;
+			ELSE
+				stFolderCom.ParaApronTopFold	:=SemiAuto_ActJob.FoldAngle - SemiAuto_ActJob.SpringBack - angleAddit;
+			END_IF
+			stFolderCom.paraApronFold_Auto	:=TRUE;
+		END_IF;
+		iSemiAutoStp	:=181;
+	181:	
+		IF stFolderCom.TaskApron=eTask_NULL THEN
+			iSemiAutoStp	:=182;
+		END_IF
+	182:
+		//ton181(IN:=TRUE , PT:=T#30MS , Q=> , ET=> );
+		//IF ton181.Q THEN
+		//	ton181(IN:=FALSE);
+			iSemiAutoStp	:=190;
+	//	END_IF
+	190:
+	
+		iSemiAutoStp	:=500;
+		
+(*-----------------------------------------------------------------------------------*)
+(*-------------------------------------挤压功能开始----------------------------------*)
+(*-----------------------------------------------------------------------------------*)
+	300:
+		stFolder.SlitterRef		:=FALSE;
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		IF stFolder.ClampHt_ActPos>CONST_CLAMP_POS_LOW THEN	(*0或大于0都同样判断*)
+			stFolderCom.TaskBackGauge	:=eTask_BackGauge_AbsPos;
+			//_ActBG_Target					:=stFolder.BackGauge_M_ActPos-30;
+			_ActBG_Target					:=_ActBG_Target-30;
+			stFolderCom.paraBackGaugeVelo	:= CNST_BACKGAUGE_SPEED_HIGH;
+			iSemiAutoStp	:=301;
+		END_IF;
+	301:
+		IF stFolderCom.TaskBackGauge = eTask_NULL THEN
+			iSemiAutoStp	:=302;
+		END_IF
+	302:
+		iSemiAutoStp	:=310;
+	310:
+		stFolderCom.TaskClamp	:=eTask_ClampUnlock;
+		stFolderCom.paraClamp	:= LIMIT(20,TO_INT(Hmi_rArray[105]),200);
+		iSemiAutoStp	:=311;
+	311:
+		IF stFolderCom.TaskClamp = eTask_NULL AND stFolder.ClampHt_ActPos>=Hmi_rArray[105]  THEN
+			iSemiAutoStp	:=320;
+		END_IF
+	320:
+		IF Hmi_bArray[1] AND In_sigGaugingMid THEN
+			iSemiAutoStp	:=330;
+		ELSE
+			stFolderCom.TaskClamp	:=eTask_ClampMove;
+			iSemiAutoStp	:=321;
+		END_IF
+	321:
+		IF stFolderCom.TaskClamp=eTask_NULL 
+			AND NOT Hmi_bArray[1] 
+			AND In_sigGaugingMid THEN
+			iSemiAutoStp	:=330;
+		END_IF
+	330:
+		IF SemiAuto_ActJob.FoldDir = 1 THEN
+			iSemiAutoStp	:=3300;
+		ELSE
+			iSemiAutoStp	:=3400;
+		END_IF
+(******************************* 下  挤  压  *************************************)
+	3300:
+		iSemiAutoStp	:=3301;
+	3301:
+		stFolderCom.ParaApronTopSlide :=2;
+		stFolderCom.ParaApronBtmSlide :=0;
+		stFolderCom.TaskApron	:=eTask_ApronDaulSlide_AbsPos;
+		iSemiAutoStp	:=3302;
+	3302:
+		IF stFolderCom.TaskApron = eTask_NULL THEN
+			iSemiAutoStp	:=3310;
+		END_IF
+	3310:
+		IF _Contius OR (NOT _Contius AND rtPdlFold.Q) THEN
+			iSemiAutoStp	:=3311;
+		END_IF
+	3311:
+		stFolderCom.TaskApron	:=eTask_ApronBtmFold_AbsPos;
+		stFolderCom.ParaApronBtmFold	:=85;
+		stFolderCom.paraApronFold_Auto	:=FALSE;
+		IF (Out_ApronBtm_FoldFWD) THEN
+			iSemiAutoStp	:=3312;
+		END_IF
+		
+	3312:
+		IF stFolderCom.TaskApron = eTask_NULL THEN
+			iSemiAutoStp	:=3320;
+		END_IF
+	3320:
+		IF _Contius OR (NOT _Contius AND rtPdlFold.Q) THEN
+			iSemiAutoStp	:=350;
+			//iSemiAutoStp	:=3321;		//由于目前有后退定位，可暂取消此351-352的负向定位
+		END_IF
+	3321:
+		stFolderCom.TaskBackGauge	:=eTask_BackGauge_AbsPos;
+		_ActBG_Target				:=SemiAuto_ActJob.BackGaugePos+10;
+		iSemiAutoStp	:=3322;
+	3322:
+		SA_Ton1(IN:=stFolderCom.TaskBackGauge = eTask_NULL , PT:=T#200MS , Q=> , ET=> );
+		IF SA_Ton1.Q THEN
+			SA_Ton1(IN:=FALSE);
+			iSemiAutoStp	:=350;
+		END_IF
+(********************************************************************************)
+(******************************* 上  挤  压  *************************************)
+	3400:
+	iSemiAutoStp	:=350;
+	(*
+		stFolderCom.TaskClamp	:=eTask_ClampUnlock;
+		stFolderCom.paraClamp	:=0;
+		iSemiAutoStp	:=3401;
+	3401:
+		IF stFolderCom.TaskClamp = eTask_NULL THEN
+			iSemiAutoStp	:=3420;
+		END_IF
+		
+	3410:
+		stFolderCom.TaskBackGauge	:=eTask_BackGauge_AbsPos;
+		stFolderCom.paraBackGauge	:=stFolder.BackGauge_M_ActPos+10;
+		iSemiAutoStp	:=3411;
+	3411:
+		SA_Ton2(IN:=stFolderCom.TaskBackGauge = eTask_NULL , PT:=T#100MS , Q=> , ET=> );
+		IF SA_Ton2.Q THEN
+			SA_Ton2(IN:=FALSE);
+			iSemiAutoStp	:=3420;
+		END_IF	
+	3420:
+		stFolderCom.TaskClamp	:=eTask_ClampUnlock;
+		stFolderCom.paraClamp	:=1;
+		iSemiAutoStp	:=3421;
+	3421:
+		IF stFolderCom.TaskClamp = eTask_NULL THEN
+			iSemiAutoStp	:=350;
+		END_IF
+		*)
+(********************************************************************************)
+	350:
+		stFolderCom.TaskBackGauge	:=eTask_BackGauge_AbsPos;
+		_ActBG_Target				:=SemiAuto_ActJob.BackGaugePos;
+		stFolderCom.paraBackGaugeVelo	:= CNST_BACKGAUGE_SPEED_LOW;
+		iSemiAutoStp	:=351;
+	351:
+		IF stFolderCom.TaskBackGauge = eTask_NULL THEN
+			iSemiAutoStp	:=360;
+		END_IF
+	360:
+		stFolderCom.TaskApron	:=eTask_ApronBtmFold_AbsPos;
+		stFolderCom.ParaApronBtmFold	:=180;
+		stFolderCom.paraApronFold_Auto	:=FALSE;
+		iSemiAutoStp	:=361;
+	361:
+		IF stFolderCom.TaskApron = eTask_NULL THEN
+			iSemiAutoStp	:=362;
+		END_IF
+	362:
+		IF stFolder.Status.ApronBtmFold_AtHome THEN
+			iSemiAutoStp	:=363;
+		END_IF;
+	363:
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		IF _Contius OR (NOT _Contius AND rtPdlFold.Q) THEN
+			iSemiAutoStp	:=370;
+		END_IF
+	370:
+		//Out_GripperDatum_S0	:=Out_GripperDatum_S1	:=TRUE;		//insert to UNIT
+		stFolderCom.TaskClamp	:=eTask_ClampLock;
+		stFolderCom.paraClamp	:=6;
+		iSemiAutoStp	:=371;
+	371:
+		IF stFolderCom.TaskClamp = eTask_NULL THEN
+			iSemiAutoStp	:=372;
+		END_IF
+	372:
+		IF SemiAuto_ActJob.ActType=1 THEN		//Close Squash
+			iSemiAutoStp	:=380;
+		ELSIF SemiAuto_ActJob.ActType=2 THEN	//Open Squash
+			iSemiAutoStp	:=380;
+		END_IF
+	380:
+		ton372(IN:=TRUE , PT:=T#300MS , Q=> , ET=> );
+		IF ton372.Q THEN
+			iSemiAutoStp	:=500;
+			ton372(IN:=FALSE);
+		END_IF;
+	//Open Squash Fun. 3800-3830
+	3800:
+		stFolderCom.TaskClamp	:=eTask_ClampUnlock;
+		stFolderCom.paraClamp	:=1;
+		iSemiAutoStp	:=3801;
+	3801:
+		IF stFolderCom.TaskClamp = eTask_NULL AND stFolder.ClampHt_ActPos>=stFolderPara.Clamp_MidPos  THEN
+			iSemiAutoStp	:=3810;
+		END_IF
+	3810:
+		stFolderCom.TaskBackGauge	:=eTask_BackGauge_AbsPos;
+		IF SemiAuto_ActJob.FoldDir = 0 THEN	//0:上挤压  1:下挤压
+			_tmp0	:=stFolderPara.SquashBackstop_OpenUp;
+		ELSE
+			_tmp0	:=stFolderPara.SquashBackstop_OpenDown;
+		END_IF
+		_ActBG_Target				:=SemiAuto_ActJob.BackGaugePos-stFolderPara.SquashBackstop_External-_tmp0;
+		stFolderCom.paraBackGaugeVelo	:= CNST_BACKGAUGE_SPEED_LOW;
+		iSemiAutoStp	:=3811;
+	3811:
+		IF stFolderCom.TaskBackGauge = eTask_NULL THEN
+			iSemiAutoStp	:=3820;
+		END_IF
+	3820:
+		stFolderCom.TaskClamp	:=eTask_ClampLock;
+		stFolderCom.paraClamp	:=6;
+		iSemiAutoStp	:=3821;
+	3821:
+		IF stFolderCom.TaskClamp = eTask_NULL THEN
+			iSemiAutoStp	:=380;
+		END_IF
+
+
+(*--------------------------------------------------------------------------*)
+(*------------------------------分条功能开始--------------------------------*)	
+(*--------------------------------------------------------------------------*)
+	400:
+	IF Hmi_bArray[62] THEN			//分条  + Slitter S.W.
+		iSemiAutoStp	:=401;
+	ELSE
+		iSemiAutoStp	:=500;
+	END_IF
+	401:
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		stFolder.SlitterRef		:=TRUE;
+		IF stFolder.ClampHt_ActPos > stFolderPara.ClampHalfPos THEN
+			stFolderCom.TaskBackGauge	:=eTask_BackGauge_AbsPos;
+			_ActBG_Target				:=SemiAuto_ActJob.BackGaugePos;
+			stFolderCom.paraBackGauge_GripType	:=SemiAuto_ActJob.GripType;
+			stFolderCom.paraBackGaugeVelo	:= CNST_BACKGAUGE_SPEED_HIGH;
+			iSemiAutoStp	:=402;
+		END_IF
+	402:
+		IF stFolderCom.TaskBackGauge=eTask_NULL THEN
+			iSemiAutoStp	:=410;
+		END_IF
+	410:
+		Hmi_iArray[22]:=2 ;				//msg： Lock Grip
+		IF stFolder.Status.Gripper THEN
+			Hmi_iArray[22]:=0 ;
+			iSemiAutoStp	:=420;
+		END_IF;
+	420:
+		//Out_GripperDatum_S0	:=Out_GripperDatum_S1	:=TRUE;		//insert to UNIT
+		stFolderCom.TaskClamp	:=eTask_ClampLock;
+		stFolderCom.paraClamp	:=6;
+		IF stFolder.Status.Clamp_AtPressPoint THEN
+			iSemiAutoStp	:=430;
+		END_IF
+	430:
+		stFolderCom.ParaApronBtmSlide := 0;
+		stFolderCom.ParaApronTopSlide := 3;
+		stFolderCom.TaskApron	:=eTask_ApronDaulSlide_AbsPos;
+		iSemiAutoStp	:=431;
+	431:
+		IF stFolderCom.TaskApron = eTask_NULL THEN
+			iSemiAutoStp	:=440;
+		END_IF
+	440:
+		Hmi_iArray[22]:=7;				//msg： Operator Slitter
+		stFolderCom.TaskSlitter	:=eTask_SlitterAct;
+		iSemiAutoStp	:=441;
+	441:
+		IF stFolderCom.TaskSlitter	= eTask_NULL THEN
+			iSemiAutoStp	:=450;
+			Hmi_iArray[22]:=0;	
+		END_IF
+	450:
+		stFolder.SlitterRef		:=FALSE;
+		iSemiAutoStp	:=500;
+(*--------------------------------------------------------------------------*)
+(*----------------------------下一折弯角度 判断是否末JOB---------------------*)	
+(*--------------------------------------------------------------------------*)
+	500:
+		IF SemiAuto_NextJob.FoldAngle <= 0 THEN
+			iSemiAutoStp:=600;
+		ELSE
+			iSemiAutoStp:=510;
+		END_IF;
+	510:
+		IF stFolderCom.paraBackGauge_GripType=SemiAuto_NextJob.GripType AND SemiAuto_ActJob.ReGrip=0 THEN	
+			iSemiAutoStp	:=520;
+		ELSE
+			Hmi_iArray[22]:=1;				//msg： unLock Grip
+			IF NOT stFolder.Status.Gripper THEN
+				Hmi_iArray[22]	:=0;
+				bGripperDatumBack:=FALSE;
+				iSemiAutoStp	:=520;
+			END_IF
+		END_IF;
+	520:
+		stFolderCom.TaskClamp	:=eTask_ClampUnlock;
+		stFolderCom.paraClamp	:=SemiAuto_ActJob.UnClampHt;
+		iSemiAutoStp	:=521;
+	521:
+		IF stFolderCom.TaskApron=eTask_NULL AND (stFolderCom.TaskClamp = eTask_NULL OR stFolder.ClampHt_ActPos > stFolderPara.Clamp_MidPos) THEN
+			iSemiAutoStp	:=530;
+		END_IF
+	530:
+		IF SemiAuto_ActJob.GripType=SemiAuto_NextJob.GripType THEN
+			iSemiAutoStp	:=550;
+		ELSE
+			iSemiAutoStp	:=540;
+		END_IF
+	540:
+		iSemiAutoStp	:=550;
+		IF NOT stFolder.Status.Gripper THEN
+			stFolderCom.TaskBackGauge	:=eTask_BackGauge_BackPos;	
+			_ActBG_Target				:=SemiAuto_NextJob.BackGaugePos;		
+			stFolderCom.paraBackGauge_GripType	:=SemiAuto_NextJob.GripType;
+			stFolderCom.paraBackGaugeVelo	:= CNST_BACKGAUGE_SPEED_HIGH;
+			stFolderCom.paraBackGauge_GripOPEN	:=TRUE;
+			bGripperDatumBack:=FALSE;
+			iSemiAutoStp	:=541;
+		END_IF
+	541:
+		IF stFolderCom.TaskBackGauge = eTask_NULL AND ton541.Q THEN
+			iSemiAutoStp	:=550;
+		END_IF
+		
+	550:	//本折弯结束,跳转到下一JOB
+		iSemiAuto_JobId:=iSemiAuto_JobId+1;
+		IF SemiAuto_ActJob.ActType=0 THEN
+			Hmi_iArray[70]	:=Hmi_iArray[70]+1;
+		END_IF
+		iSemiAutoStp	:=50;
+(*--------------------------------------------------------------------------*)
+(*--------------------------------------所有JOB工作完成---------------------*)	
+(*--------------------------------------------------------------------------*)
+	600:	//所有JOBID完成,结束
+		Hmi_iArray[22]:=1;			//msg:	Unlock Gripper
+		
+		TONDELAY(IN:= TRUE , PT:=GRIP_AUTOOPEN_TIME , Q=> , ET=> );
+		IF stFolderPara.swClampOpen_InAuto	 AND TONDELAY.Q THEN
+			stFolderCom.paraBackGauge_Grip :=1;
+			Hmi_iArray[22]	:=0;
+		END_IF
+		IF NOT stFolder.Status.Gripper THEN
+			Hmi_iArray[22]:=0;
+			stFolderCom.TaskClamp	:=eTask_ClampUnlock;
+			stFolderCom.paraClamp	:=2;
+			iSemiCount:=iSemiCount+1;
+			Hmi_iArray[70]	:=Hmi_iArray[70]+1;
+//			bGripperDatumBack:=FALSE;
+			iSemiAutoStp	:=601;
+			TONDELAY(IN := FALSE);  // 复位定时器输入，准备下次启动
+		END_IF
+	601:
+		IF stFolderCom.TaskClamp = eTask_NULL THEN
+			IF stFolderPara.swFeedMechanism THEN
+				iSemiAutoStp	:=700;
+			ELSE
+				iSemiAutoStp	:=1;
+			END_IF
+			iSemiAuto_JobId	:=0;
+		END_IF
+(*--------------------------------------------------------------------------*)
+(*--------------------------------------开始进料工作------------------------*)	
+(*--------------------------------------------------------------------------*)		
+	700:
+		FeedEnable:=TRUE;
+		A_FeedAuto();
+		tonFeed(IN:=FeedDone , PT:=T#1S , Q=> , ET=> );
+		IF tonFeed.Q THEN
+			FeedEnable:=FALSE;
+			iFeedAutoStep:=0;
+			iSemiAutoStp:=4;	
+		END_IF
+(*--------------------------------------------------------------------------*)
+(*--------------------------------------翻转--------------------------------*)
+(*--------------------------------------------------------------------------*)		
+	800:
+		IF SemiAuto_ActJob.ActType=8 THEN			//翻转开关
+			stFolder.Status.Flip_AtWork := TRUE;
+			iSemiAutoStp	:=810;
+		ELSE
+			iSemiAutoStp	:=500;
+		END_IF
+	801:
+		stFolderCom.TaskClamp	:=eTask_ClampUnlock;
+		stFolderCom.paraClamp	:=4;
+		IF stFolder.ClampHt_ActPos > stFolderPara.ClampHalfPos THEN
+			stFolderCom.TaskBackGauge	:=eTask_BackGauge_AbsPos;
+			_ActBG_Target				:=SemiAuto_ActJob.BackGaugePos+50;
+			stFolderCom.paraBackGaugeVelo	:= CNST_BACKGAUGE_SPEED_HIGH;
+//			bGripperDatumBack:=TRUE;
+			iSemiAutoStp	:=802;
+		END_IF
+	802:
+		IF stFolderCom.TaskBackGauge = eTask_NULL AND stFolder.BackGauge_T2_ActPos >= _ActBG_Target THEN
+			iSemiAutoStp	:=810;
+		END_IF
+	810:
+		stFolderCom.paraBackGauge_Grip := 1;
+		IF NOT stFolder.Status.Gripper THEN
+		
+			iSemiAutoStp	:=811;
+		END_IF
+		
+	811:
+		stFolderCom.TaskClamp	:=eTask_ClampUnlock;
+		stFolder.Status.Clamp_Slow := TRUE;
+		stFolderCom.paraClamp	:=REAL_TO_INT(stFolderPara.Flip_PickupClampHeight);
+		IF stFolder.ClampHt_ActPos > stFolderPara.Flip_PickupClampHeight THEN
+			stFolderCom.TaskClamp :=eTask_NULL;
+			stFolder.Status.Clamp_Slow := FALSE;
+			iSemiAutoStp	:=812;
+		END_IF
+	812:
+		ton812(IN:= iSemiAutoStp =812, PT:=T#500MS , Q=> , ET=> );
+		IF ton812.Q THEN
+			stFolderCom.ParaApronBtmSlide := 3;
+			stFolderCom.ParaApronTopSlide := 0;
+			stFolderCom.TaskApron	:=eTask_ApronDaulSlide_AbsPos;
+			iSemiAutoStp	:=813;
+		END_IF
+	813:
+		IF stFolderCom.TaskApron = eTask_NULL THEN
+			Ton813(IN:=stFolderCom.TaskApron =	eTask_NULL, PT:=T#500MS , Q=> , ET=> );
+			IF ton813.Q THEN
+				iSemiAutoStp	:=820;
+				Ton813(IN:=FALSE );
+			END_IF
+		END_IF
+		
+	814:
+		stFolderCom.TaskTable	:=	eTask_NULL;
+		ton814(IN:=iSemiAutoStp =814 , PT:=T#500MS , Q=> , ET=> );
+		IF ton814.Q THEN
+			iSemiAutoStp	:=820;
+		END_IF
+	820:
+		rFlipTablePickupTarget := SemiAuto_ActJob.BackGaugePos / 2.0
+			- stFolderPara.Flip_TableToClampDistance
+			+ stFolderPara.Flip_SuctionCupInstallPos
+			+ stFolderPara.Flip_TablePickupOffset;
+		rFlipTablePickupTarget := LIMIT(CNST_TABLE_POS_MIN, rFlipTablePickupTarget, CNST_TABLE_POS_MAX);
+		rFlipTablePickupReadyPos := LIMIT(CNST_TABLE_POS_MIN, rFlipTablePickupTarget - 20.0, CNST_TABLE_POS_MAX);
+		stFolderCom.TaskTable		:=eTask_Table_AbsPos;
+	 	stFolderCom.paraTablePos	:=rFlipTablePickupTarget;				//吸板位置
+		IF stFolder.Table_ActPos > 100 THEN
+			iSemiAutoStp	:=821;
+		END_IF
+		Tonagain(IN:=stFolderCom.TaskTable = eTask_Table_AbsPos AND stFolder.Table_ActPos < 10, PT:=T#500MS , Q=> , ET=> );
+		IF Tonagain.Q THEN
+			iSemiAutoStp	:=814;
+		END_IF
+		
+	821:
+		IF stFolder.Table_ActPos >= rFlipTablePickupReadyPos AND SemiAuto_ActJob.FoldDir=1 THEN
+			stFolderCom.TaskApron			:=eTask_ApronTopFold_AbsPos;
+			stFolderCom.ParaApronTopFold	:=stFolderPara.Flip_TopApronPickupAngle;
+			stFolderCom.paraApronFold_Auto	:=TRUE;
+			stFolder.Status.Flip_WorkDone 	:=TRUE;
+			stFolderCom.TaskTable			:=	eTask_NULL;
+			stFolderCom.TaskBackGauge	:=eTask_BackGauge_AbsPos;
+			_ActBG_Target				:=SemiAuto_ActJob.BackGaugePos+300;
+			stFolderCom.paraBackGaugeVelo	:= CNST_BACKGAUGE_SPEED_HIGH;
+			bGripperDatumBack:=FALSE;
+			stFolderCom.paraBackGauge_GripType	:=SemiAuto_NextJob.GripType;
+			iSemiAutoStp	:=822;
+		END_IF;
+		
+	822:
+		IF stFolder.ApronTop_Fold_ActAngle > 100 THEN
+			stFolderCom.paraFlip_SuctionCup := 1;
+		END_IF;
+		ton822(IN:= stFolderCom.paraFlip_SuctionCup = 1, PT:=T#1000MS , Q=> , ET=> );
+		IF TON822.Q THEN
+			stFolder.Status.Flip_WorkDone 	:=FALSE;
+			Ton822(IN:=FALSE );
+			iSemiAutoStp	:=823;
+		END_IF
+	823:
+		Ton823(IN:=stFolderCom.TaskApron = eTask_NULL , PT:=T#500MS , Q=> , ET=> );
+		IF stFolderCom.TaskApron = eTask_NULL AND TON823.Q
+			AND ((semiAuto_ActJob.FoldDir = 0 AND In_sigBtmApron_SlideFWD) OR (semiAuto_ActJob.FoldDir = 1 AND In_sigTopApron_SlideFWD)) THEN
+			Ton823(IN:=FALSE );
+//			stFolderCom.TaskClamp	:=eTask_ClampLock;
+//			stFolderCom.paraClamp	:=60;
+//			stFolderCom.paraFlip_SuctionCup := 0;
+			iSemiAutoStp	:=824;
+		END_IF
+	824:
+		stFolderCom.paraFlip_SuctionCup := 0;
+		IF NOT stFolder.Status.FlipSuctionCup THEN
+			stFolderCom.TaskTable		:=eTask_Table_AbsPos;
+	 		stFolderCom.paraTablePos	:=800;
+			iSemiAutoStp	:=825;
+		END_IF
+	825:
+		Ton825(IN:=iSemiAutoStp =825 , PT:=T#3000MS , Q=> , ET=> );
+		IF stFolderCom.TaskTable = eTask_NULL AND ton825.q THEN
+			stFolderCom.TaskTable		:=eTask_Table_AbsPos;
+	 		stFolderCom.paraTablePos	:=0;
+			Ton825(IN:=FALSE );
+			iSemiAutoStp	:=830;
+		END_IF	
+	830:
+		IF stFolderCom.TaskTable = eTask_NULL AND stFolder.Status.Table_AtHome THEN
+			stFolderCom.TaskTable			:=	eTask_NULL;
+//			bGripperDatumBack:=FALSE;
+
+			stFolderCom.TaskBackGauge	:=eTask_BackGauge_AbsPos;
+			_ActBG_Target				:=SemiAuto_NextJob.BackGaugePos-50;
+			stFolderCom.paraBackGaugeVelo	:= CNST_BACKGAUGE_SPEED_HIGH;
+			iSemiAutoStp	:=831;
+		END_IF
+	831:
+		IF stFolderCom.TaskBackGauge=eTask_NULL THEN
+			stFolderCom.paraBackGauge_Grip := 0;
+//			bGripperDatumBack:=TRUE;
+			iSemiAutoStp	:=832;
+		END_IF
+	832:	
+		IF stFolder.Status.Gripper THEN
+			stFolder.Status.Flip_AtWork := FALSE;
+			iSemiAutoStp	:=500;
+		END_IF
+END_CASE
+
+
+
+
+
+
+
+
+
+]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="A_SlitterAuto" Id="{d2d9ec3b-9e74-4413-967c-30342384c17f}">
+      <Implementation>
+        <ST><![CDATA[
+IF rtSlitterMode.Q THEN 
+	i114:=i114+1;
+END_IF
+
+IF rtSlitterMode.Q THEN
+	iSlitterAutoStp			:=0;
+	SlitterAuto_iJobId		:=0;
+	SlitterAuto_iPieceNum	:=0;
+	stFolder.SlitterRef		:=TRUE;
+	_ActBG_Target	:=0;
+	SlitterAuto_rWidthOdd	:=0;
+	
+	
+	stFolderCom.TaskClamp		:=eTask_NULL;
+	stFolderCom.TaskBackGauge	:=eTask_NULL;
+	stFolderCom.TaskApron		:=eTask_NULL;
+	stFolderCom.TaskSlitter		:=eTask_NULL;
+	stFolderCom.TaskTable		:=eTask_NULL;
+END_IF
+
+(*******************************************************************************)
+(***************************** Start Slitter Auto Job *****************************)
+(*******************************************************************************)
+SlitterAuto_ActJob_Width	:=Hmi_rSlitter[SlitterAuto_iJobId+10];
+SlitterAuto_ActJob_Num		:=Hmi_rSlitter[SlitterAuto_iJobId+22];
+
+Hmi_iArray[80]	:=TO_UINT(SlitterAuto_iPieceNum);
+tmp2:=TO_INT(Hmi_rSlitter[2]-1);
+Hmi_iArray[81]	:=REAL_TO_UINT(Hmi_rSlitter[LIMIT(0,SlitterAuto_iJobId,tmp2)+22]);
+Hmi_iArray[82]	:= TO_UINT(SlitterAuto_iJobId);
+
+IF rtSlitterMode.Q THEN
+	stFolderCom.TaskBackGauge	:=eTask_NULL;
+	iSlitterAutoStp	:=0;
+END_IF
+
+CASE iSlitterAutoStp OF
+	0:
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		IF rtSlitterMode.Q AND Hmi_rSlitter[2]>0 THEN		(*Slitter Auto Start*)
+			iSlitterAutoStp	:=1;
+		END_IF
+	1:
+		bSlitterHead	:=Hmi_bArray[81] AND Hmi_rSlitter[1]>0;		//边料在前,且有边角料
+		stFolderCom.paraBackGauge_Grip := 1;
+		IF NOT stFolder.Status.Gripper  THEN
+			iSlitterAutoStp	:=2;
+		END_IF
+	2:
+		stFolderCom.TaskClamp	:=eTask_ClampUnlock;
+		stFolderCom.paraClamp	:=2;
+		iSlitterAutoStp	:=3;
+	3:
+		IF NOT stFolder.Status.BG_Coupled
+			AND NOT stFolder.Status.Clamp_LtHalfPoint THEN
+			stFolderCom.TaskBackGauge	:=eTask_BackGauge_GearIn;
+			iSlitterAutoStp	:=4;
+		ELSE
+			iSlitterAutoStp	:=5;
+		END_IF;
+	4:
+		IF stFolderCom.TaskBackGauge=eTask_NULL THEN
+			iSlitterAutoStp	:=5;
+		END_IF
+	5:
+		IF NOT stFolder.Status.Clamp_LtHalfPoint THEN
+			stFolderCom.TaskBackGauge	:=eTask_BackGauge_AbsPos;
+			stFolderCom.paraBG_T1	:=stFolderPara.BackGaugeMaxPos;
+			stFolderCom.paraBackGauge_GripType	:=2;
+			stFolderCom.paraBackGaugeVelo	:=CNST_BACKGAUGE_SPEED_HIGH;
+			iSlitterAutoStp	:=6;
+		END_IF
+	6:
+		iSlitterAutoStp	:=7;
+	7:
+		IF stFolderCom.TaskClamp = eTask_NULL AND stFolderCom.TaskBackGauge=eTask_NULL THEN
+			iSlitterAutoStp	:=10;
+		END_IF
+	10:	
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		IF bSlitterHead THEN		//Odd. Before or After.
+			SlitterAuto_rWidthOdd	:=Hmi_rSlitter[0] - Hmi_rSlitter[1];
+		ELSE
+			SlitterAuto_rWidthOdd	:=Hmi_rSlitter[0] - SlitterAuto_ActJob_Width;
+		END_IF
+		_ActBG_Target	:=SlitterAuto_rWidthOdd;
+		IF  stFolder.ClampHt_ActPos > stFolderPara.Clamp_LowPos THEN
+			stFolderCom.TaskBackGauge	:=eTask_BackGauge_AbsPos;
+			stFolderCom.paraBG_T1	:=_ActBG_Target;
+			stFolderCom.paraBackGauge_GripType	:=2;
+			iSlitterAutoStp	:=11;
+		END_IF
+	11:
+		IF stFolderCom.TaskBackGauge=eTask_NULL THEN
+			iSlitterAutoStp	:=20;
+		END_IF
+	20:
+		stFolderCom.ParaApronBtmSlide := 0;
+		stFolderCom.ParaApronTopSlide := 3;
+		stFolderCom.TaskApron	:=eTask_ApronDaulSlide_AbsPos;
+		iSlitterAutoStp	:=21;
+	21:
+		IF stFolderCom.TaskApron = eTask_NULL THEN
+			iSlitterAutoStp	:=30;
+		END_IF
+	30:	(*放入板材,夹住板材,压紧板材*)
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		IF (NOT stFolder.Status.Clamp_LtHalfPoint) THEN
+			IF Hmi_bArray[82] THEN				//Load Material S.W.
+				iSlitterAutoStp	:=32;
+			END_IF;
+		END_IF;
+		IF stFolder.Status.Gripper  THEN
+			iSlitterAutoStp	:=100;
+		END_IF
+(*************************** Load Material Function *******************************)
+	32:
+		stFolderCom.TaskApron			:=eTask_ApronBtmFold_AbsPos;
+		stFolderCom.ParaApronBtmFold	:=90;
+		stFolderCom.paraApronFold_Auto	:=FALSE;
+		iSlitterAutoStp	:=33;
+	33:
+		IF stFolderCom.TaskApron = eTask_NULL THEN
+			iSlitterAutoStp	:=34;
+		END_IF
+	34:
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		IF stFolder.Status.Gripper THEN
+			iSlitterAutoStp	:=50;
+		END_IF;
+		IF Hmi_bArray[82] THEN					//Load Material S.W.
+			stFolderCom.TaskApron			:=eTask_ApronBtmFold_AbsPos;
+			stFolderCom.ParaApronBtmFold	:=180;
+			stFolderCom.paraApronFold_Auto	:=FALSE;
+			iSlitterAutoStp	:=35;
+		END_IF;
+	35:
+		IF stFolderCom.TaskApron = eTask_NULL THEN
+			iSlitterAutoStp	:=40;
+		END_IF;
+(*********************************************************************************)
+	40:
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		Hmi_iArray[22]:=Hmi_iArray[22] OR 16#0002; ;	//Operation message
+		IF stFolder.Status.Gripper THEN
+			Hmi_iArray[22]:=Hmi_iArray[22] AND 16#FFFD;	//Operation message
+			iSlitterAutoStp	:=100;
+		END_IF;
+(*********************** Put Down ApronBtmFold**********************************)
+	50:
+		stFolderCom.TaskApron			:=eTask_ApronBtmFold_AbsPos;
+		stFolderCom.ParaApronBtmFold	:=180;
+		stFolderCom.paraApronFold_Auto	:=FALSE;
+		iSlitterAutoStp	:=51;
+	51:
+		IF stFolderCom.TaskApron = eTask_NULL THEN
+			iSlitterAutoStp	:=100;
+		END_IF;
+(**************************** Start Loop *************************************)
+	100:
+		stFolderCom.TaskClamp	:=eTask_ClampLock;
+		stFolderCom.paraClamp	:=6;
+		iSlitterAutoStp	:=101;
+	101:
+		IF stFolderCom.TaskClamp = eTask_NULL THEN
+			iSlitterAutoStp	:=110;
+			stFolderCom.TaskApron	:=0;
+		END_IF
+	110:
+		stFolderCom.TaskSlitter	:=eTask_SlitterAct;
+		Hmi_iArray[22]:=7;			//msg： Operator Slitter
+		iSlitterAutoStp	:=120;
+	120:
+		stFolderCom.TaskClamp	:=eTask_ClampJog;
+		IF stFolderCom.TaskSlitter	= eTask_NULL THEN
+			Hmi_iArray[22]:=0;
+			IF NOT bSlitterHead THEN
+				SlitterAuto_iPieceNum	:=SlitterAuto_iPieceNum+1;
+			END_IF
+			bSlitterHead	:=FALSE;
+			iSlitterAutoStp	:=130;
+		END_IF
+(*
+	130:
+		IF (SlitterAuto_iPieceNum >= SlitterAuto_ActJob_Num)  
+			OR ( (Hmi_bArray[81] OR SlitterAuto_rWidthOdd<=SlitterAuto_ActJob_Width )
+				 AND (SlitterAuto_iJobId+1) >= Hmi_rSlitter[2] AND (SlitterAuto_iPieceNum+1) >= SlitterAuto_ActJob_Num) THEN
+			SlitterAuto_iJobId	:=SlitterAuto_iJobId+1;
+			SlitterAuto_iPieceNum	:=0;
+		END_IF
+		IF (Hmi_bArray[81] AND (SlitterAuto_iJobId+1) >= Hmi_rSlitter[2] AND 1= SlitterAuto_ActJob_Num) THEN
+			SlitterAuto_iJobId	:=SlitterAuto_iJobId+1;
+		
+		END_IF
+		iSlitterAutoStp	:=131;
+*)
+	130:
+		IF (SlitterAuto_iPieceNum >= SlitterAuto_ActJob_Num) THEN
+			SlitterAuto_iJobId	:=SlitterAuto_iJobId+1;
+			SlitterAuto_iPieceNum	:=0;
+		ELSIF ( Hmi_bArray[81] AND (SlitterAuto_iJobId+1) >= Hmi_rSlitter[2] AND (SlitterAuto_iPieceNum+1) >= SlitterAuto_ActJob_Num)
+			OR ((Hmi_rSlitter[1]=0 ) AND (SlitterAuto_iJobId+1) >= Hmi_rSlitter[2] AND (SlitterAuto_iPieceNum+1) >= SlitterAuto_ActJob_Num) THEN
+			SlitterAuto_iJobId	:=SlitterAuto_iJobId+1;
+		END_IF
+		iSlitterAutoStp	:=131;
+	131:
+		iSlitterAutoStp	:=132;
+	132:
+		iSlitterAutoStp	:=140;
+		(*
+	140:
+		IF (SlitterAuto_iJobId >= Hmi_rSlitter[2]) OR 
+				(Hmi_bArray[81] AND SlitterAuto_iJobId+1 >= Hmi_rSlitter[2] AND (SlitterAuto_iPieceNum+1) >= SlitterAuto_ActJob_Num) THEN 
+			iSlitterAutoStp	:=200;
+		ELSE
+			iSlitterAutoStp	:=150;
+		END_IF		*)
+	140:
+		IF (SlitterAuto_iJobId >= Hmi_rSlitter[2])
+			OR (Hmi_bArray[81] AND (SlitterAuto_iJobId+1) >= Hmi_rSlitter[2] AND (SlitterAuto_iPieceNum+1) >= SlitterAuto_ActJob_Num)
+			OR ((Hmi_rSlitter[1]=0 ) AND (SlitterAuto_iJobId+1) >= Hmi_rSlitter[2] AND (SlitterAuto_iPieceNum+1) >= SlitterAuto_ActJob_Num)
+ 		THEN 
+			iSlitterAutoStp	:=200;
+		ELSE
+			iSlitterAutoStp	:=150;
+		END_IF	
+	150:
+		stFolderCom.TaskClamp	:=eTask_ClampUnlock;
+		stFolderCom.paraClamp	:=0;
+		iSlitterAutoStp	:=151;
+	151:
+		IF stFolderCom.TaskClamp = eTask_NULL THEN
+			iSlitterAutoStp	:=160;
+		END_IF
+	160:
+		SlitterAuto_rWidthOdd	:= SlitterAuto_rWidthOdd - SlitterAuto_ActJob_Width;
+		_ActBG_Target	:= SlitterAuto_rWidthOdd; 
+		stFolderCom.TaskBackGauge	:=eTask_BackGauge_AbsPos;
+		stFolderCom.paraBG_T1	:=_ActBG_Target;
+		stFolderCom.paraBackGauge_GripType	:=2;
+		stFolderCom.paraBackGaugeVelo	:=CNST_BACKGAUGE_SPEED_HIGH;
+		iSlitterAutoStp	:=161; 
+	161:
+		IF stFolderCom.TaskBackGauge=eTask_NULL THEN
+			iSlitterAutoStp	:=100;
+		END_IF
+
+(**************************** Finish Work *************************************)		
+	200:
+		Hmi_iArray[22]:=1;			//msg:	Unlock Gripper
+		IF NOT stFolder.Status.Gripper THEN
+			Hmi_iArray[22]:=0;
+			stFolderCom.TaskClamp	:=eTask_ClampUnlock;
+			stFolderCom.paraClamp	:=2;
+			iSlitterAutoStp	:=201;
+		END_IF
+	201:
+		IF stFolderCom.TaskClamp = eTask_NULL THEN
+			iSlitterAutoStp	:=1;
+			SlitterAuto_iJobId	:=0;
+			SlitterAuto_iPieceNum	:=0;
+		END_IF
+		
+		
+	
+END_CASE
+
+
+
+
+
+
+
+
+
+
+
+
+]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="aWarning" Id="{e970b4e9-a812-4fa8-bb94-bf5c41b31d08}">
+      <Implementation>
+        <ST><![CDATA[IF NOT In_EMG_RopeStop THEN
+	Hmi_iArray[26]:=Hmi_iArray[26] OR 16#0001; ;	//Rope Limit
+ELSIF In_EMG_RopeStop THEN
+	Hmi_iArray[26]:=Hmi_iArray[26] AND 16#FFFE; ;	//Rope Limit
+END_IF
+
+//IF In_sigPumpJam THEN
+//	Hmi_iArray[26]:=Hmi_iArray[26] OR 16#0002; ;	//PumpJamAlarm
+//ELSIF NOT In_sigPumpJam THEN
+//	Hmi_iArray[26]:=Hmi_iArray[26] AND 16#FFFD; ;	//PumpJamAlarm
+//END_IF
+
+//IF In_sigLubeJam THEN
+//	Hmi_iArray[26]:=Hmi_iArray[26] OR 16#0004; ;	//LubeJamAlarm
+//ELSIF NOT In_sigLubeJam THEN
+//	Hmi_iArray[26]:=Hmi_iArray[26] AND 16#FFFB; ;	//LubeJamAlarm
+//END_IF;
+
+IF In_EMG_MainCabinet THEN
+	Hmi_iArray[26]:=Hmi_iArray[26] OR 16#0008; ;	//Electric Cabinet EMG
+ELSIF NOT In_EMG_MainCabinet THEN
+	Hmi_iArray[26]:=Hmi_iArray[26] AND 16#FFF7; ;	//Electric Cabinet EMG
+END_IF;
+
+IF In_EMG_HandleCabinet THEN
+	Hmi_iArray[26]:=Hmi_iArray[26] OR 16#0010; ;	//Handling Cabinet EMG
+ELSIF NOT In_EMG_HandleCabinet THEN
+	Hmi_iArray[26]:=Hmi_iArray[26] AND 16#FFEF; ;	//Handling Cabinet EMG
+END_IF;
+
+]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="DualPump" Id="{ced1ba32-51d0-4ee2-ab9c-4e6c442d4061}">
+      <Implementation>
+        <ST><![CDATA[(********* Relation Map   Freq and Num******************************************************
+5HZ-----71		6HZ----86		7.5HZ---107
+10HZ--143		20HZ--286		30HZ--428
+40HZ---571		50HZ--714		60HZ--857
+70HZ---1000
+*******************************************************************)
+
+bHydTopSlideFwdReq	:= Out_ApronTop_SlideFWD;
+bHydTopSlideBwdReq	:= Out_ApronTop_SlideBWD;
+bHydBtmSlideFwdReq	:= Out_ApronBtm_SlideFWD;
+bHydBtmSlideBwdReq	:= Out_ApronBtm_SlideBWD;
+bHydClampUpReq		:= OUT_ClampUp;
+bHydClampDownReq	:= OUT_ClampDown;
+bHydGaugingReq		:= Out_GaugingF_Ext OR Out_GaugingF_Rtn OR Out_GaugingR_Ext OR Out_GaugingR_Rtn;
+
+IF bHydTopSlideFwdReq THEN
+	stFolder.PumpA_SetVal	:=SEL(stFolder.Status.ApronTopSlide_AtSlow, CNST_APRON_TOPSLIDE_FWD_SPD,CNST_APRON_TOPSLIDE_FWD_CREEP_SPD);		//540
+	//stFolder.PumpB_SetVal	:=143;
+ELSIF bHydTopSlideBwdReq THEN
+	stFolder.PumpA_SetVal	:=SEL(stFolder.Status.ApronTopSlide_AtSlow, CNST_APRON_TOPSLIDE_BWD_SPD,CNST_APRON_TOPSLIDE_BWD_CREEP_SPD);		//428
+	//stFolder.PumpB_SetVal	:=143;
+END_IF;
+
+IF bHydBtmSlideFwdReq THEN
+	//stFolder.PumpA_SetVal	:=143;
+	tmp1	:=CNST_APRON_BTMSLIDE_FWD_SPD;
+	stFolder.PumpB_SetVal	:=SEL(stFolder.Status.ApronBtmSlide_AtSlow OR GVL.gvl_bSlipPatch_BtmSlide, tmp1,CNST_APRON_BTMSLIDE_FWD_CREEP_SPD);
+ELSIF bHydBtmSlideBwdReq THEN
+	//stFolder.PumpA_SetVal	:=143;
+	stFolder.PumpB_SetVal	:=SEL(stFolder.Status.ApronBtmSlide_AtSlow, CNST_APRON_BTMSLIDE_BWD_SPD,CNST_APRON_BTMSLIDE_BWD_CREEP_SPD);	//428
+END_IF;
+bTopFoldHydraulicActive	:= fbApron.fbFoldAbsPos.TopHydraulicActive;
+bBtmFoldHydraulicActive	:= fbApron.fbFoldAbsPos.BtmHydraulicActive;
+bHydTopFoldFwdReq	:= Out_ApronTop_FoldFWD OR (bTopFoldHydraulicActive AND fbApron.fbFoldAbsPos.TopDirFwd);
+bHydTopFoldBwdReq	:= Out_ApronTop_FoldBWD OR (bTopFoldHydraulicActive AND (NOT fbApron.fbFoldAbsPos.TopDirFwd));
+bHydBtmFoldFwdReq	:= Out_ApronBtm_FoldFWD OR (bBtmFoldHydraulicActive AND fbApron.fbFoldAbsPos.BtmDirFwd);
+bHydBtmFoldBwdReq	:= Out_ApronBtm_FoldBWD OR (bBtmFoldHydraulicActive AND (NOT fbApron.fbFoldAbsPos.BtmDirFwd));
+
+IF bTopFoldHydraulicActive AND fbApron.fbFoldAbsPos.TopDirFwd THEN
+	stFolder.PumpA_SetVal	:=CNST_HYD_IDLE_SPD;
+	(*PID闭环控制上折弯前进速度：前馈+PID滞后修正*)
+	fbFoldPID_Top(Enable:=TRUE, Setpoint:=fbApron.fbFoldAbsPos.Top_Target_Angle, Actual:=stFolder.ApronTop_Fold_ActAngle,
+		MaxOutput:=CNST_FOLD_PID_MAX_SPD, MinOutput:=CNST_FOLD_PID_MIN_SPD,
+		Kp:=CNST_FOLD_PID_KP, Ki:=CNST_FOLD_PID_KI, Kd:=CNST_FOLD_PID_KD,
+		DeadBand:=CNST_FOLD_PID_DEADBAND, Rst:=FALSE, ReturnMode:=FALSE,
+		FF_Gain:=CNST_FOLD_PID_FF_GAIN, DecelStart:=CNST_FOLD_PID_DECEL_START,
+		PreCloseDist:=CNST_FOLD_PID_PRECLOSE_DIST, HoldTime:=CNST_FOLD_PID_HOLD_TIME, HoldPress:=CNST_FOLD_PID_HOLD_PRESS);
+	stFolder.PumpB_SetVal	:= fbFoldPID_Top.Output;
+ELSIF bTopFoldHydraulicActive AND (NOT fbApron.fbFoldAbsPos.TopDirFwd) THEN
+	stFolder.PumpA_SetVal	:=CNST_HYD_IDLE_SPD;
+	(*PID闭环控制上折弯后退速度：前馈+PID滞后修正*)
+	fbFoldPID_Top(Enable:=TRUE, Setpoint:=fbApron.fbFoldAbsPos.Top_Target_Angle, Actual:=stFolder.ApronTop_Fold_ActAngle,
+		MaxOutput:=CNST_FOLD_PID_MAX_SPD, MinOutput:=CNST_FOLD_PID_MIN_SPD,
+		Kp:=CNST_FOLD_PID_KP, Ki:=CNST_FOLD_PID_KI, Kd:=CNST_FOLD_PID_KD,
+		DeadBand:=CNST_FOLD_PID_DEADBAND, Rst:=FALSE, ReturnMode:=TRUE,
+		FF_Gain:=CNST_FOLD_PID_FF_GAIN, DecelStart:=CNST_FOLD_PID_DECEL_START,
+		PreCloseDist:=CNST_FOLD_PID_PRECLOSE_DIST, HoldTime:=CNST_FOLD_PID_HOLD_TIME, HoldPress:=CNST_FOLD_PID_HOLD_PRESS);
+	stFolder.PumpB_SetVal	:= fbFoldPID_Top.Output;
+ELSIF bBtmFoldHydraulicActive AND fbApron.fbFoldAbsPos.BtmDirFwd THEN
+(*PID闭环控制下折弯前进速度：前馈+PID滞后修正*)
+	fbFoldPID_Btm(Enable:=TRUE, Setpoint:=fbApron.fbFoldAbsPos.Btm_Target_Angle, Actual:=stFolder.ApronBtm_Fold_ActAngle,
+		MaxOutput:=CNST_FOLD_PID_MAX_SPD, MinOutput:=CNST_FOLD_PID_MIN_SPD,
+		Kp:=CNST_FOLD_PID_KP, Ki:=CNST_FOLD_PID_KI, Kd:=CNST_FOLD_PID_KD,
+		DeadBand:=CNST_FOLD_PID_DEADBAND, Rst:=FALSE, ReturnMode:=FALSE,
+		FF_Gain:=CNST_FOLD_PID_FF_GAIN, DecelStart:=CNST_FOLD_PID_DECEL_START,
+		PreCloseDist:=CNST_FOLD_PID_PRECLOSE_DIST, HoldTime:=CNST_FOLD_PID_HOLD_TIME, HoldPress:=CNST_FOLD_PID_HOLD_PRESS);
+	stFolder.PumpA_SetVal	:= fbFoldPID_Btm.Output;
+	stFolder.PumpB_SetVal	:=CNST_HYD_IDLE_SPD;
+ELSIF bBtmFoldHydraulicActive AND (NOT fbApron.fbFoldAbsPos.BtmDirFwd) THEN
+	(*PID闭环控制下折弯后退速度：前馈+PID滞后修正*)
+	fbFoldPID_Btm(Enable:=TRUE, Setpoint:=fbApron.fbFoldAbsPos.Btm_Target_Angle, Actual:=stFolder.ApronBtm_Fold_ActAngle,
+		MaxOutput:=CNST_FOLD_PID_MAX_SPD, MinOutput:=CNST_FOLD_PID_MIN_SPD,
+		Kp:=CNST_FOLD_PID_KP, Ki:=CNST_FOLD_PID_KI, Kd:=CNST_FOLD_PID_KD,
+		DeadBand:=CNST_FOLD_PID_DEADBAND, Rst:=FALSE, ReturnMode:=TRUE,
+		FF_Gain:=CNST_FOLD_PID_FF_GAIN, DecelStart:=CNST_FOLD_PID_DECEL_START,
+		PreCloseDist:=CNST_FOLD_PID_PRECLOSE_DIST, HoldTime:=CNST_FOLD_PID_HOLD_TIME, HoldPress:=CNST_FOLD_PID_HOLD_PRESS);
+	stFolder.PumpA_SetVal	:= fbFoldPID_Btm.Output;
+	stFolder.PumpB_SetVal	:=CNST_HYD_IDLE_SPD;
+ELSIF bHydTopFoldFwdReq OR bHydTopFoldBwdReq OR bHydBtmFoldFwdReq OR bHydBtmFoldBwdReq THEN
+	(*手动点动折弯:使用固定速度,不走PID*)
+	fbFoldPID_Top(Enable:=FALSE, Setpoint:=0, Actual:=0, MaxOutput:=0, MinOutput:=0,
+		Kp:=0, Ki:=0, Kd:=0, DeadBand:=0, Rst:=TRUE, ReturnMode:=FALSE,
+		FF_Gain:=0, DecelStart:=0, PreCloseDist:=0, HoldTime:=T#0S, HoldPress:=0);
+	fbFoldPID_Btm(Enable:=FALSE, Setpoint:=0, Actual:=0, MaxOutput:=0, MinOutput:=0,
+		Kp:=0, Ki:=0, Kd:=0, DeadBand:=0, Rst:=TRUE, ReturnMode:=FALSE,
+		FF_Gain:=0, DecelStart:=0, PreCloseDist:=0, HoldTime:=T#0S, HoldPress:=0);
+	IF bHydTopFoldFwdReq THEN
+		stFolder.PumpB_SetVal	:=SEL(stFolder.Status.ApronFold_AtSlow, CNST_APRON_TOPFOLD_FWD_SPD, CNST_APRON_TOPFOLD_FWD_CREEP_SPD);
+	ELSIF bHydTopFoldBwdReq THEN
+		stFolder.PumpB_SetVal	:=SEL(stFolder.Status.ApronFold_AtSlow, CNST_APRON_TOPFOLD_BWD_SPD, CNST_APRON_TOPFOLD_BWD_CREEP_SPD);
+	ELSIF bHydBtmFoldFwdReq THEN
+		stFolder.PumpA_SetVal	:=SEL(stFolder.Status.ApronFold_AtSlow, CNST_APRON_BTMFOLD_FWD_SPD, CNST_APRON_BTMFOLD_FWD_CREEP_SPD);
+	ELSIF bHydBtmFoldBwdReq THEN
+		stFolder.PumpA_SetVal	:=SEL(stFolder.Status.ApronFold_AtSlow, CNST_APRON_BTMFOLD_BWD_SPD, CNST_APRON_BTMFOLD_BWD_CREEP_SPD);
+	END_IF
+ELSE
+	(*非折弯动作时复位PID*)
+	fbFoldPID_Top(Enable:=FALSE, Setpoint:=0, Actual:=0, MaxOutput:=0, MinOutput:=0,
+		Kp:=0, Ki:=0, Kd:=0, DeadBand:=0, Rst:=TRUE, ReturnMode:=FALSE,
+		FF_Gain:=0, DecelStart:=0, PreCloseDist:=0, HoldTime:=T#0S, HoldPress:=0);
+	fbFoldPID_Btm(Enable:=FALSE, Setpoint:=0, Actual:=0, MaxOutput:=0, MinOutput:=0,
+		Kp:=0, Ki:=0, Kd:=0, DeadBand:=0, Rst:=TRUE, ReturnMode:=FALSE,
+		FF_Gain:=0, DecelStart:=0, PreCloseDist:=0, HoldTime:=T#0S, HoldPress:=0);
+END_IF
+
+bTopValvePreClose	:= bTopFoldHydraulicActive
+					AND (fbFoldPID_Top.HoldActive
+						OR (fbFoldPID_Top.PreCloseActive AND (fbFoldPID_Top.Monitor_Dist <= CNST_FOLD_VALVE_CLOSE_DIST_SET)));
+bBtmValvePreClose	:= bBtmFoldHydraulicActive
+					AND (fbFoldPID_Btm.HoldActive
+						OR (fbFoldPID_Btm.PreCloseActive AND (fbFoldPID_Btm.Monitor_Dist <= CNST_FOLD_VALVE_CLOSE_DIST_SET)));
+
+(*预关断标志写入Status,供fb_Apron下一周期在阀输出表达式中AND*)
+stFolder.Status.TopFoldValvePreClose	:= bTopValvePreClose;
+stFolder.Status.BtmFoldValvePreClose	:= bBtmValvePreClose;
+(*保压阶段标志写入Status,供FB_FoldAbsPos读取,统一保压计时源*)
+stFolder.Status.TopFoldHoldActive		:= fbFoldPID_Top.HoldActive;
+stFolder.Status.BtmFoldHoldActive		:= fbFoldPID_Btm.HoldActive;
+
+IF bHydClampUpReq AND (stFolder.Status.Clamp_LtHalfPoint OR stFolder.Status.Clamp_Slow) AND (fbUnitModeManager.eModeStatus<>ePMLProtUnitMode_Manual) THEN
+	stFolder.PumpA_SetVal	:=CNST_HYD_IDLE_SPD;
+	stFolder.PumpB_SetVal	:=CNST_HYD_IDLE_SPD;
+ELSIF bHydClampUpReq AND stFolder.Status.Clamp_LtHalfPoint AND (fbUnitModeManager.eModeStatus=ePMLProtUnitMode_Manual) THEN
+	stFolder.PumpA_SetVal	:=CNST_CLAMP_OPEN_SPD_LT_HALF;
+	stFolder.PumpB_SetVal	:=CNST_CLAMP_OPEN_SPD_LT_HALF;
+ELSIF bHydClampUpReq AND (NOT stFolder.Status.Clamp_LtHalfPoint) THEN
+	stFolder.PumpA_SetVal	:=CNST_CLAMP_OPEN_SPD_GT_HALF;
+	stFolder.PumpB_SetVal	:=CNST_CLAMP_OPEN_SPD_GT_HALF;
+ELSIF bHydClampDownReq AND (stFolder.Status.Clamp_LtHalfPoint OR stFolder.Status.Clamp_Slow) THEN
+	stFolder.PumpA_SetVal	:=CNST_CLAMP_CLOSE_SPD_LT_HALF;
+	stFolder.PumpB_SetVal	:=CNST_CLAMP_CLOSE_SPD_LT_HALF;
+ELSIF bHydClampDownReq AND (NOT stFolder.Status.Clamp_LtHalfPoint) THEN
+	stFolder.PumpA_SetVal	:=CNST_CLAMP_CLOSE_SPD_GT_HALF;
+	stFolder.PumpB_SetVal	:=CNST_CLAMP_CLOSE_SPD_GT_HALF;
+ELSIF bHydGaugingReq THEN
+	stFolder.PumpB_SetVal	:=428;
+END_IF
+
+(*--- 默认：无动作时目标归零，让斜坡自然减速到停止 ---*)
+IF NOT (bHydTopSlideFwdReq OR bHydTopSlideBwdReq OR bHydTopFoldFwdReq OR bHydTopFoldBwdReq
+	OR bHydBtmFoldFwdReq OR bHydBtmFoldBwdReq
+	OR bHydClampUpReq OR bHydClampDownReq) THEN
+	stFolder.PumpA_SetVal	:= 0;
+END_IF
+IF NOT (bHydBtmSlideFwdReq OR bHydBtmSlideBwdReq
+	OR bHydTopFoldFwdReq OR bHydTopFoldBwdReq OR bHydBtmFoldFwdReq OR bHydBtmFoldBwdReq
+	OR bHydClampUpReq OR bHydClampDownReq OR bHydGaugingReq) THEN
+	stFolder.PumpB_SetVal	:= 0;
+END_IF
+
+PumpSlow := stFolder.Status.ApronTopSlide_AtSlow OR stFolder.Status.ApronBtmSlide_AtSlow OR stFolder.Status.ApronFold_AtSlow;	(*PID控制折弯，移除折弯减速区间*)
+
+(*--- 泵频率斜坡 ---*)
+fbHydRamp_PumpA(
+	Enable		:= TRUE,
+	TargetSpeed	:= stFolder.PumpA_SetVal,
+	AccStep		:= CNST_HYD_PUMP_ACC_STEP,
+	DecStep		:= CNST_HYD_PUMP_DEC_STEP,
+	MinOutput	:= 0.0,
+	MaxOutput	:= 1000.0,
+	CmdSpeed	=> iPumpA_SetVal,
+	DoneToTarget=> );
+
+fbHydRamp_PumpB(
+	Enable		:= TRUE,
+	TargetSpeed	:= stFolder.PumpB_SetVal,
+	AccStep		:= CNST_HYD_PUMP_ACC_STEP,
+	DecStep		:= CNST_HYD_PUMP_DEC_STEP,
+	MinOutput	:= 0.0,
+	MaxOutput	:= 1000.0,
+	CmdSpeed	=> iPumpB_SetVal,
+	DoneToTarget=> );
+
+
+(*
+Short Vertical Light Curtain is ON,  =>  Slitter Slow down.
+Long Vertical Light Curtain is ON,  =>  All Action Slow down.
+Horizontal Light Curtain is ON,  =>  Apron Slide or Fold Stop,Slitter Slow down.
+Long Vertical and Horizontal Light Curtain is ON,  =>  Apron Folder Slow down..
+Long Vertical Light Curtain and Laser is ON,  =>  All Action Stop.  cancel Laser Action Continue.
+*)
+IF (bHydTopSlideFwdReq OR bHydTopSlideBwdReq OR (bHydBtmSlideFwdReq AND NOT Out_SlitterFwd AND NOT Out_SlitterBwd) OR bHydBtmSlideBwdReq ) AND (NOT In_sigLC_H) THEN
+	_override	:=0;
+ELSIF ( Out_SlitterFwd OR Out_SlitterBwd ) AND ( NOT In_sigLC_VShort OR NOT In_sigLC_VLong ) THEN
+	_override	:=20;
+ELSIF (bHydTopFoldFwdReq OR bHydTopFoldBwdReq OR bHydBtmFoldFwdReq OR bHydBtmFoldBwdReq) AND (NOT In_sigLC_VLong AND NOT In_sigLC_H) THEN
+	_override	:=20;
+ELSIF (bHydTopSlideFwdReq OR bHydTopSlideBwdReq OR bHydBtmSlideFwdReq OR bHydBtmSlideBwdReq ) AND (NOT In_sigLC_VLong) THEN
+	_override	:=20;
+ELSIF bHydClampDownReq AND ( NOT In_sigLC_VShort OR NOT In_sigLC_VLong OR NOT In_sigLC_H) THEN
+	_override	:=20;
+ELSE
+	_override	:=100;
+END_IF
+
+b_sigLC_VShort	:=NOT In_sigLC_VShort;
+IF NOT In_swLC_Enable THEN
+	_override	:=100;
+	b_sigLC_VShort	:=FALSE;
+END_IF;
+//Enable SW can't Close Laser.
+IF Out_ClampDown AND (NOT Hmi_bArray[12] AND In_sigLaserFinger AND NOT In_sigClampMute) THEN
+	_override	:=0;
+END_IF;
+
+(*光幕降速：对斜坡输出做 override*)
+//IF _override = 0 THEN
+//	_PumpA_SetVal	:= 0;
+//	_PumpB_SetVal	:= 0;
+//ELSIF _override = 100 THEN
+	_PumpA_SetVal	:= iPumpA_SetVal;
+	_PumpB_SetVal	:= iPumpB_SetVal;
+//ELSE
+//	_PumpA_SetVal	:= iPumpA_SetVal * _override / 100;
+//	_PumpB_SetVal	:= iPumpB_SetVal * _override / 100;
+//END_IF
+
+(*--- 折弯流量监控：使用斜坡输出（实际泵频率） ---*)
+IF bTopFoldHydraulicActive THEN
+	gvl_FoldFlow_Top	:= _PumpB_SetVal;	(*上折弯实际流量*)
+	gvl_FoldFlow_Btm	:= 0.0;
+ELSIF bBtmFoldHydraulicActive THEN
+	gvl_FoldFlow_Btm	:= _PumpA_SetVal;	(*下折弯实际流量*)
+	gvl_FoldFlow_Top	:= 0.0;
+ELSE
+	gvl_FoldFlow_Top	:= 0.0;
+	gvl_FoldFlow_Btm	:= 0.0;
+END_IF
+
+(*************************************************************************************************************)
+//IF gblTon THEN
+//	stFolder.PumpA_SetVal	:=118;
+//	stFolder.PumpB_SetVal	:=118;
+//END_IF
+
+//IF _override=0 THEN
+//	_PumpA_SetVal	:=0;
+//	_PumpB_SetVal	:=0;
+//ELSIF stFolder.PumpA_SetVal<10 AND stFolder.PumpB_SetVal<10 THEN
+//	_PumpA_SetVal	:=stFolder.PumpA_SetVal;
+//	_PumpB_SetVal	:=stFolder.PumpB_SetVal;
+//ELSE 
+//	_PumpA_SetVal	:=LIMIT(100,stFolder.PumpA_SetVal * _override /100,1000);
+//	_PumpB_SetVal	:=LIMIT(100,stFolder.PumpB_SetVal * _override /100,1000);
+//END_IF
+
+
+//Ton_DP0(IN:=(NOT Out_ClampDown AND NOT Out_ClampUp AND NOT Out_SlitterFwd AND NOT Out_SlitterBwd 
+//			AND NOT Out_ApronTop_SlideFWD AND NOT Out_ApronTop_SlideBWD AND NOT Out_ApronBtm_FoldFWD AND NOT Out_ApronBtm_FoldBWD
+//			AND stFolder.PumpA_SetVal<>CNST_HYD_IDLE_SPD) , PT:=T#5S);
+//Ton_DP1(IN:=(NOT Out_ClampDown AND NOT Out_ClampUp AND NOT Out_SlitterFwd AND NOT Out_SlitterBwd 
+//			AND NOT Out_ApronTop_FoldFWD AND NOT Out_ApronTop_FoldBWD AND NOT Out_ApronBtm_SlideFWD AND NOT Out_ApronBtm_SlideBWD
+//			AND NOT Out_GaugingF_Ext AND NOT Out_GaugingF_Rtn AND NOT Out_GaugingR_Ext AND NOT Out_GaugingR_Rtn
+//			AND stFolder.PumpB_SetVal<>CNST_HYD_IDLE_SPD) , PT:=T#5S);	
+//IF Ton_DP0.Q THEN
+//	_PumpA_SetVal	:=CNST_HYD_IDLE_SPD;
+//END_IF
+//IF Ton_DP1.Q THEN
+//	_PumpB_SetVal	:=CNST_HYD_IDLE_SPD;
+//END_IF
+
+
+(**********************************  RopeStop Emgerence ,  *************************************)
+//tonRopeStop(IN:=NOT In_EMG_RopeStop AND stFolder.Status.ApronBtmFold_AtHome , PT:=T#3S , Q=> , ET=> );
+//IF NOT In_EMG_RopeStop AND stFolder.Status.ApronBtmFold_AtHome  THEN
+//	IF NOT tonRopeStop.Q THEN
+//		Out_ClampUp:=TRUE;Out_ClampDown:=FALSE;
+//		_PumpA_SetVal	:=_PumpB_SetVal:=700;
+		
+//	ELSE
+//		Out_ClampUp:=Out_ClampDown:=FALSE;
+//		_PumpA_SetVal	:=_PumpB_SetVal	:=0;
+//	END_IF
+//END_IF
+
+
+
+(**********************************************************************************************
+******************	when first POWER ON , DualPump must run 50.0HZ last 5 minutes
+******************	stFolder.PumpA_SetVal	:=iPumpA_SetVal;
+******************	stFolder.PumpB_SetVal	:=iPumpB_SetVal;
+***********************************************************************************************)
+//IF GVL.FirstDualPump_5m THEN
+//	_PumpA_SetVal	:=714;
+//	_PumpB_SetVal	:=714;
+//	Ton_Fst5Min(IN:= GVL.FirstDualPump_5m AND In_VltA_Running AND In_VltB_Running , PT:=T#1M, Q=> , ET=> );
+//	IF Ton_Fst5Min.Q THEN
+//		GVL.FirstDualPump_5m:=FALSE;
+//	END_IF
+//END_IF
+
+
+//************下滑动 下折弯 油缸意外滑动补偿 *开始******************/
+tonSlipPatch_BtmSlide(IN:= NOT Out_ApronBtm_SlideFWD AND NOT Out_ApronBtm_SlideBWD AND 
+							stFolder.ApronBtm_Slide_ActPos<=6.0 AND stFolder.ApronBtm_Slide_ActPos>0.2 , PT:=T#1M , Q=> , ET=> );
+tonSlipPatch_BtmFold(IN:= NOT bHydBtmFoldFwdReq AND NOT bHydBtmFoldBwdReq AND
+							stFolder.ApronBtm_Fold_ActAngle<=9.0 AND stFolder.ApronBtm_Fold_ActAngle>0.2 , PT:=T#1M , Q=> , ET=> );
+//bBtmSlide2:=NOT Out_ApronBtm_SlideFWD AND NOT Out_ApronBtm_SlideBWD AND 
+//				stFolder.ApronBtm_Slide_ActPos<=1.0 AND stFolder.ApronBtm_Slide_ActPos2>=3.0;
+																						
+IF tonSlipPatch_BtmSlide.Q OR bBtmSlide2 THEN
+	gvl_bSlipPatch_BtmSlide	:=TRUE;
+END_IF
+IF tonSlipPatch_BtmFold.Q THEN
+	gvl_bSlipPatch_BtmFold	:=TRUE;
+END_IF
+tonSlipPatch_BtmSlidex(IN:=gvl_bSlipPatch_BtmSlide , PT:=T#2S , Q=> , ET=> );
+tonSlipPatch_BtmFoldx(IN:=gvl_bSlipPatch_BtmFold , PT:=T#2S , Q=> , ET=> );
+IF tonSlipPatch_BtmSlidex.Q THEN
+	gvl_bSlipPatch_BtmSlide	:=FALSE;
+	tonSlipPatch_BtmSlidex(IN:=FALSE);
+	
+END_IF
+IF tonSlipPatch_BtmFoldx.Q THEN
+	gvl_bSlipPatch_BtmFold		:=FALSE;
+	tonSlipPatch_BtmFoldx(IN:=FALSE);
+END_IF
+
+//************下滑动 下折弯 油缸意外滑动补偿 *结束 ******************/ 
+
+
+
+MAIN.fbMachine.tmp_ALoad();
+MAIN.fbMachine.tmp_BLoad();
+	
+tmp_ALoad.INPUT	:=bHydTopSlideFwdReq OR bHydTopSlideBwdReq OR bHydBtmFoldFwdReq OR bHydBtmFoldBwdReq OR bHydClampUpReq OR
+						(bHydClampDownReq AND NOT stFolder.Status.Clamp_LtHalfPoint) OR
+						(bHydClampDownReq AND stFolder.Status.Clamp_LtHalfPoint AND SemiAuto_ActJob.ActType=1)
+						OR bHydGaugingReq
+						OR bHydClampDownReq AND stFolder.Status.Clamp_LtHalfPoint AND SemiAuto_ActJob.ActType<>1;
+
+tmp_ALoad.PT_OFF:=T#100MS;
+Out_PumpA	:=tmp_ALoad.Q ;
+						
+tmp_BLoad.INPUT	:= bHydBtmSlideFwdReq OR bHydBtmSlideBwdReq OR bHydTopFoldFwdReq OR bHydTopFoldBwdReq OR bHydClampUpReq
+						OR (bHydClampDownReq AND NOT stFolder.Status.Clamp_LtHalfPoint)
+						OR (bHydClampDownReq AND stFolder.Status.Clamp_LtHalfPoint AND SemiAuto_ActJob.ActType=1)
+						OR bHydClampDownReq AND stFolder.Status.Clamp_LtHalfPoint AND SemiAuto_ActJob.ActType<>1;
+
+tmp_BLoad.PT_OFF:=T#100MS;
+Out_PumpB	:=tmp_BLoad.Q ;
+
+
+
+ftLoadRst(CLK:=Out_PumpA OR Out_PumpB, Q=> );
+IF ftLoadRst.Q THEN
+	ANALOG_out_PumpA_Flow:=TO_INT(32767*1/200);
+	ANALOG_out_PumpB_Flow:=TO_INT(32767*1/200);
+END_IF
+
+IF  Out_PumpA THEN
+	ANALOG_out_PumpA_Flow:=TO_INT(_PumpA_SetVal/1000*32767);
+END_IF
+
+IF  Out_PumpB THEN
+	ANALOG_out_PumpB_Flow:=TO_INT(_PumpB_SetVal/1000*32767);
+END_IF
+
+(*--- 压力斜坡：压力按动作/阶段独立给定，不跟随流量比例变化 ---*)
+(*--- 阶段定义（按设计文档 HYD_SEGMENTED_PRESSURE_TABLE）：---*)
+(*  滑台:  Move(快进) / Slow(减速) / Return(回程)         ---*)
+(*  折弯:  Approach(接近) / Forming(主成形) / Slow(减速) / PreClose(预关阀) / Hold(保压) / Return(回程) ---*)
+rPumpA_PressTarget	:= CNST_HYD_PRESS_IDLE_SET;
+rPumpB_PressTarget	:= CNST_HYD_PRESS_IDLE_SET;
+
+IF bHydTopSlideFwdReq THEN
+	rPumpA_PressTarget	:= SEL(stFolder.Status.ApronTopSlide_AtSlow, CNST_HYD_PRESS_TOPSLIDE_WORK, CNST_HYD_PRESS_TOPSLIDE_SLOW);
+ELSIF bHydTopSlideBwdReq THEN
+	(*回程段：独立压力，不共用 Move/Slow 压力*)
+	rPumpA_PressTarget	:= CNST_HYD_PRESS_TOPSLIDE_RETURN;
+END_IF
+
+IF bHydBtmSlideFwdReq THEN
+	rPumpB_PressTarget	:= SEL(stFolder.Status.ApronBtmSlide_AtSlow OR GVL.gvl_bSlipPatch_BtmSlide, CNST_HYD_PRESS_BTMSLIDE_WORK, CNST_HYD_PRESS_BTMSLIDE_SLOW);
+ELSIF bHydBtmSlideBwdReq THEN
+	rPumpB_PressTarget	:= CNST_HYD_PRESS_BTMSLIDE_RETURN;
+END_IF
+
+IF bTopFoldHydraulicActive OR bHydTopFoldFwdReq OR bHydTopFoldBwdReq THEN
+	IF bHydTopFoldBwdReq THEN
+		(*回程段：独立压力，不共用成形压力*)
+		rPumpB_PressTarget	:= CNST_HYD_PRESS_TOPFOLD_RETURN;
+	ELSIF fbFoldPID_Top.HoldActive THEN
+		rPumpB_PressTarget	:= CNST_HYD_PRESS_TOPFOLD_HOLD;
+	ELSIF stFolder.Status.ApronFold_AtSlow OR fbFoldPID_Top.PreCloseActive THEN
+		rPumpB_PressTarget	:= CNST_HYD_PRESS_TOPFOLD_SLOW;
+	ELSIF bTopFoldHydraulicActive AND ABS(fbApron.fbFoldAbsPos.Top_Target_Angle - stFolder.ApronTop_Fold_ActAngle) > CNST_HYD_PRESS_FOLD_APPROACH_DIST THEN
+		(*接近段：折弯状态机激活且距目标角较远，压力低于主成形段*)
+		rPumpB_PressTarget	:= CNST_HYD_PRESS_TOPFOLD_APPROACH;
+	ELSE
+		(*主成形段：进入成形区，未到减速区；或手动点动时无目标角，按 Forming 处理*)
+		rPumpB_PressTarget	:= CNST_HYD_PRESS_TOPFOLD_WORK;
+	END_IF
+END_IF
+
+IF bBtmFoldHydraulicActive OR bHydBtmFoldFwdReq OR bHydBtmFoldBwdReq THEN
+	IF bHydBtmFoldBwdReq THEN
+		rPumpA_PressTarget	:= CNST_HYD_PRESS_BTMFOLD_RETURN;
+	ELSIF fbFoldPID_Btm.HoldActive THEN
+		rPumpA_PressTarget	:= CNST_HYD_PRESS_BTMFOLD_HOLD;
+	ELSIF stFolder.Status.ApronFold_AtSlow OR fbFoldPID_Btm.PreCloseActive THEN
+		rPumpA_PressTarget	:= CNST_HYD_PRESS_BTMFOLD_SLOW;
+	ELSIF bBtmFoldHydraulicActive AND ABS(fbApron.fbFoldAbsPos.Btm_Target_Angle - stFolder.ApronBtm_Fold_ActAngle) > CNST_HYD_PRESS_FOLD_APPROACH_DIST THEN
+		rPumpA_PressTarget	:= CNST_HYD_PRESS_BTMFOLD_APPROACH;
+	ELSE
+		rPumpA_PressTarget	:= CNST_HYD_PRESS_BTMFOLD_WORK;
+	END_IF
+END_IF
+
+IF bHydClampUpReq OR bHydClampDownReq THEN
+	rPumpA_PressTarget	:= CNST_HYD_PRESS_WORK;
+	rPumpB_PressTarget	:= CNST_HYD_PRESS_WORK;
+ELSIF bHydGaugingReq THEN
+	rPumpB_PressTarget	:= CNST_HYD_PRESS_WORK;
+END_IF
+
+fbHydRamp_PressA(
+	Enable		:= TRUE,
+	TargetSpeed	:= rPumpA_PressTarget,
+	AccStep		:= CNST_HYD_PRESS_ACC_STEP_SET,
+	DecStep		:= CNST_HYD_PRESS_DEC_STEP_SET,
+	MinOutput	:= 0.0,
+	MaxOutput	:= 1000.0,
+	CmdSpeed	=> rPumpA_PressSet,
+	DoneToTarget=> );
+
+fbHydRamp_PressB(
+	Enable		:= TRUE,
+	TargetSpeed	:= rPumpB_PressTarget,
+	AccStep		:= CNST_HYD_PRESS_ACC_STEP_SET,
+	DecStep		:= CNST_HYD_PRESS_DEC_STEP_SET,
+	MinOutput	:= 0.0,
+	MaxOutput	:= 1000.0,
+	CmdSpeed	=> rPumpB_PressSet,
+	DoneToTarget=> );
+
+ANALOG_out_PumpA_Press	:= TO_INT(rPumpA_PressSet / 1000.0 * 32767.0);
+ANALOG_out_PumpB_Press	:= TO_INT(rPumpB_PressSet / 1000.0 * 32767.0);
+
+(*--- 压力闭环 PID 修正（路线B）---*)
+(* 设定值 = rPumpA_PressSet（已斜坡滤波 0..1000）*)
+(* 反馈值 = ANALOG_in_PumpA_Press 换算到 0..1000 *)
+(* 输出 = 设定 + Kp*误差 + Ki*积分，限幅 0..1000，再换算到 0..32767 *)
+rPumpA_PressFb  := TO_REAL(ANALOG_in_PumpA_Press) / 32767.0 * 1000.0;
+rPumpB_PressFb  := TO_REAL(ANALOG_in_PumpB_Press) / 32767.0 * 1000.0;
+
+IF CNST_HYD_PRESS_PID_ENABLE THEN
+	(*闭环模式：PID 修正*)
+	rPumpA_PressErr := rPumpA_PressSet - rPumpA_PressFb;
+	rPumpB_PressErr := rPumpB_PressSet - rPumpB_PressFb;
+
+	rPumpA_PressInt := LIMIT(-CNST_HYD_PRESS_PID_INT_MAX, rPumpA_PressInt + rPumpA_PressErr * CNST_HYD_PRESS_PID_KI, CNST_HYD_PRESS_PID_INT_MAX);
+	rPumpB_PressInt := LIMIT(-CNST_HYD_PRESS_PID_INT_MAX, rPumpB_PressInt + rPumpB_PressErr * CNST_HYD_PRESS_PID_KI, CNST_HYD_PRESS_PID_INT_MAX);
+
+	rPumpA_PressOut := LIMIT(0.0, rPumpA_PressSet + rPumpA_PressErr * CNST_HYD_PRESS_PID_KP + rPumpA_PressInt, 1000.0);
+	rPumpB_PressOut := LIMIT(0.0, rPumpB_PressSet + rPumpB_PressErr * CNST_HYD_PRESS_PID_KP + rPumpB_PressInt, 1000.0);
+
+	ANALOG_out_PumpA_Press := TO_INT(rPumpA_PressOut / 1000.0 * 32767.0);
+	ANALOG_out_PumpB_Press := TO_INT(rPumpB_PressOut / 1000.0 * 32767.0);
+ELSE
+	(*开环模式：保留原行为，直接用斜坡输出换算。积分项清零防止切换冲击*)
+	rPumpA_PressInt := 0.0;
+	rPumpB_PressInt := 0.0;
+	rPumpA_PressOut := rPumpA_PressSet;
+	rPumpB_PressOut := rPumpB_PressSet;
+END_IF
+
+IF bTopFoldHydraulicActive THEN
+	gvl_FoldPress_Top	:= rPumpB_PressSet / 1000.0 * 32767.0;
+	gvl_FoldPress_Btm	:= 0.0;
+ELSIF bBtmFoldHydraulicActive THEN
+	gvl_FoldPress_Btm	:= rPumpA_PressSet / 1000.0 * 32767.0;
+	gvl_FoldPress_Top	:= 0.0;
+ELSE
+	gvl_FoldPress_Top	:= 0.0;
+	gvl_FoldPress_Btm	:= 0.0;
+END_IF
+
+(* Shadow command only: records the unified hydraulic intent without changing real IO. *)
+fbHydShadow(
+	Enable			:= TRUE,
+	TopSlideFwd		:= bHydTopSlideFwdReq,
+	TopSlideBwd		:= bHydTopSlideBwdReq,
+	BtmSlideFwd		:= bHydBtmSlideFwdReq,
+	BtmSlideBwd		:= bHydBtmSlideBwdReq,
+	TopFoldFwd		:= bHydTopFoldFwdReq,
+	TopFoldBwd		:= bHydTopFoldBwdReq,
+	BtmFoldFwd		:= bHydBtmFoldFwdReq,
+	BtmFoldBwd		:= bHydBtmFoldBwdReq,
+	ClampUp			:= bHydClampUpReq,
+	ClampDown		:= bHydClampDownReq,
+	Gauging			:= bHydGaugingReq,
+	RopeStop		:= NOT In_EMG_RopeStop,
+	FoldHoldActive	:= fbFoldPID_Top.HoldActive OR fbFoldPID_Btm.HoldActive,
+	PumpASetVal		:= _PumpA_SetVal,
+	PumpBSetVal		:= _PumpB_SetVal,
+	PumpAPressSet	:= rPumpA_PressSet,
+	PumpBPressSet	:= rPumpB_PressSet,
+	PumpAccStep		:= CNST_HYD_PUMP_ACC_STEP,
+	PumpDecStep		:= CNST_HYD_PUMP_DEC_STEP,
+	FoldHoldTime	:= CNST_FOLD_PID_HOLD_TIME,
+	FoldHoldPress	:= CNST_FOLD_PID_HOLD_PRESS,
+	ExistingFlowA	:= ANALOG_in_PumpA_Flow,
+	ExistingFlowB	:= ANALOG_in_PumpB_Flow,
+	ExistingPressA	:= ANALOG_in_PumpA_Press,
+	ExistingPressB	:= ANALOG_in_PumpB_Press);
+
+stHydShadowCmd		:= fbHydShadow.Cmd;
+eHydShadowAction	:= fbHydShadow.ActiveAction;
+eHydShadowState		:= fbHydShadow.HydState;
+eHydShadowPump		:= fbHydShadow.PumpSelect;
+						]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="HMI" Id="{63103425-454b-445d-962d-898ec40772ee}">
+      <Implementation>
+        <ST><![CDATA[Hmi_bArray[23]	:= NOT In_sigLaserFinger;  (*Turn OFF ,when Received Laser*)
+Hmi_bArray[24]	:= In_sigClampMute;
+Hmi_bArray[25]	:= stFolder.Status.Clamp_AtPressPoint;
+Hmi_bArray[26]	:= (Operators>=1 AND (In_pedal1_UnClamp OR In_pedal1_Clamp OR In_pedal1_Slitter OR In_pedal1_SlitterBack
+				OR In_pedal1_Fold OR In_pedal1_Gripper));
+Hmi_bArray[27]	:= (Operators>=2 AND 
+				(In_pedal2_UnClamp OR In_pedal2_Clamp OR In_pedal2_Slitter OR In_pedal2_Gripper));
+//Hmi_bArray[28]	:= Operators>=3 ;
+//Hmi_bArray[29]	:= (Operators>=4);
+
+
+Hmi_bArray[30]	:= fbBackGauge.Axis_T1.ref.Status.Operational AND fbBackGauge.Axis_T2.ref.Status.Operational 
+					AND fbBackGauge.Axis_T3.ref.Status.Operational AND fbBackGauge.Axis_T4.ref.Status.Operational 
+					AND fbBackGauge.Axis_T5.ref.Status.Operational AND fbBackGauge.Axis_T6.ref.Status.Operational 
+					AND fbBackGauge.Axis_T7.ref.Status.Operational AND fbBackGauge.Axis_T8.ref.Status.Operational 
+					AND fbBackGauge.Axis_T9.ref.Status.Operational AND fbBackGauge.Axis_Table.ref.Status.Operational;
+Hmi_bArray[31]	:= fbBackGauge.Axis_T2.ref.Status.Coupled AND fbBackGauge.Axis_T3.ref.Status.Coupled 
+					AND fbBackGauge.Axis_T4.ref.Status.Coupled AND fbBackGauge.Axis_T5.ref.Status.Coupled
+					AND fbBackGauge.Axis_T6.ref.Status.Coupled AND fbBackGauge.Axis_T7.ref.Status.Coupled 
+					AND fbBackGauge.Axis_T8.ref.Status.Coupled AND fbBackGauge.Axis_T9.ref.Status.Coupled;
+
+Hmi_bArray[32]	:= In_sigTopApron_SlideFWD;
+Hmi_bArray[33]	:= In_sigTopApron_FoldHome;
+Hmi_bArray[34]	:= In_sigBtmApron_SlideFWD;
+Hmi_bArray[35]	:= In_sigBtmApron_FoldHome;
+Hmi_bArray[36]	:= In_sigLC_VLong;
+Hmi_bArray[37]	:= In_sigLC_VShort;
+Hmi_bArray[38]	:= In_sigLC_H;
+Hmi_bArray[39]	:= NOT In_sigLaserFinger;
+
+Hmi_bArray[100]	:=In_sigGaugingFrnt;
+Hmi_bArray[101]	:=In_sigGaugingMid;
+Hmi_bArray[102]	:=In_sigGaugingRear;
+
+Hmi_bArray[104]	:=In_sigSlitLmt0;
+Hmi_bArray[105]	:=In_sigSlitSlw0;
+Hmi_bArray[106]	:=In_sigSlitLmt1;
+Hmi_bArray[107]	:=In_sigSlitSlw1;
+
+Hmi_iArray[10] := INT_TO_UINT(ANALOG_in_TopApronFold);
+Hmi_iArray[11] := INT_TO_UINT(ANALOG_in_TopApronSlide);
+Hmi_iArray[12] := INT_TO_UINT(ANALOG_in_BtmApronFold);
+Hmi_iArray[13] := INT_TO_UINT(ANALOG_in_BtmApronSlide);
+Hmi_iArray[14] := INT_TO_UINT(ANALOG_in_ClampHeight);
+
+Hmi_iArray[20]	:= DINT_TO_UINT(fbUnitModeManager.eModeStatus);
+Hmi_iArray[21]	:= Operators;
+
+Hmi_rArray[20]	:=stFolder.ClampHt_ActPos;
+Hmi_rArray[21]	:=stFolder.BackGauge_T1_ActPos+(stFolderPara.BackgaugeMaxPos-stFolderPara.T1_BackstopZero);
+Hmi_rArray[22]	:=stFolder.BackGauge_T2_ActPos+(stFolderPara.BackgaugeMaxPos-stFolderPara.T2_BackstopZero);
+Hmi_rArray[23]	:=stFolder.BackGauge_T3_ActPos+(stFolderPara.BackgaugeMaxPos-stFolderPara.T3_BackstopZero);
+Hmi_rArray[24]	:=stFolder.BackGauge_T4_ActPos+(stFolderPara.BackgaugeMaxPos-stFolderPara.T4_BackstopZero);
+Hmi_rArray[25]	:=stFolder.BackGauge_T5_ActPos+(stFolderPara.BackgaugeMaxPos-stFolderPara.T5_BackstopZero);
+Hmi_rArray[26]	:=stFolder.Table_ActPos;
+Hmi_rArray[27]	:=stFolder.ApronTop_Slide_ActPos;
+Hmi_rArray[28]	:=180-stFolder.ApronTop_Fold_ActAngle;
+Hmi_rArray[29]	:=stFolder.ApronBtm_Slide_ActPos;
+Hmi_rArray[30]	:=180-stFolder.ApronBtm_Fold_ActAngle;
+Hmi_rArray[31]	:=0.0;		//Table Postion
+Hmi_rArray[32]	:=stFolder.ClampPress;
+Hmi_rArray[33]	:=ANALOG_in_PumpTemp*100.0/32767;			//Calibration value:  100.0--32767
+//Hmi_rArray[34]	:=ANALOG_out_PumpA*1500/32767;				//Calibration value:  1500.0--32767
+//Hmi_rArray[35]	:=ANALOG_out_PumpB*1500/32767;				//Calibration value:  1500.0--32767
+Hmi_rArray[34]	:=ANALOG_out_PumpA_Flow*2000/32767;				//Calibration value:  2000.0--32767
+Hmi_rArray[35]	:=ANALOG_out_PumpB_Flow*2000/32767;				//Calibration value:  2000.0--32767
+Hmi_rArray[36]	:=stFolder.BackGauge_T6_ActPos+(stFolderPara.BackgaugeMaxPos-stFolderPara.T6_BackstopZero);
+Hmi_rArray[37]	:=stFolder.BackGauge_T7_ActPos+(stFolderPara.BackgaugeMaxPos-stFolderPara.T7_BackstopZero);
+Hmi_rArray[38]	:=stFolder.BackGauge_T8_ActPos+(stFolderPara.BackgaugeMaxPos-stFolderPara.T8_BackstopZero);
+Hmi_rArray[39]	:=stFolder.ApronBtm_Slide_ActPos2;
+
+Hmi_rArray[40]	:=stFolder.Feed_ActPos;
+Hmi_rArray[41]	:=stFolder.BackGauge_T9_ActPos+(stFolderPara.BackgaugeMaxPos-stFolderPara.T9_BackstopZero);
+
+
+
+
+stFolderPara.bSemiAuto_Step			:=Hmi_bArray[61];
+stFolderPara.bSemiAuto_Slitter		:=Hmi_bArray[62];
+stFolderPara.bSemiAuto_BackGauge	:=Hmi_bArray[63];
+
+stFolderPara.swSimplexDuplex		:=Hmi_bArray[0];
+stFolderPara.swLightHeavy			:=Hmi_bArray[1];
+stFolderPara.swSlitterVelocity		:=Hmi_bArray[2];
+stFolderPara.swLoadingTable			:=Hmi_bArray[3];
+stFolderPara.swAngleDisplay			:=Hmi_bArray[4];
+stFolderPara.swClampOpen_InManual	:=Hmi_bArray[5];
+stFolderPara.swClampOpen_InAuto		:=Hmi_bArray[6];
+stFolderPara.swFeedMechanism		:=Hmi_bArray[7];
+
+stFolderPara.SetFoldAngle		:=Hmi_rArray[50];
+stFolderPara.SetMoveBackgauge	:=Hmi_rArray[51];
+stFolderPara.SetTopApronSlide	:=Hmi_rArray[52];
+stFolderPara.SetBtmApronSlide	:=Hmi_rArray[53];
+stFolderPara.SetLoadingTable	:=Hmi_rArray[54];
+
+stFolderPara.Clamp_LowPos := Hmi_rArray[100];
+stFolderPara.Clamp_MidPos := Hmi_rArray[101];
+stFolderPara.Clamp_HighPos:=Hmi_rArray[102];
+stFolderPara.Clamp_MaxPos:=Hmi_rArray[103];
+stFolderPara.ClampHalfPos:=Hmi_rArray[104];
+stFolderPara.Clamp_PressFlat:=Hmi_rArray[105];
+stFolderPara.Clamp_FoldEnd:=Hmi_rArray[106];
+
+stFolderPara.BackgaugeMaxPos:=Hmi_rArray[110];
+stFolderPara.BackgaugeMinPos:=Hmi_rArray[111];
+stFolderPara.SlitterOffset:=Hmi_rArray[112];
+stFolderPara.BtmApronZeroPosition:=Hmi_rArray[113];
+stFolderPara.TopApronZeroPosition:=Hmi_rArray[114];
+stFolderPara.SquashBackstop_Top:=Hmi_rArray[115];
+stFolderPara.SquashBackstop_Btm:=Hmi_rArray[116];
+stFolderPara.SquashBackstop_External:=Hmi_rArray[117];
+stFolderPara.SquashBackstop_OpenUp:=Hmi_rArray[118];
+stFolderPara.SquashBackstop_OpenDown:=Hmi_rArray[119];
+stFolderPara.T1_BackstopZero:=Hmi_rArray[120];
+stFolderPara.T2_BackstopZero:=Hmi_rArray[121];
+stFolderPara.T3_BackstopZero:=Hmi_rArray[122];
+stFolderPara.T4_BackstopZero:=Hmi_rArray[123];
+stFolderPara.T5_BackstopZero:=Hmi_rArray[124];
+stFolderPara.T6_BackstopZero:=Hmi_rArray[125];
+stFolderPara.T7_BackstopZero:=Hmi_rArray[126];
+stFolderPara.T8_BackstopZero:=Hmi_rArray[127];
+stFolderPara.T9_BackstopZero:=Hmi_rArray[128];
+stFolderPara.Flip_TableToClampDistance:=Hmi_rArray[95];
+stFolderPara.Flip_SuctionCupInstallPos:=Hmi_rArray[96];
+stFolderPara.Flip_PickupClampHeight:=Hmi_rArray[97];
+stFolderPara.Flip_TopApronPickupAngle:=Hmi_rArray[98];
+stFolderPara.Flip_TablePickupOffset:=Hmi_rArray[99];
+
+stFolderPara.BtmAngleAddit[iAdd]	:=Hmi_rArray[150+iAdd];
+stFolderPara.TopAngleAddit[iAdd]	:=Hmi_rArray[170+iAdd];
+iAdd:=(iAdd+1) MOD 15;
+
+TopSlideMap_0		:=REAL_TO_INT(Hmi_rArray[1]);
+TopSlideMap_220		:=REAL_TO_INT(Hmi_rArray[2]);
+BtmSlideMap_0		:=REAL_TO_INT(Hmi_rArray[3]);
+BtmSlideMap_220		:=REAL_TO_INT(Hmi_rArray[4]);
+BtmSlide2Map_0		:=REAL_TO_INT(Hmi_rArray[5]);
+BtmSlide2Map_220	:=REAL_TO_INT(Hmi_rArray[6]);
+
+//FeedDemoMode				:=Hmi_bArray[8];
+stFolderPara.FeedOffset		:=Hmi_rArray[107];
+stFolderPara.FeedPosition	:=Hmi_rArray[108];
+stFolderPara.SetMoveFeed	:=Hmi_rArray[109];
+stFolderPara.Clamp_FeedPos	:=Hmi_rArray[94];
+
+FeedAuto_Job.Length			:=Hmi_iArray[90];
+FeedAuto_Job.Width			:=Hmi_iArray[91];
+FeedAuto_Job.Thickness		:=UINT_TO_REAL(Hmi_iArray[92])/10.0;
+FeedAuto_Job.Quantity		:=Hmi_iArray[93];//数量
+FeedAuto_Job.Groups			:=Hmi_iArray[94];//组数
+FeedAuto_Job.Batch			:=Hmi_iArray[95];//批次
+FeedAuto_Job.Total			:=Hmi_iArray[96];//总数
+
+FeedAuto_Job.FeedPos[1]		:=Hmi_rArray[90];
+FeedAuto_Job.FeedPos[2]		:=Hmi_rArray[91];
+FeedAuto_Job.FeedPos[3]		:=Hmi_rArray[92];
+FeedAuto_Job.FeedPos[4]		:=Hmi_rArray[93];
+
+(* OutFeed command area 230+ *)
+stFolderCom.bOutFeedManPushWork	:=Hmi_bArray[231];
+stFolderCom.bOutFeedManPushBase	:=Hmi_bArray[232];
+stFolderCom.bOutFeedManLiftUp		:=Hmi_bArray[233];
+stFolderCom.bOutFeedManLiftDown	:=Hmi_bArray[234];
+stFolderCom.bOutFeedManSlopeUp	:=Hmi_bArray[235];
+stFolderCom.bOutFeedManRollerFwd	:=Hmi_bArray[236];
+stFolderCom.bOutFeedManRollerRev	:=Hmi_bArray[237];
+stFolderCom.bOutFeedCmdPush		:=Hmi_bArray[238];
+stFolderCom.bOutFeedCmdLiftAbs	:=Hmi_bArray[239];
+stFolderCom.bOutFeedCmdSlope		:=Hmi_bArray[240];
+stFolderCom.bOutFeedCmdRoller	:=Hmi_bArray[241];
+stFolderCom.bOutFeedAlarmAck		:=Hmi_bArray[242];
+stFolderCom.bOutFeedClearConfirm	:=Hmi_bArray[243];
+stFolderCom.paraOutFeed_PushToWork	:=Hmi_bArray[244];
+stFolderCom.paraOutFeed_SlopeUp	:=Hmi_bArray[245];
+stFolderCom.paraOutFeed_RollerType	:=UINT_TO_INT(Hmi_iArray[230]);
+stFolderCom.paraOutFeed_Lift		:=Hmi_rArray[230];
+stFolderCom.paraOutFeed_LiftVelo	:=Hmi_rArray[231];
+stFolderCom.paraOutFeed_RollerDist	:=Hmi_rArray[232];
+stFolderCom.paraOutFeed_RollerTime	:=Hmi_rArray[233];
+stFolderCom.paraOutFeed_RollerVelo	:=Hmi_rArray[234];
+
+Hmi_bArray[250]	:=stFolder.Status.OutFeed_Available;
+Hmi_bArray[251]	:=stFolder.Status.OutFeed_Ready;
+Hmi_bArray[252]	:=stFolder.Status.OutFeed_ReadyToReceive;
+Hmi_bArray[253]	:=stFolder.Status.OutFeed_Busy;
+Hmi_bArray[254]	:=stFolder.Status.OutFeed_Done;
+Hmi_bArray[255]	:=stFolder.Status.OutFeed_Fault;
+Hmi_bArray[256]	:=stFolder.Status.OutFeedPush_AtWork;
+Hmi_bArray[257]	:=stFolder.Status.OutFeedPush_AtBase;
+Hmi_bArray[258]	:=stFolder.Status.OutFeedSlope_CommandedUp;
+Hmi_bArray[259]	:=stFolder.Status.OutFeedRoller_Running;
+Hmi_bArray[260]	:=stFolder.Status.OutFeedLift_AtLow;
+Hmi_bArray[261]	:=stFolder.Status.OutFeedLift_AtWork;
+Hmi_bArray[262]	:=stFolder.Status.OutFeed_ClearConfirmRequired;
+Hmi_iArray[240]	:=INT_TO_UINT(stFolder.OutFeed_CurrentTask);
+Hmi_iArray[241]	:=INT_TO_UINT(stFolder.OutFeed_Step);
+Hmi_iArray[242]	:=INT_TO_UINT(stFolder.OutFeed_ErrCode);
+Hmi_rArray[240]	:=stFolder.OutFeedLift_ActPos;
+Hmi_rArray[241]	:=stFolder.OutFeedRoller_ActPos;
+Hmi_rArray[242]	:=stFolder.OutFeedRoller_ActSpd;
+
+(* OutFeed engineering parameter apply/readback *)
+IF Hmi_bArray[272] THEN
+	Hmi_bArray[272] := FALSE;
+	IF Hmi_rArray[272] < Hmi_rArray[270]
+		AND Hmi_rArray[270] < Hmi_rArray[271]
+		AND Hmi_rArray[271] < Hmi_rArray[273]
+		AND Hmi_rArray[274] > 0.0
+		AND Hmi_rArray[275] > 0.0
+		AND Hmi_rArray[276] > 0.0
+		AND Hmi_rArray[277] > 0.0
+		AND Hmi_rArray[278] > 0.0
+		AND Hmi_rArray[279] > 0.0
+		AND Hmi_rArray[280] > 0.0
+		AND Hmi_rArray[281] > 0.0
+		AND Hmi_rArray[282] > 0.0
+		AND Hmi_rArray[282] * 1000.0 < UINT_TO_REAL(Hmi_iArray[272])
+		AND (NOT Hmi_bArray[270] OR Hmi_bArray[271])
+		AND Hmi_iArray[270] > 0
+		AND Hmi_iArray[271] > 0
+		AND Hmi_iArray[272] > 0
+		AND Hmi_iArray[273] > 0
+		AND Hmi_iArray[274] > 0
+		AND Hmi_iArray[275] > 0
+		AND Hmi_iArray[276] > 0 THEN
+		stFolderPara.swOutFeedEnable := Hmi_bArray[270];
+		stFolderPara.OF_SlopeValveValidated := Hmi_bArray[271];
+		stFolderPara.OF_LiftLow := Hmi_rArray[270];
+		stFolderPara.OF_LiftWork := Hmi_rArray[271];
+		stFolderPara.OF_LiftSoftMin := Hmi_rArray[272];
+		stFolderPara.OF_LiftSoftMax := Hmi_rArray[273];
+		stFolderPara.OF_LiftVelo := Hmi_rArray[274];
+		stFolderPara.OF_LiftAcc := Hmi_rArray[275];
+		stFolderPara.OF_LiftDec := Hmi_rArray[276];
+		stFolderPara.OF_LiftJogVelo := Hmi_rArray[277];
+		stFolderPara.OF_LiftInPosTol := Hmi_rArray[278];
+		stFolderPara.OF_RollerSpeed := Hmi_rArray[279];
+		stFolderPara.OF_RollerJogVelo := Hmi_rArray[280];
+		stFolderPara.OF_RollerDist := Hmi_rArray[281];
+		stFolderPara.OF_RollerTime := Hmi_rArray[282];
+		stFolderPara.OF_PushTimeout := LREAL_TO_TIME(UINT_TO_LREAL(Hmi_iArray[270]));
+		stFolderPara.OF_LiftTimeout := LREAL_TO_TIME(UINT_TO_LREAL(Hmi_iArray[271]));
+		stFolderPara.OF_RollerTimeout := LREAL_TO_TIME(UINT_TO_LREAL(Hmi_iArray[272]));
+		stFolderPara.OF_TransferTimeout := LREAL_TO_TIME(UINT_TO_LREAL(Hmi_iArray[273]));
+		stFolderPara.OF_SlopeUpDelay := LREAL_TO_TIME(UINT_TO_LREAL(Hmi_iArray[274]));
+		stFolderPara.OF_SlopeDownDelay := LREAL_TO_TIME(UINT_TO_LREAL(Hmi_iArray[275]));
+		stFolderPara.OF_SensorConfirmTime := LREAL_TO_TIME(UINT_TO_LREAL(Hmi_iArray[276]));
+		Hmi_iArray[299] := 1;
+	ELSE
+		Hmi_iArray[299] := 2;
+	END_IF
+END_IF
+
+Hmi_bArray[280] := stFolderPara.swOutFeedEnable;
+Hmi_bArray[281] := stFolderPara.OF_SlopeValveValidated;
+Hmi_rArray[285] := stFolderPara.OF_LiftLow;
+Hmi_rArray[286] := stFolderPara.OF_LiftWork;
+Hmi_rArray[287] := stFolderPara.OF_LiftSoftMin;
+Hmi_rArray[288] := stFolderPara.OF_LiftSoftMax;
+Hmi_rArray[289] := stFolderPara.OF_LiftVelo;
+Hmi_rArray[290] := stFolderPara.OF_LiftAcc;
+Hmi_rArray[291] := stFolderPara.OF_LiftDec;
+Hmi_rArray[292] := stFolderPara.OF_LiftJogVelo;
+Hmi_rArray[293] := stFolderPara.OF_LiftInPosTol;
+Hmi_rArray[294] := stFolderPara.OF_RollerSpeed;
+Hmi_rArray[295] := stFolderPara.OF_RollerJogVelo;
+Hmi_rArray[296] := stFolderPara.OF_RollerDist;
+Hmi_rArray[297] := stFolderPara.OF_RollerTime;
+Hmi_iArray[285] := UDINT_TO_UINT(TIME_TO_UDINT(stFolderPara.OF_PushTimeout));
+Hmi_iArray[286] := UDINT_TO_UINT(TIME_TO_UDINT(stFolderPara.OF_LiftTimeout));
+Hmi_iArray[287] := UDINT_TO_UINT(TIME_TO_UDINT(stFolderPara.OF_RollerTimeout));
+Hmi_iArray[288] := UDINT_TO_UINT(TIME_TO_UDINT(stFolderPara.OF_TransferTimeout));
+Hmi_iArray[289] := UDINT_TO_UINT(TIME_TO_UDINT(stFolderPara.OF_SlopeUpDelay));
+Hmi_iArray[290] := UDINT_TO_UINT(TIME_TO_UDINT(stFolderPara.OF_SlopeDownDelay));
+Hmi_iArray[291] := UDINT_TO_UINT(TIME_TO_UDINT(stFolderPara.OF_SensorConfirmTime));]]></ST>
+      </Implementation>
+    </Action>
+    <Method Name="M_Execute" Id="{6d2f783a-dd99-4afd-bb16-fd5fc1149690}">
+      <Declaration><![CDATA[{attribute 'object_name' := 'M_Execute'}
+METHOD M_Execute
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[rtEnAuto(CLK:=fbUnitModeManager.eModeStatus=ePMLUnitMode_Auto , Q=> );
+rtEnSemiAuto(CLK:=fbUnitModeManager.eModeStatus=ePMLUnitMode_SemiAuto , Q=> );
+rtSlitterMode(CLK:=fbUnitModeManager.eModeStatus=ePMLUnitMode_AutoSlitter , Q=> );
+CASE fbUnitModeManager.eModeStatus OF
+	ePMLProtUnitMode_Production:		//Production
+		A_SemiAuto();
+	ePMLProtUnitMode_Maintenance:
+		;
+	ePMLUnitMode_Auto:
+		A_SemiAuto();
+		
+	ePMLUnitMode_SemiAuto:	
+		
+		A_SemiAuto();
+	ePMLUnitMode_AutoSlitter:
+		A_SlitterAuto();
+	ePMLProtUnitMode_Manual:		//Manual
+		IF rtEnManual.Q THEN
+			stFolderCom.TaskClamp	:=eTask_NULL;
+			stFolderCom.TaskBackGauge	:=eTask_NULL;
+			stFolderCom.TaskApron	:=eTask_NULL;
+			stFolderCom.TaskSlitter	:=eTask_NULL;
+			stFolderCom.TaskTable	:=eTask_NULL;
+			stFolderCom.TaskOutFeed	:=eTask_NULL;
+			
+		END_IF
+	
+	
+		
+END_CASE   ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_SetUnitInfo" Id="{a918661c-ac87-4096-8a1e-684cae93be39}">
+      <Declaration><![CDATA[METHOD M_SetUnitInfo
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[aUnitInfo[eMachine].Name			:= 'fbMachine';
+aUnitInfo[eMachine].ActMode			:= eMode;
+aUnitInfo[eMachine].ActState		:= eState;
+
+aUnitInfo[eUnit_Apron].Name			:= 'fbApron';
+aUnitInfo[eUnit_Apron].ActMode		:= fbApron.eMode;
+aUnitInfo[eUnit_Apron].ActState		:= fbApron.eState;
+
+aUnitInfo[eUnit_BackGauge].Name			:= 'fbBackGuard';
+aUnitInfo[eUnit_BackGauge].ActMode		:= fbBackGauge.eMode;
+aUnitInfo[eUnit_BackGauge].ActState		:= fbBackGauge.eState;
+
+aUnitInfo[eUnit_Clamp].Name		:= 'fbClamp';
+aUnitInfo[eUnit_Clamp].ActMode	:= fbClamp.eMode;
+aUnitInfo[eUnit_Clamp].ActState	:= fbClamp.eState;
+
+aUnitInfo[eUnit_Slitter].Name		:= 'fbSlitter';
+aUnitInfo[eUnit_Slitter].ActMode	:= fbSlitter.eMode;
+aUnitInfo[eUnit_Slitter].ActState	:= fbSlitter.eState;
+
+aUnitInfo[eUnit_OutFeed].Name		:= 'fbOutFeed';
+aUnitInfo[eUnit_OutFeed].ActMode	:= fbOutFeed.eMode;
+aUnitInfo[eUnit_OutFeed].ActState	:= fbOutFeed.eState;]]></ST>
+      </Implementation>
+    </Method>
+    <LineIds Name="fbMachine">
+      <LineId Id="1820" Count="7" />
+      <LineId Id="1830" Count="1" />
+      <LineId Id="1834" Count="8" />
+      <LineId Id="2201" Count="1" />
+      <LineId Id="1843" Count="0" />
+      <LineId Id="2204" Count="0" />
+      <LineId Id="1844" Count="13" />
+      <LineId Id="2352" Count="0" />
+      <LineId Id="1858" Count="0" />
+      <LineId Id="2353" Count="0" />
+      <LineId Id="1859" Count="157" />
+      <LineId Id="2020" Count="6" />
+      <LineId Id="2029" Count="0" />
+      <LineId Id="2627" Count="0" />
+      <LineId Id="2487" Count="2" />
+      <LineId Id="2765" Count="0" />
+      <LineId Id="2031" Count="3" />
+      <LineId Id="3261" Count="14" />
+      <LineId Id="2050" Count="7" />
+      <LineId Id="3087" Count="0" />
+      <LineId Id="2058" Count="3" />
+      <LineId Id="2922" Count="0" />
+      <LineId Id="2062" Count="0" />
+      <LineId Id="2923" Count="0" />
+      <LineId Id="2063" Count="3" />
+      <LineId Id="488" Count="0" />
+    </LineIds>
+    <LineIds Name="fbMachine.A_CNSTVar">
+      <LineId Id="17" Count="0" />
+      <LineId Id="21" Count="4" />
+      <LineId Id="27" Count="3" />
+      <LineId Id="92" Count="0" />
+      <LineId Id="33" Count="20" />
+      <LineId Id="55" Count="2" />
+      <LineId Id="102" Count="1" />
+      <LineId Id="99" Count="0" />
+      <LineId Id="58" Count="12" />
+      <LineId Id="93" Count="0" />
+      <LineId Id="72" Count="19" />
+      <LineId Id="19" Count="0" />
+      <LineId Id="129" Count="0" />
+      <LineId Id="128" Count="0" />
+      <LineId Id="127" Count="0" />
+      <LineId Id="96" Count="0" />
+      <LineId Id="112" Count="7" />
+      <LineId Id="97" Count="1" />
+      <LineId Id="120" Count="6" />
+      <LineId Id="94" Count="0" />
+      <LineId Id="131" Count="1" />
+      <LineId Id="130" Count="0" />
+    </LineIds>
+    <LineIds Name="fbMachine.A_FeedAuto">
+      <LineId Id="120" Count="0" />
+      <LineId Id="237" Count="0" />
+      <LineId Id="247" Count="0" />
+      <LineId Id="253" Count="0" />
+      <LineId Id="54" Count="0" />
+      <LineId Id="379" Count="0" />
+      <LineId Id="55" Count="0" />
+      <LineId Id="380" Count="1" />
+      <LineId Id="1020" Count="2" />
+      <LineId Id="440" Count="0" />
+      <LineId Id="438" Count="0" />
+      <LineId Id="56" Count="1" />
+      <LineId Id="374" Count="0" />
+      <LineId Id="58" Count="0" />
+      <LineId Id="600" Count="0" />
+      <LineId Id="974" Count="0" />
+      <LineId Id="60" Count="0" />
+      <LineId Id="371" Count="0" />
+      <LineId Id="63" Count="0" />
+      <LineId Id="125" Count="1" />
+      <LineId Id="66" Count="0" />
+      <LineId Id="128" Count="0" />
+      <LineId Id="144" Count="0" />
+      <LineId Id="429" Count="0" />
+      <LineId Id="156" Count="0" />
+      <LineId Id="378" Count="0" />
+      <LineId Id="157" Count="0" />
+      <LineId Id="145" Count="1" />
+      <LineId Id="127" Count="0" />
+      <LineId Id="131" Count="0" />
+      <LineId Id="148" Count="0" />
+      <LineId Id="150" Count="0" />
+      <LineId Id="154" Count="0" />
+      <LineId Id="235" Count="0" />
+      <LineId Id="292" Count="1" />
+      <LineId Id="410" Count="0" />
+      <LineId Id="1107" Count="2" />
+      <LineId Id="147" Count="0" />
+      <LineId Id="134" Count="0" />
+      <LineId Id="160" Count="0" />
+      <LineId Id="163" Count="0" />
+      <LineId Id="139" Count="0" />
+      <LineId Id="408" Count="0" />
+      <LineId Id="405" Count="0" />
+      <LineId Id="407" Count="0" />
+      <LineId Id="404" Count="0" />
+      <LineId Id="68" Count="0" />
+      <LineId Id="369" Count="0" />
+      <LineId Id="140" Count="1" />
+      <LineId Id="236" Count="0" />
+      <LineId Id="388" Count="0" />
+      <LineId Id="69" Count="0" />
+      <LineId Id="389" Count="0" />
+      <LineId Id="370" Count="0" />
+      <LineId Id="75" Count="0" />
+      <LineId Id="164" Count="0" />
+      <LineId Id="375" Count="0" />
+      <LineId Id="274" Count="0" />
+      <LineId Id="165" Count="0" />
+      <LineId Id="142" Count="0" />
+      <LineId Id="76" Count="0" />
+      <LineId Id="1023" Count="2" />
+      <LineId Id="430" Count="0" />
+      <LineId Id="726" Count="1" />
+      <LineId Id="431" Count="1" />
+      <LineId Id="81" Count="0" />
+      <LineId Id="377" Count="0" />
+      <LineId Id="255" Count="0" />
+      <LineId Id="257" Count="0" />
+      <LineId Id="259" Count="1" />
+      <LineId Id="957" Count="1" />
+      <LineId Id="258" Count="0" />
+      <LineId Id="256" Count="0" />
+      <LineId Id="402" Count="0" />
+      <LineId Id="262" Count="0" />
+      <LineId Id="265" Count="0" />
+      <LineId Id="959" Count="0" />
+      <LineId Id="961" Count="0" />
+      <LineId Id="987" Count="0" />
+      <LineId Id="264" Count="0" />
+      <LineId Id="690" Count="0" />
+      <LineId Id="271" Count="1" />
+      <LineId Id="691" Count="0" />
+      <LineId Id="267" Count="0" />
+      <LineId Id="281" Count="0" />
+      <LineId Id="283" Count="1" />
+      <LineId Id="688" Count="0" />
+      <LineId Id="729" Count="0" />
+      <LineId Id="291" Count="0" />
+      <LineId Id="689" Count="0" />
+      <LineId Id="280" Count="0" />
+      <LineId Id="976" Count="0" />
+      <LineId Id="978" Count="0" />
+      <LineId Id="986" Count="0" />
+      <LineId Id="979" Count="0" />
+      <LineId Id="981" Count="0" />
+      <LineId Id="983" Count="2" />
+      <LineId Id="975" Count="0" />
+      <LineId Id="180" Count="0" />
+      <LineId Id="644" Count="0" />
+      <LineId Id="190" Count="0" />
+      <LineId Id="84" Count="0" />
+      <LineId Id="351" Count="0" />
+      <LineId Id="194" Count="0" />
+      <LineId Id="645" Count="0" />
+      <LineId Id="195" Count="2" />
+      <LineId Id="391" Count="2" />
+      <LineId Id="88" Count="1" />
+      <LineId Id="1091" Count="7" />
+      <LineId Id="90" Count="0" />
+      <LineId Id="421" Count="0" />
+      <LineId Id="1101" Count="0" />
+      <LineId Id="969" Count="0" />
+      <LineId Id="1110" Count="0" />
+      <LineId Id="970" Count="1" />
+      <LineId Id="1111" Count="0" />
+      <LineId Id="972" Count="0" />
+      <LineId Id="416" Count="0" />
+      <LineId Id="419" Count="1" />
+      <LineId Id="414" Count="0" />
+      <LineId Id="210" Count="0" />
+      <LineId Id="352" Count="0" />
+      <LineId Id="312" Count="3" />
+      <LineId Id="394" Count="1" />
+      <LineId Id="316" Count="0" />
+      <LineId Id="214" Count="0" />
+      <LineId Id="96" Count="0" />
+      <LineId Id="711" Count="1" />
+      <LineId Id="716" Count="0" />
+      <LineId Id="1105" Count="1" />
+      <LineId Id="1104" Count="0" />
+      <LineId Id="1008" Count="1" />
+      <LineId Id="1102" Count="0" />
+      <LineId Id="1010" Count="0" />
+      <LineId Id="1112" Count="0" />
+      <LineId Id="1011" Count="1" />
+      <LineId Id="1113" Count="0" />
+      <LineId Id="1013" Count="4" />
+      <LineId Id="1007" Count="0" />
+      <LineId Id="989" Count="10" />
+      <LineId Id="1001" Count="3" />
+      <LineId Id="1100" Count="0" />
+      <LineId Id="1005" Count="1" />
+      <LineId Id="988" Count="0" />
+      <LineId Id="103" Count="0" />
+      <LineId Id="324" Count="3" />
+      <LineId Id="397" Count="1" />
+      <LineId Id="396" Count="0" />
+      <LineId Id="108" Count="0" />
+      <LineId Id="331" Count="0" />
+      <LineId Id="231" Count="1" />
+      <LineId Id="112" Count="0" />
+      <LineId Id="345" Count="1" />
+      <LineId Id="382" Count="2" />
+      <LineId Id="403" Count="0" />
+      <LineId Id="1103" Count="0" />
+      <LineId Id="386" Count="0" />
+      <LineId Id="399" Count="2" />
+      <LineId Id="340" Count="0" />
+      <LineId Id="113" Count="2" />
+      <LineId Id="119" Count="0" />
+      <LineId Id="1" Count="0" />
+    </LineIds>
+    <LineIds Name="fbMachine.A_ManualRun">
+      <LineId Id="1" Count="1" />
+      <LineId Id="5" Count="1" />
+      <LineId Id="12" Count="1" />
+      <LineId Id="7" Count="1" />
+      <LineId Id="15" Count="1" />
+      <LineId Id="9" Count="1" />
+      <LineId Id="3" Count="1" />
+    </LineIds>
+    <LineIds Name="fbMachine.A_SemiAuto">
+      <LineId Id="891" Count="0" />
+      <LineId Id="1454" Count="0" />
+      <LineId Id="1458" Count="0" />
+      <LineId Id="1453" Count="0" />
+      <LineId Id="911" Count="0" />
+      <LineId Id="1459" Count="0" />
+      <LineId Id="1889" Count="0" />
+      <LineId Id="1455" Count="0" />
+      <LineId Id="912" Count="0" />
+      <LineId Id="910" Count="0" />
+      <LineId Id="1890" Count="0" />
+      <LineId Id="41" Count="0" />
+      <LineId Id="43" Count="0" />
+      <LineId Id="1701" Count="0" />
+      <LineId Id="45" Count="0" />
+      <LineId Id="1473" Count="0" />
+      <LineId Id="469" Count="0" />
+      <LineId Id="825" Count="0" />
+      <LineId Id="892" Count="0" />
+      <LineId Id="901" Count="1" />
+      <LineId Id="904" Count="0" />
+      <LineId Id="903" Count="0" />
+      <LineId Id="895" Count="0" />
+      <LineId Id="1564" Count="0" />
+      <LineId Id="44" Count="0" />
+      <LineId Id="1064" Count="0" />
+      <LineId Id="1068" Count="0" />
+      <LineId Id="852" Count="0" />
+      <LineId Id="859" Count="0" />
+      <LineId Id="1471" Count="1" />
+      <LineId Id="1447" Count="0" />
+      <LineId Id="1441" Count="0" />
+      <LineId Id="1448" Count="0" />
+      <LineId Id="1450" Count="0" />
+      <LineId Id="1581" Count="0" />
+      <LineId Id="1580" Count="0" />
+      <LineId Id="1440" Count="0" />
+      <LineId Id="1446" Count="0" />
+      <LineId Id="1445" Count="0" />
+      <LineId Id="1444" Count="0" />
+      <LineId Id="853" Count="0" />
+      <LineId Id="152" Count="0" />
+      <LineId Id="854" Count="0" />
+      <LineId Id="15" Count="0" />
+      <LineId Id="1" Count="0" />
+      <LineId Id="151" Count="0" />
+      <LineId Id="46" Count="1" />
+      <LineId Id="85" Count="1" />
+      <LineId Id="91" Count="0" />
+      <LineId Id="93" Count="0" />
+      <LineId Id="92" Count="0" />
+      <LineId Id="66" Count="0" />
+      <LineId Id="16" Count="0" />
+      <LineId Id="160" Count="0" />
+      <LineId Id="17" Count="5" />
+      <LineId Id="1099" Count="0" />
+      <LineId Id="120" Count="0" />
+      <LineId Id="1328" Count="0" />
+      <LineId Id="119" Count="0" />
+      <LineId Id="622" Count="0" />
+      <LineId Id="605" Count="0" />
+      <LineId Id="776" Count="0" />
+      <LineId Id="118" Count="0" />
+      <LineId Id="812" Count="5" />
+      <LineId Id="782" Count="0" />
+      <LineId Id="1214" Count="0" />
+      <LineId Id="1224" Count="0" />
+      <LineId Id="1226" Count="0" />
+      <LineId Id="1228" Count="3" />
+      <LineId Id="1227" Count="0" />
+      <LineId Id="1306" Count="0" />
+      <LineId Id="1321" Count="0" />
+      <LineId Id="1325" Count="0" />
+      <LineId Id="1320" Count="0" />
+      <LineId Id="1632" Count="0" />
+      <LineId Id="2073" Count="0" />
+      <LineId Id="1633" Count="10" />
+      <LineId Id="1832" Count="1" />
+      <LineId Id="1835" Count="0" />
+      <LineId Id="1882" Count="5" />
+      <LineId Id="1838" Count="0" />
+      <LineId Id="1840" Count="0" />
+      <LineId Id="2075" Count="3" />
+      <LineId Id="2123" Count="0" />
+      <LineId Id="2080" Count="0" />
+      <LineId Id="2074" Count="0" />
+      <LineId Id="1845" Count="0" />
+      <LineId Id="2082" Count="3" />
+      <LineId Id="2124" Count="2" />
+      <LineId Id="2087" Count="0" />
+      <LineId Id="2081" Count="0" />
+      <LineId Id="1851" Count="0" />
+      <LineId Id="2089" Count="3" />
+      <LineId Id="2127" Count="2" />
+      <LineId Id="2094" Count="0" />
+      <LineId Id="2088" Count="0" />
+      <LineId Id="1855" Count="0" />
+      <LineId Id="1857" Count="0" />
+      <LineId Id="2096" Count="3" />
+      <LineId Id="2130" Count="2" />
+      <LineId Id="2101" Count="0" />
+      <LineId Id="2095" Count="0" />
+      <LineId Id="1861" Count="0" />
+      <LineId Id="1863" Count="0" />
+      <LineId Id="2103" Count="3" />
+      <LineId Id="2133" Count="2" />
+      <LineId Id="2108" Count="0" />
+      <LineId Id="2102" Count="0" />
+      <LineId Id="1869" Count="0" />
+      <LineId Id="2117" Count="3" />
+      <LineId Id="2136" Count="2" />
+      <LineId Id="2122" Count="0" />
+      <LineId Id="2109" Count="0" />
+      <LineId Id="1874" Count="0" />
+      <LineId Id="2061" Count="0" />
+      <LineId Id="2065" Count="6" />
+      <LineId Id="2062" Count="0" />
+      <LineId Id="2072" Count="0" />
+      <LineId Id="1876" Count="0" />
+      <LineId Id="1878" Count="3" />
+      <LineId Id="1813" Count="6" />
+      <LineId Id="1822" Count="0" />
+      <LineId Id="1623" Count="0" />
+      <LineId Id="1821" Count="0" />
+      <LineId Id="1820" Count="0" />
+      <LineId Id="23" Count="0" />
+      <LineId Id="1607" Count="0" />
+      <LineId Id="2" Count="0" />
+      <LineId Id="1702" Count="9" />
+      <LineId Id="1891" Count="0" />
+      <LineId Id="1712" Count="4" />
+      <LineId Id="1072" Count="0" />
+      <LineId Id="1266" Count="0" />
+      <LineId Id="1268" Count="0" />
+      <LineId Id="1435" Count="1" />
+      <LineId Id="1269" Count="0" />
+      <LineId Id="1437" Count="0" />
+      <LineId Id="1271" Count="1" />
+      <LineId Id="1438" Count="0" />
+      <LineId Id="1270" Count="0" />
+      <LineId Id="1369" Count="0" />
+      <LineId Id="619" Count="0" />
+      <LineId Id="1371" Count="1" />
+      <LineId Id="1370" Count="0" />
+      <LineId Id="1373" Count="0" />
+      <LineId Id="1888" Count="0" />
+      <LineId Id="1730" Count="4" />
+      <LineId Id="1729" Count="0" />
+      <LineId Id="616" Count="0" />
+      <LineId Id="1692" Count="2" />
+      <LineId Id="1685" Count="0" />
+      <LineId Id="617" Count="1" />
+      <LineId Id="1696" Count="0" />
+      <LineId Id="611" Count="0" />
+      <LineId Id="826" Count="0" />
+      <LineId Id="1069" Count="0" />
+      <LineId Id="828" Count="0" />
+      <LineId Id="832" Count="0" />
+      <LineId Id="834" Count="1" />
+      <LineId Id="833" Count="0" />
+      <LineId Id="1302" Count="0" />
+      <LineId Id="1001" Count="0" />
+      <LineId Id="829" Count="0" />
+      <LineId Id="1162" Count="0" />
+      <LineId Id="867" Count="0" />
+      <LineId Id="1164" Count="0" />
+      <LineId Id="972" Count="1" />
+      <LineId Id="970" Count="1" />
+      <LineId Id="869" Count="0" />
+      <LineId Id="976" Count="1" />
+      <LineId Id="830" Count="0" />
+      <LineId Id="839" Count="0" />
+      <LineId Id="1163" Count="0" />
+      <LineId Id="978" Count="0" />
+      <LineId Id="1165" Count="0" />
+      <LineId Id="981" Count="1" />
+      <LineId Id="980" Count="0" />
+      <LineId Id="840" Count="0" />
+      <LineId Id="843" Count="0" />
+      <LineId Id="850" Count="1" />
+      <LineId Id="849" Count="0" />
+      <LineId Id="1002" Count="0" />
+      <LineId Id="25" Count="0" />
+      <LineId Id="1735" Count="14" />
+      <LineId Id="939" Count="0" />
+      <LineId Id="1003" Count="0" />
+      <LineId Id="938" Count="0" />
+      <LineId Id="992" Count="2" />
+      <LineId Id="991" Count="0" />
+      <LineId Id="925" Count="0" />
+      <LineId Id="957" Count="1" />
+      <LineId Id="947" Count="1" />
+      <LineId Id="953" Count="2" />
+      <LineId Id="949" Count="1" />
+      <LineId Id="923" Count="1" />
+      <LineId Id="916" Count="1" />
+      <LineId Id="930" Count="0" />
+      <LineId Id="932" Count="3" />
+      <LineId Id="946" Count="0" />
+      <LineId Id="918" Count="0" />
+      <LineId Id="1046" Count="0" />
+      <LineId Id="1048" Count="1" />
+      <LineId Id="1047" Count="0" />
+      <LineId Id="1004" Count="0" />
+      <LineId Id="176" Count="0" />
+      <LineId Id="1183" Count="0" />
+      <LineId Id="1892" Count="0" />
+      <LineId Id="179" Count="0" />
+      <LineId Id="729" Count="0" />
+      <LineId Id="183" Count="3" />
+      <LineId Id="2059" Count="1" />
+      <LineId Id="187" Count="1" />
+      <LineId Id="182" Count="0" />
+      <LineId Id="728" Count="0" />
+      <LineId Id="397" Count="1" />
+      <LineId Id="177" Count="0" />
+      <LineId Id="11" Count="0" />
+      <LineId Id="1005" Count="0" />
+      <LineId Id="1770" Count="4" />
+      <LineId Id="1769" Count="0" />
+      <LineId Id="1763" Count="4" />
+      <LineId Id="1762" Count="0" />
+      <LineId Id="1776" Count="8" />
+      <LineId Id="1825" Count="0" />
+      <LineId Id="1785" Count="11" />
+      <LineId Id="1824" Count="0" />
+      <LineId Id="1797" Count="8" />
+      <LineId Id="1775" Count="0" />
+      <LineId Id="463" Count="0" />
+      <LineId Id="1827" Count="4" />
+      <LineId Id="1826" Count="0" />
+      <LineId Id="1128" Count="0" />
+      <LineId Id="1133" Count="1" />
+      <LineId Id="1129" Count="0" />
+      <LineId Id="1569" Count="0" />
+      <LineId Id="1572" Count="2" />
+      <LineId Id="1117" Count="0" />
+      <LineId Id="1388" Count="1" />
+      <LineId Id="1391" Count="2" />
+      <LineId Id="1390" Count="0" />
+      <LineId Id="1239" Count="0" />
+      <LineId Id="1243" Count="0" />
+      <LineId Id="1394" Count="0" />
+      <LineId Id="1398" Count="0" />
+      <LineId Id="1244" Count="1" />
+      <LineId Id="1241" Count="0" />
+      <LineId Id="1238" Count="0" />
+      <LineId Id="1118" Count="0" />
+      <LineId Id="1122" Count="0" />
+      <LineId Id="1127" Count="0" />
+      <LineId Id="1124" Count="0" />
+      <LineId Id="1120" Count="0" />
+      <LineId Id="1246" Count="0" />
+      <LineId Id="483" Count="0" />
+      <LineId Id="1173" Count="0" />
+      <LineId Id="506" Count="0" />
+      <LineId Id="510" Count="0" />
+      <LineId Id="509" Count="0" />
+      <LineId Id="508" Count="0" />
+      <LineId Id="1167" Count="0" />
+      <LineId Id="494" Count="1" />
+      <LineId Id="498" Count="1" />
+      <LineId Id="484" Count="1" />
+      <LineId Id="517" Count="0" />
+      <LineId Id="520" Count="0" />
+      <LineId Id="518" Count="0" />
+      <LineId Id="521" Count="1" />
+      <LineId Id="511" Count="0" />
+      <LineId Id="29" Count="0" />
+      <LineId Id="1185" Count="0" />
+      <LineId Id="538" Count="0" />
+      <LineId Id="1187" Count="0" />
+      <LineId Id="540" Count="0" />
+      <LineId Id="531" Count="0" />
+      <LineId Id="543" Count="0" />
+      <LineId Id="1174" Count="0" />
+      <LineId Id="1566" Count="0" />
+      <LineId Id="217" Count="0" />
+      <LineId Id="628" Count="0" />
+      <LineId Id="229" Count="1" />
+      <LineId Id="1058" Count="0" />
+      <LineId Id="630" Count="0" />
+      <LineId Id="804" Count="0" />
+      <LineId Id="1059" Count="0" />
+      <LineId Id="627" Count="0" />
+      <LineId Id="236" Count="0" />
+      <LineId Id="560" Count="1" />
+      <LineId Id="624" Count="0" />
+      <LineId Id="1056" Count="0" />
+      <LineId Id="241" Count="0" />
+      <LineId Id="563" Count="0" />
+      <LineId Id="245" Count="0" />
+      <LineId Id="623" Count="0" />
+      <LineId Id="1057" Count="0" />
+      <LineId Id="231" Count="0" />
+      <LineId Id="30" Count="0" />
+      <LineId Id="1210" Count="1" />
+      <LineId Id="98" Count="0" />
+      <LineId Id="1561" Count="0" />
+      <LineId Id="1560" Count="0" />
+      <LineId Id="1212" Count="0" />
+      <LineId Id="100" Count="1" />
+      <LineId Id="701" Count="0" />
+      <LineId Id="1098" Count="0" />
+      <LineId Id="700" Count="0" />
+      <LineId Id="1585" Count="0" />
+      <LineId Id="1578" Count="0" />
+      <LineId Id="1575" Count="0" />
+      <LineId Id="703" Count="1" />
+      <LineId Id="99" Count="0" />
+      <LineId Id="102" Count="0" />
+      <LineId Id="96" Count="0" />
+      <LineId Id="1541" Count="1" />
+      <LineId Id="1544" Count="1" />
+      <LineId Id="1543" Count="0" />
+      <LineId Id="672" Count="0" />
+      <LineId Id="105" Count="1" />
+      <LineId Id="1546" Count="1" />
+      <LineId Id="1550" Count="1" />
+      <LineId Id="1548" Count="0" />
+      <LineId Id="673" Count="0" />
+      <LineId Id="103" Count="0" />
+      <LineId Id="109" Count="0" />
+      <LineId Id="107" Count="0" />
+      <LineId Id="110" Count="1" />
+      <LineId Id="108" Count="0" />
+      <LineId Id="1194" Count="2" />
+      <LineId Id="1199" Count="0" />
+      <LineId Id="1197" Count="1" />
+      <LineId Id="206" Count="0" />
+      <LineId Id="1192" Count="0" />
+      <LineId Id="446" Count="0" />
+      <LineId Id="150" Count="0" />
+      <LineId Id="395" Count="0" />
+      <LineId Id="261" Count="0" />
+      <LineId Id="396" Count="0" />
+      <LineId Id="195" Count="0" />
+      <LineId Id="1533" Count="0" />
+      <LineId Id="635" Count="0" />
+      <LineId Id="263" Count="1" />
+      <LineId Id="269" Count="0" />
+      <LineId Id="1608" Count="0" />
+      <LineId Id="1180" Count="0" />
+      <LineId Id="196" Count="0" />
+      <LineId Id="276" Count="1" />
+      <LineId Id="279" Count="1" />
+      <LineId Id="278" Count="0" />
+      <LineId Id="705" Count="0" />
+      <LineId Id="708" Count="0" />
+      <LineId Id="281" Count="4" />
+      <LineId Id="287" Count="1" />
+      <LineId Id="286" Count="0" />
+      <LineId Id="1422" Count="0" />
+      <LineId Id="1424" Count="4" />
+      <LineId Id="1423" Count="0" />
+      <LineId Id="1420" Count="0" />
+      <LineId Id="1431" Count="3" />
+      <LineId Id="1429" Count="0" />
+      <LineId Id="321" Count="0" />
+      <LineId Id="323" Count="1" />
+      <LineId Id="326" Count="1" />
+      <LineId Id="325" Count="0" />
+      <LineId Id="1012" Count="0" />
+      <LineId Id="322" Count="0" />
+      <LineId Id="711" Count="0" />
+      <LineId Id="641" Count="0" />
+      <LineId Id="713" Count="0" />
+      <LineId Id="639" Count="0" />
+      <LineId Id="636" Count="0" />
+      <LineId Id="674" Count="0" />
+      <LineId Id="637" Count="0" />
+      <LineId Id="643" Count="1" />
+      <LineId Id="642" Count="0" />
+      <LineId Id="291" Count="0" />
+      <LineId Id="715" Count="1" />
+      <LineId Id="714" Count="0" />
+      <LineId Id="717" Count="0" />
+      <LineId Id="293" Count="1" />
+      <LineId Id="656" Count="0" />
+      <LineId Id="1681" Count="2" />
+      <LineId Id="292" Count="0" />
+      <LineId Id="328" Count="0" />
+      <LineId Id="332" Count="1" />
+      <LineId Id="331" Count="0" />
+      <LineId Id="295" Count="0" />
+      <LineId Id="719" Count="1" />
+      <LineId Id="1006" Count="0" />
+      <LineId Id="718" Count="0" />
+      <LineId Id="721" Count="0" />
+      <LineId Id="297" Count="1" />
+      <LineId Id="296" Count="0" />
+      <LineId Id="299" Count="0" />
+      <LineId Id="307" Count="2" />
+      <LineId Id="311" Count="0" />
+      <LineId Id="310" Count="0" />
+      <LineId Id="1045" Count="0" />
+      <LineId Id="1019" Count="1" />
+      <LineId Id="1062" Count="0" />
+      <LineId Id="1061" Count="0" />
+      <LineId Id="1021" Count="6" />
+      <LineId Id="1060" Count="0" />
+      <LineId Id="1028" Count="16" />
+      <LineId Id="1015" Count="0" />
+      <LineId Id="1063" Count="0" />
+      <LineId Id="1016" Count="0" />
+      <LineId Id="301" Count="0" />
+      <LineId Id="312" Count="1" />
+      <LineId Id="1181" Count="0" />
+      <LineId Id="302" Count="0" />
+      <LineId Id="314" Count="0" />
+      <LineId Id="316" Count="1" />
+      <LineId Id="315" Count="0" />
+      <LineId Id="725" Count="0" />
+      <LineId Id="661" Count="6" />
+      <LineId Id="657" Count="1" />
+      <LineId Id="670" Count="0" />
+      <LineId Id="669" Count="0" />
+      <LineId Id="659" Count="0" />
+      <LineId Id="963" Count="0" />
+      <LineId Id="1177" Count="0" />
+      <LineId Id="964" Count="2" />
+      <LineId Id="645" Count="0" />
+      <LineId Id="1176" Count="0" />
+      <LineId Id="650" Count="5" />
+      <LineId Id="646" Count="0" />
+      <LineId Id="1484" Count="0" />
+      <LineId Id="1486" Count="1" />
+      <LineId Id="1489" Count="1" />
+      <LineId Id="1488" Count="0" />
+      <LineId Id="1520" Count="4" />
+      <LineId Id="1512" Count="1" />
+      <LineId Id="1474" Count="0" />
+      <LineId Id="1478" Count="5" />
+      <LineId Id="1477" Count="0" />
+      <LineId Id="1475" Count="0" />
+      <LineId Id="1492" Count="0" />
+      <LineId Id="1514" Count="1" />
+      <LineId Id="1518" Count="1" />
+      <LineId Id="1516" Count="0" />
+      <LineId Id="1493" Count="5" />
+      <LineId Id="1491" Count="0" />
+      <LineId Id="1476" Count="0" />
+      <LineId Id="1526" Count="5" />
+      <LineId Id="1525" Count="0" />
+      <LineId Id="741" Count="0" />
+      <LineId Id="649" Count="0" />
+      <LineId Id="393" Count="0" />
+      <LineId Id="304" Count="0" />
+      <LineId Id="197" Count="0" />
+      <LineId Id="1088" Count="0" />
+      <LineId Id="1093" Count="4" />
+      <LineId Id="1092" Count="0" />
+      <LineId Id="399" Count="0" />
+      <LineId Id="889" Count="0" />
+      <LineId Id="338" Count="0" />
+      <LineId Id="335" Count="1" />
+      <LineId Id="783" Count="0" />
+      <LineId Id="1182" Count="0" />
+      <LineId Id="199" Count="1" />
+      <LineId Id="337" Count="0" />
+      <LineId Id="344" Count="3" />
+      <LineId Id="1168" Count="0" />
+      <LineId Id="348" Count="0" />
+      <LineId Id="1169" Count="0" />
+      <LineId Id="349" Count="1" />
+      <LineId Id="352" Count="0" />
+      <LineId Id="1175" Count="0" />
+      <LineId Id="359" Count="0" />
+      <LineId Id="1053" Count="0" />
+      <LineId Id="360" Count="2" />
+      <LineId Id="380" Count="0" />
+      <LineId Id="875" Count="2" />
+      <LineId Id="885" Count="3" />
+      <LineId Id="871" Count="1" />
+      <LineId Id="1171" Count="0" />
+      <LineId Id="386" Count="3" />
+      <LineId Id="391" Count="0" />
+      <LineId Id="1172" Count="0" />
+      <LineId Id="377" Count="0" />
+      <LineId Id="392" Count="0" />
+      <LineId Id="890" Count="0" />
+      <LineId Id="379" Count="0" />
+      <LineId Id="447" Count="1" />
+      <LineId Id="190" Count="1" />
+      <LineId Id="429" Count="4" />
+      <LineId Id="579" Count="3" />
+      <LineId Id="592" Count="2" />
+      <LineId Id="1586" Count="0" />
+      <LineId Id="595" Count="0" />
+      <LineId Id="583" Count="1" />
+      <LineId Id="434" Count="7" />
+      <LineId Id="751" Count="0" />
+      <LineId Id="768" Count="0" />
+      <LineId Id="771" Count="0" />
+      <LineId Id="773" Count="1" />
+      <LineId Id="772" Count="0" />
+      <LineId Id="769" Count="0" />
+      <LineId Id="789" Count="0" />
+      <LineId Id="760" Count="0" />
+      <LineId Id="762" Count="0" />
+      <LineId Id="1699" Count="0" />
+      <LineId Id="764" Count="0" />
+      <LineId Id="1188" Count="0" />
+      <LineId Id="765" Count="0" />
+      <LineId Id="1567" Count="0" />
+      <LineId Id="766" Count="1" />
+      <LineId Id="784" Count="2" />
+      <LineId Id="754" Count="0" />
+      <LineId Id="756" Count="0" />
+      <LineId Id="442" Count="0" />
+      <LineId Id="444" Count="0" />
+      <LineId Id="1466" Count="2" />
+      <LineId Id="445" Count="0" />
+      <LineId Id="596" Count="1" />
+      <LineId Id="427" Count="0" />
+      <LineId Id="320" Count="0" />
+      <LineId Id="599" Count="0" />
+      <LineId Id="1898" Count="0" />
+      <LineId Id="1894" Count="3" />
+      <LineId Id="1893" Count="0" />
+      <LineId Id="600" Count="1" />
+      <LineId Id="603" Count="1" />
+      <LineId Id="1469" Count="1" />
+      <LineId Id="1568" Count="0" />
+      <LineId Id="602" Count="0" />
+      <LineId Id="1899" Count="0" />
+      <LineId Id="598" Count="0" />
+      <LineId Id="421" Count="0" />
+      <LineId Id="1806" Count="6" />
+      <LineId Id="10" Count="0" />
+      <LineId Id="1751" Count="10" />
+      <LineId Id="1750" Count="0" />
+      <LineId Id="1901" Count="99" />
+      <LineId Id="2006" Count="16" />
+      <LineId Id="2057" Count="0" />
+      <LineId Id="2023" Count="32" />
+      <LineId Id="1900" Count="0" />
+      <LineId Id="9" Count="0" />
+      <LineId Id="49" Count="8" />
+      <LineId Id="48" Count="0" />
+    </LineIds>
+    <LineIds Name="fbMachine.A_SlitterAuto">
+      <LineId Id="270" Count="3" />
+      <LineId Id="173" Count="0" />
+      <LineId Id="2" Count="2" />
+      <LineId Id="167" Count="1" />
+      <LineId Id="187" Count="1" />
+      <LineId Id="261" Count="0" />
+      <LineId Id="264" Count="0" />
+      <LineId Id="266" Count="3" />
+      <LineId Id="265" Count="0" />
+      <LineId Id="5" Count="4" />
+      <LineId Id="40" Count="0" />
+      <LineId Id="42" Count="0" />
+      <LineId Id="169" Count="0" />
+      <LineId Id="147" Count="0" />
+      <LineId Id="456" Count="0" />
+      <LineId Id="170" Count="1" />
+      <LineId Id="190" Count="0" />
+      <LineId Id="172" Count="0" />
+      <LineId Id="191" Count="0" />
+      <LineId Id="193" Count="0" />
+      <LineId Id="192" Count="0" />
+      <LineId Id="27" Count="2" />
+      <LineId Id="195" Count="0" />
+      <LineId Id="30" Count="3" />
+      <LineId Id="488" Count="0" />
+      <LineId Id="34" Count="0" />
+      <LineId Id="46" Count="2" />
+      <LineId Id="382" Count="0" />
+      <LineId Id="384" Count="2" />
+      <LineId Id="470" Count="0" />
+      <LineId Id="473" Count="0" />
+      <LineId Id="482" Count="0" />
+      <LineId Id="474" Count="0" />
+      <LineId Id="471" Count="0" />
+      <LineId Id="475" Count="3" />
+      <LineId Id="480" Count="1" />
+      <LineId Id="479" Count="0" />
+      <LineId Id="388" Count="0" />
+      <LineId Id="438" Count="0" />
+      <LineId Id="441" Count="3" />
+      <LineId Id="439" Count="1" />
+      <LineId Id="49" Count="0" />
+      <LineId Id="446" Count="0" />
+      <LineId Id="54" Count="3" />
+      <LineId Id="35" Count="1" />
+      <LineId Id="176" Count="1" />
+      <LineId Id="179" Count="1" />
+      <LineId Id="178" Count="0" />
+      <LineId Id="174" Count="0" />
+      <LineId Id="37" Count="0" />
+      <LineId Id="71" Count="0" />
+      <LineId Id="74" Count="0" />
+      <LineId Id="394" Count="0" />
+      <LineId Id="38" Count="1" />
+      <LineId Id="1" Count="0" />
+      <LineId Id="81" Count="1" />
+      <LineId Id="44" Count="0" />
+      <LineId Id="212" Count="0" />
+      <LineId Id="218" Count="0" />
+      <LineId Id="226" Count="0" />
+      <LineId Id="213" Count="0" />
+      <LineId Id="232" Count="0" />
+      <LineId Id="228" Count="3" />
+      <LineId Id="75" Count="0" />
+      <LineId Id="327" Count="0" />
+      <LineId Id="306" Count="0" />
+      <LineId Id="309" Count="0" />
+      <LineId Id="307" Count="0" />
+      <LineId Id="313" Count="1" />
+      <LineId Id="84" Count="2" />
+      <LineId Id="328" Count="0" />
+      <LineId Id="330" Count="0" />
+      <LineId Id="339" Count="1" />
+      <LineId Id="336" Count="1" />
+      <LineId Id="292" Count="0" />
+      <LineId Id="345" Count="1" />
+      <LineId Id="341" Count="1" />
+      <LineId Id="293" Count="0" />
+      <LineId Id="460" Count="1" />
+      <LineId Id="463" Count="0" />
+      <LineId Id="294" Count="5" />
+      <LineId Id="347" Count="0" />
+      <LineId Id="350" Count="1" />
+      <LineId Id="348" Count="0" />
+      <LineId Id="352" Count="0" />
+      <LineId Id="300" Count="5" />
+      <LineId Id="277" Count="0" />
+      <LineId Id="398" Count="0" />
+      <LineId Id="395" Count="0" />
+      <LineId Id="399" Count="2" />
+      <LineId Id="397" Count="0" />
+      <LineId Id="396" Count="0" />
+      <LineId Id="403" Count="1" />
+      <LineId Id="402" Count="0" />
+      <LineId Id="371" Count="0" />
+      <LineId Id="354" Count="7" />
+      <LineId Id="323" Count="0" />
+      <LineId Id="87" Count="0" />
+      <LineId Id="89" Count="0" />
+      <LineId Id="465" Count="0" />
+      <LineId Id="94" Count="1" />
+      <LineId Id="260" Count="0" />
+      <LineId Id="103" Count="0" />
+      <LineId Id="466" Count="0" />
+      <LineId Id="255" Count="0" />
+      <LineId Id="259" Count="0" />
+      <LineId Id="257" Count="0" />
+      <LineId Id="152" Count="0" />
+      <LineId Id="107" Count="0" />
+      <LineId Id="105" Count="0" />
+      <LineId Id="409" Count="0" />
+      <LineId Id="149" Count="0" />
+      <LineId Id="156" Count="0" />
+      <LineId Id="208" Count="0" />
+      <LineId Id="391" Count="0" />
+      <LineId Id="158" Count="0" />
+      <LineId Id="166" Count="0" />
+      <LineId Id="155" Count="0" />
+      <LineId Id="374" Count="0" />
+      <LineId Id="377" Count="0" />
+      <LineId Id="379" Count="0" />
+      <LineId Id="378" Count="0" />
+      <LineId Id="165" Count="0" />
+      <LineId Id="410" Count="0" />
+      <LineId Id="412" Count="1" />
+      <LineId Id="452" Count="0" />
+      <LineId Id="454" Count="0" />
+      <LineId Id="453" Count="0" />
+      <LineId Id="424" Count="0" />
+      <LineId Id="416" Count="0" />
+      <LineId Id="418" Count="0" />
+      <LineId Id="411" Count="0" />
+      <LineId Id="90" Count="0" />
+      <LineId Id="160" Count="0" />
+      <LineId Id="163" Count="1" />
+      <LineId Id="425" Count="0" />
+      <LineId Id="162" Count="0" />
+      <LineId Id="182" Count="0" />
+      <LineId Id="380" Count="0" />
+      <LineId Id="109" Count="0" />
+      <LineId Id="111" Count="1" />
+      <LineId Id="110" Count="0" />
+      <LineId Id="427" Count="1" />
+      <LineId Id="484" Count="0" />
+      <LineId Id="487" Count="0" />
+      <LineId Id="483" Count="0" />
+      <LineId Id="430" Count="2" />
+      <LineId Id="426" Count="0" />
+      <LineId Id="92" Count="0" />
+      <LineId Id="131" Count="0" />
+      <LineId Id="134" Count="1" />
+      <LineId Id="137" Count="2" />
+      <LineId Id="132" Count="1" />
+      <LineId Id="209" Count="1" />
+      <LineId Id="114" Count="1" />
+      <LineId Id="205" Count="0" />
+      <LineId Id="408" Count="0" />
+      <LineId Id="116" Count="0" />
+      <LineId Id="140" Count="0" />
+      <LineId Id="118" Count="2" />
+      <LineId Id="144" Count="0" />
+      <LineId Id="372" Count="0" />
+      <LineId Id="77" Count="0" />
+      <LineId Id="467" Count="0" />
+      <LineId Id="243" Count="0" />
+      <LineId Id="468" Count="0" />
+      <LineId Id="245" Count="5" />
+      <LineId Id="253" Count="1" />
+      <LineId Id="251" Count="0" />
+      <LineId Id="239" Count="0" />
+      <LineId Id="237" Count="1" />
+      <LineId Id="80" Count="0" />
+      <LineId Id="45" Count="0" />
+      <LineId Id="59" Count="11" />
+      <LineId Id="58" Count="0" />
+    </LineIds>
+    <LineIds Name="fbMachine.aWarning">
+      <LineId Id="5" Count="0" />
+      <LineId Id="1" Count="0" />
+      <LineId Id="22" Count="0" />
+      <LineId Id="35" Count="1" />
+      <LineId Id="41" Count="0" />
+      <LineId Id="20" Count="0" />
+      <LineId Id="6" Count="0" />
+      <LineId Id="37" Count="3" />
+      <LineId Id="24" Count="0" />
+      <LineId Id="7" Count="0" />
+      <LineId Id="43" Count="1" />
+      <LineId Id="42" Count="0" />
+      <LineId Id="45" Count="0" />
+      <LineId Id="30" Count="0" />
+      <LineId Id="8" Count="0" />
+      <LineId Id="50" Count="1" />
+      <LineId Id="27" Count="0" />
+      <LineId Id="47" Count="0" />
+      <LineId Id="28" Count="0" />
+      <LineId Id="9" Count="0" />
+      <LineId Id="52" Count="1" />
+      <LineId Id="12" Count="1" />
+      <LineId Id="11" Count="0" />
+    </LineIds>
+    <LineIds Name="fbMachine.DualPump">
+      <LineId Id="155" Count="0" />
+      <LineId Id="181" Count="0" />
+      <LineId Id="159" Count="0" />
+      <LineId Id="166" Count="0" />
+      <LineId Id="183" Count="0" />
+      <LineId Id="157" Count="0" />
+      <LineId Id="156" Count="0" />
+      <LineId Id="2" Count="5" />
+      <LineId Id="161" Count="0" />
+      <LineId Id="284" Count="0" />
+      <LineId Id="8" Count="1" />
+      <LineId Id="287" Count="0" />
+      <LineId Id="169" Count="0" />
+      <LineId Id="11" Count="1" />
+      <LineId Id="170" Count="0" />
+      <LineId Id="163" Count="0" />
+      <LineId Id="39" Count="1" />
+      <LineId Id="171" Count="0" />
+      <LineId Id="41" Count="1" />
+      <LineId Id="172" Count="0" />
+      <LineId Id="43" Count="0" />
+      <LineId Id="173" Count="0" />
+      <LineId Id="45" Count="1" />
+      <LineId Id="174" Count="0" />
+      <LineId Id="15" Count="0" />
+      <LineId Id="48" Count="2" />
+      <LineId Id="176" Count="1" />
+      <LineId Id="175" Count="0" />
+      <LineId Id="52" Count="1" />
+      <LineId Id="37" Count="0" />
+      <LineId Id="297" Count="1" />
+      <LineId Id="296" Count="0" />
+      <LineId Id="577" Count="1" />
+      <LineId Id="57" Count="0" />
+      <LineId Id="343" Count="1" />
+      <LineId Id="58" Count="1" />
+      <LineId Id="17" Count="0" />
+      <LineId Id="632" Count="18" />
+      <LineId Id="293" Count="0" />
+      <LineId Id="60" Count="1" />
+      <LineId Id="18" Count="0" />
+      <LineId Id="63" Count="1" />
+      <LineId Id="62" Count="0" />
+      <LineId Id="126" Count="1" />
+      <LineId Id="125" Count="0" />
+      <LineId Id="129" Count="1" />
+      <LineId Id="128" Count="0" />
+      <LineId Id="330" Count="0" />
+      <LineId Id="334" Count="1" />
+      <LineId Id="630" Count="0" />
+      <LineId Id="629" Count="0" />
+      <LineId Id="84" Count="0" />
+      <LineId Id="99" Count="3" />
+      <LineId Id="187" Count="0" />
+      <LineId Id="98" Count="0" />
+      <LineId Id="342" Count="0" />
+      <LineId Id="340" Count="0" />
+      <LineId Id="83" Count="0" />
+      <LineId Id="85" Count="0" />
+      <LineId Id="202" Count="0" />
+      <LineId Id="204" Count="0" />
+      <LineId Id="326" Count="0" />
+      <LineId Id="105" Count="1" />
+      <LineId Id="218" Count="2" />
+      <LineId Id="236" Count="3" />
+      <LineId Id="228" Count="0" />
+      <LineId Id="265" Count="1" />
+      <LineId Id="268" Count="0" />
+      <LineId Id="270" Count="4" />
+      <LineId Id="652" Count="0" />
+      <LineId Id="275" Count="3" />
+      <LineId Id="267" Count="0" />
+      <LineId Id="328" Count="0" />
+      <LineId Id="327" Count="0" />
+      <LineId Id="199" Count="0" />
+      <LineId Id="137" Count="0" />
+      <LineId Id="279" Count="0" />
+      <LineId Id="24" Count="0" />
+      <LineId Id="136" Count="0" />
+      <LineId Id="146" Count="0" />
+      <LineId Id="141" Count="0" />
+      <LineId Id="144" Count="1" />
+      <LineId Id="151" Count="3" />
+      <LineId Id="143" Count="0" />
+      <LineId Id="138" Count="0" />
+      <LineId Id="25" Count="11" />
+      <LineId Id="119" Count="0" />
+      <LineId Id="121" Count="1" />
+      <LineId Id="133" Count="0" />
+      <LineId Id="124" Count="0" />
+      <LineId Id="388" Count="0" />
+      <LineId Id="329" Count="0" />
+      <LineId Id="377" Count="0" />
+      <LineId Id="394" Count="0" />
+      <LineId Id="378" Count="0" />
+      <LineId Id="396" Count="0" />
+      <LineId Id="435" Count="2" />
+      <LineId Id="389" Count="0" />
+      <LineId Id="427" Count="0" />
+      <LineId Id="391" Count="0" />
+      <LineId Id="380" Count="0" />
+      <LineId Id="428" Count="0" />
+      <LineId Id="393" Count="0" />
+      <LineId Id="398" Count="0" />
+      <LineId Id="401" Count="0" />
+      <LineId Id="383" Count="1" />
+      <LineId Id="438" Count="1" />
+      <LineId Id="385" Count="2" />
+      <LineId Id="440" Count="0" />
+      <LineId Id="132" Count="0" />
+      <LineId Id="430" Count="0" />
+      <LineId Id="367" Count="0" />
+      <LineId Id="618" Count="0" />
+      <LineId Id="515" Count="0" />
+      <LineId Id="521" Count="0" />
+      <LineId Id="513" Count="0" />
+      <LineId Id="526" Count="1" />
+      <LineId Id="534" Count="0" />
+      <LineId Id="525" Count="0" />
+      <LineId Id="545" Count="0" />
+      <LineId Id="556" Count="0" />
+      <LineId Id="561" Count="1" />
+      <LineId Id="558" Count="0" />
+      <LineId Id="551" Count="0" />
+      <LineId Id="568" Count="0" />
+      <LineId Id="544" Count="0" />
+      <LineId Id="535" Count="0" />
+      <LineId Id="569" Count="5" />
+      <LineId Id="576" Count="0" />
+      <LineId Id="575" Count="0" />
+      <LineId Id="566" Count="0" />
+      <LineId Id="565" Count="0" />
+      <LineId Id="450" Count="0" />
+      <LineId Id="462" Count="0" />
+      <LineId Id="475" Count="0" />
+      <LineId Id="487" Count="0" />
+      <LineId Id="474" Count="0" />
+      <LineId Id="74" Count="0" />
+      <LineId Id="352" Count="0" />
+      <LineId Id="348" Count="0" />
+      <LineId Id="656" Count="0" />
+      <LineId Id="653" Count="0" />
+      <LineId Id="345" Count="0" />
+      <LineId Id="651" Count="0" />
+      <LineId Id="442" Count="1" />
+      <LineId Id="445" Count="0" />
+      <LineId Id="444" Count="0" />
+      <LineId Id="441" Count="0" />
+      <LineId Id="346" Count="0" />
+      <LineId Id="76" Count="0" />
+      <LineId Id="353" Count="0" />
+      <LineId Id="350" Count="0" />
+      <LineId Id="349" Count="0" />
+      <LineId Id="654" Count="0" />
+      <LineId Id="347" Count="0" />
+      <LineId Id="360" Count="0" />
+      <LineId Id="447" Count="2" />
+      <LineId Id="358" Count="0" />
+      <LineId Id="364" Count="0" />
+      <LineId Id="498" Count="13" />
+      <LineId Id="359" Count="0" />
+      <LineId Id="306" Count="0" />
+      <LineId Id="318" Count="0" />
+      <LineId Id="78" Count="0" />
+      <LineId Id="320" Count="0" />
+      <LineId Id="624" Count="1" />
+      <LineId Id="627" Count="1" />
+      <LineId Id="623" Count="0" />
+      <LineId Id="80" Count="0" />
+      <LineId Id="657" Count="0" />
+      <LineId Id="331" Count="2" />
+      <LineId Id="658" Count="1" />
+      <LineId Id="336" Count="0" />
+      <LineId Id="660" Count="0" />
+      <LineId Id="338" Count="1" />
+      <LineId Id="661" Count="0" />
+      <LineId Id="341" Count="0" />
+      <LineId Id="662" Count="8" />
+      <LineId Id="351" Count="0" />
+      <LineId Id="671" Count="0" />
+      <LineId Id="678" Count="0" />
+      <LineId Id="683" Count="0" />
+      <LineId Id="379" Count="0" />
+      <LineId Id="684" Count="0" />
+      <LineId Id="381" Count="1" />
+      <LineId Id="685" Count="6" />
+      <LineId Id="390" Count="0" />
+      <LineId Id="692" Count="0" />
+      <LineId Id="392" Count="0" />
+      <LineId Id="693" Count="1" />
+      <LineId Id="395" Count="0" />
+      <LineId Id="695" Count="0" />
+      <LineId Id="397" Count="0" />
+      <LineId Id="696" Count="0" />
+      <LineId Id="411" Count="4" />
+      <LineId Id="418" Count="8" />
+      <LineId Id="698" Count="1" />
+      <LineId Id="429" Count="0" />
+      <LineId Id="700" Count="0" />
+      <LineId Id="431" Count="3" />
+      <LineId Id="701" Count="3" />
+      <LineId Id="1" Count="0" />
+      <LineId Id="707" Count="3" />
+      <LineId Id="446" Count="0" />
+      <LineId Id="711" Count="3" />
+      <LineId Id="451" Count="10" />
+      <LineId Id="715" Count="0" />
+      <LineId Id="463" Count="10" />
+      <LineId Id="716" Count="1" />
+      <LineId Id="476" Count="10" />
+      <LineId Id="718" Count="0" />
+      <LineId Id="488" Count="9" />
+      <LineId Id="719" Count="8" />
+      <LineId Id="730" Count="2" />
+      <LineId Id="512" Count="0" />
+      <LineId Id="733" Count="0" />
+      <LineId Id="514" Count="0" />
+      <LineId Id="734" Count="0" />
+      <LineId Id="516" Count="4" />
+      <LineId Id="735" Count="5" />
+    </LineIds>
+    <LineIds Name="fbMachine.HMI">
+      <LineId Id="55" Count="2" />
+      <LineId Id="212" Count="0" />
+      <LineId Id="244" Count="0" />
+      <LineId Id="60" Count="0" />
+      <LineId Id="249" Count="0" />
+      <LineId Id="263" Count="0" />
+      <LineId Id="267" Count="0" />
+      <LineId Id="195" Count="0" />
+      <LineId Id="201" Count="0" />
+      <LineId Id="64" Count="0" />
+      <LineId Id="300" Count="2" />
+      <LineId Id="71" Count="0" />
+      <LineId Id="59" Count="0" />
+      <LineId Id="191" Count="0" />
+      <LineId Id="304" Count="1" />
+      <LineId Id="83" Count="4" />
+      <LineId Id="80" Count="0" />
+      <LineId Id="73" Count="0" />
+      <LineId Id="77" Count="1" />
+      <LineId Id="177" Count="0" />
+      <LineId Id="2" Count="0" />
+      <LineId Id="178" Count="0" />
+      <LineId Id="92" Count="0" />
+      <LineId Id="279" Count="1" />
+      <LineId Id="286" Count="1" />
+      <LineId Id="285" Count="0" />
+      <LineId Id="281" Count="0" />
+      <LineId Id="332" Count="3" />
+      <LineId Id="278" Count="0" />
+      <LineId Id="93" Count="0" />
+      <LineId Id="91" Count="0" />
+      <LineId Id="193" Count="0" />
+      <LineId Id="190" Count="0" />
+      <LineId Id="3" Count="1" />
+      <LineId Id="192" Count="0" />
+      <LineId Id="5" Count="7" />
+      <LineId Id="72" Count="0" />
+      <LineId Id="13" Count="0" />
+      <LineId Id="179" Count="0" />
+      <LineId Id="182" Count="1" />
+      <LineId Id="329" Count="0" />
+      <LineId Id="328" Count="0" />
+      <LineId Id="273" Count="1" />
+      <LineId Id="187" Count="0" />
+      <LineId Id="181" Count="0" />
+      <LineId Id="318" Count="0" />
+      <LineId Id="277" Count="0" />
+      <LineId Id="317" Count="0" />
+      <LineId Id="14" Count="0" />
+      <LineId Id="330" Count="1" />
+      <LineId Id="180" Count="0" />
+      <LineId Id="15" Count="0" />
+      <LineId Id="17" Count="0" />
+      <LineId Id="63" Count="0" />
+      <LineId Id="18" Count="7" />
+      <LineId Id="326" Count="0" />
+      <LineId Id="26" Count="5" />
+      <LineId Id="33" Count="21" />
+      <LineId Id="1" Count="0" />
+      <LineId Id="162" Count="0" />
+      <LineId Id="275" Count="1" />
+      <LineId Id="175" Count="0" />
+      <LineId Id="164" Count="0" />
+      <LineId Id="320" Count="0" />
+      <LineId Id="165" Count="2" />
+      <LineId Id="176" Count="0" />
+      <LineId Id="293" Count="4" />
+      <LineId Id="168" Count="0" />
+      <LineId Id="309" Count="0" />
+      <LineId Id="169" Count="0" />
+      <LineId Id="306" Count="2" />
+      <LineId Id="170" Count="1" />
+      <LineId Id="310" Count="4" />
+      <LineId Id="324" Count="1" />
+      <LineId Id="327" Count="0" />
+      <LineId Id="316" Count="0" />
+      <LineId Id="161" Count="0" />
+      <LineId Id="323" Count="0" />
+      <LineId Id="322" Count="0" />
+    </LineIds>
+    <LineIds Name="fbMachine.M_Execute">
+      <LineId Id="40" Count="0" />
+      <LineId Id="38" Count="1" />
+      <LineId Id="5" Count="2" />
+      <LineId Id="9" Count="1" />
+      <LineId Id="42" Count="1" />
+      <LineId Id="41" Count="0" />
+      <LineId Id="11" Count="0" />
+      <LineId Id="34" Count="0" />
+      <LineId Id="13" Count="2" />
+      <LineId Id="17" Count="1" />
+      <LineId Id="26" Count="3" />
+      <LineId Id="24" Count="0" />
+      <LineId Id="46" Count="0" />
+      <LineId Id="25" Count="0" />
+      <LineId Id="19" Count="2" />
+      <LineId Id="4" Count="0" />
+    </LineIds>
+    <LineIds Name="fbMachine.M_SetUnitInfo">
+      <LineId Id="6" Count="2" />
+      <LineId Id="23" Count="2" />
+      <LineId Id="22" Count="0" />
+      <LineId Id="9" Count="3" />
+      <LineId Id="14" Count="4" />
+      <LineId Id="26" Count="1" />
+      <LineId Id="5" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="Analog_To_Slide" Id="{7d85ab7e-7743-4fc5-83cf-1ba402058581}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION Analog_To_Slide : REAL
+VAR_INPUT
+	val	:DINT;
+	dir		:INT;	//0:Btm Slide  1:Top Slide	2：Btm Slide2
+END_VAR
+VAR
+	rel1,rel2,rel3	:REAL;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF dir=1 THEN
+	rel1:= LIMIT(1.0,TO_REAL(val-TopSlideMap_0),TopSlideMap_220);		//[0,220] [10000,30000]
+	rel3:= TopSlideMap_220-TopSlideMap_0;
+	rel2:= rel1*220/(LIMIT(0.1,rel3,32767));
+ELSIF dir=2 THEN
+	rel1:= LIMIT(1.0,TO_REAL(val-BtmSlide2Map_0),BtmSlide2Map_220);		//[0,220] [3150,30000]
+	rel3:= BtmSlide2Map_220-BtmSlide2Map_0;
+	rel2:= rel1*220/(LIMIT(0.1,rel3,32767));
+ELSE
+	rel1:= LIMIT(1.0,TO_REAL(val-BtmSlideMap_0),BtmSlideMap_220);		//[0,220] [10000,30000]
+	rel3:=BtmSlideMap_220-BtmSlideMap_0;
+	rel2:= rel1*220/(LIMIT(0.1,rel3,32767));
+END_IF
+
+Analog_To_Slide:=TO_REAL(TRUNC((rel2) *10+0.5)/10);
+
+
+
+	]]></ST>
+    </Implementation>
+    <LineIds Name="Analog_To_Slide">
+      <LineId Id="9" Count="0" />
+      <LineId Id="14" Count="0" />
+      <LineId Id="61" Count="0" />
+      <LineId Id="15" Count="0" />
+      <LineId Id="38" Count="1" />
+      <LineId Id="62" Count="0" />
+      <LineId Id="40" Count="0" />
+      <LineId Id="16" Count="0" />
+      <LineId Id="22" Count="0" />
+      <LineId Id="63" Count="0" />
+      <LineId Id="29" Count="0" />
+      <LineId Id="23" Count="1" />
+      <LineId Id="7" Count="0" />
+      <LineId Id="50" Count="1" />
+      <LineId Id="60" Count="0" />
+      <LineId Id="49" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

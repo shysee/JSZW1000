@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="FB_HydLinearRamp" Id="{a1b2c3d4-e5f6-7890-abcd-ef1234567890}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_HydLinearRamp
+VAR_INPUT
+	Enable		: BOOL;
+	TargetSpeed	: REAL;
+	AccStep		: REAL;
+	DecStep		: REAL;
+	MinOutput	: REAL;
+	MaxOutput	: REAL;
+END_VAR
+VAR_OUTPUT
+	CmdSpeed	: REAL;
+	DoneToTarget: BOOL;
+END_VAR
+VAR
+	rSpeed		: REAL;	(*内部斜坡值*)
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[(*--- 禁用/复位处理 ---*)
+IF NOT Enable THEN
+	rSpeed		:= 0.0;
+	CmdSpeed	:= 0.0;
+	DoneToTarget:= FALSE;
+	RETURN;
+END_IF
+
+(*--- 斜坡计算 ---*)
+IF TargetSpeed > rSpeed THEN
+	(*加速阶段*)
+	rSpeed	:= MIN(rSpeed + AccStep, TargetSpeed);
+ELSIF TargetSpeed < rSpeed THEN
+	(*减速阶段*)
+	rSpeed	:= MAX(rSpeed - DecStep, TargetSpeed);
+END_IF
+
+(*--- 死区处理：目标为0且当前值低于MinOutput时直接归零 ---*)
+IF TargetSpeed <= 0.0 AND rSpeed < MinOutput THEN
+	rSpeed	:= 0.0;
+END_IF
+
+(*--- 限幅 ---*)
+CmdSpeed	:= LIMIT(MinOutput, rSpeed, MaxOutput);
+
+(*--- 到达目标 ---*)
+DoneToTarget	:= ABS(rSpeed - TargetSpeed) < 0.01;
+]]></ST>
+    </Implementation>
+    <LineIds Name="FB_HydLinearRamp">
+      <LineId Id="1" Count="0" />
+      <LineId Id="2" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

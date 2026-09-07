@@ -42,6 +42,7 @@ namespace JSZW1000A.SubWindows
 
             setLang();
             this.mf = fm1;
+            EnsureDisplayColorSideInitialized();
             CalLength(isCal);
         }
 
@@ -89,18 +90,30 @@ namespace JSZW1000A.SubWindows
             txb备注.Text = MainFrm.CurtOrder.Remark;
 
             cbx挤压类型.Items.Clear();
-            cbx挤压类型.Items.AddRange(new object[]
-            {
-                Strings.Get("Auto.GripType.None"),
-                Strings.Get("Auto.GripType.Up"),
-                Strings.Get("Auto.GripType.Down"),
-                Strings.Get("Auto.GripType.OpenUp"),
-                Strings.Get("Auto.GripType.OpenDown")
-            });
+            for (int type = 0; type <= MainFrm.SquashEndAngleOpenDown; type++)
+                cbx挤压类型.Items.Add(GetSquashTypeDisplayText(type));
 
             txbSpringTop.Text = string.Format("{0:F2}", MainFrm.SpringTop);
             txbSpringBtm.Text = string.Format("{0:F2}", MainFrm.SpringBtm);
             RefreshInlineSlitButton();
+        }
+
+        // 外侧挤压编码 5–8 保留给历史订单显示，但暂不作为新订单可选项。
+        private static string GetSquashTypeDisplayText(int type)
+        {
+            return type switch
+            {
+                0 => Strings.Get("Auto.GripType.None"),
+                MainFrm.SquashEndAngleClosedUp => Strings.Get("Auto.GripType.Up"),
+                MainFrm.SquashEndAngleClosedDown => Strings.Get("Auto.GripType.Down"),
+                MainFrm.SquashEndAngleOpenUp => Strings.Get("Auto.GripType.OpenUp"),
+                MainFrm.SquashEndAngleOpenDown => Strings.Get("Auto.GripType.OpenDown"),
+                MainFrm.SquashEndAngleOuterClosedUp => Strings.Get("Auto.GripType.OuterUp"),
+                MainFrm.SquashEndAngleOuterClosedDown => Strings.Get("Auto.GripType.OuterDown"),
+                MainFrm.SquashEndAngleOuterOpenUp => Strings.Get("Auto.GripType.OuterOpenUp"),
+                MainFrm.SquashEndAngleOuterOpenDown => Strings.Get("Auto.GripType.OuterOpenDown"),
+                _ => string.Empty,
+            };
         }
 
         private void RefreshInlineSlitButton()
@@ -130,6 +143,8 @@ namespace JSZW1000A.SubWindows
         /// </summary>
         public void RefreshAll()
         {
+            EnsureDisplayColorSideInitialized();
+
             // 1. 根据长度和角度计算物理坐标 (pxList)
             CalculatePhysicalPoints();
 
@@ -142,30 +157,49 @@ namespace JSZW1000A.SubWindows
 
             // 4. 触发 Paint 事件进行连线绘制
             panel1.Invalidate();
+            RefreshWorkpiece3DScene();
         }
 
         private void RefreshViewOnly()
         {
+            EnsureDisplayColorSideInitialized();
             CalculateZoomAndScreenPoints();
             reCreateTxb();
             reCreateTaperTxb(false);
             panel1.Invalidate();
+            RefreshWorkpiece3DScene();
+        }
+
+        private static double GetDisplayHeadingFromFirstSegment(PointF startPoint, PointF endPoint)
+        {
+            float dx = endPoint.X - startPoint.X;
+            float dy = endPoint.Y - startPoint.Y;
+            return Math.Atan2(dy, dx) * 180.0 / Math.PI;
         }
 
         private void InitializeDisplayHeadingFromCurrentProfile()
         {
             if (MainFrm.CurtOrder.pxList != null && MainFrm.CurtOrder.pxList.Count > 1)
             {
-                float dx = MainFrm.CurtOrder.pxList[1].X - MainFrm.CurtOrder.pxList[0].X;
-                float dy = MainFrm.CurtOrder.pxList[1].Y - MainFrm.CurtOrder.pxList[0].Y;
-                MainFrm.CurtOrder.显示起始角度 = Math.Atan2(dy, -dx) * 180.0 / Math.PI;
+                MainFrm.CurtOrder.显示起始角度 = GetDisplayHeadingFromFirstSegment(
+                    MainFrm.CurtOrder.pxList[0],
+                    MainFrm.CurtOrder.pxList[1]);
             }
             else
             {
-                MainFrm.CurtOrder.显示起始角度 = 180.0;
+                MainFrm.CurtOrder.显示起始角度 = 0.0;
             }
 
             MainFrm.CurtOrder.显示朝向已初始化 = true;
+        }
+
+        private static void EnsureDisplayColorSideInitialized()
+        {
+            if (MainFrm.CurtOrder.显示色面已初始化)
+                return;
+
+            MainFrm.CurtOrder.显示色下 = MainFrm.CurtOrder.st色下;
+            MainFrm.CurtOrder.显示色面已初始化 = true;
         }
 
         private void MarkProfileChanged()
@@ -192,11 +226,15 @@ namespace JSZW1000A.SubWindows
                     }
                 }
 
+                PreviewDrawingHelpers.DrawColorSideIndicator(g, pxList_Zoom, MainFrm.CurtOrder.当前显示色下);
+
                 // 绘制挤压 (Squash)
                 if (MainFrm.CurtOrder.lengAngle[0].Angle > 0 || MainFrm.CurtOrder.lengAngle[99].Angle > 0)
                 {
                     drawSquash(g, MainFrm.CurtOrder.lengAngle[0].Length, MainFrm.CurtOrder.lengAngle[99].Length);
                 }
+
+                DrawProfileEndLabels(g);
 
                 // 绘制辅助连接线
                 ConnLine(g);
@@ -366,14 +404,14 @@ namespace JSZW1000A.SubWindows
                 && MainFrm.CurtOrder.pxList != null
                 && MainFrm.CurtOrder.pxList.Count > 1)
             {
-                float dx = MainFrm.CurtOrder.pxList[1].X - MainFrm.CurtOrder.pxList[0].X;
-                float dy = MainFrm.CurtOrder.pxList[1].Y - MainFrm.CurtOrder.pxList[0].Y;
-                MainFrm.CurtOrder.显示起始角度 = Math.Atan2(dy, -dx) * 180.0 / Math.PI;
+                MainFrm.CurtOrder.显示起始角度 = GetDisplayHeadingFromFirstSegment(
+                    MainFrm.CurtOrder.pxList[0],
+                    MainFrm.CurtOrder.pxList[1]);
                 MainFrm.CurtOrder.显示朝向已初始化 = true;
             }
             else if (!MainFrm.CurtOrder.显示朝向已初始化)
             {
-                MainFrm.CurtOrder.显示起始角度 = 180; // 默认向左
+                MainFrm.CurtOrder.显示起始角度 = 0; // 默认向右
                 MainFrm.CurtOrder.显示朝向已初始化 = true;
             }
 
@@ -409,12 +447,16 @@ namespace JSZW1000A.SubWindows
                 // =================================================================
 
                 double len = lengAngleData[i].Length;
-                double includedAngle = lengAngleData[i].Angle;
+                // lengAngle[1].Angle 是首段占位值，不表示首段前还有一次折弯。
+                // 首段应直接沿已保存轮廓的起始方向延伸；从第二段开始才应用转角。
+                if (i > 1)
+                {
+                    double includedAngle = lengAngleData[i].Angle;
+                    double deflection = 180 - Math.Abs(includedAngle);
+                    if (includedAngle < 0) deflection = -deflection;
 
-                double deflection = 180 - Math.Abs(includedAngle);
-                if (includedAngle < 0) deflection = -deflection;
-
-                currentHeading -= deflection;
+                    currentHeading -= deflection;
+                }
 
                 double rad = currentHeading * Math.PI / 180.0;
 
@@ -437,9 +479,13 @@ namespace JSZW1000A.SubWindows
         {
             if (MainFrm.CurtOrder.pxList == null || MainFrm.CurtOrder.pxList.Count == 0) return;
 
+            List<PointF> displayProfile = RotateProfileForDisplay(
+                MainFrm.CurtOrder.pxList,
+                workpiece2DRotationDegrees);
+
             // 获取边界
             float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
-            foreach (var pt in MainFrm.CurtOrder.pxList)
+            foreach (var pt in displayProfile)
             {
                 if (pt.X < minX) minX = pt.X;
                 if (pt.X > maxX) maxX = pt.X;
@@ -473,12 +519,77 @@ namespace JSZW1000A.SubWindows
             // 应用缩放变换公式： Screen = (World - Offset - Center) * Zoom + Center
             // 修正后的公式逻辑：先移到中心，再缩放
             // 原始逻辑复用：
-            for (int i = 0; i < MainFrm.CurtOrder.pxList.Count; i++)
+            for (int i = 0; i < displayProfile.Count; i++)
             {
-                float pX = (float)((MainFrm.CurtOrder.pxList[i].X - deltaX - cx) * zoom + cx);
-                float pY = (float)((MainFrm.CurtOrder.pxList[i].Y - deltaY - cy) * zoom + cy);
+                float pX = (float)((displayProfile[i].X - deltaX - cx) * zoom + cx);
+                float pY = (float)((displayProfile[i].Y - deltaY - cy) * zoom + cy);
                 pxList_Zoom.Add(new PointF(pX, pY));
             }
+        }
+
+        private void DrawProfileEndLabels(Graphics g)
+        {
+            if (pxList_Zoom.Count < 2)
+                return;
+
+            using Font font = new Font("Arial", 21.75F, FontStyle.Regular, GraphicsUnit.Point);
+            using SolidBrush aBrush = new SolidBrush(Color.FromArgb(128, 255, 128));
+            using SolidBrush bBrush = new SolidBrush(Color.FromArgb(255, 128, 0));
+
+            DrawProfileEndLabel(g, "A", font, aBrush, pxList_Zoom[0], pxList_Zoom[1]);
+            DrawProfileEndLabel(g, "B", font, bBrush, pxList_Zoom[^1], pxList_Zoom[^2]);
+        }
+
+        private static void DrawProfileEndLabel(
+            Graphics g,
+            string text,
+            Font font,
+            Brush brush,
+            PointF endpoint,
+            PointF adjacentPoint)
+        {
+            SizeF labelSize = g.MeasureString(text, font);
+            PointF location = GetProfileEndLabelLocation(endpoint, adjacentPoint, labelSize);
+            g.DrawString(text, font, brush, location);
+        }
+
+        private static PointF GetProfileEndLabelLocation(
+            PointF endpoint,
+            PointF adjacentPoint,
+            SizeF labelSize)
+        {
+            float dy = endpoint.Y - adjacentPoint.Y;
+            const float gap = 8f;
+            return new PointF(
+                endpoint.X - labelSize.Width / 2f,
+                dy < 0
+                    ? endpoint.Y - labelSize.Height - gap
+                    : endpoint.Y + gap);
+        }
+
+        private static List<PointF> RotateProfileForDisplay(
+            IReadOnlyList<PointF> profile,
+            double degrees)
+        {
+            if (Math.Abs(degrees) < 0.001)
+                return profile.ToList();
+
+            float centerX = profile.Average(point => point.X);
+            float centerY = profile.Average(point => point.Y);
+            double radians = degrees * Math.PI / 180.0;
+            double cos = Math.Cos(radians);
+            double sin = Math.Sin(radians);
+            List<PointF> rotated = new(profile.Count);
+            foreach (PointF point in profile)
+            {
+                double x = point.X - centerX;
+                double y = point.Y - centerY;
+                rotated.Add(new PointF(
+                    centerX + (float)(x * cos - y * sin),
+                    centerY + (float)(x * sin + y * cos)));
+            }
+
+            return rotated;
         }
 
         // ==========================================
@@ -651,12 +762,7 @@ namespace JSZW1000A.SubWindows
 
             // 设置按钮文字
             int angleIdx = Convert.ToInt32(MainFrm.CurtOrder.lengAngle[index == 0 ? 0 : 99].Angle);
-            if (angleIdx >= 0 && angleIdx < cbx挤压类型.Items.Count)
-            {
-                btn.Text = angleIdx == 0
-                    ? Strings.Get("Auto.GripType.None")
-                    : Convert.ToString(cbx挤压类型.Items[angleIdx]) ?? string.Empty;
-            }
+            btn.Text = GetSquashTypeDisplayText(angleIdx);
 
             btn.BackColor = Color.SlateGray;
             btn.FlatStyle = FlatStyle.Popup;
@@ -745,10 +851,11 @@ namespace JSZW1000A.SubWindows
             // 1. 先挂起布局，防止闪烁
             panel1.SuspendLayout();
 
-            // 2. 清除旧的 Taper 输入框 (倒序删除是安全的)
+            // 2. 清除旧的 Taper 输入框和端部标签 (倒序删除是安全的)
             for (int i = panel1.Controls.Count - 1; i >= 0; i--)
             {
-                if (panel1.Controls[i].Name.StartsWith("txbTaperW"))
+                if (panel1.Controls[i].Name.StartsWith("txbTaperW")
+                    || panel1.Controls[i].Name.StartsWith("lblTaperW"))
                 {
                     panel1.Controls.RemoveAt(i);
                 }
@@ -771,24 +878,77 @@ namespace JSZW1000A.SubWindows
             int boxH = 30;       // 控件高度
             int gapX = 5;        // 水平间距
             int gapY = 5;        // 垂直间距 (行距)
+            int labelH = 18;
 
             // ==========================================
-            // 循环创建控件
+            // 循环创建控件：首端挤压、主体边、尾端挤压
             // ==========================================
-            // 锥度数据通常对应线段数量，所以是 pxList_Zoom.Count - 1
-            for (int i = 0; i < pxList_Zoom.Count - 1; i++)
+            int bodyInputCount = Math.Min(Math.Max(pxList_Zoom.Count - 1, 0), 98);
+            IReadOnlyList<string> inputNames = BuildTaperInputSlotNames(MainFrm.CurtOrder, bodyInputCount);
+            for (int i = 0; i < inputNames.Count; i++)
             {
+                string inputName = inputNames[i];
+                if (!TryGetTaperWidthAngleIndex(inputName, out int longAngleIndex))
+                    continue;
+
                 // 确保数据初始化
-                if (MainFrm.CurtOrder.lengAngle[i + 1].TaperWidth == 0)
-                    MainFrm.CurtOrder.lengAngle[i + 1].TaperWidth = MainFrm.CurtOrder.lengAngle[i + 1].Length;
+                if (MainFrm.CurtOrder.lengAngle[longAngleIndex].TaperWidth == 0)
+                    MainFrm.CurtOrder.lengAngle[longAngleIndex].TaperWidth = MainFrm.CurtOrder.lengAngle[longAngleIndex].Length;
+
+                int row = i / maxPerRow;
+                int col = i % maxPerRow;
+                int x = startX + col * (boxW + gapX);
+                int y = startY + row * (labelH + boxH + gapY);
+
+                string? labelText = inputName == "txbTaperWHead"
+                    ? Strings.Get("Auto.Label.TaperHeadSquash")
+                    : inputName == "txbTaperWTail"
+                        ? Strings.Get("Auto.Label.TaperTailSquash")
+                        : null;
+                if (labelText != null)
+                {
+                    Label label = new Label();
+                    label.Name = "lbl" + inputName.Substring(3);
+                    label.Font = new System.Drawing.Font("Microsoft YaHei UI", 8F, FontStyle.Regular, GraphicsUnit.Point);
+                    label.Size = new Size(boxW, labelH);
+                    label.Text = labelText;
+                    label.TextAlign = ContentAlignment.MiddleCenter;
+                    label.ForeColor = Color.White;
+                    label.Location = new Point(x, y + boxH);
+                    panel1.Controls.Add(label);
+                }
+
+                int bodyIndex = longAngleIndex - 1;
+                if (inputName.StartsWith("txbTaperW", StringComparison.Ordinal)
+                    && bodyIndex >= 0
+                    && bodyIndex < bodyInputCount
+                    && (bodyIndex == 0 || bodyIndex == bodyInputCount - 1))
+                {
+                    string endText = bodyInputCount == 1
+                        ? "A/B"
+                        : bodyIndex == 0 ? "A" : "B";
+                    Label endLabel = new Label();
+                    endLabel.Name = bodyInputCount == 1
+                        ? "lblTaperWEndAB"
+                        : bodyIndex == 0 ? "lblTaperWEndA" : "lblTaperWEndB";
+                    endLabel.Font = new System.Drawing.Font("Microsoft YaHei UI", 8F, FontStyle.Regular, GraphicsUnit.Point);
+                    endLabel.Size = new Size(boxW, labelH);
+                    endLabel.Text = endText;
+                    endLabel.TextAlign = ContentAlignment.MiddleCenter;
+                    endLabel.ForeColor = bodyIndex == 0
+                        ? Color.FromArgb(128, 255, 128)
+                        : Color.FromArgb(255, 128, 0);
+                    endLabel.Location = new Point(x, y + boxH);
+                    panel1.Controls.Add(endLabel);
+                }
 
                 // 创建 TextBox
                 TextBox newTxt = new TextBox();
-                newTxt.Name = "txbTaperW" + string.Format("{0:D2}", i);
+                newTxt.Name = inputName;
                 newTxt.Font = new System.Drawing.Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
                 newTxt.Size = new Size(boxW, boxH);
                 newTxt.TabIndex = 200 + i;
-                newTxt.Text = MainFrm.FormatDisplayLength(MainFrm.CurtOrder.lengAngle[i + 1].TaperWidth);
+                newTxt.Text = MainFrm.FormatDisplayLength(MainFrm.CurtOrder.lengAngle[longAngleIndex].TaperWidth);
                 newTxt.BackColor = Color.LightSkyBlue; // 保持你截图中的蓝色风格
                 newTxt.TextAlign = HorizontalAlignment.Center;
                 newTxt.Tag = false; // 用于全选标记
@@ -799,15 +959,6 @@ namespace JSZW1000A.SubWindows
                 newTxt.GotFocus += new EventHandler(textBox_GotFocus);
                 newTxt.MouseUp += new MouseEventHandler(textBox_MouseUp);
 
-                // ==========================================
-                // 核心计算逻辑：换行处理
-                // ==========================================
-                int row = i / maxPerRow; // 计算当前是第几行 (0, 1, 2...)
-                int col = i % maxPerRow; // 计算当前是第几列 (0 ~ 19)
-
-                int x = startX + col * (boxW + gapX);
-                int y = startY + row * (boxH + gapY);
-
                 newTxt.Location = new Point(x, y);
 
                 panel1.Controls.Add(newTxt);
@@ -816,6 +967,49 @@ namespace JSZW1000A.SubWindows
             // 4. 恢复布局
             panel1.ResumeLayout(false);
             
+        }
+
+        private static IReadOnlyList<string> BuildTaperInputSlotNames(OrderType order, int bodyInputCount)
+        {
+            List<string> names = new List<string>();
+            if (order.lengAngle[0].Angle > 0)
+                names.Add("txbTaperWHead");
+
+            for (int i = 0; i < bodyInputCount; i++)
+                names.Add($"txbTaperW{i:D2}");
+
+            if (order.lengAngle[99].Angle > 0)
+                names.Add("txbTaperWTail");
+
+            return names;
+        }
+
+        private static bool TryGetTaperWidthAngleIndex(string textBoxName, out int longAngleIndex)
+        {
+            const string prefix = "txbTaperW";
+            if (textBoxName == prefix + "Head")
+            {
+                longAngleIndex = 0;
+                return true;
+            }
+
+            if (textBoxName == prefix + "Tail")
+            {
+                longAngleIndex = 99;
+                return true;
+            }
+
+            if (textBoxName.StartsWith(prefix)
+                && int.TryParse(textBoxName.Substring(prefix.Length), out int displayIndex)
+                && displayIndex >= 0
+                && displayIndex < 98)
+            {
+                longAngleIndex = displayIndex + 1;
+                return true;
+            }
+
+            longAngleIndex = -1;
+            return false;
         }
 
         // ==========================================
@@ -1243,6 +1437,21 @@ namespace JSZW1000A.SubWindows
             if (txb == txb挤压长度 || txb.Name == "txb挤压长度")
                 return ApplySquashLength();
 
+            if (TryGetTaperWidthAngleIndex(txb.Name, out int taperAngleIndex))
+            {
+                if (!MainFrm.TryParseDisplayLength(txb.Text, out double taperWidthMm))
+                    return TryShowInputError(txb, Strings.Get("Auto.Error.InvalidNumber"));
+
+                MainFrm.LengAngle[] taperDataList = MainFrm.CurtOrder.lengAngle;
+                if (taperAngleIndex < 0 || taperAngleIndex >= taperDataList.Length)
+                    return false;
+
+                taperDataList[taperAngleIndex].TaperWidth = Math.Round(taperWidthMm, 1, MidpointRounding.AwayFromZero);
+                txb.Text = MainFrm.FormatDisplayLength(taperDataList[taperAngleIndex].TaperWidth);
+                oldVal = taperWidthMm;
+                return true;
+            }
+
             // 1. 数据有效性检查：如果输入为空或非数字，直接返回，不做处理
             if (string.IsNullOrWhiteSpace(txb.Text) || !double.TryParse(txb.Text, out double val))
                 return TryShowInputError(txb, Strings.Get("Auto.Error.InvalidNumber"));
@@ -1304,19 +1513,6 @@ namespace JSZW1000A.SubWindows
                     dataList[i + 2].Angle = Math.Round(val, 1, MidpointRounding.AwayFromZero);
                 }
             }
-            else if (prefix == "txbTaperW")
-            {
-                if (!MainFrm.TryParseDisplayLength(txb.Text, out double taperWidthMm))
-                    return TryShowInputError(txb, Strings.Get("Auto.Error.InvalidNumber"));
-
-                // TaperWidth 对应索引 i + 1
-                if (i + 1 < maxCount)
-                {
-                    dataList[i + 1].TaperWidth = Math.Round(taperWidthMm, 1, MidpointRounding.AwayFromZero);
-                    txb.Text = MainFrm.FormatDisplayLength(dataList[i + 1].TaperWidth);
-                }
-            }
-
             // 5. 更新 oldVal
             // 这一步很重要：如果用户按了 Enter 更新了值，但焦点没有离开，
             // 再次修改时 oldVal 应该是刚才更新过的值。
@@ -1457,6 +1653,7 @@ namespace JSZW1000A.SubWindows
             open放射角 = !open放射角;
             btn放射角.BackgroundImage = open放射角 ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
             btn放射角.ForeColor = open放射角 ? Color.FromArgb(96, 176, 255) : Color.White;
+            label9.Text = Strings.Get(open放射角 ? "Common.On" : "Common.Off", open放射角 ? "开" : "关");
 
             if (open放射角)
             {
@@ -1596,19 +1793,26 @@ namespace JSZW1000A.SubWindows
             PopCal();
         }
 
+        private static MainFrm.LengAngle InitializeSquashEdge(MainFrm.LengAngle squashEdge)
+        {
+            if (squashEdge.Length == 0)
+                squashEdge.Length = 15;
+
+            squashEdge.TaperWidth = squashEdge.Length;
+            return squashEdge;
+        }
+
         private void cbx挤压类型_SelectedIndexChanged(object sender, EventArgs e)
         {
             int type = cbx挤压类型.SelectedIndex;
             int idx = (selSquash == 0) ? 0 : 99;
 
-            MainFrm.CurtOrder.lengAngle[idx].Angle = type;
+            MainFrm.LengAngle squashEdge = MainFrm.CurtOrder.lengAngle[idx];
+            squashEdge.Angle = type;
+            squashEdge = InitializeSquashEdge(squashEdge);
+            MainFrm.CurtOrder.lengAngle[idx] = squashEdge;
 
-            double len = MainFrm.CurtOrder.lengAngle[idx].Length;
-            if (len == 0)
-            {
-                len = 15;
-                MainFrm.CurtOrder.lengAngle[idx].Length = 15;
-            }
+            double len = squashEdge.Length;
             txb挤压长度.Text = MainFrm.FormatDisplayLength(len);
 
             MarkProfileChanged();
@@ -1647,17 +1851,17 @@ namespace JSZW1000A.SubWindows
             LocalizationManager.ApplyResources(this);
             if (MainFrm.Lang == 0)
             {
-                lb继续.Font = lb步骤.Font = lb分条开.Font = lb分条关.Font = label21.Font = label22.Font = label7.Font = label8.Font = label14.Font =
+                lb继续.Font = lb步骤.Font = lb分条开.Font = lb分条关.Font = label21.Font = label22.Font = label7.Font = label8.Font = label14.Font = lab12.Font =
                 label25.Font = label26.Font = label11.Font = label9.Font = label15.Font = label16.Font = new System.Drawing.Font("宋体", 11.25F);
-                label2.Font = label3.Font = label4.Font = label5.Font = label6.Font = label17.Font = label12.Font = label19.Font = label1.Font = new System.Drawing.Font("微软雅黑", 12F);
+                label2.Font = label3.Font = label4.Font = label5.Font = label6.Font = label17.Font = label12.Font = label19.Font = label1.Font = lab10.Font = lab11.Font = new System.Drawing.Font("微软雅黑", 12F);
                 btn装载材料.Font = btn重置计数.Font = btn插入角度.Font = btn删除角度.Font = button3.Font = new System.Drawing.Font("宋体", 11.25F);
                 lb颜色面.Font = lb正逆序.Font = new System.Drawing.Font("微软雅黑", 10.5F);
             }
             else
             {
-                lb继续.Font = lb步骤.Font = lb分条开.Font = lb分条关.Font = label21.Font = label22.Font = label7.Font = label8.Font = label14.Font =
+                lb继续.Font = lb步骤.Font = lb分条开.Font = lb分条关.Font = label21.Font = label22.Font = label7.Font = label8.Font = label14.Font = lab12.Font =
                 label25.Font = label26.Font = label11.Font = label9.Font = label15.Font = label16.Font = new System.Drawing.Font("Calibri", 11.25F);
-                label2.Font = label3.Font = label4.Font = label5.Font = label6.Font = label17.Font = label12.Font = label19.Font = label1.Font = new System.Drawing.Font("Calibri", 12F);
+                label2.Font = label3.Font = label4.Font = label5.Font = label6.Font = label17.Font = label12.Font = label19.Font = label1.Font = lab10.Font = lab11.Font = new System.Drawing.Font("Calibri", 12F);
                 btn装载材料.Font = btn重置计数.Font = btn插入角度.Font = btn删除角度.Font = button3.Font = new System.Drawing.Font("Calibri", 11.25F);
                 lb颜色面.Font = lb正逆序.Font = new System.Drawing.Font("Calibri", 10.5F);
             }
@@ -1680,12 +1884,15 @@ namespace JSZW1000A.SubWindows
             label12.Text = Strings.Get("Auto.Label.SquashLength");
             label19.Text = Strings.Get("Auto.Label.SquashFoldType");
             label1.Text = Strings.Get("Auto.Label.RadialFold");
+            label9.Text = Strings.Get(open放射角 ? "Common.On" : "Common.Off", open放射角 ? "开" : "关");
+            lab10.Text = Strings.Get("Auto.Label.Radius");
+            lab11.Text = Strings.Get("Auto.Label.Segments");
             btn装载材料.Text = Strings.Get("Auto.Action.LoadMaterial");
             btn重置计数.Text = Strings.Get("Auto.Action.ResetCount");
             btn插入角度.Text = Strings.Get("Auto.Action.InsertAngle");
             btn删除角度.Text = Strings.Get("Auto.Action.DeleteAngle");
             string unitText = MainFrm.GetLengthUnitLabel();
-            label8.Text = label11.Text = label15.Text = label16.Text = unitText;
+            label8.Text = label11.Text = label15.Text = label16.Text = lab12.Text = unitText;
             RefreshInlineSlitButton();
         }
 
@@ -1771,10 +1978,24 @@ namespace JSZW1000A.SubWindows
         private void sw颜色面_Click(object sender, EventArgs e)
         {
             MainFrm.CurtOrder.st色下 = !MainFrm.CurtOrder.st色下;
-            sw颜色面.BackgroundImage = MainFrm.CurtOrder.st色下 ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
+            sw颜色面.BackgroundImage = MainFrm.CurtOrder.st色下
+                ? global::JSZW1000A.Properties.Resources.sw_左右小开关1
+                : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
             lb颜色面.Text = LocalizationText.ColorSide(MainFrm.CurtOrder.st色下);
-            lb颜色面.ForeColor = MainFrm.CurtOrder.st色下 ? Color.FromArgb(96, 176, 255) : Color.White;
+            lb颜色面.ForeColor = MainFrm.CurtOrder.st色下
+                ? Color.FromArgb(96, 176, 255)
+                : Color.White;
             MarkProfileChanged();
+            RefreshViewOnly();
+            panel1.Refresh();
+        }
+
+        public void FlipColorSide()
+        {
+            EnsureDisplayColorSideInitialized();
+            MainFrm.CurtOrder.显示色下 = !MainFrm.CurtOrder.显示色下;
+            RefreshViewOnly();
+            panel1.Refresh();
         }
 
         private void sw分条开关_Click(object sender, EventArgs e)

@@ -220,6 +220,9 @@
   <data name="MainFrm.Tip.OperateSlitter" xml:space="preserve">
     <value>操纵分条刀</value>
   </data>
+  <data name="MainFrm.Tip.FlipSheet" xml:space="preserve">
+    <value>请翻转板材</value>
+  </data>
   <data name="MainFrm.Tip.SlitterSwitchMismatch" xml:space="preserve">
     <value>纵切刀开关和纵切任务必须同时设置</value>
   </data>
@@ -479,6 +482,18 @@
   <data name="Auto.GripType.OpenDown" xml:space="preserve">
     <value>打开向下</value>
   </data>
+  <data name="Auto.GripType.OuterUp" xml:space="preserve">
+    <value>外侧向上</value>
+  </data>
+  <data name="Auto.GripType.OuterDown" xml:space="preserve">
+    <value>外侧向下</value>
+  </data>
+  <data name="Auto.GripType.OuterOpenUp" xml:space="preserve">
+    <value>外侧打开向上</value>
+  </data>
+  <data name="Auto.GripType.OuterOpenDown" xml:space="preserve">
+    <value>外侧打开向下</value>
+  </data>
   <data name="Auto.Error.InvalidNumber" xml:space="preserve">
     <value>请输入有效的数字。</value>
   </data>
@@ -499,6 +514,9 @@
   </data>
   <data name="Feed.Error.InvalidWidth" xml:space="preserve">
     <value>板材{0}宽度格式不正确，请输入有效的数字</value>
+  </data>
+  <data name="Feed.Error.WidthOutOfRange" xml:space="preserve">
+    <value>板材{0}宽度必须在{1}至{2}之间</value>
   </data>
   <data name="Feed.Error.InvalidLength" xml:space="preserve">
     <value>板材{0}长度格式不正确，请输入有效的数字</value>
@@ -849,9 +867,27 @@
     <value>重置
 视图</value>
   </data>
+  <data name="MainFrm.ResetViewManualEdits.Title" xml:space="preserve">
+    <value>确认重置视图</value>
+  </data>
+  <data name="MainFrm.ResetViewManualEdits.Message" xml:space="preserve">
+    <value>当前步骤表已手工修改，重置视图将丢弃这些修改并重新生成候选方案。是否继续？</value>
+  </data>
   <data name="MainFrm.Action.ColorSideFlip" xml:space="preserve">
     <value>颜色
 侧翻</value>
+  </data>
+  <data name="MainFrm.Action.Workpiece3D" xml:space="preserve">
+    <value>3D预览</value>
+  </data>
+  <data name="MainFrm.Action.Rotate" xml:space="preserve">
+    <value>旋转</value>
+  </data>
+  <data name="MainFrm.Action.RotateClockwise" xml:space="preserve">
+    <value>正转</value>
+  </data>
+  <data name="MainFrm.Action.RotateCounterclockwise" xml:space="preserve">
+    <value>反转</value>
   </data>
   <data name="MainFrm.Action.SendSemiAuto" xml:space="preserve">
     <value>发送到
@@ -859,6 +895,10 @@
   </data>
   <data name="MainFrm.Action.Undo" xml:space="preserve">
     <value>撤消</value>
+  </data>
+  <data name="MainFrm.Action.Feed" xml:space="preserve">
+    <value>自动
+进料</value>
   </data>
   <data name="MainFrm.Action.Redo" xml:space="preserve">
     <value>重复</value>
@@ -1263,6 +1303,12 @@
   <data name="Auto.Label.RadialFold" xml:space="preserve">
     <value>放射状折弯</value>
   </data>
+  <data name="Auto.Label.Radius" xml:space="preserve">
+    <value>半径</value>
+  </data>
+  <data name="Auto.Label.Segments" xml:space="preserve">
+    <value>细分数量</value>
+  </data>
   <data name="Auto.Action.LoadMaterial" xml:space="preserve">
     <value> 装载
  材料</value>
@@ -1358,11 +1404,17 @@
   <data name="Setting.Option.UnclampMode" xml:space="preserve">
     <value>松开方式</value>
   </data>
+  <data name="Setting.Option.AutoUnclamp" xml:space="preserve">
+    <value>自动松爪</value>
+  </data>
   <data name="Setting.Option.AutoFlip" xml:space="preserve">
-    <value>自动翻转</value>
+    <value>自动翻面</value>
   </data>
   <data name="Setting.Option.AutoFeed" xml:space="preserve">
     <value>自动进料</value>
+  </data>
+  <data name="Setting.Option.AutoUnload" xml:space="preserve">
+    <value>自动下料</value>
   </data>
   <data name="Setting.ReleaseHeight.Low" xml:space="preserve">
     <value>低</value>
@@ -1389,6 +1441,15 @@
   </data>
   <data name="Setting.Clamp.DefaultApronRetract" xml:space="preserve">
     <value>默认滑台收缩值</value>
+  </data>
+  <data name="Setting.Clamp.DefaultGripType" xml:space="preserve">
+    <value>默认抓取方式</value>
+  </data>
+  <data name="Setting.GripType.Standard" xml:space="preserve">
+    <value>抓取</value>
+  </data>
+  <data name="Setting.GripType.OverGrip" xml:space="preserve">
+    <value>超程抓取</value>
   </data>
   <data name="Setting.Clamp.OpenSquashCloseHeight" xml:space="preserve">
     <value>开口挤压
@@ -1490,6 +1551,9 @@
   </data>
   <data name="Setting.Feed.Position" xml:space="preserve">
     <value>进料位置</value>
+  </data>
+  <data name="Setting.Feed.ReleasePositionOffset" xml:space="preserve">
+    <value>放料位置偏移</value>
   </data>
   <data name="Setting.Action.DecoupleServoZero" xml:space="preserve">
     <value>伺服解耦
@@ -1715,6 +1779,12 @@
   <data name="SemiAuto.Action.SquashPrefix" xml:space="preserve">
     <value>挤压 </value>
   </data>
+  <data name="SemiAuto.Action.MidPreformPrefix" xml:space="preserve">
+    <value>中间预折 </value>
+  </data>
+  <data name="SemiAuto.Action.MidSquashPrefix" xml:space="preserve">
+    <value>中间挤压 </value>
+  </data>
   <data name="SemiAuto.Action.OpenSquashPrefix" xml:space="preserve">
     <value>开压 </value>
   </data>
@@ -1730,4 +1800,465 @@
   <data name="Manual.Error.ActionFailed" xml:space="preserve">
     <value>{0}失败：{1}</value>
   </data>
+  <data name="Auto.Label.TaperHeadSquash" xml:space="preserve">
+    <value>首端挤压</value>
+  </data>
+  <data name="Auto.Label.TaperTailSquash" xml:space="preserve">
+    <value>尾端挤压</value>
+  </data>
+  <data name="Manual.Prompt.PushRequired.Title" xml:space="preserve">
+    <value>推动提示</value>
+  </data>
+  <data name="Manual.Prompt.PushRequired.Message" xml:space="preserve">
+    <value>第 {0} 步需要推动。请将板料推到后挡位置后继续。</value>
+  </data>
+  <data name="AutoView.Warning.CollisionHard" xml:space="preserve">
+    <value>禁止：第 {0} 步板料发生碰撞：{1}</value>
+  </data>
+  <data name="AutoView.Warning.CollisionHardManual" xml:space="preserve">
+    <value>警告：第 {0} 步板料发生碰撞：{1}。此自定义方案可在下发时确认继续。</value>
+  </data>
+  <data name="AutoView.Warning.CollisionSoft" xml:space="preserve">
+    <value>警告：第 {0} 步板料距以下区域小于 2 mm：{1}</value>
+  </data>
+  <data name="AutoView.Warning.CollisionAreaSegments" xml:space="preserve">
+    <value>{0}（线段 {1}）</value>
+  </data>
+  <data name="AutoView.Validation.BlockedTitle" xml:space="preserve">
+    <value>生产下发失败</value>
+  </data>
+  <data name="AutoView.Validation.ConfirmTitle" xml:space="preserve">
+    <value>确认风险方案</value>
+  </data>
+  <data name="AutoView.Validation.ContinuePrompt" xml:space="preserve">
+    <value>检测到以下风险：&#xD;&#xA;&#xD;&#xA;{0}&#xD;&#xA;&#xD;&#xA;是否仍继续生成并下发？</value>
+  </data>
+  <data name="AutoView.Validation.EmptySteps" xml:space="preserve">
+    <value>当前没有可确认的折弯步骤。</value>
+  </data>
+  <data name="AutoView.Validation.CapacityExceeded" xml:space="preserve">
+    <value>生产步骤 {0} 超过 PLC 半自动表容量 {1}。</value>
+  </data>
+  <data name="AutoView.Validation.StructuralFailure" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="AutoView.Validation.Passed" xml:space="preserve">
+    <value>当前布置方案验证通过。</value>
+  </data>
+  <data name="AutoView.Validation.ManualHardSummary" xml:space="preserve">
+    <value>{0}：风险提示：折后轮廓与已定义碰撞区发生硬干涉。该方案已由操作员手工调整，可在复核现场余量、钳口/翻板位置和折弯顺序后确认继续。&#xD;&#xA;检测分类：{1}&#xD;&#xA;工程：{2}</value>
+  </data>
+  <data name="AutoView.Validation.BlockedHardSummary" xml:space="preserve">
+    <value>{0}：禁止执行：当前折弯方案未通过机械可行性检查。请检查板型、后挡位置和折弯顺序后重新生成。&#xD;&#xA;检测分类：{1}&#xD;&#xA;工程：{2}</value>
+  </data>
+  <data name="AutoView.Validation.AcceptedSummary" xml:space="preserve">
+    <value>{0}：{1} 工程：{2}</value>
+  </data>
+  <data name="AutoView.Validation.Recommended" xml:space="preserve">
+    <value>已生成推荐折弯顺序。</value>
+  </data>
+  <data name="AutoView.Validation.ReviewRisk" xml:space="preserve">
+    <value>已生成推荐折弯顺序，但检测到以下需复核风险：{0}</value>
+  </data>
+  <data name="AutoView.Validation.Failure.NoSteps" xml:space="preserve">
+    <value>步骤数据检测未通过，生成器没有得到任何可执行步骤。</value>
+  </data>
+  <data name="AutoView.Validation.Failure.SemiAutoCapacity" xml:space="preserve">
+    <value>步骤数据检测未通过，生成步骤数量超过 PLC 半自动表容量。</value>
+  </data>
+  <data name="AutoView.Validation.Failure.UnknownAction" xml:space="preserve">
+    <value>步骤数据检测未通过，存在未定义的半自动动作类型。</value>
+  </data>
+  <data name="AutoView.Validation.Failure.GripTypeRange" xml:space="preserve">
+    <value>步骤数据检测未通过，抓取类型超出允许范围 0..2。</value>
+  </data>
+  <data name="AutoView.Validation.Failure.GripPositionRange" xml:space="preserve">
+    <value>步骤数据检测未通过，抓取附加值与后挡最小位置之和不小于剩余板长，无法有效定位。</value>
+  </data>
+  <data name="AutoView.Validation.Failure.PackingRange" xml:space="preserve">
+    <value>步骤数据检测未通过，至少一个数值超出 PLC short 打包范围。</value>
+  </data>
+  <data name="AutoView.Validation.Failure.CoordinateIndexOutOfRange" xml:space="preserve">
+    <value>步骤数据检测未通过，折弯或压边步骤引用的坐标点超出当前板型范围。</value>
+  </data>
+  <data name="AutoView.Validation.Failure.InvalidSquash" xml:space="preserve">
+    <value>特殊挤压检测未通过，挤压方式、角度或连续步骤结构不符合生成规则。</value>
+  </data>
+  <data name="AutoView.Validation.Failure.HardCollision" xml:space="preserve">
+    <value>机械硬限制检测未通过，折后轮廓存在禁止执行风险。</value>
+  </data>
+  <data name="AutoView.Validation.Failure.PostFlipBelowFeed" xml:space="preserve">
+    <value>翻面姿态检测未通过，180° 翻面后已成型轮廓有点位低于送料水平线 2 mm，判定为硬碰撞。</value>
+  </data>
+  <data name="AutoView.Validation.Failure.SoftCollision" xml:space="preserve">
+    <value>机械近碰检测命中，折后轮廓接近夹钳或翻板区域，仅软罚而不硬拒绝。</value>
+  </data>
+  <data name="AutoView.Validation.Failure.BackGaugeWidth" xml:space="preserve">
+    <value>后挡范围检测命中，后挡位置超过后挡最大位置。</value>
+  </data>
+  <data name="AutoView.Validation.Failure.OvergripHeight" xml:space="preserve">
+    <value>抓取/推动检测命中，当前步骤应使用推动而不是抓取或超程抓取。</value>
+  </data>
+  <data name="AutoView.Validation.Failure.Unclassified" xml:space="preserve">
+    <value>未分类检测项，请结合工程字段 code、hard、backstop 和步骤抓取类型复核。</value>
+  </data>
+  <data name="AutoView.Validation.GenerationFailure" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="AutoView.Validation.NoEvaluableCandidates" xml:space="preserve">
+    <value>未生成可评估的折弯候选序列。</value>
+  </data>
+  <data name="AutoView.Validation.AllCandidatesRejected" xml:space="preserve">
+    <value>所有候选序列均未通过可行性校验。</value>
+  </data>
+  <data name="AutoView.Validation.RejectedCandidateSummary" xml:space="preserve">
+    <value>{0} [{1}]：{2}&#xD;&#xA;检测分类：{3}&#xD;&#xA;工程：{4}</value>
+  </data>
+  <data name="AutoView.Validation.GenerationCheckList" xml:space="preserve">
+    <value>本次发送到半自动已完成以下检测：&#xD;&#xA;1. 步骤数据检测：是否生成步骤、是否超过 PLC 半自动表容量、动作类型与挤压方式是否定义、特殊挤压步骤是否连续、抓取类型是否在 0..2、数值是否能打包到 short、折弯/压边坐标是否在当前板型范围内。&#xD;&#xA;2. 后挡范围检测：后挡位置按生成函数计算；不超过后挡最大位置时允许生成，超过时只作为风险降低优先级。&#xD;&#xA;3. 抓取/推动检测：定位有效条件为剩余板长 &gt; 后挡最小位置 + 抓取方式附加值；推动附加 0，抓取附加 5，超程抓取附加 25。&#xD;&#xA;4. 方案选择检测：系统先比较四种标准候选；全硬失败或最佳可行方案存在软风险时，再尝试相邻重排及有界逐步选边搜索。&#xD;&#xA;结果说明：步骤数据、特殊挤压结构或机械硬限制不通过时禁止写入；近碰、后挡超限等软风险只降低候选优先级。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashDataIncomplete" xml:space="preserve">
+    <value>挤压配置缺少完整的首尾及中段边数据。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashModeUndefinedForEdge" xml:space="preserve">
+    <value>边 {0} 的挤压方式值 {1} 未定义。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashEndAngleOutOfRange" xml:space="preserve">
+    <value>端部边 {0} 的挤压角编码 {1:0.###} 不在 1..8。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashEdgeLengthNotPositive" xml:space="preserve">
+    <value>边 {0} 已设置 {1}，但边长不是正数。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashEndModeUnsupported" xml:space="preserve">
+    <value>端部边 {0} 不支持中间挤压，只允许 None 或 Double。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.DoubleSquashEndAngleOutOfRange" xml:space="preserve">
+    <value>端部双挤压边 {0} 必须使用 Angle 1..8，当前为 {1:0.###}。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashMiddleAngleInvalid" xml:space="preserve">
+    <value>中段 {0} 边 {1} 必须使用 ±180°，当前为 {2:0.###}°。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashModeUndefinedForStep" xml:space="preserve">
+    <value>第 {0} 步的挤压方式值 {1} 未定义。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashSequenceIncomplete" xml:space="preserve">
+    <value>第 {0} 步起的 {1} 缺少预折占位或完整挤压步骤。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashSequenceMismatch" xml:space="preserve">
+    <value>第 {0} 步起的 {1} 步骤不连续或边索引不一致。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.DoubleSquashSecondMissing" xml:space="preserve">
+    <value>第 {0} 步起的双挤压缺少连续且同类型的第二次挤压。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashSequenceTooLong" xml:space="preserve">
+    <value>第 {0} 步起的 {1} 步骤数量超过规则要求。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.ActionUndefined" xml:space="preserve">
+    <value>第 {0} 步动作类型 {1} 未定义。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.GripTypeOutOfRange" xml:space="preserve">
+    <value>第 {0} 步抓取类型 {1} 超出 0..2。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.GripPositionInsufficient" xml:space="preserve">
+    <value>第 {0} 步 {1} 需要剩余板长大于 {2:0.###}，当前为 {3:0.###}。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.PackingValueOutOfRange" xml:space="preserve">
+    <value>第 {0} 步存在超出 short 打包范围的数值。</value>
+  </data>
+  <data name="AutoView.Validation.Detail.CoordinateIndexOutOfRange" xml:space="preserve">
+    <value>第 {0} 步坐标序号 {1} 超出当前板型范围。</value>
+  </data>
+  <data name="AutoView.Protocol.MidSquashCapabilityMissing" xml:space="preserve">
+    <value>目标 PLC 未声明中间挤压协议 V1 能力，已拒绝下发；不会降级为普通折弯。</value>
+  </data>
+  <data name="AutoView.Protocol.ExtensionLengthInsufficient" xml:space="preserve">
+    <value>半自动扩展区长度不足：需要 {0}，实际 {1}。</value>
+  </data>
+  <data name="AutoView.Protocol.StepCapacityExceeded" xml:space="preserve">
+    <value>半自动步骤 {0} 超过扩展协议上限 {1}。</value>
+  </data>
+  <data name="AutoView.Protocol.MidSquashStageInvalid" xml:space="preserve">
+    <value>第 {0} 步的中间挤压阶段不完整或顺序错误。</value>
+  </data>
+  <data name="AutoView.Protocol.MidSquashFinalStageMissing" xml:space="preserve">
+    <value>中间挤压缺少最终挤压阶段。</value>
+  </data>
+  <data name="AutoView.CollisionArea.MachineInterior" xml:space="preserve">
+    <value>设备内部禁区</value>
+  </data>
+  <data name="AutoView.CollisionArea.UpperClamp" xml:space="preserve">
+    <value>上钳口</value>
+  </data>
+  <data name="AutoView.CollisionArea.LowerClamp" xml:space="preserve">
+    <value>下钳口</value>
+  </data>
+  <data name="AutoView.CollisionArea.UpperFlapParked" xml:space="preserve">
+    <value>上翻板停靠区</value>
+  </data>
+  <data name="AutoView.CollisionArea.LowerFlapParked" xml:space="preserve">
+    <value>下翻板停靠区</value>
+  </data>
+  <data name="AutoView.CollisionArea.UpperFlapSweep" xml:space="preserve">
+    <value>上翻板运动扫掠区</value>
+  </data>
+  <data name="AutoView.CollisionArea.LowerFlapSweep" xml:space="preserve">
+    <value>下翻板运动扫掠区</value>
+  </data>
+  <data name="AutoView.CollisionArea.PostFlipBelowFeed" xml:space="preserve">
+    <value>翻面后低于送料水平 2 mm</value>
+  </data>
+  <data name="AutoView.CollisionArea.Unknown" xml:space="preserve">
+    <value>未知碰撞区</value>
+  </data>
+  <data name="AutoView.Label.RuntimeMessages" xml:space="preserve">
+    <value>&#x8FD0;&#x884C;&#x4FE1;&#x606F;:</value>
+  </data>
+  <data name="AutoView.PlanSummary.Current" xml:space="preserve">
+    <value>&#x5F53;&#x524D; {0}/{1}  RP:{2:0.###}</value>
+  </data>
+  <data name="AutoView.PlanSummary.Confirmed" xml:space="preserve">
+    <value>&#x5F53;&#x524D;&#x786E;&#x8BA4;&#x65B9;&#x6848;</value>
+  </data>
+  <data name="AutoView.PlanSummary.Custom" xml:space="preserve">
+    <value>&#x81EA;&#x5B9A;&#x4E49;&#x65B9;&#x6848;</value>
+  </data>
+  <data name="AutoView.PlanSummary.Saved" xml:space="preserve">
+    <value>&#x5DF2;&#x4FDD;&#x5B58;&#x65B9;&#x6848;</value>
+  </data>
+  <data name="AutoView.Runtime.SemiAutoSequenceGenerated" xml:space="preserve">
+    <value>&#x534A;&#x81EA;&#x52A8;&#x751F;&#x4EA7;&#x6B65;&#x9AA4;&#x5DF2;&#x751F;&#x6210;&#xFF0C;&#x5171; {0} &#x6B65;&#x3002;</value>
+  </data>
+  <data name="Setting.Action.IoDiagnostics" xml:space="preserve"><value>IO&#xD;&#xA;&#x68C0;&#x6D4B;</value></data>
+  <data name="SubOPIO.Title" xml:space="preserve"><value>IO &#x4FE1;&#x53F7;&#x68C0;&#x6D4B;</value></data>
+  <data name="SubOPIO.Inputs" xml:space="preserve"><value>&#x8F93;&#x5165;&#x4FE1;&#x53F7;</value></data>
+  <data name="SubOPIO.Outputs" xml:space="preserve"><value>&#x8F93;&#x51FA;&#x4FE1;&#x53F7;&#xFF08;&#x53EA;&#x8BFB;&#xFF09;</value></data>
+  <data name="SubOPIO.Digital" xml:space="preserve"><value>&#x6570;&#x5B57;&#x91CF;</value></data>
+  <data name="SubOPIO.Analog" xml:space="preserve"><value>&#x6A21;&#x62DF;&#x91CF;</value></data>
+  <data name="SubOPIO.ProcessSteps" xml:space="preserve"><value>&#x6D41;&#x7A0B;&#x6B65;&#x6570;</value></data>
+  <data name="SubOPIO.ProcessUnit" xml:space="preserve"><value>&#x529F;&#x80FD;&#x5355;&#x5143;</value></data>
+  <data name="SubOPIO.ArrayIndex" xml:space="preserve"><value>&#x6570;&#x7EC4;&#x7D22;&#x5F15;</value></data>
+  <data name="SubOPIO.PlcPath" xml:space="preserve"><value>PLC &#x8DEF;&#x5F84;</value></data>
+  <data name="SubOPIO.CurrentStep" xml:space="preserve"><value>&#x5F53;&#x524D; Step</value></data>
+  <data name="SubOPIO.Previous" xml:space="preserve"><value>&#x4E0A;&#x4E00;&#x6A21;&#x5757;</value></data>
+  <data name="SubOPIO.Next" xml:space="preserve"><value>&#x4E0B;&#x4E00;&#x6A21;&#x5757;</value></data>
+  <data name="SubOPIO.Channel" xml:space="preserve"><value>&#x901A;&#x9053;</value></data>
+  <data name="SubOPIO.Symbol" xml:space="preserve"><value>PLC &#x53D8;&#x91CF;</value></data>
+  <data name="SubOPIO.Description" xml:space="preserve"><value>&#x4FE1;&#x53F7;&#x8BF4;&#x660E;</value></data>
+  <data name="SubOPIO.State" xml:space="preserve"><value>&#x72B6;&#x6001;</value></data>
+  <data name="SubOPIO.Connected" xml:space="preserve"><value>PLC &#x901A;&#x4FE1;&#x6B63;&#x5E38;</value></data>
+  <data name="SubOPIO.Disconnected" xml:space="preserve"><value>PLC &#x901A;&#x4FE1;&#x65AD;&#x5F00;</value></data>
+  <data name="SubOPIO.ReadFailed" xml:space="preserve"><value>IO &#x8BFB;&#x53D6;&#x5931;&#x8D25;</value></data>
+  <data name="SubOPIO.NotInstalled" xml:space="preserve"><value>&#x672C;&#x9875;&#x65E0;&#x5BF9;&#x5E94;&#x6A21;&#x5757;</value></data>
+  <data name="MainFrm.Diagnostic.Header" xml:space="preserve"><value>运行诊断｜{0}｜工步 {1}｜PLC Step {2}</value></data>
+  <data name="MainFrm.Diagnostic.Action" xml:space="preserve"><value>当前动作：{0}</value></data>
+  <data name="MainFrm.Diagnostic.Missing" xml:space="preserve"><value>未满足：{0}</value></data>
+  <data name="MainFrm.Diagnostic.Ready" xml:space="preserve"><value>条件已满足，正在切换流程</value></data>
+  <data name="MainFrm.Diagnostic.Footer" xml:space="preserve"><value>下一状态：PLC Step {0}｜本状态已停留 {1:0.0} 秒</value></data>
+  <data name="MainFrm.Diagnostic.ConditionSeparator" xml:space="preserve"><value>；</value></data>
+  <data name="MainFrm.Diagnostic.Process.SemiAuto" xml:space="preserve"><value>半自动生产</value></data>
+  <data name="MainFrm.Diagnostic.Process.Unknown" xml:space="preserve"><value>未知流程</value></data>
+  <data name="MainFrm.Diagnostic.Action.Initialize" xml:space="preserve"><value>初始化生产流程</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionBackGauge" xml:space="preserve"><value>定位后挡料</value></data>
+  <data name="MainFrm.Diagnostic.Action.LockGripper" xml:space="preserve"><value>锁紧后挡料抓手</value></data>
+  <data name="MainFrm.Diagnostic.Action.ClampWorkpiece" xml:space="preserve"><value>夹紧工件</value></data>
+  <data name="MainFrm.Diagnostic.Action.WaitFoldPedal" xml:space="preserve"><value>等待折弯踏板</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionApron" xml:space="preserve"><value>定位折弯翻板</value></data>
+  <data name="MainFrm.Diagnostic.Action.Fold" xml:space="preserve"><value>执行折弯</value></data>
+  <data name="MainFrm.Diagnostic.Action.Squash" xml:space="preserve"><value>执行挤压</value></data>
+  <data name="MainFrm.Diagnostic.Action.Slit" xml:space="preserve"><value>执行分切</value></data>
+  <data name="MainFrm.Diagnostic.Action.ReleaseGripper" xml:space="preserve"><value>松开后挡料抓手</value></data>
+  <data name="MainFrm.Diagnostic.Action.ReleaseClamp" xml:space="preserve"><value>松开夹钳</value></data>
+  <data name="MainFrm.Diagnostic.Action.Flip" xml:space="preserve"><value>翻转板材</value></data>
+  <data name="MainFrm.Diagnostic.Action.Complete" xml:space="preserve"><value>完成当前生产任务</value></data>
+  <data name="MainFrm.Diagnostic.Action.MoveTable" xml:space="preserve"><value>移动辅助台板</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionClampGauge" xml:space="preserve"><value>定位夹钳板厚调整机构</value></data>
+  <data name="MainFrm.Diagnostic.Action.LoadMaterial" xml:space="preserve"><value>装载板材</value></data>
+  <data name="MainFrm.Diagnostic.Action.InternalTransition" xml:space="preserve"><value>执行内部流程切换</value></data>
+  <data name="MainFrm.Diagnostic.Condition.BackGaugeTask" xml:space="preserve"><value>后挡料任务未完成</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampTask" xml:space="preserve"><value>夹钳任务未完成</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ApronTask" xml:space="preserve"><value>翻板任务未完成</value></data>
+  <data name="MainFrm.Diagnostic.Condition.TableTask" xml:space="preserve"><value>辅助台板任务未完成</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SlitterTask" xml:space="preserve"><value>分切任务未完成</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FoldPedal" xml:space="preserve"><value>折弯踏板未触发</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GripperLocked" xml:space="preserve"><value>后挡料抓手未锁紧</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GripperUnlocked" xml:space="preserve"><value>后挡料抓手未松开</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampPressure" xml:space="preserve"><value>夹紧压力未到</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampBelowHalf" xml:space="preserve"><value>夹钳未到半夹紧高度以下</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GaugingFront" xml:space="preserve"><value>前工作位信号未到</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GaugingMid" xml:space="preserve"><value>中工作位信号未到</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GaugingRear" xml:space="preserve"><value>后工作位信号未到</value></data>
+  <data name="MainFrm.Diagnostic.Condition.BottomSlideWork" xml:space="preserve"><value>下翻板滑台工作位未到</value></data>
+  <data name="MainFrm.Diagnostic.Condition.TopSlideWork" xml:space="preserve"><value>上翻板滑台工作位未到</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampHeight" xml:space="preserve"><value>夹钳目标高度未到</value></data>
+  <data name="MainFrm.Diagnostic.Condition.BackGaugeSettled" xml:space="preserve"><value>后挡料稳定等待未完成</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ApronHome" xml:space="preserve"><value>翻板原位信号未到</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ProcessRoute" xml:space="preserve"><value>程序流程分支不匹配或未实现</value></data>
+  <data name="MainFrm.Diagnostic.Process.FeedAuto" xml:space="preserve"><value>自动送料</value></data>
+  <data name="MainFrm.Diagnostic.Process.SlitterAuto" xml:space="preserve"><value>自动分条</value></data>
+  <data name="MainFrm.Diagnostic.Process.WholeReset" xml:space="preserve"><value>整机复位</value></data>
+  <data name="MainFrm.Diagnostic.Process.RopeRecovery" xml:space="preserve"><value>拉绳安全恢复</value></data>
+  <data name="MainFrm.Diagnostic.Process.BackGauge" xml:space="preserve"><value>后挡料定位单元</value></data>
+  <data name="MainFrm.Diagnostic.Process.Table" xml:space="preserve"><value>辅助台板单元</value></data>
+  <data name="MainFrm.Diagnostic.Process.FeedAxis" xml:space="preserve"><value>送料轴单元</value></data>
+  <data name="MainFrm.Diagnostic.Process.BackGaugeHome" xml:space="preserve"><value>后挡料回零单元</value></data>
+  <data name="MainFrm.Diagnostic.Process.Clamp" xml:space="preserve"><value>夹钳移动单元</value></data>
+  <data name="MainFrm.Diagnostic.Process.Slitter" xml:space="preserve"><value>分切执行单元</value></data>
+  <data name="MainFrm.Diagnostic.Process.TopSlide" xml:space="preserve"><value>上翻板滑台单元</value></data>
+  <data name="MainFrm.Diagnostic.Process.BottomSlide" xml:space="preserve"><value>下翻板滑台单元</value></data>
+  <data name="MainFrm.Diagnostic.Process.TopFold" xml:space="preserve"><value>上翻板折弯单元</value></data>
+  <data name="MainFrm.Diagnostic.Process.BottomFold" xml:space="preserve"><value>下翻板折弯单元</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionFeed" xml:space="preserve"><value>定位送料机构</value></data>
+  <data name="MainFrm.Diagnostic.Action.PickSheet" xml:space="preserve"><value>吸取板材</value></data>
+  <data name="MainFrm.Diagnostic.Action.ReleaseSheet" xml:space="preserve"><value>释放板材</value></data>
+  <data name="MainFrm.Diagnostic.Action.WaitFeedStart" xml:space="preserve"><value>等待送料启动条件</value></data>
+  <data name="MainFrm.Diagnostic.Action.InitializeSlitter" xml:space="preserve"><value>初始化自动分条流程</value></data>
+  <data name="MainFrm.Diagnostic.Action.ResetMachine" xml:space="preserve"><value>执行整机复位</value></data>
+  <data name="MainFrm.Diagnostic.Action.RopeRecovery" xml:space="preserve"><value>执行拉绳安全恢复</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FeedTask" xml:space="preserve"><value>送料轴任务未完成</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FeedPosition" xml:space="preserve"><value>送料轴目标位置未到</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup1On" xml:space="preserve"><value>吸盘1吸附反馈未到</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup2On" xml:space="preserve"><value>吸盘2吸附反馈未到</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup1Released" xml:space="preserve"><value>吸盘1尚未释放</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup2Released" xml:space="preserve"><value>吸盘2尚未释放</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SheetDetect1" xml:space="preserve"><value>板材检测1条件未到</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SheetDetect2" xml:space="preserve"><value>板材检测2条件未到</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FeedEnabled" xml:space="preserve"><value>送料使能条件未满足</value></data>
+  <data name="MainFrm.Diagnostic.Condition.Delay" xml:space="preserve"><value>动作稳定延时未完成</value></data>
+  <data name="MainFrm.Diagnostic.Condition.LoadMaterialSwitch" xml:space="preserve"><value>装料开关或抓料确认未到</value></data>
+  <data name="MainFrm.Diagnostic.Condition.RopeReset" xml:space="preserve"><value>拉绳急停开关尚未复位</value></data>
+  <data name="AutoView.Action.Show3D" xml:space="preserve"><value>3D预览</value></data>
+  <data name="AutoView.Action.Show2D" xml:space="preserve"><value>2D预览</value></data>
+  <data name="AutoView.Action.Reset3DView" xml:space="preserve"><value>复位视角</value></data>
+  <data name="AutoView.Warning.Preview3DSafety" xml:space="preserve"><value>拖拽旋转，滚轮缩放。红色为干涉，黄色为接近；预览不替代PLC安全互锁。</value></data>
+  <data name="AutoView.Warning.Preview3DArcInterference" xml:space="preserve"><value>圆弧路径存在明显干涉。请停机核对；预览不替代PLC安全互锁。</value></data>
+  <data name="AutoView.Warning.Preview3DNoSheetLength" xml:space="preserve"><value>板长缺失，纵深仅作示意。</value></data>
+  <data name="AutoView.Error.Preview3DUnavailable" xml:space="preserve"><value>3D预览不可用，请改用2D预览并检查显卡环境。</value></data>
+  <data name="OutFeed.Title" xml:space="preserve"><value>出料平台</value></data>
+  <data name="OutFeed.Manual.Title" xml:space="preserve"><value>手动点动</value></data>
+  <data name="OutFeed.Manual.Hint" xml:space="preserve"><value>按住动作，松开停止</value></data>
+  <data name="OutFeed.Manual.SlopeHint" xml:space="preserve"><value>按住成坡&#xD;&#xA;松开回平</value></data>
+  <data name="OutFeed.Manual.CylinderTitle" xml:space="preserve"><value>气缸动作</value></data>
+  <data name="OutFeed.Manual.State" xml:space="preserve"><value>当前状态</value></data>
+  <data name="OutFeed.Manual.UpperLimit" xml:space="preserve"><value>上限位 E5.0</value></data>
+  <data name="OutFeed.Manual.LowerLimit" xml:space="preserve"><value>下限位 E5.1</value></data>
+  <data name="OutFeed.Manual.RollerRunning" xml:space="preserve"><value>滚道运行反馈</value></data>
+  <data name="OutFeed.Manual.ExtendedLimit" xml:space="preserve"><value>伸出限位 E5.2</value></data>
+  <data name="OutFeed.Manual.RetractedLimit" xml:space="preserve"><value>缩回限位 E5.3</value></data>
+  <data name="OutFeed.Manual.SlopeCommand" xml:space="preserve"><value>坡面顶升命令 Q3.4</value></data>
+  <data name="OutFeed.Manual.CylinderState" xml:space="preserve"><value>伸缩：{0}｜坡面：{1}</value></data>
+  <data name="OutFeed.Manual.ModeRequired" xml:space="preserve"><value>请切换到手动模式</value></data>
+  <data name="OutFeed.Manual.Ready" xml:space="preserve"><value>手动调试可用</value></data>
+  <data name="OutFeed.Manual.InterlockReady" xml:space="preserve"><value>联锁满足，可执行手动动作。</value></data>
+  <data name="OutFeed.Manual.InterlockBlocked" xml:space="preserve"><value>动作受限，请检查手动模式与机构位置。</value></data>
+  <data name="OutFeed.Mechanism.Push" xml:space="preserve"><value>平台伸缩</value></data>
+  <data name="OutFeed.Mechanism.Lift" xml:space="preserve"><value>升降伺服</value></data>
+  <data name="OutFeed.Mechanism.Slope" xml:space="preserve"><value>坡面气缸</value></data>
+  <data name="OutFeed.Mechanism.Roller" xml:space="preserve"><value>出料滚道</value></data>
+  <data name="OutFeed.Single.Title" xml:space="preserve"><value>单机构运动</value></data>
+  <data name="OutFeed.Action.Extend" xml:space="preserve"><value>平台伸出</value></data>
+  <data name="OutFeed.Action.Retract" xml:space="preserve"><value>平台缩回</value></data>
+  <data name="OutFeed.Action.LiftUp" xml:space="preserve"><value>伺服上升</value></data>
+  <data name="OutFeed.Action.LiftDown" xml:space="preserve"><value>伺服下降</value></data>
+  <data name="OutFeed.Action.SlopeUp" xml:space="preserve"><value>坡面顶升</value></data>
+  <data name="OutFeed.Action.RollerForward" xml:space="preserve"><value>滚道正转</value></data>
+  <data name="OutFeed.Action.RollerReverse" xml:space="preserve"><value>滚道反转</value></data>
+  <data name="OutFeed.Action.ClearConfirm" xml:space="preserve"><value>确认已清板</value></data>
+  <data name="OutFeed.Action.Ack" xml:space="preserve"><value>确认报警</value></data>
+  <data name="OutFeed.Action.Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="OutFeed.Action.ExecutePush" xml:space="preserve"><value>执行伸缩</value></data>
+  <data name="OutFeed.Action.ExecuteLift" xml:space="preserve"><value>执行升降</value></data>
+  <data name="OutFeed.Action.ExecuteSlope" xml:space="preserve"><value>执行坡面</value></data>
+  <data name="OutFeed.Action.ExecuteRoller" xml:space="preserve"><value>执行滚道</value></data>
+  <data name="OutFeed.Param.LiftTarget" xml:space="preserve"><value>升降目标 ({0})</value></data>
+  <data name="OutFeed.Param.LiftSpeed" xml:space="preserve"><value>升降速度 ({0}/s)</value></data>
+  <data name="OutFeed.Param.RollerDistance" xml:space="preserve"><value>滚道距离 ({0})</value></data>
+  <data name="OutFeed.Param.RollerTime" xml:space="preserve"><value>滚道时间 (s)</value></data>
+  <data name="OutFeed.Param.RollerSpeed" xml:space="preserve"><value>滚道速度 ({0}/s)</value></data>
+  <data name="OutFeed.Param.RollerType" xml:space="preserve"><value>滚道模式</value></data>
+  <data name="OutFeed.Param.PushTarget" xml:space="preserve"><value>伸缩目标</value></data>
+  <data name="OutFeed.Param.SlopeTarget" xml:space="preserve"><value>坡面目标</value></data>
+  <data name="OutFeed.Option.Distance" xml:space="preserve"><value>相对定长</value></data>
+  <data name="OutFeed.Option.Timed" xml:space="preserve"><value>定时运行</value></data>
+  <data name="OutFeed.Option.Extended" xml:space="preserve"><value>伸出</value></data>
+  <data name="OutFeed.Option.Retracted" xml:space="preserve"><value>缩回</value></data>
+  <data name="OutFeed.Option.Slope" xml:space="preserve"><value>成坡</value></data>
+  <data name="OutFeed.Option.Flat" xml:space="preserve"><value>回平</value></data>
+  <data name="OutFeed.Status.Fault" xml:space="preserve"><value>故障 OF{0}</value></data>
+  <data name="OutFeed.Status.Busy" xml:space="preserve"><value>执行中｜Step {0}</value></data>
+  <data name="OutFeed.Status.Done" xml:space="preserve"><value>动作完成</value></data>
+  <data name="OutFeed.Status.ReadyToReceive" xml:space="preserve"><value>接料准备完成</value></data>
+  <data name="OutFeed.Status.Ready" xml:space="preserve"><value>待机</value></data>
+  <data name="OutFeed.Status.Idle" xml:space="preserve"><value>已启用，等待条件</value></data>
+  <data name="OutFeed.Status.Unavailable" xml:space="preserve"><value>功能未启用或轴未就绪</value></data>
+  <data name="OutFeed.Status.Disconnected" xml:space="preserve"><value>PLC 通信断开</value></data>
+  <data name="OutFeed.Feedback.Format" xml:space="preserve"><value>伸缩：{0}｜升降：{1}&#xD;&#xA;坡面：{2}｜滚道：{3}</value></data>
+  <data name="OutFeed.State.Extended" xml:space="preserve"><value>伸出位</value></data>
+  <data name="OutFeed.State.Retracted" xml:space="preserve"><value>缩回位</value></data>
+  <data name="OutFeed.State.Between" xml:space="preserve"><value>中间位</value></data>
+  <data name="OutFeed.State.WorkHeight" xml:space="preserve"><value>工作高</value></data>
+  <data name="OutFeed.State.Low" xml:space="preserve"><value>低位</value></data>
+  <data name="OutFeed.State.Slope" xml:space="preserve"><value>成坡命令</value></data>
+  <data name="OutFeed.State.Flat" xml:space="preserve"><value>回平命令</value></data>
+  <data name="OutFeed.State.Running" xml:space="preserve"><value>运行</value></data>
+  <data name="OutFeed.State.Stopped" xml:space="preserve"><value>停止</value></data>
+  <data name="OutFeed.Warning.ClearRequired" xml:space="preserve"><value>需现场确认平台已清板</value></data>
+  <data name="OutFeed.Task.Format" xml:space="preserve"><value>任务 {0}｜Step {1}</value></data>
+  <data name="OutFeed.Actual.Lift" xml:space="preserve"><value>升降实际：{0} {1}</value></data>
+  <data name="OutFeed.Actual.Roller" xml:space="preserve"><value>滚道：{0} {2} / {1} {2}/s</value></data>
+  <data name="OutFeed.Input.Unconfirmed" xml:space="preserve"><value>未确认</value></data>
+  <data name="OutFeed.Input.SemiAutoRequired" xml:space="preserve"><value>半自动模式下可用</value></data>
+  <data name="OutFeed.Input.Pending" xml:space="preserve"><value>等待 PLC 回读</value></data>
+  <data name="OutFeed.Input.Confirmed" xml:space="preserve"><value>已确认</value></data>
+  <data name="OutFeed.Input.Invalid" xml:space="preserve"><value>输入值无效或超出允许范围。</value></data>
+  <data name="Setting.OutFeed.Title" xml:space="preserve"><value>出料平台工程参数</value></data>
+  <data name="Setting.OutFeed.Entry" xml:space="preserve"><value>出料平台&#xD;&#xA;参数</value></data>
+  <data name="Setting.OutFeed.Hint" xml:space="preserve"><value>编辑值不会立即覆盖 PLC；点击应用后由 PLC 整组校验并返回结果。</value></data>
+  <data name="Setting.OutFeed.Enable" xml:space="preserve"><value>功能启用</value></data>
+  <data name="Setting.OutFeed.ValveValidated" xml:space="preserve"><value>坡度阀已验证</value></data>
+  <data name="Setting.OutFeed.Apply" xml:space="preserve"><value>应用参数</value></data>
+  <data name="Setting.OutFeed.Reload" xml:space="preserve"><value>重新读取</value></data>
+  <data name="Setting.OutFeed.Column.Parameter" xml:space="preserve"><value>参数</value></data>
+  <data name="Setting.OutFeed.Column.Value" xml:space="preserve"><value>编辑值</value></data>
+  <data name="Setting.OutFeed.Column.Unit" xml:space="preserve"><value>单位</value></data>
+  <data name="Setting.OutFeed.Column.Readback" xml:space="preserve"><value>PLC 回读</value></data>
+  <data name="Setting.OutFeed.Column.State" xml:space="preserve"><value>状态</value></data>
+  <data name="Setting.OutFeed.State.Synced" xml:space="preserve"><value>已同步</value></data>
+  <data name="Setting.OutFeed.State.Edited" xml:space="preserve"><value>待应用</value></data>
+  <data name="Setting.OutFeed.State.Invalid" xml:space="preserve"><value>无效</value></data>
+  <data name="Setting.OutFeed.State.Offline" xml:space="preserve"><value>离线</value></data>
+  <data name="Setting.OutFeed.Status.Loaded" xml:space="preserve"><value>已读取 PLC 当前参数。</value></data>
+  <data name="Setting.OutFeed.Status.Edited" xml:space="preserve"><value>参数已修改，尚未应用。</value></data>
+  <data name="Setting.OutFeed.Status.Pending" xml:space="preserve"><value>参数已发送，等待 PLC 校验。</value></data>
+  <data name="Setting.OutFeed.Status.Applied" xml:space="preserve"><value>PLC 已接受并保存参数。</value></data>
+  <data name="Setting.OutFeed.Status.Rejected" xml:space="preserve"><value>PLC 拒绝参数，请检查范围和顺序。</value></data>
+  <data name="Setting.OutFeed.Status.Disconnected" xml:space="preserve"><value>PLC 通信断开，参数只读。</value></data>
+  <data name="Setting.OutFeed.Readback.Format" xml:space="preserve"><value>实际：{0}</value></data>
+  <data name="Setting.OutFeed.Error.InvalidValue" xml:space="preserve"><value>“{0}”的值无效或超出允许范围。</value></data>
+  <data name="Setting.OutFeed.Error.LiftOrder" xml:space="preserve"><value>升降位置必须满足：软限位最小值 &lt; 安全低位 &lt; 接料工作高 &lt; 软限位最大值。</value></data>
+  <data name="Setting.OutFeed.Error.RollerTimeout" xml:space="preserve"><value>滚道定时时长必须小于滚道超时时间。</value></data>
+  <data name="Setting.OutFeed.Error.ValveRequired" xml:space="preserve"><value>启用出料平台前必须确认坡度气缸为已验证的安全阀型。</value></data>
+  <data name="Setting.OutFeed.Error.Disconnected" xml:space="preserve"><value>PLC 通信未连接，不能应用参数。</value></data>
+  <data name="Setting.OutFeed.ConfirmDiscard" xml:space="preserve"><value>存在尚未应用的修改，是否放弃？</value></data>
+  <data name="Setting.OutFeed.LiftLow" xml:space="preserve"><value>升降安全低位</value></data>
+  <data name="Setting.OutFeed.LiftWork" xml:space="preserve"><value>升降接料工作高</value></data>
+  <data name="Setting.OutFeed.LiftSoftMin" xml:space="preserve"><value>升降软限位最小值</value></data>
+  <data name="Setting.OutFeed.LiftSoftMax" xml:space="preserve"><value>升降软限位最大值</value></data>
+  <data name="Setting.OutFeed.LiftVelocity" xml:space="preserve"><value>升降自动速度</value></data>
+  <data name="Setting.OutFeed.LiftAcceleration" xml:space="preserve"><value>升降加速度</value></data>
+  <data name="Setting.OutFeed.LiftDeceleration" xml:space="preserve"><value>升降减速度</value></data>
+  <data name="Setting.OutFeed.LiftJogVelocity" xml:space="preserve"><value>升降点动速度</value></data>
+  <data name="Setting.OutFeed.LiftTolerance" xml:space="preserve"><value>升降到位容差</value></data>
+  <data name="Setting.OutFeed.RollerVelocity" xml:space="preserve"><value>滚道自动速度</value></data>
+  <data name="Setting.OutFeed.RollerJogVelocity" xml:space="preserve"><value>滚道点动速度</value></data>
+  <data name="Setting.OutFeed.RollerDistance" xml:space="preserve"><value>滚道默认距离</value></data>
+  <data name="Setting.OutFeed.RollerTime" xml:space="preserve"><value>滚道默认时间</value></data>
+  <data name="Setting.OutFeed.PushTimeout" xml:space="preserve"><value>伸缩气缸超时</value></data>
+  <data name="Setting.OutFeed.LiftTimeout" xml:space="preserve"><value>升降运动超时</value></data>
+  <data name="Setting.OutFeed.RollerTimeout" xml:space="preserve"><value>滚道运动超时</value></data>
+  <data name="Setting.OutFeed.TransferTimeout" xml:space="preserve"><value>板件交接超时</value></data>
+  <data name="Setting.OutFeed.SlopeUpDelay" xml:space="preserve"><value>成坡稳定延时</value></data>
+  <data name="Setting.OutFeed.SlopeDownDelay" xml:space="preserve"><value>回平稳定延时</value></data>
+  <data name="Setting.OutFeed.SensorConfirmTime" xml:space="preserve"><value>限位确认延时</value></data>
+  <data name="AutoView.OutFeed.Status" xml:space="preserve"><value>出料平台：{0}｜Step {1}</value></data>
+  <data name="MainFrm.Action.OutFeed" xml:space="preserve"><value>出料&#xD;&#xA;装置</value></data>
 </root>

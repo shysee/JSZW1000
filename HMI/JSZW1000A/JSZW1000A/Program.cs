@@ -8,12 +8,19 @@ namespace JSZW1000A
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            LocalizationManager.InitializeFromConfig();
-            DisplayUnitManager.InitializeFromConfig();
-            Application.Run(new MainFrm());
+            using RuntimeDiagnosticsCollector diagnostics = RuntimeDiagnosticsCollector.Start();
+            try
+            {
+                ApplicationConfiguration.Initialize();
+                LocalizationManager.InitializeFromConfig();
+                DisplayUnitManager.InitializeFromConfig();
+                Application.Run(new MainFrm());
+            }
+            catch (Exception ex)
+            {
+                diagnostics.RecordException("Main", ex);
+                RuntimeDiagnosticsCollector.ShowFatalErrorMessage();
+            }
         }
     }
 }

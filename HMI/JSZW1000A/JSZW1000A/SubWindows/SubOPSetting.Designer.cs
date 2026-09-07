@@ -30,16 +30,14 @@
         {
             components = new System.ComponentModel.Container();
             txb夹钳_低 = new TextBox();
-            label5 = new Label();
+            lbl分条机速度 = new Label();
             sw分条机速度 = new Button();
             sw加载桌板 = new Button();
-            sw角度显示 = new Button();
-            sw松开方式1 = new Button();
-            sw自动翻转 = new Button();
-            label1 = new Label();
-            label2 = new Label();
-            label3 = new Label();
-            label4 = new Label();
+            sw自动下料 = new Button();
+            sw自动翻面 = new Button();
+            lbl加载桌板 = new Label();
+            lbl自动下料 = new Label();
+            lbl自动翻面 = new Label();
             groupBox1 = new GroupBox();
             cbx末次抬钳高 = new ComboBox();
             txb开口挤压下降高度 = new TextBox();
@@ -65,6 +63,8 @@
             label6 = new Label();
             cbx默认滑台收缩值 = new ComboBox();
             label130 = new Label();
+            cbx默认抓取方式 = new ComboBox();
+            label133 = new Label();
             label17 = new Label();
             label18 = new Label();
             txb后挡参数00 = new TextBox();
@@ -170,11 +170,9 @@
             txbPreLength04 = new TextBox();
             sw角度映射 = new Button();
             label73 = new Label();
-            label74 = new Label();
-            label75 = new Label();
-            label76 = new Label();
-            label77 = new Label();
-            label78 = new Label();
+            lbl分条机速度状态 = new Label();
+            lbl加载桌板状态 = new Label();
+            lbl自动翻面状态 = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
             cbx角度补偿0 = new ComboBox();
             btn导入角度映像 = new Button();
@@ -242,6 +240,10 @@
             txb顶部补偿00 = new TextBox();
             label52 = new Label();
             btn导入进阶参数 = new Button();
+            btnHydraulicDebug = new Button();
+            btnIODiagnostics = new Button();
+            outFeedSettingControl = new OutFeedSettingControl();
+            btnOutFeedSettings = new Button();
             groupBox5 = new GroupBox();
             txb后挡参数18 = new TextBox();
             lb后挡参数13 = new Label();
@@ -255,9 +257,9 @@
             lb后挡参数mm13 = new Label();
             lb后挡参数mm10 = new Label();
             txb后挡参数15 = new TextBox();
-            label29 = new Label();
+            lbl自动进料状态 = new Label();
             sw自动进料 = new Button();
-            label30 = new Label();
+            lbl自动进料 = new Label();
             groupBox6 = new GroupBox();
             label126 = new Label();
             txb进料参数02 = new TextBox();
@@ -296,6 +298,13 @@
             txbFlipParameter04 = new TextBox();
             lblFlipParameterUnit04 = new Label();
             lblFlipFormula = new Label();
+            lbl自动下料状态 = new Label();
+            lbl自动松爪状态 = new Label();
+            sw自动松爪 = new Button();
+            lbl自动松爪 = new Label();
+            label1 = new Label();
+            textBox1 = new TextBox();
+            label2 = new Label();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox3.SuspendLayout();
@@ -319,17 +328,17 @@
             txb夹钳_低.TextAlign = HorizontalAlignment.Right;
             txb夹钳_低.KeyDown += txb夹钳_低_KeyDown;
             // 
-            // label5
+            // lbl分条机速度
             // 
-            label5.AutoSize = true;
-            label5.BackColor = Color.Transparent;
-            label5.Font = new Font("微软雅黑", 12F);
-            label5.ForeColor = Color.FromArgb(208, 208, 208);
-            label5.Location = new Point(65, 38);
-            label5.Name = "label5";
-            label5.Size = new Size(90, 21);
-            label5.TabIndex = 47;
-            label5.Text = "分条机速度";
+            lbl分条机速度.AutoSize = true;
+            lbl分条机速度.BackColor = Color.Transparent;
+            lbl分条机速度.Font = new Font("微软雅黑", 12F);
+            lbl分条机速度.ForeColor = Color.FromArgb(208, 208, 208);
+            lbl分条机速度.Location = new Point(65, 38);
+            lbl分条机速度.Name = "lbl分条机速度";
+            lbl分条机速度.Size = new Size(90, 21);
+            lbl分条机速度.TabIndex = 47;
+            lbl分条机速度.Text = "分条机速度";
             // 
             // sw分条机速度
             // 
@@ -338,10 +347,10 @@
             sw分条机速度.FlatStyle = FlatStyle.Flat;
             sw分条机速度.Font = new Font("宋体", 11.25F);
             sw分条机速度.ForeColor = Color.White;
-            sw分条机速度.Location = new Point(244, 22);
+            sw分条机速度.Location = new Point(232, 28);
             sw分条机速度.Name = "sw分条机速度";
             sw分条机速度.Size = new Size(80, 40);
-            sw分条机速度.TabIndex = 49;
+            sw分条机速度.TabIndex = 2;
             sw分条机速度.TextAlign = ContentAlignment.MiddleRight;
             sw分条机速度.TextImageRelation = TextImageRelation.ImageBeforeText;
             sw分条机速度.UseVisualStyleBackColor = true;
@@ -354,110 +363,82 @@
             sw加载桌板.FlatStyle = FlatStyle.Flat;
             sw加载桌板.Font = new Font("宋体", 11.25F);
             sw加载桌板.ForeColor = Color.White;
-            sw加载桌板.Location = new Point(244, 66);
+            sw加载桌板.Location = new Point(232, 116);
             sw加载桌板.Name = "sw加载桌板";
             sw加载桌板.Size = new Size(80, 40);
-            sw加载桌板.TabIndex = 49;
+            sw加载桌板.TabIndex = 4;
             sw加载桌板.TextAlign = ContentAlignment.MiddleRight;
             sw加载桌板.TextImageRelation = TextImageRelation.ImageBeforeText;
             sw加载桌板.UseVisualStyleBackColor = true;
             sw加载桌板.Click += sw加载桌板_Click;
             // 
-            // sw角度显示
+            // sw自动下料
             // 
-            sw角度显示.BackgroundImage = Properties.Resources.sw_左右小开关0;
-            sw角度显示.FlatAppearance.BorderSize = 0;
-            sw角度显示.FlatStyle = FlatStyle.Flat;
-            sw角度显示.Font = new Font("宋体", 11.25F);
-            sw角度显示.ForeColor = Color.White;
-            sw角度显示.Location = new Point(244, 111);
-            sw角度显示.Name = "sw角度显示";
-            sw角度显示.Size = new Size(80, 40);
-            sw角度显示.TabIndex = 49;
-            sw角度显示.TextAlign = ContentAlignment.MiddleRight;
-            sw角度显示.TextImageRelation = TextImageRelation.ImageBeforeText;
-            sw角度显示.UseVisualStyleBackColor = true;
-            sw角度显示.Click += sw角度显示_Click;
+            sw自动下料.BackgroundImage = Properties.Resources.sw_左右小开关0;
+            sw自动下料.FlatAppearance.BorderSize = 0;
+            sw自动下料.FlatStyle = FlatStyle.Flat;
+            sw自动下料.Font = new Font("宋体", 11.25F);
+            sw自动下料.ForeColor = Color.White;
+            sw自动下料.Location = new Point(232, 248);
+            sw自动下料.Name = "sw自动下料";
+            sw自动下料.Size = new Size(80, 40);
+            sw自动下料.TabIndex = 7;
+            sw自动下料.TextAlign = ContentAlignment.MiddleRight;
+            sw自动下料.TextImageRelation = TextImageRelation.ImageBeforeText;
+            sw自动下料.UseVisualStyleBackColor = true;
+            sw自动下料.Click += sw自动下料_Click;
             // 
-            // sw松开方式1
+            // sw自动翻面
             // 
-            sw松开方式1.BackgroundImage = Properties.Resources.sw_左右小开关0;
-            sw松开方式1.FlatAppearance.BorderSize = 0;
-            sw松开方式1.FlatStyle = FlatStyle.Flat;
-            sw松开方式1.Font = new Font("宋体", 11.25F);
-            sw松开方式1.ForeColor = Color.White;
-            sw松开方式1.Location = new Point(244, 156);
-            sw松开方式1.Name = "sw松开方式1";
-            sw松开方式1.Size = new Size(80, 40);
-            sw松开方式1.TabIndex = 49;
-            sw松开方式1.TextAlign = ContentAlignment.MiddleRight;
-            sw松开方式1.TextImageRelation = TextImageRelation.ImageBeforeText;
-            sw松开方式1.UseVisualStyleBackColor = true;
-            sw松开方式1.Click += sw松开方式1_Click;
+            sw自动翻面.BackgroundImage = Properties.Resources.sw_左右小开关0;
+            sw自动翻面.FlatAppearance.BorderSize = 0;
+            sw自动翻面.FlatStyle = FlatStyle.Flat;
+            sw自动翻面.Font = new Font("宋体", 11.25F);
+            sw自动翻面.ForeColor = Color.White;
+            sw自动翻面.Location = new Point(232, 160);
+            sw自动翻面.Name = "sw自动翻面";
+            sw自动翻面.Size = new Size(80, 40);
+            sw自动翻面.TabIndex = 5;
+            sw自动翻面.TextAlign = ContentAlignment.MiddleRight;
+            sw自动翻面.TextImageRelation = TextImageRelation.ImageBeforeText;
+            sw自动翻面.UseVisualStyleBackColor = true;
+            sw自动翻面.Click += sw自动翻面_Click;
             // 
-            // sw自动翻转
+            // lbl加载桌板
             // 
-            sw自动翻转.BackgroundImage = Properties.Resources.sw_左右小开关0;
-            sw自动翻转.FlatAppearance.BorderSize = 0;
-            sw自动翻转.FlatStyle = FlatStyle.Flat;
-            sw自动翻转.Font = new Font("宋体", 11.25F);
-            sw自动翻转.ForeColor = Color.White;
-            sw自动翻转.Location = new Point(244, 203);
-            sw自动翻转.Name = "sw自动翻转";
-            sw自动翻转.Size = new Size(80, 40);
-            sw自动翻转.TabIndex = 49;
-            sw自动翻转.TextAlign = ContentAlignment.MiddleRight;
-            sw自动翻转.TextImageRelation = TextImageRelation.ImageBeforeText;
-            sw自动翻转.UseVisualStyleBackColor = true;
-            sw自动翻转.Click += sw自动翻转_Click;
+            lbl加载桌板.AutoSize = true;
+            lbl加载桌板.BackColor = Color.Transparent;
+            lbl加载桌板.Font = new Font("微软雅黑", 12F);
+            lbl加载桌板.ForeColor = Color.FromArgb(208, 208, 208);
+            lbl加载桌板.Location = new Point(65, 126);
+            lbl加载桌板.Name = "lbl加载桌板";
+            lbl加载桌板.Size = new Size(74, 21);
+            lbl加载桌板.TabIndex = 47;
+            lbl加载桌板.Text = "加载桌板";
             // 
-            // label1
+            // lbl自动下料
             // 
-            label1.AutoSize = true;
-            label1.BackColor = Color.Transparent;
-            label1.Font = new Font("微软雅黑", 12F);
-            label1.ForeColor = Color.FromArgb(208, 208, 208);
-            label1.Location = new Point(65, 79);
-            label1.Name = "label1";
-            label1.Size = new Size(74, 21);
-            label1.TabIndex = 47;
-            label1.Text = "加载桌板";
+            lbl自动下料.AutoSize = true;
+            lbl自动下料.BackColor = Color.Transparent;
+            lbl自动下料.Font = new Font("微软雅黑", 12F);
+            lbl自动下料.ForeColor = Color.FromArgb(208, 208, 208);
+            lbl自动下料.Location = new Point(65, 258);
+            lbl自动下料.Name = "lbl自动下料";
+            lbl自动下料.Size = new Size(74, 21);
+            lbl自动下料.TabIndex = 47;
+            lbl自动下料.Text = "自动下料";
             // 
-            // label2
+            // lbl自动翻面
             // 
-            label2.AutoSize = true;
-            label2.BackColor = Color.Transparent;
-            label2.Font = new Font("微软雅黑", 12F);
-            label2.ForeColor = Color.FromArgb(208, 208, 208);
-            label2.Location = new Point(65, 120);
-            label2.Name = "label2";
-            label2.Size = new Size(74, 21);
-            label2.TabIndex = 47;
-            label2.Text = "角度显示";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.BackColor = Color.Transparent;
-            label3.Font = new Font("微软雅黑", 12F);
-            label3.ForeColor = Color.FromArgb(208, 208, 208);
-            label3.Location = new Point(65, 167);
-            label3.Name = "label3";
-            label3.Size = new Size(74, 21);
-            label3.TabIndex = 47;
-            label3.Text = "松开方式";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.BackColor = Color.Transparent;
-            label4.Font = new Font("微软雅黑", 12F);
-            label4.ForeColor = Color.FromArgb(208, 208, 208);
-            label4.Location = new Point(65, 212);
-            label4.Name = "label4";
-            label4.Size = new Size(74, 21);
-            label4.TabIndex = 47;
-            label4.Text = "自动翻转";
+            lbl自动翻面.AutoSize = true;
+            lbl自动翻面.BackColor = Color.Transparent;
+            lbl自动翻面.Font = new Font("微软雅黑", 12F);
+            lbl自动翻面.ForeColor = Color.FromArgb(208, 208, 208);
+            lbl自动翻面.Location = new Point(65, 170);
+            lbl自动翻面.Name = "lbl自动翻面";
+            lbl自动翻面.Size = new Size(74, 21);
+            lbl自动翻面.TabIndex = 47;
+            lbl自动翻面.Text = "自动翻面";
             // 
             // groupBox1
             // 
@@ -489,7 +470,7 @@
             groupBox1.ForeColor = Color.FromArgb(208, 208, 208);
             groupBox1.Location = new Point(65, 299);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(318, 392);
+            groupBox1.Size = new Size(318, 358);
             groupBox1.TabIndex = 51;
             groupBox1.TabStop = false;
             groupBox1.Text = "夹钳设置";
@@ -754,7 +735,7 @@
             // 
             cbx默认滑台收缩值.FormattingEnabled = true;
             cbx默认滑台收缩值.Items.AddRange(new object[] { "2", "3", "4" });
-            cbx默认滑台收缩值.Location = new Point(982, 759);
+            cbx默认滑台收缩值.Location = new Point(977, 762);
             cbx默认滑台收缩值.Name = "cbx默认滑台收缩值";
             cbx默认滑台收缩值.Size = new Size(56, 25);
             cbx默认滑台收缩值.TabIndex = 8;
@@ -771,6 +752,29 @@
             label130.Size = new Size(122, 21);
             label130.TabIndex = 67;
             label130.Text = "默认滑台收缩值";
+            // 
+            // cbx默认抓取方式
+            // 
+            cbx默认抓取方式.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbx默认抓取方式.FormattingEnabled = true;
+            cbx默认抓取方式.Items.AddRange(new object[] { "抓取", "超程抓取" });
+            cbx默认抓取方式.Location = new Point(941, 797);
+            cbx默认抓取方式.Name = "cbx默认抓取方式";
+            cbx默认抓取方式.Size = new Size(92, 25);
+            cbx默认抓取方式.TabIndex = 9;
+            cbx默认抓取方式.SelectedIndexChanged += cbx默认抓取方式_SelectedIndexChanged;
+            // 
+            // label133
+            // 
+            label133.AutoSize = true;
+            label133.BackColor = Color.Transparent;
+            label133.Font = new Font("微软雅黑", 12F);
+            label133.ForeColor = Color.FromArgb(208, 208, 208);
+            label133.Location = new Point(818, 797);
+            label133.Name = "label133";
+            label133.Size = new Size(106, 21);
+            label133.TabIndex = 68;
+            label133.Text = "默认抓取方式";
             // 
             // label17
             // 
@@ -1184,7 +1188,7 @@
             btn解耦归零.Font = new Font("宋体", 10F);
             btn解耦归零.ForeColor = Color.FromArgb(208, 208, 208);
             btn解耦归零.Image = Properties.Resources.BackgaugeToZero40x;
-            btn解耦归零.Location = new Point(564, 833);
+            btn解耦归零.Location = new Point(418, 833);
             btn解耦归零.Name = "btn解耦归零";
             btn解耦归零.Size = new Size(113, 54);
             btn解耦归零.TabIndex = 134;
@@ -2070,71 +2074,47 @@
             label73.BackColor = Color.Transparent;
             label73.Font = new Font("微软雅黑", 12F);
             label73.ForeColor = Color.FromArgb(208, 208, 208);
-            label73.Location = new Point(1089, 38);
+            label73.Location = new Point(1080, 38);
             label73.Name = "label73";
             label73.Size = new Size(74, 21);
             label73.TabIndex = 67;
             label73.Text = "角度映射";
             // 
-            // label74
+            // lbl分条机速度状态
             // 
-            label74.AutoSize = true;
-            label74.BackColor = Color.Transparent;
-            label74.Font = new Font("微软雅黑", 10F);
-            label74.ForeColor = Color.FromArgb(208, 208, 208);
-            label74.Location = new Point(330, 33);
-            label74.Name = "label74";
-            label74.Size = new Size(37, 20);
-            label74.TabIndex = 72;
-            label74.Text = "一半";
+            lbl分条机速度状态.AutoSize = true;
+            lbl分条机速度状态.BackColor = Color.Transparent;
+            lbl分条机速度状态.Font = new Font("微软雅黑", 10F);
+            lbl分条机速度状态.ForeColor = Color.FromArgb(208, 208, 208);
+            lbl分条机速度状态.Location = new Point(330, 38);
+            lbl分条机速度状态.Name = "lbl分条机速度状态";
+            lbl分条机速度状态.Size = new Size(37, 20);
+            lbl分条机速度状态.TabIndex = 72;
+            lbl分条机速度状态.Text = "一半";
             // 
-            // label75
+            // lbl加载桌板状态
             // 
-            label75.AutoSize = true;
-            label75.BackColor = Color.Transparent;
-            label75.Font = new Font("微软雅黑", 10F);
-            label75.ForeColor = Color.FromArgb(208, 208, 208);
-            label75.Location = new Point(332, 82);
-            label75.Name = "label75";
-            label75.Size = new Size(51, 20);
-            label75.TabIndex = 72;
-            label75.Text = "已禁用";
+            lbl加载桌板状态.AutoSize = true;
+            lbl加载桌板状态.BackColor = Color.Transparent;
+            lbl加载桌板状态.Font = new Font("微软雅黑", 10F);
+            lbl加载桌板状态.ForeColor = Color.FromArgb(208, 208, 208);
+            lbl加载桌板状态.Location = new Point(330, 126);
+            lbl加载桌板状态.Name = "lbl加载桌板状态";
+            lbl加载桌板状态.Size = new Size(51, 20);
+            lbl加载桌板状态.TabIndex = 72;
+            lbl加载桌板状态.Text = "已禁用";
             // 
-            // label76
+            // lbl自动翻面状态
             // 
-            label76.AutoSize = true;
-            label76.BackColor = Color.Transparent;
-            label76.Font = new Font("微软雅黑", 10F);
-            label76.ForeColor = Color.FromArgb(208, 208, 208);
-            label76.Location = new Point(332, 127);
-            label76.Name = "label76";
-            label76.Size = new Size(44, 20);
-            label76.TabIndex = 72;
-            label76.Text = "NULL";
-            // 
-            // label77
-            // 
-            label77.AutoSize = true;
-            label77.BackColor = Color.Transparent;
-            label77.Font = new Font("微软雅黑", 10F);
-            label77.ForeColor = Color.FromArgb(208, 208, 208);
-            label77.Location = new Point(330, 168);
-            label77.Name = "label77";
-            label77.Size = new Size(37, 20);
-            label77.TabIndex = 72;
-            label77.Text = "手动";
-            // 
-            // label78
-            // 
-            label78.AutoSize = true;
-            label78.BackColor = Color.Transparent;
-            label78.Font = new Font("微软雅黑", 10F);
-            label78.ForeColor = Color.FromArgb(208, 208, 208);
-            label78.Location = new Point(330, 218);
-            label78.Name = "label78";
-            label78.Size = new Size(51, 20);
-            label78.TabIndex = 72;
-            label78.Text = "已禁用";
+            lbl自动翻面状态.AutoSize = true;
+            lbl自动翻面状态.BackColor = Color.Transparent;
+            lbl自动翻面状态.Font = new Font("微软雅黑", 10F);
+            lbl自动翻面状态.ForeColor = Color.FromArgb(208, 208, 208);
+            lbl自动翻面状态.Location = new Point(330, 170);
+            lbl自动翻面状态.Name = "lbl自动翻面状态";
+            lbl自动翻面状态.Size = new Size(51, 20);
+            lbl自动翻面状态.TabIndex = 72;
+            lbl自动翻面状态.Text = "已禁用";
             // 
             // timer1
             // 
@@ -2160,7 +2140,7 @@
             btn导入角度映像.Font = new Font("宋体", 10F);
             btn导入角度映像.ForeColor = Color.FromArgb(208, 208, 208);
             btn导入角度映像.Image = Properties.Resources.ReverseColours1;
-            btn导入角度映像.Location = new Point(945, 833);
+            btn导入角度映像.Location = new Point(920, 833);
             btn导入角度映像.Name = "btn导入角度映像";
             btn导入角度映像.Size = new Size(113, 54);
             btn导入角度映像.TabIndex = 134;
@@ -2957,7 +2937,7 @@
             btn导入进阶参数.Font = new Font("宋体", 10F);
             btn导入进阶参数.ForeColor = Color.FromArgb(208, 208, 208);
             btn导入进阶参数.Image = Properties.Resources.ReverseColours1;
-            btn导入进阶参数.Location = new Point(818, 833);
+            btn导入进阶参数.Location = new Point(795, 833);
             btn导入进阶参数.Name = "btn导入进阶参数";
             btn导入进阶参数.Size = new Size(113, 54);
             btn导入进阶参数.TabIndex = 134;
@@ -2966,6 +2946,65 @@
             btn导入进阶参数.TextImageRelation = TextImageRelation.ImageBeforeText;
             btn导入进阶参数.UseVisualStyleBackColor = true;
             btn导入进阶参数.Click += btn导入进阶参数_Click;
+            // 
+            // btnHydraulicDebug
+            // 
+            btnHydraulicDebug.BackgroundImage = Properties.Resources.bg_中按钮;
+            btnHydraulicDebug.FlatAppearance.BorderSize = 0;
+            btnHydraulicDebug.FlatStyle = FlatStyle.Flat;
+            btnHydraulicDebug.Font = new Font("宋体", 10F);
+            btnHydraulicDebug.ForeColor = Color.FromArgb(208, 208, 208);
+            btnHydraulicDebug.Image = Properties.Resources.ReverseColours1;
+            btnHydraulicDebug.Location = new Point(537, 833);
+            btnHydraulicDebug.Name = "btnHydraulicDebug";
+            btnHydraulicDebug.Size = new Size(113, 54);
+            btnHydraulicDebug.TabIndex = 235;
+            btnHydraulicDebug.Text = "  液压\r\n调试";
+            btnHydraulicDebug.TextAlign = ContentAlignment.MiddleRight;
+            btnHydraulicDebug.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnHydraulicDebug.UseVisualStyleBackColor = true;
+            btnHydraulicDebug.Visible = false;
+            btnHydraulicDebug.Click += btnHydraulicDebug_Click;
+            // 
+            // btnIODiagnostics
+            // 
+            btnIODiagnostics.BackgroundImage = Properties.Resources.bg_中按钮;
+            btnIODiagnostics.FlatAppearance.BorderSize = 0;
+            btnIODiagnostics.FlatStyle = FlatStyle.Flat;
+            btnIODiagnostics.Font = new Font("宋体", 10F);
+            btnIODiagnostics.ForeColor = Color.FromArgb(208, 208, 208);
+            btnIODiagnostics.Image = Properties.Resources.ReverseColours1;
+            btnIODiagnostics.Location = new Point(656, 833);
+            btnIODiagnostics.Name = "btnIODiagnostics";
+            btnIODiagnostics.Size = new Size(113, 54);
+            btnIODiagnostics.TabIndex = 239;
+            btnIODiagnostics.Text = "  IO\r\n检测";
+            btnIODiagnostics.TextAlign = ContentAlignment.MiddleRight;
+            btnIODiagnostics.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnIODiagnostics.UseVisualStyleBackColor = true;
+            btnIODiagnostics.Click += btnIODiagnostics_Click;
+            // 
+            // outFeedSettingControl
+            // 
+            outFeedSettingControl.Location = new Point(33, 32);
+            outFeedSettingControl.Name = "outFeedSettingControl";
+            outFeedSettingControl.Size = new Size(1450, 780);
+            outFeedSettingControl.TabIndex = 240;
+            // 
+            // btnOutFeedSettings
+            // 
+            btnOutFeedSettings.BackgroundImage = Properties.Resources.bg_中按钮;
+            btnOutFeedSettings.FlatAppearance.BorderSize = 0;
+            btnOutFeedSettings.FlatStyle = FlatStyle.Flat;
+            btnOutFeedSettings.Font = new Font("宋体", 10F);
+            btnOutFeedSettings.ForeColor = Color.FromArgb(208, 208, 208);
+            btnOutFeedSettings.Location = new Point(1045, 833);
+            btnOutFeedSettings.Name = "btnOutFeedSettings";
+            btnOutFeedSettings.Size = new Size(113, 54);
+            btnOutFeedSettings.TabIndex = 241;
+            btnOutFeedSettings.Text = "出料平台\r\n参数";
+            btnOutFeedSettings.UseVisualStyleBackColor = true;
+            btnOutFeedSettings.Click += btnOutFeedSettings_Click;
             // 
             // groupBox5
             // 
@@ -3146,17 +3185,17 @@
             txb后挡参数15.TextAlign = HorizontalAlignment.Right;
             txb后挡参数15.KeyDown += txb后挡参数0_KeyDown;
             // 
-            // label29
+            // lbl自动进料状态
             // 
-            label29.AutoSize = true;
-            label29.BackColor = Color.Transparent;
-            label29.Font = new Font("微软雅黑", 10F);
-            label29.ForeColor = Color.FromArgb(208, 208, 208);
-            label29.Location = new Point(332, 264);
-            label29.Name = "label29";
-            label29.Size = new Size(51, 20);
-            label29.TabIndex = 144;
-            label29.Text = "已禁用";
+            lbl自动进料状态.AutoSize = true;
+            lbl自动进料状态.BackColor = Color.Transparent;
+            lbl自动进料状态.Font = new Font("微软雅黑", 10F);
+            lbl自动进料状态.ForeColor = Color.FromArgb(208, 208, 208);
+            lbl自动进料状态.Location = new Point(330, 214);
+            lbl自动进料状态.Name = "lbl自动进料状态";
+            lbl自动进料状态.Size = new Size(51, 20);
+            lbl自动进料状态.TabIndex = 144;
+            lbl自动进料状态.Text = "已禁用";
             // 
             // sw自动进料
             // 
@@ -3165,30 +3204,33 @@
             sw自动进料.FlatStyle = FlatStyle.Flat;
             sw自动进料.Font = new Font("宋体", 11.25F);
             sw自动进料.ForeColor = Color.White;
-            sw自动进料.Location = new Point(244, 248);
+            sw自动进料.Location = new Point(232, 204);
             sw自动进料.Name = "sw自动进料";
             sw自动进料.Size = new Size(80, 40);
-            sw自动进料.TabIndex = 143;
+            sw自动进料.TabIndex = 6;
             sw自动进料.TextAlign = ContentAlignment.MiddleRight;
             sw自动进料.TextImageRelation = TextImageRelation.ImageBeforeText;
             sw自动进料.UseVisualStyleBackColor = true;
             sw自动进料.Click += sw自动进料_Click;
             // 
-            // label30
+            // lbl自动进料
             // 
-            label30.AutoSize = true;
-            label30.BackColor = Color.Transparent;
-            label30.Font = new Font("微软雅黑", 12F);
-            label30.ForeColor = Color.FromArgb(208, 208, 208);
-            label30.Location = new Point(65, 261);
-            label30.Name = "label30";
-            label30.Size = new Size(74, 21);
-            label30.TabIndex = 142;
-            label30.Text = "自动进料";
+            lbl自动进料.AutoSize = true;
+            lbl自动进料.BackColor = Color.Transparent;
+            lbl自动进料.Font = new Font("微软雅黑", 12F);
+            lbl自动进料.ForeColor = Color.FromArgb(208, 208, 208);
+            lbl自动进料.Location = new Point(65, 214);
+            lbl自动进料.Name = "lbl自动进料";
+            lbl自动进料.Size = new Size(74, 21);
+            lbl自动进料.TabIndex = 142;
+            lbl自动进料.Text = "自动进料";
             // 
             // groupBox6
             // 
             groupBox6.BackColor = Color.FromArgb(70, 70, 70);
+            groupBox6.Controls.Add(label1);
+            groupBox6.Controls.Add(textBox1);
+            groupBox6.Controls.Add(label2);
             groupBox6.Controls.Add(label126);
             groupBox6.Controls.Add(txb进料参数02);
             groupBox6.Controls.Add(label122);
@@ -3203,9 +3245,9 @@
             groupBox6.Controls.Add(label120);
             groupBox6.Font = new Font("微软雅黑", 15.75F);
             groupBox6.ForeColor = Color.FromArgb(208, 208, 208);
-            groupBox6.Location = new Point(65, 692);
+            groupBox6.Location = new Point(65, 665);
             groupBox6.Name = "groupBox6";
-            groupBox6.Size = new Size(318, 200);
+            groupBox6.Size = new Size(318, 222);
             groupBox6.TabIndex = 145;
             groupBox6.TabStop = false;
             groupBox6.Text = "进料参数";
@@ -3216,7 +3258,7 @@
             label126.BackColor = Color.Transparent;
             label126.Font = new Font("微软雅黑", 10F);
             label126.ForeColor = Color.FromArgb(208, 208, 208);
-            label126.Location = new Point(260, 121);
+            label126.Location = new Point(260, 115);
             label126.Name = "label126";
             label126.Size = new Size(37, 20);
             label126.TabIndex = 80;
@@ -3225,7 +3267,7 @@
             // txb进料参数02
             // 
             txb进料参数02.Font = new Font("Microsoft YaHei UI", 11.25F, FontStyle.Bold);
-            txb进料参数02.Location = new Point(203, 118);
+            txb进料参数02.Location = new Point(203, 112);
             txb进料参数02.Name = "txb进料参数02";
             txb进料参数02.Size = new Size(51, 27);
             txb进料参数02.TabIndex = 78;
@@ -3239,7 +3281,7 @@
             label122.BackColor = Color.Transparent;
             label122.Font = new Font("微软雅黑", 12F);
             label122.ForeColor = Color.FromArgb(208, 208, 208);
-            label122.Location = new Point(17, 119);
+            label122.Location = new Point(17, 113);
             label122.Name = "label122";
             label122.Size = new Size(106, 21);
             label122.TabIndex = 79;
@@ -3251,7 +3293,7 @@
             label125.BackColor = Color.Transparent;
             label125.Font = new Font("微软雅黑", 10F);
             label125.ForeColor = Color.FromArgb(208, 208, 208);
-            label125.Location = new Point(260, 79);
+            label125.Location = new Point(260, 76);
             label125.Name = "label125";
             label125.Size = new Size(37, 20);
             label125.TabIndex = 77;
@@ -3260,7 +3302,7 @@
             // txb进料参数01
             // 
             txb进料参数01.Font = new Font("Microsoft YaHei UI", 11.25F, FontStyle.Bold);
-            txb进料参数01.Location = new Point(203, 76);
+            txb进料参数01.Location = new Point(203, 73);
             txb进料参数01.Name = "txb进料参数01";
             txb进料参数01.Size = new Size(51, 27);
             txb进料参数01.TabIndex = 75;
@@ -3274,7 +3316,7 @@
             label121.BackColor = Color.Transparent;
             label121.Font = new Font("微软雅黑", 12F);
             label121.ForeColor = Color.FromArgb(208, 208, 208);
-            label121.Location = new Point(17, 77);
+            label121.Location = new Point(17, 74);
             label121.Name = "label121";
             label121.Size = new Size(170, 21);
             label121.TabIndex = 76;
@@ -3286,7 +3328,7 @@
             label127.BackColor = Color.Transparent;
             label127.Font = new Font("微软雅黑", 10F);
             label127.ForeColor = Color.FromArgb(208, 208, 208);
-            label127.Location = new Point(260, 163);
+            label127.Location = new Point(260, 154);
             label127.Name = "label127";
             label127.Size = new Size(37, 20);
             label127.TabIndex = 74;
@@ -3318,7 +3360,7 @@
             // txb进料参数03
             // 
             txb进料参数03.Font = new Font("Microsoft YaHei UI", 11.25F, FontStyle.Bold);
-            txb进料参数03.Location = new Point(203, 160);
+            txb进料参数03.Location = new Point(203, 151);
             txb进料参数03.Name = "txb进料参数03";
             txb进料参数03.Size = new Size(51, 27);
             txb进料参数03.TabIndex = 72;
@@ -3332,7 +3374,7 @@
             label123.BackColor = Color.Transparent;
             label123.Font = new Font("微软雅黑", 12F);
             label123.ForeColor = Color.FromArgb(208, 208, 208);
-            label123.Location = new Point(17, 161);
+            label123.Location = new Point(17, 152);
             label123.Name = "label123";
             label123.Size = new Size(74, 21);
             label123.TabIndex = 73;
@@ -3663,15 +3705,110 @@
             lblFlipFormula.TabIndex = 230;
             lblFlipFormula.Text = "说明";
             // 
+            // lbl自动下料状态
+            // 
+            lbl自动下料状态.AutoSize = true;
+            lbl自动下料状态.BackColor = Color.Transparent;
+            lbl自动下料状态.Font = new Font("微软雅黑", 10F);
+            lbl自动下料状态.ForeColor = Color.FromArgb(208, 208, 208);
+            lbl自动下料状态.Location = new Point(330, 258);
+            lbl自动下料状态.Name = "lbl自动下料状态";
+            lbl自动下料状态.Size = new Size(51, 20);
+            lbl自动下料状态.TabIndex = 236;
+            lbl自动下料状态.Text = "已禁用";
+            // 
+            // lbl自动松爪状态
+            // 
+            lbl自动松爪状态.AutoSize = true;
+            lbl自动松爪状态.BackColor = Color.Transparent;
+            lbl自动松爪状态.Font = new Font("微软雅黑", 10F);
+            lbl自动松爪状态.ForeColor = Color.FromArgb(208, 208, 208);
+            lbl自动松爪状态.Location = new Point(330, 82);
+            lbl自动松爪状态.Name = "lbl自动松爪状态";
+            lbl自动松爪状态.Size = new Size(51, 20);
+            lbl自动松爪状态.TabIndex = 239;
+            lbl自动松爪状态.Text = "已禁用";
+            // 
+            // sw自动松爪
+            // 
+            sw自动松爪.BackgroundImage = Properties.Resources.sw_左右小开关0;
+            sw自动松爪.FlatAppearance.BorderSize = 0;
+            sw自动松爪.FlatStyle = FlatStyle.Flat;
+            sw自动松爪.Font = new Font("宋体", 11.25F);
+            sw自动松爪.ForeColor = Color.White;
+            sw自动松爪.Location = new Point(232, 72);
+            sw自动松爪.Name = "sw自动松爪";
+            sw自动松爪.Size = new Size(80, 40);
+            sw自动松爪.TabIndex = 3;
+            sw自动松爪.TextAlign = ContentAlignment.MiddleRight;
+            sw自动松爪.TextImageRelation = TextImageRelation.ImageBeforeText;
+            sw自动松爪.UseVisualStyleBackColor = true;
+            sw自动松爪.Click += sw自动松爪_Click;
+            // 
+            // lbl自动松爪
+            // 
+            lbl自动松爪.AutoSize = true;
+            lbl自动松爪.BackColor = Color.Transparent;
+            lbl自动松爪.Font = new Font("微软雅黑", 12F);
+            lbl自动松爪.ForeColor = Color.FromArgb(208, 208, 208);
+            lbl自动松爪.Location = new Point(65, 82);
+            lbl自动松爪.Name = "lbl自动松爪";
+            lbl自动松爪.Size = new Size(74, 21);
+            lbl自动松爪.TabIndex = 237;
+            lbl自动松爪.Text = "自动松爪";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.BackColor = Color.Transparent;
+            label1.Font = new Font("微软雅黑", 10F);
+            label1.ForeColor = Color.FromArgb(208, 208, 208);
+            label1.Location = new Point(260, 193);
+            label1.Name = "label1";
+            label1.Size = new Size(37, 20);
+            label1.TabIndex = 83;
+            label1.Text = "毫米";
+            // 
+            // textBox1
+            // 
+            textBox1.Font = new Font("Microsoft YaHei UI", 11.25F, FontStyle.Bold);
+            textBox1.Location = new Point(203, 190);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(51, 27);
+            textBox1.TabIndex = 81;
+            textBox1.Text = "100";
+            textBox1.TextAlign = HorizontalAlignment.Right;
+            textBox1.KeyDown += txb进料参数0_KeyDown;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.BackColor = Color.Transparent;
+            label2.Font = new Font("微软雅黑", 12F);
+            label2.ForeColor = Color.FromArgb(208, 208, 208);
+            label2.Location = new Point(17, 191);
+            label2.Name = "label2";
+            label2.Size = new Size(106, 21);
+            label2.TabIndex = 82;
+            label2.Text = "放料位置偏移";
+            // 
             // SubOPSetting
             // 
             AutoScaleMode = AutoScaleMode.None;
             BackgroundImage = Properties.Resources.bg_main_big;
+            Controls.Add(lbl自动松爪状态);
+            Controls.Add(outFeedSettingControl);
+            Controls.Add(btnOutFeedSettings);
+            Controls.Add(sw自动松爪);
+            Controls.Add(lbl自动松爪);
+            Controls.Add(lbl自动下料状态);
             Controls.Add(groupBox6);
+            Controls.Add(cbx默认抓取方式);
             Controls.Add(cbx默认滑台收缩值);
-            Controls.Add(label29);
+            Controls.Add(lbl自动进料状态);
             Controls.Add(sw自动进料);
-            Controls.Add(label30);
+            Controls.Add(lbl自动进料);
+            Controls.Add(label133);
             Controls.Add(label130);
             Controls.Add(btn解耦归零);
             Controls.Add(groupBox5);
@@ -3680,32 +3817,31 @@
             Controls.Add(gbxFlipParameters);
             Controls.Add(gbxDisplayUnit);
             Controls.Add(gbxLanguage);
+            Controls.Add(btnIODiagnostics);
+            Controls.Add(btnHydraulicDebug);
             Controls.Add(btn导入进阶参数);
             Controls.Add(btn导入角度映像);
-            Controls.Add(label78);
-            Controls.Add(label77);
-            Controls.Add(label76);
-            Controls.Add(label75);
-            Controls.Add(label74);
+            Controls.Add(lbl自动翻面状态);
+            Controls.Add(lbl加载桌板状态);
+            Controls.Add(lbl分条机速度状态);
             Controls.Add(groupBox4);
+            Controls.Add(lbl自动下料);
             Controls.Add(groupBox3);
+            Controls.Add(sw自动下料);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Controls.Add(sw角度映射);
-            Controls.Add(sw自动翻转);
-            Controls.Add(sw松开方式1);
-            Controls.Add(sw角度显示);
+            Controls.Add(sw自动翻面);
             Controls.Add(sw加载桌板);
             Controls.Add(sw分条机速度);
-            Controls.Add(label4);
-            Controls.Add(label3);
+            Controls.Add(lbl自动翻面);
             Controls.Add(label73);
-            Controls.Add(label2);
-            Controls.Add(label1);
-            Controls.Add(label5);
+            Controls.Add(lbl加载桌板);
+            Controls.Add(lbl分条机速度);
             Name = "SubOPSetting";
             Size = new Size(1516, 909);
             Load += SubOPSetting_Load;
+            VisibleChanged += SubOPSetting_VisibleChanged;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             groupBox2.ResumeLayout(false);
@@ -3733,22 +3869,22 @@
         #endregion
 
         private TextBox txb夹钳_低;
-        private Label label5;
+        private Label lbl分条机速度;
         private Button sw分条机速度;
         private Button sw加载桌板;
-        private Button sw角度显示;
-        private Button sw松开方式1;
-        private Button sw自动翻转;
-        private Label label1;
-        private Label label2;
-        private Label label3;
-        private Label label4;
+        private Button sw自动下料;
+        private Button sw自动翻面;
+        private Label lbl加载桌板;
+        private Label lbl自动下料;
+        private Label lbl自动翻面;
         private GroupBox groupBox1;
         private ComboBox cbx末次抬钳高;
         private ComboBox cbx默认滑台收缩值;
+        private ComboBox cbx默认抓取方式;
         private TextBox txb开口挤压下降高度;
         private Label label20;
         private Label label130;
+        private Label label133;
         private Label label131;
         private Label label132;
         private Label label19;
@@ -3816,11 +3952,9 @@
         private Label label47;
         private Button sw角度映射;
         private Label label73;
-        private Label label74;
-        private Label label75;
-        private Label label76;
-        private Label label77;
-        private Label label78;
+        private Label lbl分条机速度状态;
+        private Label lbl加载桌板状态;
+        private Label lbl自动翻面状态;
         private System.Windows.Forms.Timer timer1;
         private Button btn导入角度映像;
         public ComboBox cbx角度补偿0;
@@ -3943,6 +4077,10 @@
         private Label label116;
         private TextBox txb夹钳_挤压折弯;
         private Button btn导入进阶参数;
+        private Button btnHydraulicDebug;
+        private Button btnIODiagnostics;
+        private OutFeedSettingControl outFeedSettingControl;
+        private Button btnOutFeedSettings;
         private GroupBox groupBox5;
         private TextBox txb后挡参数18;
         private Label lb后挡参数13;
@@ -3956,9 +4094,9 @@
         private Label lb后挡参数mm13;
         private Label lb后挡参数mm10;
         private TextBox txb后挡参数15;
-        private Label label29;
+        private Label lbl自动进料状态;
         private Button sw自动进料;
-        private Label label30;
+        private Label lbl自动进料;
         private GroupBox groupBox6;
         private Label label126;
         private TextBox txb进料参数02;
@@ -3999,5 +4137,12 @@
         private Label lblFlipFormula;
         private Button btn角度映射删除;
         private Button btn角度映射新增;
+        private Label lbl自动下料状态;
+        private Label lbl自动松爪状态;
+        private Button sw自动松爪;
+        private Label lbl自动松爪;
+        private Label label1;
+        private TextBox textBox1;
+        private Label label2;
     }
 }

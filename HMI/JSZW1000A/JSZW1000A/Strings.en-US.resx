@@ -220,6 +220,9 @@ Order</value>
   <data name="MainFrm.Tip.OperateSlitter" xml:space="preserve">
     <value>Operate the Slitting Knife</value>
   </data>
+  <data name="MainFrm.Tip.FlipSheet" xml:space="preserve">
+    <value>Flip the Sheet</value>
+  </data>
   <data name="MainFrm.Tip.SlitterSwitchMismatch" xml:space="preserve">
     <value>The Slitting Knife Switch and Slitting Task must be set together</value>
   </data>
@@ -479,6 +482,18 @@ SLIT</value>
   <data name="Auto.GripType.OpenDown" xml:space="preserve">
     <value>OPEN D</value>
   </data>
+  <data name="Auto.GripType.OuterUp" xml:space="preserve">
+    <value>OUTER U</value>
+  </data>
+  <data name="Auto.GripType.OuterDown" xml:space="preserve">
+    <value>OUTER D</value>
+  </data>
+  <data name="Auto.GripType.OuterOpenUp" xml:space="preserve">
+    <value>OUTER OPEN U</value>
+  </data>
+  <data name="Auto.GripType.OuterOpenDown" xml:space="preserve">
+    <value>OUTER OPEN D</value>
+  </data>
   <data name="Auto.Error.InvalidNumber" xml:space="preserve">
     <value>Please enter a valid number.</value>
   </data>
@@ -499,6 +514,9 @@ SLIT</value>
   </data>
   <data name="Feed.Error.InvalidWidth" xml:space="preserve">
     <value>Invalid width for plate {0}. Please enter a valid number.</value>
+  </data>
+  <data name="Feed.Error.WidthOutOfRange" xml:space="preserve">
+    <value>Plate {0} width must be between {1} and {2}.</value>
   </data>
   <data name="Feed.Error.InvalidLength" xml:space="preserve">
     <value>Invalid length for plate {0}. Please enter a valid number.</value>
@@ -848,9 +866,27 @@ Preview</value>
     <value>Reset
 View</value>
   </data>
+  <data name="MainFrm.ResetViewManualEdits.Title" xml:space="preserve">
+    <value>Confirm Reset View</value>
+  </data>
+  <data name="MainFrm.ResetViewManualEdits.Message" xml:space="preserve">
+    <value>The current step list has been edited manually. Reset View will discard those edits and regenerate the candidate sequence. Continue?</value>
+  </data>
   <data name="MainFrm.Action.ColorSideFlip" xml:space="preserve">
     <value>Colour
 Side Flip</value>
+  </data>
+  <data name="MainFrm.Action.Workpiece3D" xml:space="preserve">
+    <value>3D Preview</value>
+  </data>
+  <data name="MainFrm.Action.Rotate" xml:space="preserve">
+    <value>Rotate</value>
+  </data>
+  <data name="MainFrm.Action.RotateClockwise" xml:space="preserve">
+    <value>Rotate CW</value>
+  </data>
+  <data name="MainFrm.Action.RotateCounterclockwise" xml:space="preserve">
+    <value>Rotate CCW</value>
   </data>
   <data name="MainFrm.Action.SendSemiAuto" xml:space="preserve">
     <value>Send to
@@ -858,6 +894,10 @@ Semi</value>
   </data>
   <data name="MainFrm.Action.Undo" xml:space="preserve">
     <value>Undo</value>
+  </data>
+  <data name="MainFrm.Action.Feed" xml:space="preserve">
+    <value>Auto
+Feed</value>
   </data>
   <data name="MainFrm.Action.Redo" xml:space="preserve">
     <value>Redo</value>
@@ -1267,6 +1307,12 @@ SPRB</value>
   <data name="Auto.Label.RadialFold" xml:space="preserve">
     <value>Radial Fold</value>
   </data>
+  <data name="Auto.Label.Radius" xml:space="preserve">
+    <value>Radius</value>
+  </data>
+  <data name="Auto.Label.Segments" xml:space="preserve">
+    <value>Segments</value>
+  </data>
   <data name="Auto.Action.LoadMaterial" xml:space="preserve">
     <value>Load
  Material</value>
@@ -1361,11 +1407,17 @@ SPRB</value>
   <data name="Setting.Option.UnclampMode" xml:space="preserve">
     <value>Unclamp Mode</value>
   </data>
+  <data name="Setting.Option.AutoUnclamp" xml:space="preserve">
+    <value>Auto Unclamp</value>
+  </data>
   <data name="Setting.Option.AutoFlip" xml:space="preserve">
     <value>Auto Flip</value>
   </data>
   <data name="Setting.Option.AutoFeed" xml:space="preserve">
     <value>Auto Feed</value>
+  </data>
+  <data name="Setting.Option.AutoUnload" xml:space="preserve">
+    <value>Auto Unload</value>
   </data>
   <data name="Setting.ReleaseHeight.Low" xml:space="preserve">
     <value>Low</value>
@@ -1392,6 +1444,15 @@ Unclamp Height</value>
   </data>
   <data name="Setting.Clamp.DefaultApronRetract" xml:space="preserve">
     <value>Default Apron Retract</value>
+  </data>
+  <data name="Setting.Clamp.DefaultGripType" xml:space="preserve">
+    <value>Default Grip Type</value>
+  </data>
+  <data name="Setting.GripType.Standard" xml:space="preserve">
+    <value>Grip</value>
+  </data>
+  <data name="Setting.GripType.OverGrip" xml:space="preserve">
+    <value>Overgrip</value>
   </data>
   <data name="Setting.Clamp.OpenSquashCloseHeight" xml:space="preserve">
     <value>Open Squash
@@ -1493,6 +1554,9 @@ Close Height</value>
   </data>
   <data name="Setting.Feed.Position" xml:space="preserve">
     <value>Feed Position</value>
+  </data>
+  <data name="Setting.Feed.ReleasePositionOffset" xml:space="preserve">
+    <value>Release Position Offset</value>
   </data>
   <data name="Setting.Action.DecoupleServoZero" xml:space="preserve">
     <value>Decouple
@@ -1718,6 +1782,12 @@ Sheet Width:</value>
   <data name="SemiAuto.Action.SquashPrefix" xml:space="preserve">
     <value>SQU </value>
   </data>
+  <data name="SemiAuto.Action.MidPreformPrefix" xml:space="preserve">
+    <value>MID PREFORM </value>
+  </data>
+  <data name="SemiAuto.Action.MidSquashPrefix" xml:space="preserve">
+    <value>MID SQUASH </value>
+  </data>
   <data name="SemiAuto.Action.OpenSquashPrefix" xml:space="preserve">
     <value>OPEN </value>
   </data>
@@ -1733,4 +1803,465 @@ Sheet Width:</value>
   <data name="Manual.Error.ActionFailed" xml:space="preserve">
     <value>{0} failed: {1}</value>
   </data>
+  <data name="Auto.Label.TaperHeadSquash" xml:space="preserve">
+    <value>HEAD SQUASH</value>
+  </data>
+  <data name="Auto.Label.TaperTailSquash" xml:space="preserve">
+    <value>TAIL SQUASH</value>
+  </data>
+  <data name="Manual.Prompt.PushRequired.Title" xml:space="preserve">
+    <value>Push Required</value>
+  </data>
+  <data name="Manual.Prompt.PushRequired.Message" xml:space="preserve">
+    <value>Step {0} requires pushing. Push the sheet to the back gauge, then continue.</value>
+  </data>
+  <data name="AutoView.Warning.CollisionHard" xml:space="preserve">
+    <value>STOP: Step {0} sheet collision: {1}</value>
+  </data>
+  <data name="AutoView.Warning.CollisionHardManual" xml:space="preserve">
+    <value>WARNING: Step {0} sheet collision: {1}. This custom plan may continue after confirmation during send.</value>
+  </data>
+  <data name="AutoView.Warning.CollisionSoft" xml:space="preserve">
+    <value>CAUTION: Step {0} sheet clearance is below 2 mm from: {1}</value>
+  </data>
+  <data name="AutoView.Warning.CollisionAreaSegments" xml:space="preserve">
+    <value>{0} (segment {1})</value>
+  </data>
+  <data name="AutoView.Validation.BlockedTitle" xml:space="preserve">
+    <value>Production send failed</value>
+  </data>
+  <data name="AutoView.Validation.ConfirmTitle" xml:space="preserve">
+    <value>Confirm risk plan</value>
+  </data>
+  <data name="AutoView.Validation.ContinuePrompt" xml:space="preserve">
+    <value>The following risk was detected:&#xD;&#xA;&#xD;&#xA;{0}&#xD;&#xA;&#xD;&#xA;Continue generating and sending this plan?</value>
+  </data>
+  <data name="AutoView.Validation.EmptySteps" xml:space="preserve">
+    <value>No fold steps are available for confirmation.</value>
+  </data>
+  <data name="AutoView.Validation.CapacityExceeded" xml:space="preserve">
+    <value>Production steps {0} exceed the PLC semi-auto table capacity of {1}.</value>
+  </data>
+  <data name="AutoView.Validation.StructuralFailure" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="AutoView.Validation.Passed" xml:space="preserve">
+    <value>The current layout plan passed validation.</value>
+  </data>
+  <data name="AutoView.Validation.ManualHardSummary" xml:space="preserve">
+    <value>{0}: Risk warning: The folded profile has a hard interference with a defined collision zone. This plan was manually adjusted by the operator. Continue only after checking actual clearance, clamp/flap positions, and the fold sequence.&#xD;&#xA;Check classification: {1}&#xD;&#xA;Engineering: {2}</value>
+  </data>
+  <data name="AutoView.Validation.BlockedHardSummary" xml:space="preserve">
+    <value>{0}: Blocked: The current fold plan failed the mechanical feasibility check. Check the profile, backgauge position, and fold sequence before regenerating.&#xD;&#xA;Check classification: {1}&#xD;&#xA;Engineering: {2}</value>
+  </data>
+  <data name="AutoView.Validation.AcceptedSummary" xml:space="preserve">
+    <value>{0}: {1} Engineering: {2}</value>
+  </data>
+  <data name="AutoView.Validation.Recommended" xml:space="preserve">
+    <value>A recommended fold sequence was generated.</value>
+  </data>
+  <data name="AutoView.Validation.ReviewRisk" xml:space="preserve">
+    <value>A recommended fold sequence was generated, but the following risk requires review: {0}</value>
+  </data>
+  <data name="AutoView.Validation.Failure.NoSteps" xml:space="preserve">
+    <value>Step-data validation failed because the generator produced no executable steps.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.SemiAutoCapacity" xml:space="preserve">
+    <value>Step-data validation failed because the generated step count exceeds the PLC semi-auto table capacity.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.UnknownAction" xml:space="preserve">
+    <value>Step-data validation failed because an undefined semi-auto action type is present.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.GripTypeRange" xml:space="preserve">
+    <value>Step-data validation failed because a grip type is outside the allowed range 0..2.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.GripPositionRange" xml:space="preserve">
+    <value>Step-data validation failed because the grip allowance plus minimum backgauge position is not less than the remaining sheet length.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.PackingRange" xml:space="preserve">
+    <value>Step-data validation failed because at least one value is outside the PLC short packing range.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.CoordinateIndexOutOfRange" xml:space="preserve">
+    <value>Step-data validation failed because a fold or squash step references a point outside the current profile.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.InvalidSquash" xml:space="preserve">
+    <value>Squash validation failed because the mode, angle, or consecutive-step structure does not meet the generation rules.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.HardCollision" xml:space="preserve">
+    <value>The mechanical hard-limit check failed because the folded profile has a blocking collision risk.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.PostFlipBelowFeed" xml:space="preserve">
+    <value>The post-flip posture check failed because a formed-profile point is more than 2 mm below the feed plane after the 180° flip; this is a hard collision.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.SoftCollision" xml:space="preserve">
+    <value>The clearance check found the folded profile near a clamp or flap zone; this applies a soft penalty without a hard rejection.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.BackGaugeWidth" xml:space="preserve">
+    <value>The backgauge-range check found a position beyond the configured maximum.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.OvergripHeight" xml:space="preserve">
+    <value>The grip/push check indicates that this step should use push instead of grip or overgrip.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.Unclassified" xml:space="preserve">
+    <value>Unclassified check. Review the engineering fields code, hard, backstop, and the step grip type.</value>
+  </data>
+  <data name="AutoView.Validation.GenerationFailure" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="AutoView.Validation.NoEvaluableCandidates" xml:space="preserve">
+    <value>No evaluable fold-sequence candidate was generated.</value>
+  </data>
+  <data name="AutoView.Validation.AllCandidatesRejected" xml:space="preserve">
+    <value>All candidate sequences failed feasibility validation.</value>
+  </data>
+  <data name="AutoView.Validation.RejectedCandidateSummary" xml:space="preserve">
+    <value>{0} [{1}]: {2}&#xD;&#xA;Check classification: {3}&#xD;&#xA;Engineering: {4}</value>
+  </data>
+  <data name="AutoView.Validation.GenerationCheckList" xml:space="preserve">
+    <value>The following checks were completed before sending to semi-auto:&#xD;&#xA;1. Step data: steps exist, PLC semi-auto capacity, defined action and squash modes, consecutive special-squash steps, grip type in 0..2, short packing range, and fold/squash coordinates within the current profile.&#xD;&#xA;2. Backgauge range: positions are calculated by the generator; positions within the configured maximum are accepted, while positions beyond it reduce candidate priority as a risk.&#xD;&#xA;3. Grip/push: positioning is valid when remaining sheet length &gt; minimum backgauge position + grip allowance; allowances are 0 for push, 5 for grip, and 25 for overgrip.&#xD;&#xA;4. Plan selection: four standard candidates are compared first; if all have hard failures or the best feasible plan has soft risk, adjacent reordering and bounded stepwise edge search are attempted.&#xD;&#xA;Result: invalid step data, invalid special-squash structure, or a mechanical hard limit blocks the write; near collision and backgauge overtravel only lower candidate priority.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashDataIncomplete" xml:space="preserve">
+    <value>The squash configuration is missing complete head, tail, or middle-edge data.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashModeUndefinedForEdge" xml:space="preserve">
+    <value>Edge {0} has undefined squash-mode value {1}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashEndAngleOutOfRange" xml:space="preserve">
+    <value>End edge {0} has squash-angle code {1:0.###}, outside the allowed range 1..8.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashEdgeLengthNotPositive" xml:space="preserve">
+    <value>Edge {0} uses squash mode {1}, but its length is not positive.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashEndModeUnsupported" xml:space="preserve">
+    <value>End edge {0} does not support middle squash; only None or Double is allowed.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.DoubleSquashEndAngleOutOfRange" xml:space="preserve">
+    <value>Double-squash end edge {0} must use Angle 1..8; current value is {1:0.###}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashMiddleAngleInvalid" xml:space="preserve">
+    <value>Middle {0} edge {1} must use ±180°; current value is {2:0.###}°.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashModeUndefinedForStep" xml:space="preserve">
+    <value>Step {0} has undefined squash-mode value {1}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashSequenceIncomplete" xml:space="preserve">
+    <value>The {1} sequence starting at step {0} is missing its pre-fold placeholder or a complete squash step.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashSequenceMismatch" xml:space="preserve">
+    <value>The {1} sequence starting at step {0} is not consecutive or uses inconsistent edge indices.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.DoubleSquashSecondMissing" xml:space="preserve">
+    <value>The double-squash sequence starting at step {0} is missing a consecutive second squash of the same type.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashSequenceTooLong" xml:space="preserve">
+    <value>The {1} sequence starting at step {0} contains more steps than the rule allows.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.ActionUndefined" xml:space="preserve">
+    <value>Step {0} has undefined action type {1}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.GripTypeOutOfRange" xml:space="preserve">
+    <value>Step {0} has grip type {1}, outside the allowed range 0..2.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.GripPositionInsufficient" xml:space="preserve">
+    <value>Step {0} using {1} requires remaining sheet length above {2:0.###}; current value is {3:0.###}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.PackingValueOutOfRange" xml:space="preserve">
+    <value>Step {0} contains a value outside the short packing range.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.CoordinateIndexOutOfRange" xml:space="preserve">
+    <value>Step {0} references coordinate index {1}, outside the current profile.</value>
+  </data>
+  <data name="AutoView.Protocol.MidSquashCapabilityMissing" xml:space="preserve">
+    <value>The target PLC does not declare middle-squash protocol V1 capability. Download was rejected and will not be downgraded to a normal fold.</value>
+  </data>
+  <data name="AutoView.Protocol.ExtensionLengthInsufficient" xml:space="preserve">
+    <value>The semi-auto extension area is too short: required {0}, actual {1}.</value>
+  </data>
+  <data name="AutoView.Protocol.StepCapacityExceeded" xml:space="preserve">
+    <value>Semi-auto step count {0} exceeds the extension-protocol limit of {1}.</value>
+  </data>
+  <data name="AutoView.Protocol.MidSquashStageInvalid" xml:space="preserve">
+    <value>Step {0} has an incomplete or incorrectly ordered middle-squash stage.</value>
+  </data>
+  <data name="AutoView.Protocol.MidSquashFinalStageMissing" xml:space="preserve">
+    <value>The middle-squash sequence is missing its final squash stage.</value>
+  </data>
+  <data name="AutoView.CollisionArea.MachineInterior" xml:space="preserve">
+    <value>Machine interior no-go zone</value>
+  </data>
+  <data name="AutoView.CollisionArea.UpperClamp" xml:space="preserve">
+    <value>Upper clamp</value>
+  </data>
+  <data name="AutoView.CollisionArea.LowerClamp" xml:space="preserve">
+    <value>Lower clamp</value>
+  </data>
+  <data name="AutoView.CollisionArea.UpperFlapParked" xml:space="preserve">
+    <value>Upper flap parked zone</value>
+  </data>
+  <data name="AutoView.CollisionArea.LowerFlapParked" xml:space="preserve">
+    <value>Lower flap parked zone</value>
+  </data>
+  <data name="AutoView.CollisionArea.UpperFlapSweep" xml:space="preserve">
+    <value>Upper flap motion sweep</value>
+  </data>
+  <data name="AutoView.CollisionArea.LowerFlapSweep" xml:space="preserve">
+    <value>Lower flap motion sweep</value>
+  </data>
+  <data name="AutoView.CollisionArea.PostFlipBelowFeed" xml:space="preserve">
+    <value>Post-flip profile below feed plane by 2 mm</value>
+  </data>
+  <data name="AutoView.CollisionArea.Unknown" xml:space="preserve">
+    <value>Unknown collision zone</value>
+  </data>
+  <data name="AutoView.Label.RuntimeMessages" xml:space="preserve">
+    <value>Runtime messages:</value>
+  </data>
+  <data name="AutoView.PlanSummary.Current" xml:space="preserve">
+    <value>Current {0}/{1}  RP:{2:0.###}</value>
+  </data>
+  <data name="AutoView.PlanSummary.Confirmed" xml:space="preserve">
+    <value>Confirmed plan</value>
+  </data>
+  <data name="AutoView.PlanSummary.Custom" xml:space="preserve">
+    <value>Custom plan</value>
+  </data>
+  <data name="AutoView.PlanSummary.Saved" xml:space="preserve">
+    <value>Saved plan</value>
+  </data>
+  <data name="AutoView.Runtime.SemiAutoSequenceGenerated" xml:space="preserve">
+    <value>Semi-auto production steps generated: {0}.</value>
+  </data>
+  <data name="Setting.Action.IoDiagnostics" xml:space="preserve"><value>IO&#xD;&#xA;Diagnostics</value></data>
+  <data name="SubOPIO.Title" xml:space="preserve"><value>IO Signal Diagnostics</value></data>
+  <data name="SubOPIO.Inputs" xml:space="preserve"><value>Input Signals</value></data>
+  <data name="SubOPIO.Outputs" xml:space="preserve"><value>Output Signals (Read-only)</value></data>
+  <data name="SubOPIO.Digital" xml:space="preserve"><value>Digital</value></data>
+  <data name="SubOPIO.Analog" xml:space="preserve"><value>Analog</value></data>
+  <data name="SubOPIO.ProcessSteps" xml:space="preserve"><value>Process Steps</value></data>
+  <data name="SubOPIO.ProcessUnit" xml:space="preserve"><value>Function Unit</value></data>
+  <data name="SubOPIO.ArrayIndex" xml:space="preserve"><value>Array Index</value></data>
+  <data name="SubOPIO.PlcPath" xml:space="preserve"><value>PLC Path</value></data>
+  <data name="SubOPIO.CurrentStep" xml:space="preserve"><value>Current Step</value></data>
+  <data name="SubOPIO.Previous" xml:space="preserve"><value>Previous Module</value></data>
+  <data name="SubOPIO.Next" xml:space="preserve"><value>Next Module</value></data>
+  <data name="SubOPIO.Channel" xml:space="preserve"><value>Channel</value></data>
+  <data name="SubOPIO.Symbol" xml:space="preserve"><value>PLC Symbol</value></data>
+  <data name="SubOPIO.Description" xml:space="preserve"><value>Description</value></data>
+  <data name="SubOPIO.State" xml:space="preserve"><value>State</value></data>
+  <data name="SubOPIO.Connected" xml:space="preserve"><value>PLC connected</value></data>
+  <data name="SubOPIO.Disconnected" xml:space="preserve"><value>PLC disconnected</value></data>
+  <data name="SubOPIO.ReadFailed" xml:space="preserve"><value>IO read failed</value></data>
+  <data name="SubOPIO.NotInstalled" xml:space="preserve"><value>No corresponding module</value></data>
+  <data name="MainFrm.Diagnostic.Header" xml:space="preserve"><value>RUN DIAGNOSTIC | {0} | Job {1} | PLC Step {2}</value></data>
+  <data name="MainFrm.Diagnostic.Action" xml:space="preserve"><value>Current action: {0}</value></data>
+  <data name="MainFrm.Diagnostic.Missing" xml:space="preserve"><value>Not satisfied: {0}</value></data>
+  <data name="MainFrm.Diagnostic.Ready" xml:space="preserve"><value>Conditions satisfied; changing process state</value></data>
+  <data name="MainFrm.Diagnostic.Footer" xml:space="preserve"><value>Next: PLC Step {0} | Time in state: {1:0.0} s</value></data>
+  <data name="MainFrm.Diagnostic.ConditionSeparator" xml:space="preserve"><value>; </value></data>
+  <data name="MainFrm.Diagnostic.Process.SemiAuto" xml:space="preserve"><value>Semi-auto production</value></data>
+  <data name="MainFrm.Diagnostic.Process.Unknown" xml:space="preserve"><value>Unknown process</value></data>
+  <data name="MainFrm.Diagnostic.Action.Initialize" xml:space="preserve"><value>Initialize production sequence</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionBackGauge" xml:space="preserve"><value>Position backgauge</value></data>
+  <data name="MainFrm.Diagnostic.Action.LockGripper" xml:space="preserve"><value>Lock backgauge gripper</value></data>
+  <data name="MainFrm.Diagnostic.Action.ClampWorkpiece" xml:space="preserve"><value>Clamp workpiece</value></data>
+  <data name="MainFrm.Diagnostic.Action.WaitFoldPedal" xml:space="preserve"><value>Wait for fold pedal</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionApron" xml:space="preserve"><value>Position folding apron</value></data>
+  <data name="MainFrm.Diagnostic.Action.Fold" xml:space="preserve"><value>Perform fold</value></data>
+  <data name="MainFrm.Diagnostic.Action.Squash" xml:space="preserve"><value>Perform squash</value></data>
+  <data name="MainFrm.Diagnostic.Action.Slit" xml:space="preserve"><value>Perform slitting</value></data>
+  <data name="MainFrm.Diagnostic.Action.ReleaseGripper" xml:space="preserve"><value>Release backgauge gripper</value></data>
+  <data name="MainFrm.Diagnostic.Action.ReleaseClamp" xml:space="preserve"><value>Release clamp</value></data>
+  <data name="MainFrm.Diagnostic.Action.Flip" xml:space="preserve"><value>Flip sheet</value></data>
+  <data name="MainFrm.Diagnostic.Action.Complete" xml:space="preserve"><value>Complete production task</value></data>
+  <data name="MainFrm.Diagnostic.Action.MoveTable" xml:space="preserve"><value>Move support table</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionClampGauge" xml:space="preserve"><value>Position clamp thickness gauge</value></data>
+  <data name="MainFrm.Diagnostic.Action.LoadMaterial" xml:space="preserve"><value>Load sheet</value></data>
+  <data name="MainFrm.Diagnostic.Action.InternalTransition" xml:space="preserve"><value>Execute internal state transition</value></data>
+  <data name="MainFrm.Diagnostic.Condition.BackGaugeTask" xml:space="preserve"><value>Backgauge task not complete</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampTask" xml:space="preserve"><value>Clamp task not complete</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ApronTask" xml:space="preserve"><value>Apron task not complete</value></data>
+  <data name="MainFrm.Diagnostic.Condition.TableTask" xml:space="preserve"><value>Support-table task not complete</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SlitterTask" xml:space="preserve"><value>Slitter task not complete</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FoldPedal" xml:space="preserve"><value>Fold pedal not triggered</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GripperLocked" xml:space="preserve"><value>Backgauge gripper not locked</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GripperUnlocked" xml:space="preserve"><value>Backgauge gripper not released</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampPressure" xml:space="preserve"><value>Clamp pressure not reached</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampBelowHalf" xml:space="preserve"><value>Clamp not below half-clamp height</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GaugingFront" xml:space="preserve"><value>Front gauging position not reached</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GaugingMid" xml:space="preserve"><value>Middle gauging position not reached</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GaugingRear" xml:space="preserve"><value>Rear gauging position not reached</value></data>
+  <data name="MainFrm.Diagnostic.Condition.BottomSlideWork" xml:space="preserve"><value>Bottom apron slide not at work position</value></data>
+  <data name="MainFrm.Diagnostic.Condition.TopSlideWork" xml:space="preserve"><value>Top apron slide not at work position</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampHeight" xml:space="preserve"><value>Clamp target height not reached</value></data>
+  <data name="MainFrm.Diagnostic.Condition.BackGaugeSettled" xml:space="preserve"><value>Backgauge settling delay not complete</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ApronHome" xml:space="preserve"><value>Apron home signal not reached</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ProcessRoute" xml:space="preserve"><value>Process branch mismatch or not implemented</value></data>
+  <data name="MainFrm.Diagnostic.Process.FeedAuto" xml:space="preserve"><value>Automatic feed</value></data>
+  <data name="MainFrm.Diagnostic.Process.SlitterAuto" xml:space="preserve"><value>Automatic slitting</value></data>
+  <data name="MainFrm.Diagnostic.Process.WholeReset" xml:space="preserve"><value>Machine reset</value></data>
+  <data name="MainFrm.Diagnostic.Process.RopeRecovery" xml:space="preserve"><value>Rope-stop safety recovery</value></data>
+  <data name="MainFrm.Diagnostic.Process.BackGauge" xml:space="preserve"><value>Backgauge positioning unit</value></data>
+  <data name="MainFrm.Diagnostic.Process.Table" xml:space="preserve"><value>Support table unit</value></data>
+  <data name="MainFrm.Diagnostic.Process.FeedAxis" xml:space="preserve"><value>Feed axis unit</value></data>
+  <data name="MainFrm.Diagnostic.Process.BackGaugeHome" xml:space="preserve"><value>Backgauge homing unit</value></data>
+  <data name="MainFrm.Diagnostic.Process.Clamp" xml:space="preserve"><value>Clamp motion unit</value></data>
+  <data name="MainFrm.Diagnostic.Process.Slitter" xml:space="preserve"><value>Slitter actuator unit</value></data>
+  <data name="MainFrm.Diagnostic.Process.TopSlide" xml:space="preserve"><value>Top apron slide unit</value></data>
+  <data name="MainFrm.Diagnostic.Process.BottomSlide" xml:space="preserve"><value>Bottom apron slide unit</value></data>
+  <data name="MainFrm.Diagnostic.Process.TopFold" xml:space="preserve"><value>Top apron fold unit</value></data>
+  <data name="MainFrm.Diagnostic.Process.BottomFold" xml:space="preserve"><value>Bottom apron fold unit</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionFeed" xml:space="preserve"><value>Position feed mechanism</value></data>
+  <data name="MainFrm.Diagnostic.Action.PickSheet" xml:space="preserve"><value>Pick up sheet</value></data>
+  <data name="MainFrm.Diagnostic.Action.ReleaseSheet" xml:space="preserve"><value>Release sheet</value></data>
+  <data name="MainFrm.Diagnostic.Action.WaitFeedStart" xml:space="preserve"><value>Wait for feed start conditions</value></data>
+  <data name="MainFrm.Diagnostic.Action.InitializeSlitter" xml:space="preserve"><value>Initialize automatic slitting</value></data>
+  <data name="MainFrm.Diagnostic.Action.ResetMachine" xml:space="preserve"><value>Reset machine</value></data>
+  <data name="MainFrm.Diagnostic.Action.RopeRecovery" xml:space="preserve"><value>Perform rope-stop safety recovery</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FeedTask" xml:space="preserve"><value>Feed axis task not complete</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FeedPosition" xml:space="preserve"><value>Feed axis target position not reached</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup1On" xml:space="preserve"><value>Suction cup 1 pickup feedback not active</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup2On" xml:space="preserve"><value>Suction cup 2 pickup feedback not active</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup1Released" xml:space="preserve"><value>Suction cup 1 not released</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup2Released" xml:space="preserve"><value>Suction cup 2 not released</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SheetDetect1" xml:space="preserve"><value>Sheet detection 1 condition not met</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SheetDetect2" xml:space="preserve"><value>Sheet detection 2 condition not met</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FeedEnabled" xml:space="preserve"><value>Feed enable condition not met</value></data>
+  <data name="MainFrm.Diagnostic.Condition.Delay" xml:space="preserve"><value>Motion settling delay not complete</value></data>
+  <data name="MainFrm.Diagnostic.Condition.LoadMaterialSwitch" xml:space="preserve"><value>Load switch or grip confirmation not active</value></data>
+  <data name="MainFrm.Diagnostic.Condition.RopeReset" xml:space="preserve"><value>Rope-stop switch has not been reset</value></data>
+  <data name="AutoView.Action.Show3D" xml:space="preserve"><value>3D View</value></data>
+  <data name="AutoView.Action.Show2D" xml:space="preserve"><value>2D View</value></data>
+  <data name="AutoView.Action.Reset3DView" xml:space="preserve"><value>Reset View</value></data>
+  <data name="AutoView.Warning.Preview3DSafety" xml:space="preserve"><value>Drag to rotate; use the wheel to zoom. Red means interference and yellow means proximity. This preview does not replace the PLC safety interlock.</value></data>
+  <data name="AutoView.Warning.Preview3DArcInterference" xml:space="preserve"><value>Obvious interference is present on the arc path. Stop and verify it. This preview does not replace the PLC safety interlock.</value></data>
+  <data name="AutoView.Warning.Preview3DNoSheetLength" xml:space="preserve"><value>Sheet length is missing; depth is schematic only.</value></data>
+  <data name="AutoView.Error.Preview3DUnavailable" xml:space="preserve"><value>3D preview is unavailable. Use the 2D preview and check the graphics environment.</value></data>
+  <data name="OutFeed.Title" xml:space="preserve"><value>Outfeed Platform</value></data>
+  <data name="OutFeed.Manual.Title" xml:space="preserve"><value>Manual jog</value></data>
+  <data name="OutFeed.Manual.Hint" xml:space="preserve"><value>Hold to move, release to stop</value></data>
+  <data name="OutFeed.Manual.SlopeHint" xml:space="preserve"><value>Hold to slope&#xD;&#xA;Release to flatten</value></data>
+  <data name="OutFeed.Manual.CylinderTitle" xml:space="preserve"><value>Cylinder Actions</value></data>
+  <data name="OutFeed.Manual.State" xml:space="preserve"><value>Current State</value></data>
+  <data name="OutFeed.Manual.UpperLimit" xml:space="preserve"><value>Upper Limit E5.0</value></data>
+  <data name="OutFeed.Manual.LowerLimit" xml:space="preserve"><value>Lower Limit E5.1</value></data>
+  <data name="OutFeed.Manual.RollerRunning" xml:space="preserve"><value>Roller Running Feedback</value></data>
+  <data name="OutFeed.Manual.ExtendedLimit" xml:space="preserve"><value>Extended Limit E5.2</value></data>
+  <data name="OutFeed.Manual.RetractedLimit" xml:space="preserve"><value>Retracted Limit E5.3</value></data>
+  <data name="OutFeed.Manual.SlopeCommand" xml:space="preserve"><value>Slope Lift Command Q3.4</value></data>
+  <data name="OutFeed.Manual.CylinderState" xml:space="preserve"><value>Extension: {0} | Slope: {1}</value></data>
+  <data name="OutFeed.Manual.ModeRequired" xml:space="preserve"><value>Switch to manual mode</value></data>
+  <data name="OutFeed.Manual.Ready" xml:space="preserve"><value>Manual commissioning ready</value></data>
+  <data name="OutFeed.Manual.InterlockReady" xml:space="preserve"><value>Interlocks satisfied. Manual movement is permitted.</value></data>
+  <data name="OutFeed.Manual.InterlockBlocked" xml:space="preserve"><value>Movement blocked. Check manual mode and mechanism position.</value></data>
+  <data name="OutFeed.Mechanism.Push" xml:space="preserve"><value>Platform extension</value></data>
+  <data name="OutFeed.Mechanism.Lift" xml:space="preserve"><value>Lift servo</value></data>
+  <data name="OutFeed.Mechanism.Slope" xml:space="preserve"><value>Slope cylinder</value></data>
+  <data name="OutFeed.Mechanism.Roller" xml:space="preserve"><value>Outfeed rollers</value></data>
+  <data name="OutFeed.Single.Title" xml:space="preserve"><value>Single Motion</value></data>
+  <data name="OutFeed.Action.Extend" xml:space="preserve"><value>Extend</value></data>
+  <data name="OutFeed.Action.Retract" xml:space="preserve"><value>Retract</value></data>
+  <data name="OutFeed.Action.LiftUp" xml:space="preserve"><value>Lift Up</value></data>
+  <data name="OutFeed.Action.LiftDown" xml:space="preserve"><value>Lift Down</value></data>
+  <data name="OutFeed.Action.SlopeUp" xml:space="preserve"><value>Lift Slope</value></data>
+  <data name="OutFeed.Action.RollerForward" xml:space="preserve"><value>Roller Forward</value></data>
+  <data name="OutFeed.Action.RollerReverse" xml:space="preserve"><value>Roller Reverse</value></data>
+  <data name="OutFeed.Action.ClearConfirm" xml:space="preserve"><value>Platform Clear</value></data>
+  <data name="OutFeed.Action.Ack" xml:space="preserve"><value>Acknowledge</value></data>
+  <data name="OutFeed.Action.Close" xml:space="preserve"><value>Close</value></data>
+  <data name="OutFeed.Action.ExecutePush" xml:space="preserve"><value>Move Platform</value></data>
+  <data name="OutFeed.Action.ExecuteLift" xml:space="preserve"><value>Move Lift</value></data>
+  <data name="OutFeed.Action.ExecuteSlope" xml:space="preserve"><value>Set Slope</value></data>
+  <data name="OutFeed.Action.ExecuteRoller" xml:space="preserve"><value>Run Roller</value></data>
+  <data name="OutFeed.Param.LiftTarget" xml:space="preserve"><value>Lift target ({0})</value></data>
+  <data name="OutFeed.Param.LiftSpeed" xml:space="preserve"><value>Lift speed ({0}/s)</value></data>
+  <data name="OutFeed.Param.RollerDistance" xml:space="preserve"><value>Roller distance ({0})</value></data>
+  <data name="OutFeed.Param.RollerTime" xml:space="preserve"><value>Roller time (s)</value></data>
+  <data name="OutFeed.Param.RollerSpeed" xml:space="preserve"><value>Roller speed ({0}/s)</value></data>
+  <data name="OutFeed.Param.RollerType" xml:space="preserve"><value>Roller mode</value></data>
+  <data name="OutFeed.Param.PushTarget" xml:space="preserve"><value>Platform target</value></data>
+  <data name="OutFeed.Param.SlopeTarget" xml:space="preserve"><value>Slope target</value></data>
+  <data name="OutFeed.Option.Distance" xml:space="preserve"><value>Relative distance</value></data>
+  <data name="OutFeed.Option.Timed" xml:space="preserve"><value>Timed run</value></data>
+  <data name="OutFeed.Option.Extended" xml:space="preserve"><value>Extended</value></data>
+  <data name="OutFeed.Option.Retracted" xml:space="preserve"><value>Retracted</value></data>
+  <data name="OutFeed.Option.Slope" xml:space="preserve"><value>Sloped</value></data>
+  <data name="OutFeed.Option.Flat" xml:space="preserve"><value>Flat</value></data>
+  <data name="OutFeed.Status.Fault" xml:space="preserve"><value>Fault OF{0}</value></data>
+  <data name="OutFeed.Status.Busy" xml:space="preserve"><value>Running | Step {0}</value></data>
+  <data name="OutFeed.Status.Done" xml:space="preserve"><value>Motion complete</value></data>
+  <data name="OutFeed.Status.ReadyToReceive" xml:space="preserve"><value>Ready to receive</value></data>
+  <data name="OutFeed.Status.Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="OutFeed.Status.Idle" xml:space="preserve"><value>Enabled, waiting</value></data>
+  <data name="OutFeed.Status.Unavailable" xml:space="preserve"><value>Disabled or axes not ready</value></data>
+  <data name="OutFeed.Status.Disconnected" xml:space="preserve"><value>PLC offline</value></data>
+  <data name="OutFeed.Feedback.Format" xml:space="preserve"><value>Platform: {0} | Lift: {1}&#xD;&#xA;Slope: {2} | Roller: {3}</value></data>
+  <data name="OutFeed.State.Extended" xml:space="preserve"><value>Extended</value></data>
+  <data name="OutFeed.State.Retracted" xml:space="preserve"><value>Retracted</value></data>
+  <data name="OutFeed.State.Between" xml:space="preserve"><value>Between</value></data>
+  <data name="OutFeed.State.WorkHeight" xml:space="preserve"><value>Work height</value></data>
+  <data name="OutFeed.State.Low" xml:space="preserve"><value>Low</value></data>
+  <data name="OutFeed.State.Slope" xml:space="preserve"><value>Slope command</value></data>
+  <data name="OutFeed.State.Flat" xml:space="preserve"><value>Flat command</value></data>
+  <data name="OutFeed.State.Running" xml:space="preserve"><value>Running</value></data>
+  <data name="OutFeed.State.Stopped" xml:space="preserve"><value>Stopped</value></data>
+  <data name="OutFeed.Warning.ClearRequired" xml:space="preserve"><value>Confirm the platform is clear</value></data>
+  <data name="OutFeed.Task.Format" xml:space="preserve"><value>Task {0} | Step {1}</value></data>
+  <data name="OutFeed.Actual.Lift" xml:space="preserve"><value>Lift actual: {0} {1}</value></data>
+  <data name="OutFeed.Actual.Roller" xml:space="preserve"><value>Roller: {0} {2} / {1} {2}/s</value></data>
+  <data name="OutFeed.Input.Unconfirmed" xml:space="preserve"><value>Not confirmed</value></data>
+  <data name="OutFeed.Input.SemiAutoRequired" xml:space="preserve"><value>Semi-auto mode required</value></data>
+  <data name="OutFeed.Input.Pending" xml:space="preserve"><value>Waiting for PLC readback</value></data>
+  <data name="OutFeed.Input.Confirmed" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="OutFeed.Input.Invalid" xml:space="preserve"><value>The value is invalid or outside the allowed range.</value></data>
+  <data name="Setting.OutFeed.Title" xml:space="preserve"><value>Outfeed Engineering Parameters</value></data>
+  <data name="Setting.OutFeed.Entry" xml:space="preserve"><value>Outfeed&#xD;&#xA;Parameters</value></data>
+  <data name="Setting.OutFeed.Hint" xml:space="preserve"><value>Edited values are staged. PLC validates the complete set only after Apply.</value></data>
+  <data name="Setting.OutFeed.Enable" xml:space="preserve"><value>Feature enabled</value></data>
+  <data name="Setting.OutFeed.ValveValidated" xml:space="preserve"><value>Slope valve validated</value></data>
+  <data name="Setting.OutFeed.Apply" xml:space="preserve"><value>Apply parameters</value></data>
+  <data name="Setting.OutFeed.Reload" xml:space="preserve"><value>Reload</value></data>
+  <data name="Setting.OutFeed.Column.Parameter" xml:space="preserve"><value>Parameter</value></data>
+  <data name="Setting.OutFeed.Column.Value" xml:space="preserve"><value>Edited value</value></data>
+  <data name="Setting.OutFeed.Column.Unit" xml:space="preserve"><value>Unit</value></data>
+  <data name="Setting.OutFeed.Column.Readback" xml:space="preserve"><value>PLC readback</value></data>
+  <data name="Setting.OutFeed.Column.State" xml:space="preserve"><value>State</value></data>
+  <data name="Setting.OutFeed.State.Synced" xml:space="preserve"><value>Synced</value></data>
+  <data name="Setting.OutFeed.State.Edited" xml:space="preserve"><value>Pending apply</value></data>
+  <data name="Setting.OutFeed.State.Invalid" xml:space="preserve"><value>Invalid</value></data>
+  <data name="Setting.OutFeed.State.Offline" xml:space="preserve"><value>Offline</value></data>
+  <data name="Setting.OutFeed.Status.Loaded" xml:space="preserve"><value>Current PLC parameters loaded.</value></data>
+  <data name="Setting.OutFeed.Status.Edited" xml:space="preserve"><value>Parameters edited but not applied.</value></data>
+  <data name="Setting.OutFeed.Status.Pending" xml:space="preserve"><value>Parameters sent; waiting for PLC validation.</value></data>
+  <data name="Setting.OutFeed.Status.Applied" xml:space="preserve"><value>PLC accepted and stored the parameters.</value></data>
+  <data name="Setting.OutFeed.Status.Rejected" xml:space="preserve"><value>PLC rejected the parameters. Check ranges and ordering.</value></data>
+  <data name="Setting.OutFeed.Status.Disconnected" xml:space="preserve"><value>PLC offline; parameters are read-only.</value></data>
+  <data name="Setting.OutFeed.Readback.Format" xml:space="preserve"><value>Actual: {0}</value></data>
+  <data name="Setting.OutFeed.Error.InvalidValue" xml:space="preserve"><value>“{0}” is invalid or outside the allowed range.</value></data>
+  <data name="Setting.OutFeed.Error.LiftOrder" xml:space="preserve"><value>Lift positions must satisfy: Soft Min &lt; Safe Low &lt; Receive Height &lt; Soft Max.</value></data>
+  <data name="Setting.OutFeed.Error.RollerTimeout" xml:space="preserve"><value>Timed roller duration must be shorter than the roller timeout.</value></data>
+  <data name="Setting.OutFeed.Error.ValveRequired" xml:space="preserve"><value>Validate the slope-cylinder safe valve type before enabling outfeed.</value></data>
+  <data name="Setting.OutFeed.Error.Disconnected" xml:space="preserve"><value>PLC communication is disconnected; parameters cannot be applied.</value></data>
+  <data name="Setting.OutFeed.ConfirmDiscard" xml:space="preserve"><value>Discard unapplied changes?</value></data>
+  <data name="Setting.OutFeed.LiftLow" xml:space="preserve"><value>Lift safe low position</value></data>
+  <data name="Setting.OutFeed.LiftWork" xml:space="preserve"><value>Lift receiving height</value></data>
+  <data name="Setting.OutFeed.LiftSoftMin" xml:space="preserve"><value>Lift software minimum</value></data>
+  <data name="Setting.OutFeed.LiftSoftMax" xml:space="preserve"><value>Lift software maximum</value></data>
+  <data name="Setting.OutFeed.LiftVelocity" xml:space="preserve"><value>Lift automatic speed</value></data>
+  <data name="Setting.OutFeed.LiftAcceleration" xml:space="preserve"><value>Lift acceleration</value></data>
+  <data name="Setting.OutFeed.LiftDeceleration" xml:space="preserve"><value>Lift deceleration</value></data>
+  <data name="Setting.OutFeed.LiftJogVelocity" xml:space="preserve"><value>Lift jog speed</value></data>
+  <data name="Setting.OutFeed.LiftTolerance" xml:space="preserve"><value>Lift in-position tolerance</value></data>
+  <data name="Setting.OutFeed.RollerVelocity" xml:space="preserve"><value>Roller automatic speed</value></data>
+  <data name="Setting.OutFeed.RollerJogVelocity" xml:space="preserve"><value>Roller jog speed</value></data>
+  <data name="Setting.OutFeed.RollerDistance" xml:space="preserve"><value>Default roller distance</value></data>
+  <data name="Setting.OutFeed.RollerTime" xml:space="preserve"><value>Default roller time</value></data>
+  <data name="Setting.OutFeed.PushTimeout" xml:space="preserve"><value>Platform cylinder timeout</value></data>
+  <data name="Setting.OutFeed.LiftTimeout" xml:space="preserve"><value>Lift motion timeout</value></data>
+  <data name="Setting.OutFeed.RollerTimeout" xml:space="preserve"><value>Roller motion timeout</value></data>
+  <data name="Setting.OutFeed.TransferTimeout" xml:space="preserve"><value>Part transfer timeout</value></data>
+  <data name="Setting.OutFeed.SlopeUpDelay" xml:space="preserve"><value>Slope-up settle delay</value></data>
+  <data name="Setting.OutFeed.SlopeDownDelay" xml:space="preserve"><value>Flat settle delay</value></data>
+  <data name="Setting.OutFeed.SensorConfirmTime" xml:space="preserve"><value>Limit confirmation delay</value></data>
+  <data name="AutoView.OutFeed.Status" xml:space="preserve"><value>Outfeed: {0} | Step {1}</value></data>
+  <data name="MainFrm.Action.OutFeed" xml:space="preserve"><value>Outfeed&#xD;&#xA;Unit</value></data>
 </root>

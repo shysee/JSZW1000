@@ -138,6 +138,7 @@ namespace JSZW1000A
                 5 => Strings.Get("MainFrm.Tip.PedalExtendTable"),
                 6 => Strings.Get("MainFrm.Tip.PedalRetractTable"),
                 7 => Strings.Get("MainFrm.Tip.OperateSlitter"),
+                8 => Strings.Get("MainFrm.Tip.FlipSheet"),
                 _ => " code1"
             };
         }

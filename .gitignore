@@ -9,7 +9,21 @@ obj/
 
 .codex/
 .omx/
+.hermes/
+.obsidian-import/
+.serena/
+.trae/
+.trae-html-share-packages/
+.playwright-cli/
+.dotnet/
+.tmp/
+.playwright-mcp/
+Diagnostics/
+output/
 __pycache__/
+
+tmp_*.cs
+~$*
 
 **/bin/
 **/obj/

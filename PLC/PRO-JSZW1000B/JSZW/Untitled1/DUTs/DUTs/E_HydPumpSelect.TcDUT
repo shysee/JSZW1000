@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="E_HydPumpSelect" Id="{9caa10f6-b73f-4447-946f-e50d4a81f35a}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_HydPumpSelect :
+(
+	eHydPump_None	:= 0,
+	eHydPump_A		:= 1,
+	eHydPump_B		:= 2,
+	eHydPump_AB		:= 3
+) DINT;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="E_HydDoneMode" Id="{83b0a8db-6b49-406b-b708-e279eac7a730}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_HydDoneMode :
+(
+	eHydDone_None			:= 0,
+	eHydDone_LimitSwitch		:= 1,
+	eHydDone_PositionWindow	:= 2,
+	eHydDone_PIDAtTarget		:= 3,
+	eHydDone_TimeHold		:= 4
+) DINT;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

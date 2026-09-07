@@ -28,31 +28,32 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="TwinCAT.Ads">
-      <HintPath>bin\Debug\net6.0-windows7.0\TwinCAT.Ads.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-
-  <ItemGroup>
     <Compile Update="MainFrm.ManualSemiAuto.cs">
       <DependentUpon>MainFrm.cs</DependentUpon>
-      <SubType>Code</SubType>
     </Compile>
     <Compile Update="MainFrm.SemiAuto.cs">
       <DependentUpon>MainFrm.cs</DependentUpon>
-      <SubType>Code</SubType>
     </Compile>
     <Compile Update="MainFrm.SemiAuto.DerivedState.cs">
       <DependentUpon>MainFrm.cs</DependentUpon>
-      <SubType>Code</SubType>
     </Compile>
     <Compile Update="MainFrm.Unit.cs">
       <DependentUpon>MainFrm.cs</DependentUpon>
-      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="MainFrm.IO.cs">
+      <DependentUpon>MainFrm.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Remove="MainFrm.ManualSemiAuto.resx" />
     <EmbeddedResource Remove="MainFrm.SemiAuto.resx" />
     <EmbeddedResource Remove="MainFrm.SemiAuto.DerivedState.resx" />
+    <EmbeddedResource Remove="SubWindows\SubOPAutoView.PreviewText.resx" />
+    <EmbeddedResource Remove="SubWindows\SubOPAutoView.PreviewTimeline.resx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="TwinCAT.Ads">
+      <HintPath>bin\Debug\net10.0-windows10.0.26100.0\TwinCAT.Ads.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
 </Project>

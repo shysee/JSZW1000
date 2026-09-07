@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="E_HydDecelMode" Id="{a9a0913d-fd75-4988-9d0e-f5a7c7a30f54}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_HydDecelMode :
+(
+	eHydDecel_None			:= 0,
+	eHydDecel_Ramp			:= 1,
+	eHydDecel_PositionSlow	:= 2,
+	eHydDecel_PIDPreClose	:= 3,
+	eHydDecel_PressureHold	:= 4
+) DINT;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

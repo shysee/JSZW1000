@@ -1,40 +1,50 @@
-using System.IO;
+﻿using System.IO;
 using System.Text;
 
 namespace JSZW1000A
 {
     public partial class MainFrm
     {
-        public static void RebuildSemiAutoDerivedState(ref OrderType order)
+        public static void RebuildSemiAutoDerivedState(ref OrderType order, bool writeTrace = true)
         {
+            ApplyTaperDataToSteps(order, order.lstSemiAuto);
             if (order.lstSemiAuto.Count <= 0 || order.pxList.Count <= 0)
                 return;
 
-            StringBuilder trace = new StringBuilder();
-            trace.AppendLine("SemiAuto Derived State Trace");
-            trace.AppendLine("Order: " + order.Name);
-            trace.AppendLine("Total Width: " + order.Width.ToString("0.##"));
-            trace.AppendLine("Initial Reverse: " + order.st逆序);
-            trace.AppendLine("Initial ColorDown: " + order.st色下);
-            trace.AppendLine();
+            StringBuilder? trace = null;
+            if (writeTrace)
+            {
+                trace = new StringBuilder();
+                trace.AppendLine("SemiAuto Derived State Trace");
+                trace.AppendLine("Order: " + order.Name);
+                trace.AppendLine("Total Width: " + order.Width.ToString("0.##"));
+                trace.AppendLine("Initial Reverse: " + order.st逆序);
+                trace.AppendLine("Initial ColorDown: " + order.st色下);
+                trace.AppendLine();
+            }
 
             bool currentColorDown = order.st色下;
             bool currentReferenceLeft = order.st逆序;
-            double remainingFlatLength = order.Width;
+            List<PointF> currentProfile = CloneCurrentProfile(order.pxList);
+            // 物理轮廓（平板起步、已执行折弯真正折起）：推动步后挡需要它判定
+            // 折弯线到"物理平面终点"（第一处已折起折弯）的平直段，已折起部分不计入。
+            List<PointF>? physicalProfile = BuildFlatPhysicalProfile(order.pxList);
+            bool preserveManualBackGauge = order.半自动步骤已手动编辑
+                || string.Equals(
+                    order.SemiAutoPlanOrigin,
+                    SemiAutoPlanOriginCustomManual,
+                    StringComparison.Ordinal);
 
             for (int i = 0; i < order.lstSemiAuto.Count; i++)
             {
                 SemiAutoType step = order.lstSemiAuto[i];
-                List<PointF> stagedProfile = BuildStagedProfile(order, GetStageProfileStepCount(order.lstSemiAuto, i));
-                int anchorIndex = GetValidAnchorIndex(step.坐标序号, stagedProfile.Count);
-                string referenceSide = currentReferenceLeft ? "Left" : "Right";
+                int anchorIndex = GetValidAnchorIndex(step.坐标序号, currentProfile.Count);
                 double baseBackGauge = 0;
 
-                if (UsesDerivedBackGauge(step))
+                if (!preserveManualBackGauge && UsesDerivedBackGauge(step))
                 {
-                    remainingFlatLength = ConsumeFlatLengthForStep(order, step, remainingFlatLength);
-                    baseBackGauge = CalcBackGaugeBySequenceFormula(step, remainingFlatLength);
-                    step.后挡位置 = CalcDerivedBackGaugePosition(step, baseBackGauge);
+                    baseBackGauge = CalcBackGaugeByCurrentProfile(order, order.lstSemiAuto, i, currentProfile, physicalProfile, step, anchorIndex);
+                    step.后挡位置 = CalcStepBackGaugePosition(step, baseBackGauge);
                 }
 
                 step.is色下 = currentColorDown;
@@ -47,13 +57,30 @@ namespace JSZW1000A
 
                 order.lstSemiAuto[i] = step;
 
-                AppendTraceForStep(trace, order, i, step, stagedProfile, anchorIndex, referenceSide, baseBackGauge);
+                if (trace != null)
+                {
+                    // 分段轮廓仅用于 trace 输出，候选评估路径(writeTrace=false)跳过这项 O(n²) 重建。
+                    List<PointF> stagedProfile = BuildStagedProfile(order, GetStageProfileStepCount(order.lstSemiAuto, i));
+                    string referenceSide = currentReferenceLeft ? "Left" : "Right";
+                    AppendTraceForStep(trace, order, i, step, stagedProfile, anchorIndex, referenceSide, baseBackGauge);
+                }
+
+                ApplyCanonicalGeometryStep(currentProfile, step, anchorIndex);
+                if (physicalProfile != null)
+                    ApplyPhysicalGeometryStep(physicalProfile, step, anchorIndex);
+                if (!explicitFlip && ShouldApplyCanonicalFlipAfterStep(order.lstSemiAuto, i))
+                {
+                    FlipProfile(currentProfile);
+                    if (physicalProfile != null)
+                        FlipProfile(physicalProfile);
+                }
 
                 if (explicitFlip || implicitFlip)
                     currentColorDown = !currentColorDown;
             }
 
-            WriteDerivedStateTrace(trace.ToString());
+            if (trace != null)
+                WriteDerivedStateTrace(trace.ToString());
         }
 
         public static List<PointF> BuildSemiAutoStageProfile(OrderType order, int appliedStepCount)
@@ -72,6 +99,74 @@ namespace JSZW1000A
 
             int clampedStepCount = Math.Clamp(appliedStepCount, 0, order.lstSemiAuto.Count);
             return BuildPreviewProfileBySteps(order, clampedStepCount, applyFlipAfterLastIncludedStep);
+        }
+
+        public static List<PointF> BuildSemiAutoPreviewCollisionFrame(IReadOnlyList<PointF> stagedProfile, SemiAutoType displayStep)
+        {
+            List<PointF> transformed = new();
+            if (stagedProfile.Count <= 1)
+                return transformed;
+
+            int anchorIndex = GetValidAnchorIndex(displayStep.坐标序号, stagedProfile.Count);
+            bool feedSideUsesLowerIndex = displayStep.内外选择 == 1;
+            int neighborIndex = feedSideUsesLowerIndex
+                ? Math.Max(anchorIndex - 1, 0)
+                : Math.Min(anchorIndex + 1, stagedProfile.Count - 1);
+            bool neighborFallback = false;
+            if (neighborIndex == anchorIndex)
+            {
+                neighborFallback = true;
+                neighborIndex = feedSideUsesLowerIndex
+                    ? Math.Min(anchorIndex + 1, stagedProfile.Count - 1)
+                    : Math.Max(anchorIndex - 1, 0);
+            }
+            if (neighborIndex == anchorIndex)
+                return transformed;
+
+            PointF anchor = stagedProfile[anchorIndex];
+            PointF neighbor = stagedProfile[neighborIndex];
+            double angle = Math.Atan2(neighbor.Y - anchor.Y, neighbor.X - anchor.X);
+            double rotateToTarget = Math.PI - angle;
+            while (rotateToTarget > Math.PI)
+                rotateToTarget -= 2 * Math.PI;
+            while (rotateToTarget < -Math.PI)
+                rotateToTarget += 2 * Math.PI;
+
+            if (neighborFallback && Math.Abs(rotateToTarget) > Math.PI / 2)
+            {
+                rotateToTarget = -angle;
+                while (rotateToTarget > Math.PI)
+                    rotateToTarget -= 2 * Math.PI;
+                while (rotateToTarget < -Math.PI)
+                    rotateToTarget += 2 * Math.PI;
+            }
+
+            foreach (PointF point in stagedProfile)
+            {
+                double dx = point.X - anchor.X;
+                double dy = point.Y - anchor.Y;
+                double rx = dx * Math.Cos(rotateToTarget) - dy * Math.Sin(rotateToTarget);
+                double ry = dx * Math.Sin(rotateToTarget) + dy * Math.Cos(rotateToTarget);
+                transformed.Add(new PointF((float)rx, (float)ry));
+            }
+
+            return transformed;
+        }
+
+        public static bool ResolveSemiAutoPreviewColorDown(OrderType order, int appliedStepCount, bool applyFlipAfterLastIncludedStep = true)
+        {
+            bool colorDown = order.st色下;
+            if (order.lstSemiAuto.Count <= 0)
+                return colorDown;
+
+            int clampedStepCount = Math.Clamp(appliedStepCount, 0, order.lstSemiAuto.Count);
+            for (int i = 0; i < clampedStepCount; i++)
+            {
+                if (ShouldApplyPreviewFlipAfterStep(order.lstSemiAuto, i, clampedStepCount, applyFlipAfterLastIncludedStep))
+                    colorDown = !colorDown;
+            }
+
+            return colorDown;
         }
 
         private static int GetStageProfileStepCount(IReadOnlyList<SemiAutoType> steps, int currentIndex)
@@ -104,7 +199,7 @@ namespace JSZW1000A
                 if (step.行动类型 != SemiAutoActionFold || IsLegacySemiAutoPlaceholder(step))
                     continue;
 
-                int angleIndex = GetAngleIndexForStep(step, order.lengAngle.Length);
+                int angleIndex = GetAngleIndexForStep(order, step);
                 if (angleIndex >= 0)
                     effectiveAngles[angleIndex] = GetOriginalAngleForStep(order, angleIndex);
             }
@@ -120,11 +215,11 @@ namespace JSZW1000A
                 SemiAutoType step = order.lstSemiAuto[i];
                 int anchorIndex = GetValidAnchorIndex(step.坐标序号, profile.Count);
 
-                if (step.行动类型 == SemiAutoActionFold && !IsLegacySemiAutoPlaceholder(step))
-                    ApplyPreviewFoldStep(order, profile, step, anchorIndex);
+                if (step.行动类型 == SemiAutoActionFold)
+                    ApplyPreviewFoldStep(order, profile, step, i, anchorIndex);
 
                 if (ShouldApplyPreviewFlipAfterStep(order.lstSemiAuto, i, appliedStepCount, applyFlipAfterLastIncludedStep))
-                    RotateWholePreviewProfile(profile, anchorIndex, 180.0);
+                    RotateWholePreviewProfile(order, profile, 180.0);
             }
 
             return profile;
@@ -139,25 +234,21 @@ namespace JSZW1000A
             return BuildProfileByAngles(order, effectiveAngles);
         }
 
-        private static void ApplyPreviewFoldStep(OrderType order, List<PointF> profile, SemiAutoType step, int anchorIndex)
+        private static void ApplyPreviewFoldStep(OrderType order, List<PointF> profile, SemiAutoType step, int stepIndex, int anchorIndex)
         {
-            double foldAngle = Math.Abs(step.折弯角度);
+            double foldAngle = IsLegacySemiAutoPlaceholder(step)
+                ? 30.0
+                : Math.Abs(step.折弯角度);
             if (foldAngle < 0.001)
                 return;
 
-            bool positiveAngle = UsesPositivePreviewAngle(order, step);
-            double rotateAngle = positiveAngle ? 180.0 - foldAngle : 180.0 + foldAngle;
+            int direction = ResolveEffectivePreviewDirection(order, order.lstSemiAuto, stepIndex);
+            // RotatePoint 以顺时针为正；预览从平板展开态折起，方向公式与物理轮廓推演相反。
+            double rotateAngle = direction == SemiAutoFoldDirectionUp
+                ? 180.0 + foldAngle
+                : 180.0 - foldAngle;
             bool rotateLowerIndexSide = step.内外选择 == 0;
             RotateProfileSide(profile, anchorIndex, rotateAngle, rotateLowerIndexSide);
-        }
-
-        private static bool UsesPositivePreviewAngle(OrderType order, SemiAutoType step)
-        {
-            // `is色下` only describes the initial feed orientation.
-            // After flip, new folds still follow the configured fold direction.
-            return order.st色下
-                ? step.折弯方向 == 1
-                : step.折弯方向 == 0;
         }
 
         private static bool ShouldApplyPreviewFlipAfterStep(IReadOnlyList<SemiAutoType> steps, int currentIndex, int appliedStepCount, bool applyFlipAfterLastIncludedStep)
@@ -171,33 +262,35 @@ namespace JSZW1000A
             if (currentIndex >= steps.Count - 1 || !CanImplicitlyFlip(steps[currentIndex].行动类型))
                 return false;
 
-            if (steps[currentIndex].内外选择 == steps[currentIndex + 1].内外选择)
+            if (IsSemiAutoSquashAction(steps[currentIndex + 1].行动类型))
+                return false;
+
+            if (!ShouldApplyImplicitFlipAfterStep(steps, currentIndex))
                 return false;
 
             bool isTrailingAppliedStep = currentIndex == appliedStepCount - 1;
             return !isTrailingAppliedStep || applyFlipAfterLastIncludedStep;
         }
 
-        private static void RotateWholePreviewProfile(List<PointF> profile, int pivotIndex, double angle)
+        private static void RotateWholePreviewProfile(OrderType order, List<PointF> profile, double angle)
         {
             if (profile.Count <= 0)
                 return;
 
-            PointF pivot = profile[GetValidAnchorIndex(pivotIndex, profile.Count)];
+            PointF pivot = GetPreviewFlipReferencePoint(order);
             for (int i = 0; i < profile.Count; i++)
                 profile[i] = RotatePoint(pivot, profile[i], angle);
         }
 
-        private static int GetAngleIndexForStep(SemiAutoType step, int maxLength)
+        private static PointF GetPreviewFlipReferencePoint(OrderType order)
         {
-            int angleIndex = step.长角序号 + 1;
-            if (step.长角序号 == 99)
-                angleIndex = 99;
+            double width = order.Width > 0 ? order.Width : CalculateOrderWidth(order.lengAngle);
+            return new PointF((float)(-width / 2.0), 0f);
+        }
 
-            if (angleIndex <= 0 || angleIndex >= maxLength)
-                return -1;
-
-            return angleIndex;
+        private static int GetAngleIndexForStep(OrderType order, SemiAutoType step)
+        {
+            return GetSourceAngleIndexForStep(order, step);
         }
 
         private static double GetOriginalAngleForStep(OrderType order, int angleIndex)
@@ -262,56 +355,6 @@ namespace JSZW1000A
             return profile;
         }
 
-        private static double CalcBackGaugeByReferenceSide(List<PointF> profile, SemiAutoType step, int anchorIndex, bool useLeftReference)
-        {
-            if (profile.Count <= 0)
-                return 0;
-
-            return CalcProjectedBackGaugeByReferenceDirection(profile, anchorIndex, useLeftReference);
-        }
-
-        private static double ConsumeFlatLengthForStep(OrderType order, SemiAutoType step, double remainingFlatLength)
-        {
-            if (step.行动类型 != SemiAutoActionFold)
-                return remainingFlatLength;
-
-            double deduction = 0;
-            if (step.长角序号 == 0 || step.长角序号 == 99)
-            {
-                deduction = order.lengAngle[step.长角序号].Length;
-            }
-            else if (!order.st逆序)
-            {
-                deduction = order.lengAngle[step.长角序号].Length;
-            }
-            else
-            {
-                int reverseIndex = Math.Min(step.长角序号 + 1, order.lengAngle.Length - 1);
-                deduction = order.lengAngle[reverseIndex].Length;
-            }
-
-            if (deduction <= 0)
-                return remainingFlatLength;
-
-            return RoundBackGaugePosition(Math.Max(0, remainingFlatLength - deduction));
-        }
-
-        private static double CalcBackGaugeBySequenceFormula(SemiAutoType step, double remainingFlatLength)
-        {
-            return remainingFlatLength;
-        }
-
-        private static double CalcDerivedBackGaugePosition(SemiAutoType step, double baseBackGauge)
-        {
-            double target = baseBackGauge;
-            if (step.行动类型 == SemiAutoActionSquash)
-                target += (step.折弯方向 == 0) ? Hmi_rArray[115] : Hmi_rArray[116];
-            else if (step.行动类型 == SemiAutoActionOpenSquash)
-                target += (step.折弯方向 == 0) ? Hmi_rArray[118] : Hmi_rArray[119];
-
-            return RoundBackGaugePosition(target);
-        }
-
         private static bool CanImplicitlyFlip(int actionType)
         {
             return actionType == SemiAutoActionFold
@@ -340,43 +383,6 @@ namespace JSZW1000A
                     return false;
             }
             return true;
-        }
-
-        private static double CalcProjectedBackGaugeByReferenceDirection(List<PointF> profile, int anchorIndex, bool useLeftReference)
-        {
-            if (profile.Count <= 1)
-                return 0;
-
-            int neighborIndex = useLeftReference
-                ? Math.Max(anchorIndex - 1, 0)
-                : Math.Min(anchorIndex + 1, profile.Count - 1);
-            if (neighborIndex == anchorIndex)
-                return 0;
-
-            PointF anchor = profile[anchorIndex];
-            PointF neighbor = profile[neighborIndex];
-            double vx = neighbor.X - anchor.X;
-            double vy = neighbor.Y - anchor.Y;
-            double length = Math.Sqrt(vx * vx + vy * vy);
-            if (length < 0.001)
-                return 0;
-
-            double ux = vx / length;
-            double uy = vy / length;
-            double maxProjection = 0;
-
-            IEnumerable<int> indices = useLeftReference
-                ? Enumerable.Range(0, anchorIndex + 1)
-                : Enumerable.Range(anchorIndex, profile.Count - anchorIndex);
-
-            foreach (int idx in indices)
-            {
-                double projection = (profile[idx].X - anchor.X) * ux + (profile[idx].Y - anchor.Y) * uy;
-                if (projection > maxProjection)
-                    maxProjection = projection;
-            }
-
-            return RoundBackGaugePosition(maxProjection);
         }
 
         private static void AppendTraceForStep(

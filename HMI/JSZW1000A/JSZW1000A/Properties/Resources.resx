@@ -280,6 +280,12 @@
   <data name="预览设备图" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\myPic\预览设备图.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="预览设备图上翻板" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\myPic\上翻板.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="预览设备图下翻板" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\myPic\下翻板.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="Slit7_256" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\myPic\Slit7_256.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -344,7 +350,7 @@
     <value>..\myPic\SendToSemi.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="预览设备图虚化" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\myPic\预览设备图虚化.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+    <value>..\myPic\预览设备图00.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Copy" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\myPic\Copy.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>

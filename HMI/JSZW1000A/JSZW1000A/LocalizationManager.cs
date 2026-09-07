@@ -5,7 +5,7 @@ namespace JSZW1000A
 {
     internal static class LocalizationManager
     {
-        private static readonly string DefaultConfigPath = Path.Combine(Application.StartupPath, "Config.ini");
+        private static readonly string DefaultConfigPath = RuntimeConfigPaths.MainConfigFile;
 
         public static AppLanguage CurrentLanguage { get; private set; } = AppLanguage.ZhCn;
 
@@ -131,6 +131,7 @@ namespace JSZW1000A
             ComponentResourceManager manager = new(root.GetType());
             ApplyResourcesRecursive(manager, root, true);
             ApplySharedTextResources(root, root.GetType().Name);
+            LocalizationLayoutHelper.Apply(root);
         }
 
         private static void ApplyResourcesRecursive(ComponentResourceManager manager, Control control, bool isRoot = false)

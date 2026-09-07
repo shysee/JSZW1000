@@ -219,6 +219,9 @@
   <data name="MainFrm.Tip.OperateSlitter" xml:space="preserve">
     <value>Ножной переключатель выдвижения стола</value>
   </data>
+  <data name="MainFrm.Tip.FlipSheet" xml:space="preserve">
+    <value>Переверните лист</value>
+  </data>
   <data name="MainFrm.Tip.SlitterSwitchMismatch" xml:space="preserve">
     <value>Разблокировать задний упор</value>
   </data>
@@ -475,6 +478,18 @@
   <data name="Auto.GripType.OpenDown" xml:space="preserve">
     <value>Открыть вниз</value>
   </data>
+  <data name="Auto.GripType.OuterUp" xml:space="preserve">
+    <value>Внеш. вверх</value>
+  </data>
+  <data name="Auto.GripType.OuterDown" xml:space="preserve">
+    <value>Внеш. вниз</value>
+  </data>
+  <data name="Auto.GripType.OuterOpenUp" xml:space="preserve">
+    <value>Внеш. открыть вверх</value>
+  </data>
+  <data name="Auto.GripType.OuterOpenDown" xml:space="preserve">
+    <value>Внеш. открыть вниз</value>
+  </data>
   <data name="Auto.Error.InvalidNumber" xml:space="preserve">
     <value>Пожалуйста, введите действительное число.</value>
   </data>
@@ -495,6 +510,9 @@
   </data>
   <data name="Feed.Error.InvalidWidth" xml:space="preserve">
     <value>Неверный формат ширины для листа {0}, введите допустимое число</value>
+  </data>
+  <data name="Feed.Error.WidthOutOfRange" xml:space="preserve">
+    <value>Ширина листа {0} должна быть от {1} до {2}.</value>
   </data>
   <data name="Feed.Error.InvalidLength" xml:space="preserve">
     <value>Неверный формат длины для листа {0}, введите допустимое число</value>
@@ -832,11 +850,27 @@
   <data name="MainFrm.Action.ColorSideFlip" xml:space="preserve">
     <value>Цветовой боковой переворот</value>
   </data>
+  <data name="MainFrm.Action.Workpiece3D" xml:space="preserve">
+    <value>3D-просмотр</value>
+  </data>
+  <data name="MainFrm.Action.Rotate" xml:space="preserve">
+    <value>Повернуть</value>
+  </data>
+  <data name="MainFrm.Action.RotateClockwise" xml:space="preserve">
+    <value>По часовой</value>
+  </data>
+  <data name="MainFrm.Action.RotateCounterclockwise" xml:space="preserve">
+    <value>Против часовой</value>
+  </data>
   <data name="MainFrm.Action.SendSemiAuto" xml:space="preserve">
     <value>Отправить в полуавтомат</value>
   </data>
   <data name="MainFrm.Action.Undo" xml:space="preserve">
     <value>Отменить</value>
+  </data>
+  <data name="MainFrm.Action.Feed" xml:space="preserve">
+    <value>Авто
+подача</value>
   </data>
   <data name="MainFrm.Action.Redo" xml:space="preserve">
     <value>Повторить</value>
@@ -1213,6 +1247,12 @@
   <data name="Auto.Label.RadialFold" xml:space="preserve">
     <value>Радиальная гибка</value>
   </data>
+  <data name="Auto.Label.Radius" xml:space="preserve">
+    <value>Радиус</value>
+  </data>
+  <data name="Auto.Label.Segments" xml:space="preserve">
+    <value>Сегменты</value>
+  </data>
   <data name="Auto.Action.LoadMaterial" xml:space="preserve">
     <value>Загрузить материал</value>
   </data>
@@ -1303,11 +1343,17 @@
   <data name="Setting.Option.UnclampMode" xml:space="preserve">
     <value>Способ разжима</value>
   </data>
+  <data name="Setting.Option.AutoUnclamp" xml:space="preserve">
+    <value>Автоматический разжим</value>
+  </data>
   <data name="Setting.Option.AutoFlip" xml:space="preserve">
     <value>Автоматический переворот</value>
   </data>
   <data name="Setting.Option.AutoFeed" xml:space="preserve">
     <value>Автоматическая подача</value>
+  </data>
+  <data name="Setting.Option.AutoUnload" xml:space="preserve">
+    <value>Автоматическая разгрузка</value>
   </data>
   <data name="Setting.ReleaseHeight.Low" xml:space="preserve">
     <value>Верхнее пружинение</value>
@@ -1332,6 +1378,15 @@
   </data>
   <data name="Setting.Clamp.DefaultApronRetract" xml:space="preserve">
     <value>Значение втягивания скользящего стола по умолчанию</value>
+  </data>
+  <data name="Setting.Clamp.DefaultGripType" xml:space="preserve">
+    <value>Тип захвата по умолчанию</value>
+  </data>
+  <data name="Setting.GripType.Standard" xml:space="preserve">
+    <value>Захват</value>
+  </data>
+  <data name="Setting.GripType.OverGrip" xml:space="preserve">
+    <value>Захват с перебегом</value>
   </data>
   <data name="Setting.Clamp.OpenSquashCloseHeight" xml:space="preserve">
     <value>Высота закрытия при открытом сжатии</value>
@@ -1651,6 +1706,12 @@
   <data name="SemiAuto.Action.SquashPrefix" xml:space="preserve">
     <value>Серворасцепка — возврат в ноль</value>
   </data>
+  <data name="SemiAuto.Action.MidPreformPrefix" xml:space="preserve">
+    <value>Средний предсгиб </value>
+  </data>
+  <data name="SemiAuto.Action.MidSquashPrefix" xml:space="preserve">
+    <value>Среднее сжатие </value>
+  </data>
   <data name="SemiAuto.Action.OpenSquashPrefix" xml:space="preserve">
     <value>Разрезка</value>
   </data>
@@ -1666,4 +1727,465 @@
   <data name="Manual.Error.ActionFailed" xml:space="preserve">
     <value>Не удалось выполнить {0}: {1}</value>
   </data>
+  <data name="Auto.Label.TaperHeadSquash" xml:space="preserve">
+    <value>Сжатие начала</value>
+  </data>
+  <data name="Auto.Label.TaperTailSquash" xml:space="preserve">
+    <value>Сжатие конца</value>
+  </data>
+  <data name="Manual.Prompt.PushRequired.Title" xml:space="preserve">
+    <value>Требуется подача</value>
+  </data>
+  <data name="Manual.Prompt.PushRequired.Message" xml:space="preserve">
+    <value>На шаге {0} требуется подача. Подайте лист к заднему упору и продолжите.</value>
+  </data>
+  <data name="AutoView.Warning.CollisionHard" xml:space="preserve">
+    <value>СТОП: столкновение листа на шаге {0}: {1}</value>
+  </data>
+  <data name="AutoView.Warning.CollisionHardManual" xml:space="preserve">
+    <value>ПРЕДУПРЕЖДЕНИЕ: столкновение листа на шаге {0}: {1}. Этот пользовательский план можно продолжить после подтверждения при отправке.</value>
+  </data>
+  <data name="AutoView.Warning.CollisionSoft" xml:space="preserve">
+    <value>ВНИМАНИЕ: на шаге {0} зазор листа менее 2 мм до: {1}</value>
+  </data>
+  <data name="AutoView.Warning.CollisionAreaSegments" xml:space="preserve">
+    <value>{0} (сегмент {1})</value>
+  </data>
+  <data name="AutoView.Validation.BlockedTitle" xml:space="preserve">
+    <value>Ошибка отправки в производство</value>
+  </data>
+  <data name="AutoView.Validation.ConfirmTitle" xml:space="preserve">
+    <value>Подтвердить рискованный план</value>
+  </data>
+  <data name="AutoView.Validation.ContinuePrompt" xml:space="preserve">
+    <value>Обнаружен следующий риск:&#xD;&#xA;&#xD;&#xA;{0}&#xD;&#xA;&#xD;&#xA;Продолжить создание и отправку этого плана?</value>
+  </data>
+  <data name="AutoView.Validation.EmptySteps" xml:space="preserve">
+    <value>Нет операций гибки, доступных для подтверждения.</value>
+  </data>
+  <data name="AutoView.Validation.CapacityExceeded" xml:space="preserve">
+    <value>Количество производственных операций {0} превышает ёмкость таблицы полуавтомата ПЛК: {1}.</value>
+  </data>
+  <data name="AutoView.Validation.StructuralFailure" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="AutoView.Validation.Passed" xml:space="preserve">
+    <value>Текущая схема успешно прошла проверку.</value>
+  </data>
+  <data name="AutoView.Validation.ManualHardSummary" xml:space="preserve">
+    <value>{0}: Предупреждение о риске: профиль после гибки имеет жёсткое пересечение с заданной зоной столкновения. План был вручную скорректирован оператором. Продолжайте только после проверки фактического зазора, положений прижимов/гибочных балок и последовательности гибки.&#xD;&#xA;Классификация проверки: {1}&#xD;&#xA;Инженерные данные: {2}</value>
+  </data>
+  <data name="AutoView.Validation.BlockedHardSummary" xml:space="preserve">
+    <value>{0}: Заблокировано: текущий план гибки не прошёл проверку механической реализуемости. Проверьте профиль, положение заднего упора и последовательность гибки перед повторным созданием.&#xD;&#xA;Классификация проверки: {1}&#xD;&#xA;Инженерные данные: {2}</value>
+  </data>
+  <data name="AutoView.Validation.AcceptedSummary" xml:space="preserve">
+    <value>{0}: {1} Инженерные данные: {2}</value>
+  </data>
+  <data name="AutoView.Validation.Recommended" xml:space="preserve">
+    <value>Создана рекомендуемая последовательность гибки.</value>
+  </data>
+  <data name="AutoView.Validation.ReviewRisk" xml:space="preserve">
+    <value>Создана рекомендуемая последовательность гибки, но следующий риск требует проверки: {0}</value>
+  </data>
+  <data name="AutoView.Validation.Failure.NoSteps" xml:space="preserve">
+    <value>Проверка данных операций не пройдена: генератор не создал исполняемых операций.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.SemiAutoCapacity" xml:space="preserve">
+    <value>Проверка данных операций не пройдена: число операций превышает ёмкость таблицы полуавтомата ПЛК.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.UnknownAction" xml:space="preserve">
+    <value>Проверка данных операций не пройдена: обнаружен неопределённый тип полуавтоматического действия.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.GripTypeRange" xml:space="preserve">
+    <value>Проверка данных операций не пройдена: тип захвата находится вне допустимого диапазона 0..2.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.GripPositionRange" xml:space="preserve">
+    <value>Проверка данных операций не пройдена: припуск захвата плюс минимальная позиция заднего упора не меньше оставшейся длины листа.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.PackingRange" xml:space="preserve">
+    <value>Проверка данных операций не пройдена: как минимум одно значение выходит за диапазон упаковки PLC short.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.CoordinateIndexOutOfRange" xml:space="preserve">
+    <value>Проверка данных операций не пройдена: операция гибки или обжатия ссылается на точку вне текущего профиля.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.InvalidSquash" xml:space="preserve">
+    <value>Проверка обжатия не пройдена: режим, угол или структура последовательных операций не соответствуют правилам генерации.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.HardCollision" xml:space="preserve">
+    <value>Проверка жёстких механических ограничений не пройдена: профиль после гибки имеет блокирующий риск столкновения.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.PostFlipBelowFeed" xml:space="preserve">
+    <value>Проверка положения после переворота не пройдена: после переворота на 180° точка сформированного профиля находится более чем на 2 мм ниже плоскости подачи; это жёсткая коллизия.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.SoftCollision" xml:space="preserve">
+    <value>Проверка зазора обнаружила профиль рядом с прижимом или гибочной балкой; применяется мягкий штраф без жёсткого отклонения.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.BackGaugeWidth" xml:space="preserve">
+    <value>Проверка диапазона заднего упора обнаружила позицию выше заданного максимума.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.OvergripHeight" xml:space="preserve">
+    <value>Проверка захвата/толкания показывает, что для этой операции следует использовать толкание вместо захвата или перехвата.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.Unclassified" xml:space="preserve">
+    <value>Неклассифицированная проверка. Проверьте инженерные поля code, hard, backstop и тип захвата операции.</value>
+  </data>
+  <data name="AutoView.Validation.GenerationFailure" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="AutoView.Validation.NoEvaluableCandidates" xml:space="preserve">
+    <value>Не сформировано ни одной оцениваемой последовательности гибки.</value>
+  </data>
+  <data name="AutoView.Validation.AllCandidatesRejected" xml:space="preserve">
+    <value>Все варианты последовательности не прошли проверку выполнимости.</value>
+  </data>
+  <data name="AutoView.Validation.RejectedCandidateSummary" xml:space="preserve">
+    <value>{0} [{1}]: {2}&#xD;&#xA;Классификация проверки: {3}&#xD;&#xA;Инженерные данные: {4}</value>
+  </data>
+  <data name="AutoView.Validation.GenerationCheckList" xml:space="preserve">
+    <value>Перед передачей в полуавтоматический режим выполнены следующие проверки:&#xD;&#xA;1. Данные шагов: наличие шагов, ёмкость таблицы PLC, определённые действия и режимы обжатия, непрерывность специальных шагов, тип захвата 0..2, диапазон short и координаты в пределах текущего профиля.&#xD;&#xA;2. Задний упор: позиции вычисляются генератором; превышение настроенного максимума снижает приоритет варианта.&#xD;&#xA;3. Захват/толкание: позиционирование допустимо, если остаточная длина листа &gt; минимальная позиция упора + припуск захвата; припуски: 0 для толкания, 5 для захвата и 25 для усиленного захвата.&#xD;&#xA;4. Выбор плана: сначала сравниваются четыре стандартных варианта, затем при необходимости выполняются перестановка соседних шагов и ограниченный поиск.&#xD;&#xA;Результат: неверные данные, неверная структура специального обжатия или жёсткое механическое ограничение блокируют запись; близость к столкновению и превышение хода упора только снижают приоритет.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashDataIncomplete" xml:space="preserve">
+    <value>В конфигурации обжатия отсутствуют полные данные начальной, конечной или средней кромки.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashModeUndefinedForEdge" xml:space="preserve">
+    <value>Для кромки {0} задано неопределённое значение режима обжатия {1}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashEndAngleOutOfRange" xml:space="preserve">
+    <value>Код угла обжатия {1:0.###} конечной кромки {0} находится вне диапазона 1..8.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashEdgeLengthNotPositive" xml:space="preserve">
+    <value>Для кромки {0} задан режим {1}, но её длина не является положительной.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashEndModeUnsupported" xml:space="preserve">
+    <value>Конечная кромка {0} не поддерживает среднее обжатие; допускаются только None или Double.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.DoubleSquashEndAngleOutOfRange" xml:space="preserve">
+    <value>Конечная кромка двойного обжатия {0} должна использовать Angle 1..8; текущее значение {1:0.###}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashMiddleAngleInvalid" xml:space="preserve">
+    <value>Средняя кромка {1} режима {0} должна использовать ±180°; текущее значение {2:0.###}°.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashModeUndefinedForStep" xml:space="preserve">
+    <value>Для шага {0} задано неопределённое значение режима обжатия {1}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashSequenceIncomplete" xml:space="preserve">
+    <value>В последовательности {1}, начинающейся с шага {0}, отсутствует предварительный изгиб или полный шаг обжатия.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashSequenceMismatch" xml:space="preserve">
+    <value>Последовательность {1}, начинающаяся с шага {0}, не является непрерывной или содержит разные индексы кромок.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.DoubleSquashSecondMissing" xml:space="preserve">
+    <value>В последовательности двойного обжатия, начинающейся с шага {0}, отсутствует второе последовательное обжатие того же типа.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashSequenceTooLong" xml:space="preserve">
+    <value>Последовательность {1}, начинающаяся с шага {0}, содержит больше шагов, чем допускает правило.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.ActionUndefined" xml:space="preserve">
+    <value>Шаг {0} содержит неопределённый тип действия {1}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.GripTypeOutOfRange" xml:space="preserve">
+    <value>Шаг {0} содержит тип захвата {1}, выходящий за диапазон 0..2.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.GripPositionInsufficient" xml:space="preserve">
+    <value>Для шага {0} с режимом {1} остаточная длина должна быть больше {2:0.###}; текущее значение {3:0.###}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.PackingValueOutOfRange" xml:space="preserve">
+    <value>Шаг {0} содержит значение вне диапазона упаковки short.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.CoordinateIndexOutOfRange" xml:space="preserve">
+    <value>Шаг {0} ссылается на индекс координаты {1}, находящийся вне текущего профиля.</value>
+  </data>
+  <data name="AutoView.Protocol.MidSquashCapabilityMissing" xml:space="preserve">
+    <value>Целевой PLC не объявляет поддержку протокола среднего обжатия V1. Загрузка отклонена без преобразования в обычную гибку.</value>
+  </data>
+  <data name="AutoView.Protocol.ExtensionLengthInsufficient" xml:space="preserve">
+    <value>Область расширения полуавтоматического режима слишком мала: требуется {0}, фактически {1}.</value>
+  </data>
+  <data name="AutoView.Protocol.StepCapacityExceeded" xml:space="preserve">
+    <value>Количество полуавтоматических шагов {0} превышает предел протокола расширения {1}.</value>
+  </data>
+  <data name="AutoView.Protocol.MidSquashStageInvalid" xml:space="preserve">
+    <value>Шаг {0} содержит неполную или неправильно упорядоченную стадию среднего обжатия.</value>
+  </data>
+  <data name="AutoView.Protocol.MidSquashFinalStageMissing" xml:space="preserve">
+    <value>В последовательности среднего обжатия отсутствует завершающая стадия.</value>
+  </data>
+  <data name="AutoView.CollisionArea.MachineInterior" xml:space="preserve">
+    <value>Внутренняя запретная зона</value>
+  </data>
+  <data name="AutoView.CollisionArea.UpperClamp" xml:space="preserve">
+    <value>Верхний прижим</value>
+  </data>
+  <data name="AutoView.CollisionArea.LowerClamp" xml:space="preserve">
+    <value>Нижний прижим</value>
+  </data>
+  <data name="AutoView.CollisionArea.UpperFlapParked" xml:space="preserve">
+    <value>Парковочная зона верхней гибочной балки</value>
+  </data>
+  <data name="AutoView.CollisionArea.LowerFlapParked" xml:space="preserve">
+    <value>Парковочная зона нижней гибочной балки</value>
+  </data>
+  <data name="AutoView.CollisionArea.UpperFlapSweep" xml:space="preserve">
+    <value>Зона движения верхней гибочной балки</value>
+  </data>
+  <data name="AutoView.CollisionArea.LowerFlapSweep" xml:space="preserve">
+    <value>Зона движения нижней гибочной балки</value>
+  </data>
+  <data name="AutoView.CollisionArea.PostFlipBelowFeed" xml:space="preserve">
+    <value>Профиль после переворота ниже плоскости подачи более чем на 2 мм</value>
+  </data>
+  <data name="AutoView.CollisionArea.Unknown" xml:space="preserve">
+    <value>Неизвестная зона столкновения</value>
+  </data>
+  <data name="AutoView.Label.RuntimeMessages" xml:space="preserve">
+    <value>&#x421;&#x43E;&#x43E;&#x431;&#x449;&#x435;&#x43D;&#x438;&#x44F;:</value>
+  </data>
+  <data name="AutoView.PlanSummary.Current" xml:space="preserve">
+    <value>&#x422;&#x435;&#x43A;&#x443;&#x449;&#x438;&#x439; {0}/{1}  RP:{2:0.###}</value>
+  </data>
+  <data name="AutoView.PlanSummary.Confirmed" xml:space="preserve">
+    <value>&#x41F;&#x43E;&#x434;&#x442;&#x432;&#x435;&#x440;&#x436;&#x434;&#x435;&#x43D;&#x43D;&#x44B;&#x439; &#x43F;&#x43B;&#x430;&#x43D;</value>
+  </data>
+  <data name="AutoView.PlanSummary.Custom" xml:space="preserve">
+    <value>&#x41F;&#x43E;&#x43B;&#x44C;&#x437;&#x43E;&#x432;&#x430;&#x442;&#x435;&#x43B;&#x44C;&#x441;&#x43A;&#x438;&#x439; &#x43F;&#x43B;&#x430;&#x43D;</value>
+  </data>
+  <data name="AutoView.PlanSummary.Saved" xml:space="preserve">
+    <value>&#x421;&#x43E;&#x445;&#x440;&#x430;&#x43D;&#x435;&#x43D;&#x43D;&#x44B;&#x439; &#x43F;&#x43B;&#x430;&#x43D;</value>
+  </data>
+  <data name="AutoView.Runtime.SemiAutoSequenceGenerated" xml:space="preserve">
+    <value>&#x41F;&#x43E;&#x43B;&#x443;&#x430;&#x432;&#x442;&#x43E;&#x43C;&#x430;&#x442;&#x438;&#x447;&#x435;&#x441;&#x43A;&#x438;&#x435; &#x448;&#x430;&#x433;&#x438; &#x441;&#x444;&#x43E;&#x440;&#x43C;&#x438;&#x440;&#x43E;&#x432;&#x430;&#x43D;&#x44B;: {0}.</value>
+  </data>
+  <data name="Setting.Action.IoDiagnostics" xml:space="preserve"><value>&#x414;&#x438;&#x430;&#x433;&#x43D;&#x43E;&#x441;&#x442;&#x438;&#x43A;&#x430;&#xD;&#xA;IO</value></data>
+  <data name="SubOPIO.Title" xml:space="preserve"><value>&#x414;&#x438;&#x430;&#x433;&#x43D;&#x43E;&#x441;&#x442;&#x438;&#x43A;&#x430; IO</value></data>
+  <data name="SubOPIO.Inputs" xml:space="preserve"><value>&#x412;&#x445;&#x43E;&#x434;&#x43D;&#x44B;&#x435; &#x441;&#x438;&#x433;&#x43D;&#x430;&#x43B;&#x44B;</value></data>
+  <data name="SubOPIO.Outputs" xml:space="preserve"><value>&#x412;&#x44B;&#x445;&#x43E;&#x434;&#x43D;&#x44B;&#x435; &#x441;&#x438;&#x433;&#x43D;&#x430;&#x43B;&#x44B; (&#x442;&#x43E;&#x43B;&#x44C;&#x43A;&#x43E; &#x447;&#x442;&#x435;&#x43D;&#x438;&#x435;)</value></data>
+  <data name="SubOPIO.Digital" xml:space="preserve"><value>&#x414;&#x438;&#x441;&#x43A;&#x440;&#x435;&#x442;&#x43D;&#x44B;&#x435;</value></data>
+  <data name="SubOPIO.Analog" xml:space="preserve"><value>&#x410;&#x43D;&#x430;&#x43B;&#x43E;&#x433;&#x43E;&#x432;&#x44B;&#x435;</value></data>
+  <data name="SubOPIO.ProcessSteps" xml:space="preserve"><value>&#x428;&#x430;&#x433;&#x438; &#x43F;&#x440;&#x43E;&#x446;&#x435;&#x441;&#x441;&#x430;</value></data>
+  <data name="SubOPIO.ProcessUnit" xml:space="preserve"><value>&#x424;&#x443;&#x43D;&#x43A;&#x446;&#x438;&#x43E;&#x43D;&#x430;&#x43B;&#x44C;&#x43D;&#x44B;&#x439; &#x443;&#x437;&#x435;&#x43B;</value></data>
+  <data name="SubOPIO.ArrayIndex" xml:space="preserve"><value>&#x418;&#x43D;&#x434;&#x435;&#x43A;&#x441; &#x43C;&#x430;&#x441;&#x441;&#x438;&#x432;&#x430;</value></data>
+  <data name="SubOPIO.PlcPath" xml:space="preserve"><value>&#x41F;&#x443;&#x442;&#x44C; PLC</value></data>
+  <data name="SubOPIO.CurrentStep" xml:space="preserve"><value>&#x422;&#x435;&#x43A;&#x443;&#x449;&#x438;&#x439; &#x448;&#x430;&#x433;</value></data>
+  <data name="SubOPIO.Previous" xml:space="preserve"><value>&#x41F;&#x440;&#x435;&#x434;&#x44B;&#x434;&#x443;&#x449;&#x438;&#x439; &#x43C;&#x43E;&#x434;&#x443;&#x43B;&#x44C;</value></data>
+  <data name="SubOPIO.Next" xml:space="preserve"><value>&#x421;&#x43B;&#x435;&#x434;&#x443;&#x44E;&#x449;&#x438;&#x439; &#x43C;&#x43E;&#x434;&#x443;&#x43B;&#x44C;</value></data>
+  <data name="SubOPIO.Channel" xml:space="preserve"><value>&#x41A;&#x430;&#x43D;&#x430;&#x43B;</value></data>
+  <data name="SubOPIO.Symbol" xml:space="preserve"><value>&#x421;&#x438;&#x43C;&#x432;&#x43E;&#x43B; PLC</value></data>
+  <data name="SubOPIO.Description" xml:space="preserve"><value>&#x41E;&#x43F;&#x438;&#x441;&#x430;&#x43D;&#x438;&#x435;</value></data>
+  <data name="SubOPIO.State" xml:space="preserve"><value>&#x421;&#x43E;&#x441;&#x442;&#x43E;&#x44F;&#x43D;&#x438;&#x435;</value></data>
+  <data name="SubOPIO.Connected" xml:space="preserve"><value>PLC &#x43F;&#x43E;&#x434;&#x43A;&#x43B;&#x44E;&#x447;&#x435;&#x43D;</value></data>
+  <data name="SubOPIO.Disconnected" xml:space="preserve"><value>PLC &#x43E;&#x442;&#x43A;&#x43B;&#x44E;&#x447;&#x435;&#x43D;</value></data>
+  <data name="SubOPIO.ReadFailed" xml:space="preserve"><value>&#x41E;&#x448;&#x438;&#x431;&#x43A;&#x430; &#x447;&#x442;&#x435;&#x43D;&#x438;&#x44F; IO</value></data>
+  <data name="SubOPIO.NotInstalled" xml:space="preserve"><value>&#x41D;&#x435;&#x442; &#x441;&#x43E;&#x43E;&#x442;&#x432;&#x435;&#x442;&#x441;&#x442;&#x432;&#x443;&#x44E;&#x449;&#x435;&#x433;&#x43E; &#x43C;&#x43E;&#x434;&#x443;&#x43B;&#x44F;</value></data>
+  <data name="MainFrm.Diagnostic.Header" xml:space="preserve"><value>ДИАГНОСТИКА | {0} | Операция {1} | PLC Step {2}</value></data>
+  <data name="MainFrm.Diagnostic.Action" xml:space="preserve"><value>Текущее действие: {0}</value></data>
+  <data name="MainFrm.Diagnostic.Missing" xml:space="preserve"><value>Не выполнено: {0}</value></data>
+  <data name="MainFrm.Diagnostic.Ready" xml:space="preserve"><value>Условия выполнены; переход состояния</value></data>
+  <data name="MainFrm.Diagnostic.Footer" xml:space="preserve"><value>Далее: PLC Step {0} | Время в состоянии: {1:0.0} с</value></data>
+  <data name="MainFrm.Diagnostic.ConditionSeparator" xml:space="preserve"><value>; </value></data>
+  <data name="MainFrm.Diagnostic.Process.SemiAuto" xml:space="preserve"><value>Полуавтоматическое производство</value></data>
+  <data name="MainFrm.Diagnostic.Process.Unknown" xml:space="preserve"><value>Неизвестный процесс</value></data>
+  <data name="MainFrm.Diagnostic.Action.Initialize" xml:space="preserve"><value>Инициализация цикла</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionBackGauge" xml:space="preserve"><value>Позиционирование заднего упора</value></data>
+  <data name="MainFrm.Diagnostic.Action.LockGripper" xml:space="preserve"><value>Зажать захват заднего упора</value></data>
+  <data name="MainFrm.Diagnostic.Action.ClampWorkpiece" xml:space="preserve"><value>Зажать заготовку</value></data>
+  <data name="MainFrm.Diagnostic.Action.WaitFoldPedal" xml:space="preserve"><value>Ожидание педали гибки</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionApron" xml:space="preserve"><value>Позиционирование гибочной балки</value></data>
+  <data name="MainFrm.Diagnostic.Action.Fold" xml:space="preserve"><value>Выполнение гибки</value></data>
+  <data name="MainFrm.Diagnostic.Action.Squash" xml:space="preserve"><value>Выполнение обжатия</value></data>
+  <data name="MainFrm.Diagnostic.Action.Slit" xml:space="preserve"><value>Выполнение продольной резки</value></data>
+  <data name="MainFrm.Diagnostic.Action.ReleaseGripper" xml:space="preserve"><value>Разжать захват заднего упора</value></data>
+  <data name="MainFrm.Diagnostic.Action.ReleaseClamp" xml:space="preserve"><value>Открыть прижим</value></data>
+  <data name="MainFrm.Diagnostic.Action.Flip" xml:space="preserve"><value>Перевернуть лист</value></data>
+  <data name="MainFrm.Diagnostic.Action.Complete" xml:space="preserve"><value>Завершить производственную задачу</value></data>
+  <data name="MainFrm.Diagnostic.Action.MoveTable" xml:space="preserve"><value>Переместить опорный стол</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionClampGauge" xml:space="preserve"><value>Позиционировать механизм толщины</value></data>
+  <data name="MainFrm.Diagnostic.Action.LoadMaterial" xml:space="preserve"><value>Загрузить лист</value></data>
+  <data name="MainFrm.Diagnostic.Action.InternalTransition" xml:space="preserve"><value>Внутренний переход состояния</value></data>
+  <data name="MainFrm.Diagnostic.Condition.BackGaugeTask" xml:space="preserve"><value>Задача заднего упора не завершена</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampTask" xml:space="preserve"><value>Задача прижима не завершена</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ApronTask" xml:space="preserve"><value>Задача гибочной балки не завершена</value></data>
+  <data name="MainFrm.Diagnostic.Condition.TableTask" xml:space="preserve"><value>Задача опорного стола не завершена</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SlitterTask" xml:space="preserve"><value>Задача резки не завершена</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FoldPedal" xml:space="preserve"><value>Педаль гибки не нажата</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GripperLocked" xml:space="preserve"><value>Захват заднего упора не зажат</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GripperUnlocked" xml:space="preserve"><value>Захват заднего упора не разжат</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampPressure" xml:space="preserve"><value>Давление прижима не достигнуто</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampBelowHalf" xml:space="preserve"><value>Прижим не ниже промежуточной высоты</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GaugingFront" xml:space="preserve"><value>Передняя позиция не достигнута</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GaugingMid" xml:space="preserve"><value>Средняя позиция не достигнута</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GaugingRear" xml:space="preserve"><value>Задняя позиция не достигнута</value></data>
+  <data name="MainFrm.Diagnostic.Condition.BottomSlideWork" xml:space="preserve"><value>Нижняя балка не в рабочей позиции</value></data>
+  <data name="MainFrm.Diagnostic.Condition.TopSlideWork" xml:space="preserve"><value>Верхняя балка не в рабочей позиции</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampHeight" xml:space="preserve"><value>Целевая высота прижима не достигнута</value></data>
+  <data name="MainFrm.Diagnostic.Condition.BackGaugeSettled" xml:space="preserve"><value>Задержка стабилизации не завершена</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ApronHome" xml:space="preserve"><value>Нет сигнала исходного положения балки</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ProcessRoute" xml:space="preserve"><value>Ветка процесса не совпадает или не реализована</value></data>
+  <data name="MainFrm.Diagnostic.Process.FeedAuto" xml:space="preserve"><value>Автоматическая подача</value></data>
+  <data name="MainFrm.Diagnostic.Process.SlitterAuto" xml:space="preserve"><value>Автоматическая продольная резка</value></data>
+  <data name="MainFrm.Diagnostic.Process.WholeReset" xml:space="preserve"><value>Сброс всей машины</value></data>
+  <data name="MainFrm.Diagnostic.Process.RopeRecovery" xml:space="preserve"><value>Восстановление после тросового останова</value></data>
+  <data name="MainFrm.Diagnostic.Process.BackGauge" xml:space="preserve"><value>Узел позиционирования заднего упора</value></data>
+  <data name="MainFrm.Diagnostic.Process.Table" xml:space="preserve"><value>Узел вспомогательного стола</value></data>
+  <data name="MainFrm.Diagnostic.Process.FeedAxis" xml:space="preserve"><value>Узел оси подачи</value></data>
+  <data name="MainFrm.Diagnostic.Process.BackGaugeHome" xml:space="preserve"><value>Узел возврата заднего упора в ноль</value></data>
+  <data name="MainFrm.Diagnostic.Process.Clamp" xml:space="preserve"><value>Узел перемещения прижима</value></data>
+  <data name="MainFrm.Diagnostic.Process.Slitter" xml:space="preserve"><value>Исполнительный узел продольной резки</value></data>
+  <data name="MainFrm.Diagnostic.Process.TopSlide" xml:space="preserve"><value>Узел салазок верхней балки</value></data>
+  <data name="MainFrm.Diagnostic.Process.BottomSlide" xml:space="preserve"><value>Узел салазок нижней балки</value></data>
+  <data name="MainFrm.Diagnostic.Process.TopFold" xml:space="preserve"><value>Узел гибки верхней балки</value></data>
+  <data name="MainFrm.Diagnostic.Process.BottomFold" xml:space="preserve"><value>Узел гибки нижней балки</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionFeed" xml:space="preserve"><value>Позиционировать механизм подачи</value></data>
+  <data name="MainFrm.Diagnostic.Action.PickSheet" xml:space="preserve"><value>Захватить лист</value></data>
+  <data name="MainFrm.Diagnostic.Action.ReleaseSheet" xml:space="preserve"><value>Освободить лист</value></data>
+  <data name="MainFrm.Diagnostic.Action.WaitFeedStart" xml:space="preserve"><value>Ожидать условий запуска подачи</value></data>
+  <data name="MainFrm.Diagnostic.Action.InitializeSlitter" xml:space="preserve"><value>Инициализировать автоматическую резку</value></data>
+  <data name="MainFrm.Diagnostic.Action.ResetMachine" xml:space="preserve"><value>Выполнить сброс машины</value></data>
+  <data name="MainFrm.Diagnostic.Action.RopeRecovery" xml:space="preserve"><value>Выполнить восстановление безопасности</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FeedTask" xml:space="preserve"><value>Задание оси подачи не завершено</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FeedPosition" xml:space="preserve"><value>Целевая позиция подачи не достигнута</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup1On" xml:space="preserve"><value>Нет сигнала захвата присоски 1</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup2On" xml:space="preserve"><value>Нет сигнала захвата присоски 2</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup1Released" xml:space="preserve"><value>Присоска 1 не отпущена</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup2Released" xml:space="preserve"><value>Присоска 2 не отпущена</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SheetDetect1" xml:space="preserve"><value>Условие датчика листа 1 не выполнено</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SheetDetect2" xml:space="preserve"><value>Условие датчика листа 2 не выполнено</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FeedEnabled" xml:space="preserve"><value>Условие разрешения подачи не выполнено</value></data>
+  <data name="MainFrm.Diagnostic.Condition.Delay" xml:space="preserve"><value>Задержка стабилизации не завершена</value></data>
+  <data name="MainFrm.Diagnostic.Condition.LoadMaterialSwitch" xml:space="preserve"><value>Нет команды загрузки или подтверждения захвата</value></data>
+  <data name="MainFrm.Diagnostic.Condition.RopeReset" xml:space="preserve"><value>Тросовый аварийный выключатель не сброшен</value></data>
+  <data name="AutoView.Action.Show3D" xml:space="preserve"><value>3D-вид</value></data>
+  <data name="AutoView.Action.Show2D" xml:space="preserve"><value>2D-вид</value></data>
+  <data name="AutoView.Action.Reset3DView" xml:space="preserve"><value>Сброс вида</value></data>
+  <data name="AutoView.Warning.Preview3DSafety" xml:space="preserve"><value>Перетаскивание — поворот, колесо — масштаб. Красный: помеха; жёлтый: близость. Предпросмотр не заменяет защитную блокировку ПЛК.</value></data>
+  <data name="AutoView.Warning.Preview3DArcInterference" xml:space="preserve"><value>На дуговой траектории есть явная помеха. Остановитесь и проверьте. Предпросмотр не заменяет защитную блокировку ПЛК.</value></data>
+  <data name="AutoView.Warning.Preview3DNoSheetLength" xml:space="preserve"><value>Длина листа не задана; глубина показана схематично.</value></data>
+  <data name="AutoView.Error.Preview3DUnavailable" xml:space="preserve"><value>3D-предпросмотр недоступен. Используйте 2D-вид и проверьте графическую среду.</value></data>
+  <data name="OutFeed.Title" xml:space="preserve"><value>Выходной стол</value></data>
+  <data name="OutFeed.Manual.Title" xml:space="preserve"><value>Ручное управление</value></data>
+  <data name="OutFeed.Manual.Hint" xml:space="preserve"><value>Удерживать: движение; отпустить: стоп</value></data>
+  <data name="OutFeed.Manual.SlopeHint" xml:space="preserve"><value>Удерживать: наклон&#xD;&#xA;Отпустить: ровно</value></data>
+  <data name="OutFeed.Manual.CylinderTitle" xml:space="preserve"><value>Управление цилиндрами</value></data>
+  <data name="OutFeed.Manual.State" xml:space="preserve"><value>Текущее состояние</value></data>
+  <data name="OutFeed.Manual.UpperLimit" xml:space="preserve"><value>Верхний предел E5.0</value></data>
+  <data name="OutFeed.Manual.LowerLimit" xml:space="preserve"><value>Нижний предел E5.1</value></data>
+  <data name="OutFeed.Manual.RollerRunning" xml:space="preserve"><value>Обратная связь ролика</value></data>
+  <data name="OutFeed.Manual.ExtendedLimit" xml:space="preserve"><value>Предел выдвижения E5.2</value></data>
+  <data name="OutFeed.Manual.RetractedLimit" xml:space="preserve"><value>Предел втягивания E5.3</value></data>
+  <data name="OutFeed.Manual.SlopeCommand" xml:space="preserve"><value>Команда подъёма наклона Q3.4</value></data>
+  <data name="OutFeed.Manual.CylinderState" xml:space="preserve"><value>Выдвижение: {0} | Наклон: {1}</value></data>
+  <data name="OutFeed.Manual.ModeRequired" xml:space="preserve"><value>Переключитесь в ручной режим</value></data>
+  <data name="OutFeed.Manual.Ready" xml:space="preserve"><value>Ручная наладка доступна</value></data>
+  <data name="OutFeed.Manual.InterlockReady" xml:space="preserve"><value>Блокировки выполнены. Ручное движение разрешено.</value></data>
+  <data name="OutFeed.Manual.InterlockBlocked" xml:space="preserve"><value>Движение запрещено. Проверьте режим и положение механизма.</value></data>
+  <data name="OutFeed.Mechanism.Push" xml:space="preserve"><value>Выдвижение платформы</value></data>
+  <data name="OutFeed.Mechanism.Lift" xml:space="preserve"><value>Сервопривод подъёма</value></data>
+  <data name="OutFeed.Mechanism.Slope" xml:space="preserve"><value>Цилиндр наклона</value></data>
+  <data name="OutFeed.Mechanism.Roller" xml:space="preserve"><value>Выходные ролики</value></data>
+  <data name="OutFeed.Single.Title" xml:space="preserve"><value>Отдельные движения</value></data>
+  <data name="OutFeed.Action.Extend" xml:space="preserve"><value>Выдвинуть</value></data>
+  <data name="OutFeed.Action.Retract" xml:space="preserve"><value>Втянуть</value></data>
+  <data name="OutFeed.Action.LiftUp" xml:space="preserve"><value>Поднять</value></data>
+  <data name="OutFeed.Action.LiftDown" xml:space="preserve"><value>Опустить</value></data>
+  <data name="OutFeed.Action.SlopeUp" xml:space="preserve"><value>Поднять наклон</value></data>
+  <data name="OutFeed.Action.RollerForward" xml:space="preserve"><value>Ролик вперёд</value></data>
+  <data name="OutFeed.Action.RollerReverse" xml:space="preserve"><value>Ролик назад</value></data>
+  <data name="OutFeed.Action.ClearConfirm" xml:space="preserve"><value>Стол пуст</value></data>
+  <data name="OutFeed.Action.Ack" xml:space="preserve"><value>Квитировать</value></data>
+  <data name="OutFeed.Action.Close" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="OutFeed.Action.ExecutePush" xml:space="preserve"><value>Двигать стол</value></data>
+  <data name="OutFeed.Action.ExecuteLift" xml:space="preserve"><value>Двигать подъём</value></data>
+  <data name="OutFeed.Action.ExecuteSlope" xml:space="preserve"><value>Задать наклон</value></data>
+  <data name="OutFeed.Action.ExecuteRoller" xml:space="preserve"><value>Пустить ролик</value></data>
+  <data name="OutFeed.Param.LiftTarget" xml:space="preserve"><value>Цель подъёма ({0})</value></data>
+  <data name="OutFeed.Param.LiftSpeed" xml:space="preserve"><value>Скорость подъёма ({0}/с)</value></data>
+  <data name="OutFeed.Param.RollerDistance" xml:space="preserve"><value>Путь ролика ({0})</value></data>
+  <data name="OutFeed.Param.RollerTime" xml:space="preserve"><value>Время ролика (с)</value></data>
+  <data name="OutFeed.Param.RollerSpeed" xml:space="preserve"><value>Скорость ролика ({0}/с)</value></data>
+  <data name="OutFeed.Param.RollerType" xml:space="preserve"><value>Режим ролика</value></data>
+  <data name="OutFeed.Param.PushTarget" xml:space="preserve"><value>Цель платформы</value></data>
+  <data name="OutFeed.Param.SlopeTarget" xml:space="preserve"><value>Цель наклона</value></data>
+  <data name="OutFeed.Option.Distance" xml:space="preserve"><value>Относительный путь</value></data>
+  <data name="OutFeed.Option.Timed" xml:space="preserve"><value>По времени</value></data>
+  <data name="OutFeed.Option.Extended" xml:space="preserve"><value>Выдвинуто</value></data>
+  <data name="OutFeed.Option.Retracted" xml:space="preserve"><value>Втянуто</value></data>
+  <data name="OutFeed.Option.Slope" xml:space="preserve"><value>Наклон</value></data>
+  <data name="OutFeed.Option.Flat" xml:space="preserve"><value>Плоско</value></data>
+  <data name="OutFeed.Status.Fault" xml:space="preserve"><value>Ошибка OF{0}</value></data>
+  <data name="OutFeed.Status.Busy" xml:space="preserve"><value>Выполнение | Шаг {0}</value></data>
+  <data name="OutFeed.Status.Done" xml:space="preserve"><value>Движение завершено</value></data>
+  <data name="OutFeed.Status.ReadyToReceive" xml:space="preserve"><value>Готов к приёму</value></data>
+  <data name="OutFeed.Status.Ready" xml:space="preserve"><value>Готов</value></data>
+  <data name="OutFeed.Status.Idle" xml:space="preserve"><value>Включён, ожидание</value></data>
+  <data name="OutFeed.Status.Unavailable" xml:space="preserve"><value>Отключён или оси не готовы</value></data>
+  <data name="OutFeed.Status.Disconnected" xml:space="preserve"><value>ПЛК не подключён</value></data>
+  <data name="OutFeed.Feedback.Format" xml:space="preserve"><value>Платформа: {0} | Подъём: {1}&#xD;&#xA;Наклон: {2} | Ролик: {3}</value></data>
+  <data name="OutFeed.State.Extended" xml:space="preserve"><value>Выдвинуто</value></data>
+  <data name="OutFeed.State.Retracted" xml:space="preserve"><value>Втянуто</value></data>
+  <data name="OutFeed.State.Between" xml:space="preserve"><value>Промежуточно</value></data>
+  <data name="OutFeed.State.WorkHeight" xml:space="preserve"><value>Рабочая высота</value></data>
+  <data name="OutFeed.State.Low" xml:space="preserve"><value>Низ</value></data>
+  <data name="OutFeed.State.Slope" xml:space="preserve"><value>Команда наклона</value></data>
+  <data name="OutFeed.State.Flat" xml:space="preserve"><value>Команда плоско</value></data>
+  <data name="OutFeed.State.Running" xml:space="preserve"><value>Работает</value></data>
+  <data name="OutFeed.State.Stopped" xml:space="preserve"><value>Остановлен</value></data>
+  <data name="OutFeed.Warning.ClearRequired" xml:space="preserve"><value>Подтвердите, что платформа пуста</value></data>
+  <data name="OutFeed.Task.Format" xml:space="preserve"><value>Задача {0} | Шаг {1}</value></data>
+  <data name="OutFeed.Actual.Lift" xml:space="preserve"><value>Подъём: {0} {1}</value></data>
+  <data name="OutFeed.Actual.Roller" xml:space="preserve"><value>Ролик: {0} {2} / {1} {2}/с</value></data>
+  <data name="OutFeed.Input.Unconfirmed" xml:space="preserve"><value>Не подтверждено</value></data>
+  <data name="OutFeed.Input.SemiAutoRequired" xml:space="preserve"><value>Требуется полуавтомат</value></data>
+  <data name="OutFeed.Input.Pending" xml:space="preserve"><value>Ожидание ответа ПЛК</value></data>
+  <data name="OutFeed.Input.Confirmed" xml:space="preserve"><value>Подтверждено</value></data>
+  <data name="OutFeed.Input.Invalid" xml:space="preserve"><value>Недопустимое значение или выход за пределы.</value></data>
+  <data name="Setting.OutFeed.Title" xml:space="preserve"><value>Инженерные параметры выгрузки</value></data>
+  <data name="Setting.OutFeed.Entry" xml:space="preserve"><value>Параметры&#xD;&#xA;выгрузки</value></data>
+  <data name="Setting.OutFeed.Hint" xml:space="preserve"><value>Изменения подготавливаются и проверяются ПЛК полным набором после применения.</value></data>
+  <data name="Setting.OutFeed.Enable" xml:space="preserve"><value>Функция включена</value></data>
+  <data name="Setting.OutFeed.ValveValidated" xml:space="preserve"><value>Клапан наклона проверен</value></data>
+  <data name="Setting.OutFeed.Apply" xml:space="preserve"><value>Применить</value></data>
+  <data name="Setting.OutFeed.Reload" xml:space="preserve"><value>Перечитать</value></data>
+  <data name="Setting.OutFeed.Column.Parameter" xml:space="preserve"><value>Параметр</value></data>
+  <data name="Setting.OutFeed.Column.Value" xml:space="preserve"><value>Новое значение</value></data>
+  <data name="Setting.OutFeed.Column.Unit" xml:space="preserve"><value>Единица</value></data>
+  <data name="Setting.OutFeed.Column.Readback" xml:space="preserve"><value>Чтение ПЛК</value></data>
+  <data name="Setting.OutFeed.Column.State" xml:space="preserve"><value>Состояние</value></data>
+  <data name="Setting.OutFeed.State.Synced" xml:space="preserve"><value>Синхронно</value></data>
+  <data name="Setting.OutFeed.State.Edited" xml:space="preserve"><value>Ожидает применения</value></data>
+  <data name="Setting.OutFeed.State.Invalid" xml:space="preserve"><value>Недопустимо</value></data>
+  <data name="Setting.OutFeed.State.Offline" xml:space="preserve"><value>Нет связи</value></data>
+  <data name="Setting.OutFeed.Status.Loaded" xml:space="preserve"><value>Текущие параметры ПЛК загружены.</value></data>
+  <data name="Setting.OutFeed.Status.Edited" xml:space="preserve"><value>Параметры изменены, но не применены.</value></data>
+  <data name="Setting.OutFeed.Status.Pending" xml:space="preserve"><value>Параметры отправлены, ожидание проверки ПЛК.</value></data>
+  <data name="Setting.OutFeed.Status.Applied" xml:space="preserve"><value>ПЛК принял и сохранил параметры.</value></data>
+  <data name="Setting.OutFeed.Status.Rejected" xml:space="preserve"><value>ПЛК отклонил параметры. Проверьте диапазоны и порядок.</value></data>
+  <data name="Setting.OutFeed.Status.Disconnected" xml:space="preserve"><value>ПЛК не подключён; параметры только для чтения.</value></data>
+  <data name="Setting.OutFeed.Readback.Format" xml:space="preserve"><value>Факт: {0}</value></data>
+  <data name="Setting.OutFeed.Error.InvalidValue" xml:space="preserve"><value>«{0}» недопустимо или вне диапазона.</value></data>
+  <data name="Setting.OutFeed.Error.LiftOrder" xml:space="preserve"><value>Позиции: Мин ПО &lt; Безопасный низ &lt; Высота приёма &lt; Макс ПО.</value></data>
+  <data name="Setting.OutFeed.Error.RollerTimeout" xml:space="preserve"><value>Время ролика должно быть меньше тайм-аута ролика.</value></data>
+  <data name="Setting.OutFeed.Error.ValveRequired" xml:space="preserve"><value>Перед включением подтвердите безопасный тип клапана наклона.</value></data>
+  <data name="Setting.OutFeed.Error.Disconnected" xml:space="preserve"><value>Связь с ПЛК отсутствует; параметры применить нельзя.</value></data>
+  <data name="Setting.OutFeed.ConfirmDiscard" xml:space="preserve"><value>Отменить неприменённые изменения?</value></data>
+  <data name="Setting.OutFeed.LiftLow" xml:space="preserve"><value>Безопасная нижняя позиция</value></data>
+  <data name="Setting.OutFeed.LiftWork" xml:space="preserve"><value>Высота приёма</value></data>
+  <data name="Setting.OutFeed.LiftSoftMin" xml:space="preserve"><value>Минимум ПО подъёма</value></data>
+  <data name="Setting.OutFeed.LiftSoftMax" xml:space="preserve"><value>Максимум ПО подъёма</value></data>
+  <data name="Setting.OutFeed.LiftVelocity" xml:space="preserve"><value>Автоскорость подъёма</value></data>
+  <data name="Setting.OutFeed.LiftAcceleration" xml:space="preserve"><value>Ускорение подъёма</value></data>
+  <data name="Setting.OutFeed.LiftDeceleration" xml:space="preserve"><value>Замедление подъёма</value></data>
+  <data name="Setting.OutFeed.LiftJogVelocity" xml:space="preserve"><value>Ручная скорость подъёма</value></data>
+  <data name="Setting.OutFeed.LiftTolerance" xml:space="preserve"><value>Допуск позиции подъёма</value></data>
+  <data name="Setting.OutFeed.RollerVelocity" xml:space="preserve"><value>Автоскорость ролика</value></data>
+  <data name="Setting.OutFeed.RollerJogVelocity" xml:space="preserve"><value>Ручная скорость ролика</value></data>
+  <data name="Setting.OutFeed.RollerDistance" xml:space="preserve"><value>Путь ролика по умолчанию</value></data>
+  <data name="Setting.OutFeed.RollerTime" xml:space="preserve"><value>Время ролика по умолчанию</value></data>
+  <data name="Setting.OutFeed.PushTimeout" xml:space="preserve"><value>Тайм-аут цилиндра</value></data>
+  <data name="Setting.OutFeed.LiftTimeout" xml:space="preserve"><value>Тайм-аут подъёма</value></data>
+  <data name="Setting.OutFeed.RollerTimeout" xml:space="preserve"><value>Тайм-аут ролика</value></data>
+  <data name="Setting.OutFeed.TransferTimeout" xml:space="preserve"><value>Тайм-аут передачи детали</value></data>
+  <data name="Setting.OutFeed.SlopeUpDelay" xml:space="preserve"><value>Задержка наклона</value></data>
+  <data name="Setting.OutFeed.SlopeDownDelay" xml:space="preserve"><value>Задержка возврата</value></data>
+  <data name="Setting.OutFeed.SensorConfirmTime" xml:space="preserve"><value>Подтверждение концевиков</value></data>
+  <data name="AutoView.OutFeed.Status" xml:space="preserve"><value>Выгрузка: {0} | Шаг {1}</value></data>
+  <data name="MainFrm.Action.OutFeed" xml:space="preserve"><value>Устройство&#xD;&#xA;выгрузки</value></data>
 </root>

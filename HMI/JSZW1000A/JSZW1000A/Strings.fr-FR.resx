@@ -157,7 +157,7 @@
     <value>Lourd</value>
   </data>
   <data name="MainFrm.FoldPreview.Layout" xml:space="preserve">
-    <value>  Agencement
+    <value>  Agencement
   cintrage</value>
   </data>
   <data name="MainFrm.OilLevel.Low" xml:space="preserve">
@@ -220,6 +220,9 @@
   <data name="MainFrm.Tip.OperateSlitter" xml:space="preserve">
     <value>Commander la lame de refendage</value>
   </data>
+  <data name="MainFrm.Tip.FlipSheet" xml:space="preserve">
+    <value>Retourner la tôle</value>
+  </data>
   <data name="MainFrm.Tip.SlitterSwitchMismatch" xml:space="preserve">
     <value>Le commutateur du couteau de refendage et la tâche de refendage doivent être réglés simultanément</value>
   </data>
@@ -260,11 +263,11 @@
     <value>degré</value>
   </data>
   <data name="Manual.ApplySteps" xml:space="preserve">
-    <value>Confirmer tableau
+    <value>Confirmer tableau
 des étapes</value>
   </data>
   <data name="Manual.ApplyStepsDirty" xml:space="preserve">
-    <value>Confirmer tableau
+    <value>Confirmer tableau
 des étapes*</value>
   </data>
   <data name="Manual.Grip.Push" xml:space="preserve">
@@ -479,6 +482,18 @@ en cours</value>
   <data name="Auto.GripType.OpenDown" xml:space="preserve">
     <value>Ouvrir vers le bas</value>
   </data>
+  <data name="Auto.GripType.OuterUp" xml:space="preserve">
+    <value>Extérieur haut</value>
+  </data>
+  <data name="Auto.GripType.OuterDown" xml:space="preserve">
+    <value>Extérieur bas</value>
+  </data>
+  <data name="Auto.GripType.OuterOpenUp" xml:space="preserve">
+    <value>Ext. ouvrir haut</value>
+  </data>
+  <data name="Auto.GripType.OuterOpenDown" xml:space="preserve">
+    <value>Ext. ouvrir bas</value>
+  </data>
   <data name="Auto.Error.InvalidNumber" xml:space="preserve">
     <value>Veuillez entrer un nombre valide.</value>
   </data>
@@ -499,6 +514,9 @@ en cours</value>
   </data>
   <data name="Feed.Error.InvalidWidth" xml:space="preserve">
     <value>Format de la largeur de la plaque {0} incorrect, veuillez entrer un nombre valide</value>
+  </data>
+  <data name="Feed.Error.WidthOutOfRange" xml:space="preserve">
+    <value>La largeur de la plaque {0} doit être comprise entre {1} et {2}.</value>
   </data>
   <data name="Feed.Error.InvalidLength" xml:space="preserve">
     <value>Format de la longueur de la plaque {0} incorrect, veuillez entrer un nombre valide</value>
@@ -615,35 +633,35 @@ en cours</value>
     <value>Annuler</value>
   </data>
   <data name="ForceMan.TopSlideRetract" xml:space="preserve">
-    <value>  Table supérieure
+    <value>  Table supérieure
   Rétracter</value>
   </data>
   <data name="ForceMan.TopSlideStretch" xml:space="preserve">
-    <value>  Table supérieure
+    <value>  Table supérieure
   Sortir</value>
   </data>
   <data name="ForceMan.TopFoldZero" xml:space="preserve">
-    <value>  Volet supérieur
+    <value>  Volet supérieur
   Retour à zéro</value>
   </data>
   <data name="ForceMan.TopFold" xml:space="preserve">
-    <value>  Volet supérieur
+    <value>  Volet supérieur
   Cintrage</value>
   </data>
   <data name="ForceMan.BottomSlideRetract" xml:space="preserve">
-    <value>  Table inférieure
+    <value>  Table inférieure
   Rétracter</value>
   </data>
   <data name="ForceMan.BottomSlideStretch" xml:space="preserve">
-    <value>  Table inférieure
+    <value>  Table inférieure
   Sortir</value>
   </data>
   <data name="ForceMan.BottomFoldZero" xml:space="preserve">
-    <value>  Volet inférieur
+    <value>  Volet inférieur
   Retour à zéro</value>
   </data>
   <data name="ForceMan.BottomFold" xml:space="preserve">
-    <value>  Volet inférieur
+    <value>  Volet inférieur
   Cintrage</value>
   </data>
   <data name="CheckItem.Title" xml:space="preserve">
@@ -680,7 +698,7 @@ en cours</value>
     <value>Aligner sur la grille</value>
   </data>
   <data name="AutoDraw.GridUnitLength" xml:space="preserve">
-    <value>Unité de longueur
+    <value>Unité de longueur
 de cellule de grille</value>
   </data>
   <data name="AutoDraw.Fine" xml:space="preserve">
@@ -723,7 +741,7 @@ de cellule de grille</value>
     <value>Remarque :</value>
   </data>
   <data name="Library.SelectDirectory" xml:space="preserve">
-    <value>Sélectionner
+    <value>Sélectionner
 dossier</value>
   </data>
   <data name="Library.Reload" xml:space="preserve">
@@ -742,7 +760,7 @@ dossier</value>
     <value>Mode</value>
   </data>
   <data name="MainFrm.Footer.ClampHeight" xml:space="preserve">
-    <value>Pince
+    <value>Pince
 Hauteur</value>
   </data>
   <data name="MainFrm.Footer.Angle" xml:space="preserve">
@@ -827,7 +845,7 @@ Hauteur</value>
     <value>Échelle</value>
   </data>
   <data name="MainFrm.Taper.Setup" xml:space="preserve">
-    <value>Réglage
+    <value>Réglage
 cône</value>
   </data>
   <data name="MainFrm.Taper.Off" xml:space="preserve">
@@ -837,27 +855,43 @@ cône</value>
     <value>Terminé</value>
   </data>
   <data name="MainFrm.Action.ManualForce" xml:space="preserve">
-    <value>Manuel
+    <value>Manuel
 Forcé</value>
   </data>
   <data name="MainFrm.Action.FoldPreview" xml:space="preserve">
-    <value>Aperçu
+    <value>Aperçu
 cintrage</value>
   </data>
   <data name="MainFrm.Action.ResetView" xml:space="preserve">
-    <value>Réinitialiser
+    <value>Réinitialiser
 vue</value>
   </data>
   <data name="MainFrm.Action.ColorSideFlip" xml:space="preserve">
-    <value>Couleur
+    <value>Couleur
 Retournement</value>
   </data>
+  <data name="MainFrm.Action.Workpiece3D" xml:space="preserve">
+    <value>Aperçu 3D</value>
+  </data>
+  <data name="MainFrm.Action.Rotate" xml:space="preserve">
+    <value>Rotation</value>
+  </data>
+  <data name="MainFrm.Action.RotateClockwise" xml:space="preserve">
+    <value>Rotation horaire</value>
+  </data>
+  <data name="MainFrm.Action.RotateCounterclockwise" xml:space="preserve">
+    <value>Rotation antihoraire</value>
+  </data>
   <data name="MainFrm.Action.SendSemiAuto" xml:space="preserve">
-    <value>Envoyer à
+    <value>Envoyer à
 Semi-automatique</value>
   </data>
   <data name="MainFrm.Action.Undo" xml:space="preserve">
     <value>Annuler</value>
+  </data>
+  <data name="MainFrm.Action.Feed" xml:space="preserve">
+    <value>Alim.
+auto</value>
   </data>
   <data name="MainFrm.Action.Redo" xml:space="preserve">
     <value>Répéter</value>
@@ -869,7 +903,7 @@ Semi-automatique</value>
     <value>Enregistrer sous</value>
   </data>
   <data name="Manual.Label.StartSemiAuto" xml:space="preserve">
-    <value>Démarrer
+    <value>Démarrer
 semi-automatique</value>
   </data>
   <data name="Manual.Label.BackGaugeSwitch" xml:space="preserve">
@@ -912,7 +946,7 @@ semi-automatique</value>
     <value>Type de saisie</value>
   </data>
   <data name="Manual.Label.UnclampHeight" xml:space="preserve">
-    <value>Relâcher pince
+    <value>Relâcher pince
   hauteur</value>
   </data>
   <data name="Manual.Label.ApronRetract" xml:space="preserve">
@@ -937,7 +971,7 @@ semi-automatique</value>
     <value>Point de cintrage</value>
   </data>
   <data name="Manual.Label.StartManual" xml:space="preserve">
-    <value>Démarrer
+    <value>Démarrer
 manuel</value>
   </data>
   <data name="Manual.Label.Jog" xml:space="preserve">
@@ -953,7 +987,7 @@ manuel</value>
     <value>Nom : {0}  Longueur : {1}</value>
   </data>
   <data name="Manual.Action.LoadMaterial" xml:space="preserve">
-    <value>  Charger
+    <value>  Charger
   matière</value>
   </data>
   <data name="Manual.Action.Flip" xml:space="preserve">
@@ -966,11 +1000,11 @@ manuel</value>
     <value>  Écrasement</value>
   </data>
   <data name="Manual.Action.OpenSquash" xml:space="preserve">
-    <value>  Ouverture
+    <value>  Ouverture
   Écrasement</value>
   </data>
   <data name="Manual.Action.DownloadToPlc" xml:space="preserve">
-    <value>Télécharger
+    <value>Télécharger
 semi-automatique vers API</value>
   </data>
   <data name="Manual.Action.InsertBefore" xml:space="preserve">
@@ -992,11 +1026,11 @@ semi-automatique vers API</value>
     <value>    Copier  </value>
   </data>
   <data name="Manual.Action.ToggleRegrip" xml:space="preserve">
-    <value>    Changer  
+    <value>    Changer  
    ressaisir</value>
   </data>
   <data name="Manual.Action.ResetCount" xml:space="preserve">
-    <value>  Réinitialiser
+    <value>  Réinitialiser
   compteur</value>
   </data>
   <data name="Manual.Action.MachineReset" xml:space="preserve">
@@ -1054,27 +1088,27 @@ semi-automatique vers API</value>
     <value>  Retourner volet à zéro  </value>
   </data>
   <data name="Manual.Action.SlitterHome" xml:space="preserve">
-    <value>    Refendeuse
+    <value>    Refendeuse
     retour à l'origine</value>
   </data>
   <data name="Manual.Action.MoveBackGauge" xml:space="preserve">
-    <value>    Déplacer 
+    <value>    Déplacer 
    butée arrière</value>
   </data>
   <data name="Manual.Action.SlideTopApron" xml:space="preserve">
-    <value>    Glissement  
+    <value>    Glissement  
   Volet supérieur</value>
   </data>
   <data name="Manual.Action.SlideBottomApron" xml:space="preserve">
-    <value>  Glissement  
+    <value>  Glissement  
   Volet inférieur</value>
   </data>
   <data name="Manual.Action.SlideBothAprons" xml:space="preserve">
-    <value>  Glissement  
+    <value>  Glissement  
   Volet bidirectionnel</value>
   </data>
   <data name="Manual.Action.MoveLoadingTables" xml:space="preserve">
-    <value>  Déplacer  
+    <value>  Déplacer  
   table de chargement</value>
   </data>
   <data name="AutoView.Toggle.Continue" xml:space="preserve">
@@ -1090,11 +1124,11 @@ semi-automatique vers API</value>
     <value>Désactivé</value>
   </data>
   <data name="AutoView.Label.TopSpringback" xml:space="preserve">
-    <value>Rebond
+    <value>Rebond
 supérieur</value>
   </data>
   <data name="AutoView.Label.BottomSpringback" xml:space="preserve">
-    <value>Rebond
+    <value>Rebond
 inférieur</value>
   </data>
   <data name="AutoView.Label.CalculatedWidth" xml:space="preserve">
@@ -1128,11 +1162,11 @@ inférieur</value>
     <value>A à l'extérieur</value>
   </data>
   <data name="AutoView.Label.SelectedOutsideClamp" xml:space="preserve">
-    <value>Pince
+    <value>Pince
 sélectionnée à l'extérieur</value>
   </data>
   <data name="AutoView.Label.ReleaseHeight" xml:space="preserve">
-    <value>Relâcher pince
+    <value>Relâcher pince
 Hauteur</value>
   </data>
   <data name="AutoView.Label.FoldDirection" xml:space="preserve">
@@ -1148,11 +1182,11 @@ Hauteur</value>
     <value>Pousser</value>
   </data>
   <data name="AutoView.Label.GripType" xml:space="preserve">
-    <value>Type de
+    <value>Type de
 saisie</value>
   </data>
   <data name="AutoView.Label.SpringbackAngle" xml:space="preserve">
-    <value>Angle
+    <value>Angle
 de retour</value>
   </data>
   <data name="AutoView.Label.OperationTips" xml:space="preserve">
@@ -1177,30 +1211,30 @@ de retour</value>
     <value>Étape actuelle</value>
   </data>
   <data name="AutoView.Action.LoadMaterial" xml:space="preserve">
-    <value>  Charger
+    <value>  Charger
   matière</value>
   </data>
   <data name="AutoView.Action.ResetCount" xml:space="preserve">
-    <value>  Réinitialiser
+    <value>  Réinitialiser
   compteur</value>
   </data>
   <data name="AutoView.Action.ResetSteps" xml:space="preserve">
-    <value>  Réinitialiser
+    <value>  Réinitialiser
   étape</value>
   </data>
   <data name="AutoView.Action.Run" xml:space="preserve">
     <value>Fonctionner</value>
   </data>
   <data name="AutoView.Action.ResetOrder" xml:space="preserve">
-    <value>  Réinitialiser
+    <value>  Réinitialiser
   commande</value>
   </data>
   <data name="AutoView.Action.MoveRear" xml:space="preserve">
-    <value>  Déplacer
+    <value>  Déplacer
   arrière</value>
   </data>
   <data name="AutoView.Action.MoveFront" xml:space="preserve">
-    <value>  Déplacer
+    <value>  Déplacer
   avant</value>
   </data>
   <data name="Auto.Toggle.Continue" xml:space="preserve">
@@ -1216,11 +1250,11 @@ de retour</value>
     <value>Désactivé</value>
   </data>
   <data name="Auto.Label.TopSpringback" xml:space="preserve">
-    <value>Rebond
+    <value>Rebond
 supérieur</value>
   </data>
   <data name="Auto.Label.BottomSpringback" xml:space="preserve">
-    <value>Rebond
+    <value>Rebond
 inférieur</value>
   </data>
   <data name="Auto.Label.CalculatedWidth" xml:space="preserve">
@@ -1262,20 +1296,26 @@ inférieur</value>
   <data name="Auto.Label.RadialFold" xml:space="preserve">
     <value>Cintrage radial</value>
   </data>
+  <data name="Auto.Label.Radius" xml:space="preserve">
+    <value>Rayon</value>
+  </data>
+  <data name="Auto.Label.Segments" xml:space="preserve">
+    <value>Segments</value>
+  </data>
   <data name="Auto.Action.LoadMaterial" xml:space="preserve">
-    <value>  Charger
+    <value>  Charger
   matière</value>
   </data>
   <data name="Auto.Action.ResetCount" xml:space="preserve">
-    <value>  Réinitialiser
+    <value>  Réinitialiser
   compteur</value>
   </data>
   <data name="Auto.Action.InsertAngle" xml:space="preserve">
-    <value>  Insérer
+    <value>  Insérer
   angle</value>
   </data>
   <data name="Auto.Action.DeleteAngle" xml:space="preserve">
-    <value>  Supprimer
+    <value>  Supprimer
   angle</value>
   </data>
   <data name="Slitter.Label.Offcut" xml:space="preserve">
@@ -1285,7 +1325,7 @@ inférieur</value>
     <value>Taille de grille</value>
   </data>
   <data name="Slitter.Label.Last" xml:space="preserve">
-    <value>Unité de longueur
+    <value>Unité de longueur
 de cellule de grille</value>
   </data>
   <data name="Slitter.Label.Width" xml:space="preserve">
@@ -1357,14 +1397,20 @@ de cellule de grille</value>
   <data name="Setting.Option.UnclampMode" xml:space="preserve">
     <value>Mode de relâchement</value>
   </data>
+  <data name="Setting.Option.AutoUnclamp" xml:space="preserve">
+    <value>Desserrage automatique</value>
+  </data>
   <data name="Setting.Option.AutoFlip" xml:space="preserve">
     <value>Retournement automatique</value>
   </data>
   <data name="Setting.Option.AutoFeed" xml:space="preserve">
     <value>Alimentation automatique</value>
   </data>
+  <data name="Setting.Option.AutoUnload" xml:space="preserve">
+    <value>Déchargement automatique</value>
+  </data>
   <data name="Setting.ReleaseHeight.Low" xml:space="preserve">
-    <value>Rebond
+    <value>Rebond
 supérieur</value>
   </data>
   <data name="Setting.ReleaseHeight.Medium" xml:space="preserve">
@@ -1380,18 +1426,27 @@ supérieur</value>
     <value>Demi-pince</value>
   </data>
   <data name="Setting.Clamp.SquashFoldClampHeight" xml:space="preserve">
-    <value>Hauteur d'ouverture pince
+    <value>Hauteur d'ouverture pince
 écrasement cintrage</value>
   </data>
   <data name="Setting.Clamp.LastFoldUnclampHeight" xml:space="preserve">
-    <value>Hauteur de levage pince
+    <value>Hauteur de levage pince
 après dernier cintrage</value>
   </data>
   <data name="Setting.Clamp.DefaultApronRetract" xml:space="preserve">
     <value>Valeur de rétractation par défaut de la glissière</value>
   </data>
+  <data name="Setting.Clamp.DefaultGripType" xml:space="preserve">
+    <value>Type de prise par défaut</value>
+  </data>
+  <data name="Setting.GripType.Standard" xml:space="preserve">
+    <value>Prise</value>
+  </data>
+  <data name="Setting.GripType.OverGrip" xml:space="preserve">
+    <value>Surcourse</value>
+  </data>
   <data name="Setting.Clamp.OpenSquashCloseHeight" xml:space="preserve">
-    <value>Hauteur fermeture
+    <value>Hauteur fermeture
 écrasement ouvert</value>
   </data>
   <data name="Setting.BackGauge.MaxPosition" xml:space="preserve">
@@ -1410,23 +1465,23 @@ après dernier cintrage</value>
     <value>Zéro volet inférieur</value>
   </data>
   <data name="Setting.BackGauge.UpsideSquashStop" xml:space="preserve">
-    <value>Position d'arrêt butée arrière
+    <value>Position d'arrêt butée arrière
  - Écrasement supérieur (auto uniquement)</value>
   </data>
   <data name="Setting.BackGauge.DownsideSquashStop" xml:space="preserve">
-    <value>Position d'arrêt butée arrière
+    <value>Position d'arrêt butée arrière
  - Écrasement inférieur (auto uniquement)</value>
   </data>
   <data name="Setting.BackGauge.OutsideSquashStop" xml:space="preserve">
-    <value>Position d'arrêt butée arrière
+    <value>Position d'arrêt butée arrière
  - Écrasement vers l'extérieur (auto uniquement)</value>
   </data>
   <data name="Setting.BackGauge.OpenUpsideSquashStop" xml:space="preserve">
-    <value>Position d'arrêt butée arrière
+    <value>Position d'arrêt butée arrière
  - Écrasement supérieur ouvert (auto uniquement)</value>
   </data>
   <data name="Setting.BackGauge.OpenDownsideSquashStop" xml:space="preserve">
-    <value>Position d'arrêt butée arrière 
+    <value>Position d'arrêt butée arrière 
  - Écrasement inférieur ouvert (auto uniquement)</value>
   </data>
   <data name="Setting.Flip.TableToClampDistance" xml:space="preserve">
@@ -1466,7 +1521,7 @@ après dernier cintrage</value>
     <value>Décalage angle formé mesuré</value>
   </data>
   <data name="Setting.AngleMap.FoldAngleRange" xml:space="preserve">
-    <value>Plage d'angle du volet
+    <value>Plage d'angle du volet
   (angle formé)</value>
   </data>
   <data name="Setting.AngleMap.BottomOffset" xml:space="preserve">
@@ -1491,15 +1546,15 @@ après dernier cintrage</value>
     <value>Position d'alimentation</value>
   </data>
   <data name="Setting.Action.DecoupleServoZero" xml:space="preserve">
-    <value>Découplage servo
+    <value>Découplage servo
   retour à zéro</value>
   </data>
   <data name="Setting.Action.LoadImageFile" xml:space="preserve">
-    <value>  Importer  
+    <value>  Importer  
 fichier image</value>
   </data>
   <data name="Setting.Action.LoadAdvancedParameters" xml:space="preserve">
-    <value>  Importer  
+    <value>  Importer  
 paramètres avancés</value>
   </data>
   <data name="Setting.Action.SaveAngleMap" xml:space="preserve">
@@ -1515,7 +1570,7 @@ paramètres avancés</value>
     <value> Suppr.</value>
   </data>
   <data name="Setting.AngleMap.OffsetHint" xml:space="preserve">
-    <value>Si l'angle formé est insuffisant, augmenter la compensation ;
+    <value>Si l'angle formé est insuffisant, augmenter la compensation ;
 si l'angle formé est excessif, diminuer la compensation.</value>
   </data>
   <data name="Setting.AngleMap.OffsetNumeric" xml:space="preserve">
@@ -1687,7 +1742,7 @@ si l'angle formé est excessif, diminuer la compensation.</value>
     <value>Ordre de cintrage :</value>
   </data>
   <data name="AutoSet.Label.PendingSlitWidth" xml:space="preserve">
-    <value>Largeur de plaque
+    <value>Largeur de plaque
 à refendre :</value>
   </data>
   <data name="AutoView.NextAction.FlipComplete" xml:space="preserve">
@@ -1714,6 +1769,12 @@ si l'angle formé est excessif, diminuer la compensation.</value>
   <data name="SemiAuto.Action.SquashPrefix" xml:space="preserve">
     <value>Écrasement </value>
   </data>
+  <data name="SemiAuto.Action.MidPreformPrefix" xml:space="preserve">
+    <value>Prépli central </value>
+  </data>
+  <data name="SemiAuto.Action.MidSquashPrefix" xml:space="preserve">
+    <value>Écrasement central </value>
+  </data>
   <data name="SemiAuto.Action.OpenSquashPrefix" xml:space="preserve">
     <value>Ouverture-écrasement </value>
   </data>
@@ -1729,4 +1790,465 @@ si l'angle formé est excessif, diminuer la compensation.</value>
   <data name="Manual.Error.ActionFailed" xml:space="preserve">
     <value>Échec de {0} : {1}</value>
   </data>
+  <data name="Auto.Label.TaperHeadSquash" xml:space="preserve">
+    <value>Écrasement tête</value>
+  </data>
+  <data name="Auto.Label.TaperTailSquash" xml:space="preserve">
+    <value>Écrasement queue</value>
+  </data>
+  <data name="Manual.Prompt.PushRequired.Title" xml:space="preserve">
+    <value>Poussée requise</value>
+  </data>
+  <data name="Manual.Prompt.PushRequired.Message" xml:space="preserve">
+    <value>L’étape {0} exige une poussée. Poussez la tôle jusqu’à la butée arrière avant de continuer.</value>
+  </data>
+  <data name="AutoView.Warning.CollisionHard" xml:space="preserve">
+    <value>ARRÊT : collision de la tôle à l’étape {0} : {1}</value>
+  </data>
+  <data name="AutoView.Warning.CollisionHardManual" xml:space="preserve">
+    <value>AVERTISSEMENT : collision de la tôle à l’étape {0} : {1}. Ce plan personnalisé peut continuer après confirmation lors de l’envoi.</value>
+  </data>
+  <data name="AutoView.Warning.CollisionSoft" xml:space="preserve">
+    <value>ATTENTION : à l’étape {0}, le jeu de la tôle est inférieur à 2 mm de : {1}</value>
+  </data>
+  <data name="AutoView.Warning.CollisionAreaSegments" xml:space="preserve">
+    <value>{0} (segment {1})</value>
+  </data>
+  <data name="AutoView.Validation.BlockedTitle" xml:space="preserve">
+    <value>Échec de l’envoi en production</value>
+  </data>
+  <data name="AutoView.Validation.ConfirmTitle" xml:space="preserve">
+    <value>Confirmer le plan à risque</value>
+  </data>
+  <data name="AutoView.Validation.ContinuePrompt" xml:space="preserve">
+    <value>Le risque suivant a été détecté :&#xD;&#xA;&#xD;&#xA;{0}&#xD;&#xA;&#xD;&#xA;Continuer la génération et l’envoi de ce plan ?</value>
+  </data>
+  <data name="AutoView.Validation.EmptySteps" xml:space="preserve">
+    <value>Aucune étape de pliage n’est disponible pour confirmation.</value>
+  </data>
+  <data name="AutoView.Validation.CapacityExceeded" xml:space="preserve">
+    <value>Les {0} étapes de production dépassent la capacité de {1} étapes de la table semi-automatique de l’API.</value>
+  </data>
+  <data name="AutoView.Validation.StructuralFailure" xml:space="preserve">
+    <value>{0} : {1}</value>
+  </data>
+  <data name="AutoView.Validation.Passed" xml:space="preserve">
+    <value>Le plan d’implantation actuel a réussi la validation.</value>
+  </data>
+  <data name="AutoView.Validation.ManualHardSummary" xml:space="preserve">
+    <value>{0} : Avertissement de risque : le profil plié présente une interférence dure avec une zone de collision définie. Ce plan a été réglé manuellement par l’opérateur. Ne continuer qu’après vérification du jeu réel, des positions des pinces/tabliers et de la séquence de pliage.&#xD;&#xA;Classification du contrôle : {1}&#xD;&#xA;Ingénierie : {2}</value>
+  </data>
+  <data name="AutoView.Validation.BlockedHardSummary" xml:space="preserve">
+    <value>{0} : Bloqué : le plan de pliage actuel a échoué au contrôle de faisabilité mécanique. Vérifier le profil, la position de la butée arrière et la séquence avant de relancer la génération.&#xD;&#xA;Classification du contrôle : {1}&#xD;&#xA;Ingénierie : {2}</value>
+  </data>
+  <data name="AutoView.Validation.AcceptedSummary" xml:space="preserve">
+    <value>{0} : {1} Ingénierie : {2}</value>
+  </data>
+  <data name="AutoView.Validation.Recommended" xml:space="preserve">
+    <value>Une séquence de pliage recommandée a été générée.</value>
+  </data>
+  <data name="AutoView.Validation.ReviewRisk" xml:space="preserve">
+    <value>Une séquence recommandée a été générée, mais le risque suivant doit être vérifié : {0}</value>
+  </data>
+  <data name="AutoView.Validation.Failure.NoSteps" xml:space="preserve">
+    <value>La validation des étapes a échoué car le générateur n’a produit aucune étape exécutable.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.SemiAutoCapacity" xml:space="preserve">
+    <value>La validation des étapes a échoué car leur nombre dépasse la capacité de la table semi-automatique de l’API.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.UnknownAction" xml:space="preserve">
+    <value>La validation des étapes a échoué car un type d’action semi-automatique n’est pas défini.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.GripTypeRange" xml:space="preserve">
+    <value>La validation des étapes a échoué car un type de préhension est hors de la plage autorisée 0..2.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.GripPositionRange" xml:space="preserve">
+    <value>La validation des étapes a échoué car la marge de préhension plus la position minimale de butée n’est pas inférieure à la longueur de tôle restante.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.PackingRange" xml:space="preserve">
+    <value>La validation des étapes a échoué car au moins une valeur dépasse la plage de codage short de l’API.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.CoordinateIndexOutOfRange" xml:space="preserve">
+    <value>La validation des étapes a échoué car une étape de pliage ou d’écrasement référence un point hors du profil actuel.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.InvalidSquash" xml:space="preserve">
+    <value>La validation de l’écrasement a échoué car le mode, l’angle ou la structure des étapes consécutives ne respecte pas les règles de génération.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.HardCollision" xml:space="preserve">
+    <value>Le contrôle des limites mécaniques a échoué car le profil plié présente un risque de collision bloquant.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.PostFlipBelowFeed" xml:space="preserve">
+    <value>Le contrôle après retournement a échoué : un point du profil formé se trouve à plus de 2 mm sous le plan d'alimentation après le retournement à 180° ; il s'agit d'une collision dure.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.SoftCollision" xml:space="preserve">
+    <value>Le contrôle de jeu a détecté le profil près d’une pince ou d’un tablier ; une pénalité souple est appliquée sans rejet dur.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.BackGaugeWidth" xml:space="preserve">
+    <value>Le contrôle de plage de la butée arrière a détecté une position supérieure au maximum configuré.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.OvergripHeight" xml:space="preserve">
+    <value>Le contrôle préhension/poussée indique que cette étape doit utiliser la poussée plutôt que la préhension ou la sur-préhension.</value>
+  </data>
+  <data name="AutoView.Validation.Failure.Unclassified" xml:space="preserve">
+    <value>Contrôle non classé. Vérifier les champs d’ingénierie code, hard, backstop et le type de préhension de l’étape.</value>
+  </data>
+  <data name="AutoView.Validation.GenerationFailure" xml:space="preserve">
+    <value>{0} : {1}</value>
+  </data>
+  <data name="AutoView.Validation.NoEvaluableCandidates" xml:space="preserve">
+    <value>Aucune séquence de pliage évaluable n’a été générée.</value>
+  </data>
+  <data name="AutoView.Validation.AllCandidatesRejected" xml:space="preserve">
+    <value>Toutes les séquences candidates ont échoué au contrôle de faisabilité.</value>
+  </data>
+  <data name="AutoView.Validation.RejectedCandidateSummary" xml:space="preserve">
+    <value>{0} [{1}] : {2}&#xD;&#xA;Classification du contrôle : {3}&#xD;&#xA;Ingénierie : {4}</value>
+  </data>
+  <data name="AutoView.Validation.GenerationCheckList" xml:space="preserve">
+    <value>Les contrôles suivants ont été effectués avant l’envoi en mode semi-automatique :&#xD;&#xA;1. Données d’étape : présence des étapes, capacité de la table PLC, actions et modes d’écrasement définis, continuité des étapes spéciales, type de prise dans 0..2, plage short et coordonnées dans le profil courant.&#xD;&#xA;2. Butée arrière : les positions sont calculées par le générateur ; une position au-delà du maximum configuré réduit la priorité du candidat.&#xD;&#xA;3. Prise/poussée : le positionnement est valide si la longueur restante &gt; position minimale de butée + marge de prise ; marges 0 pour poussée, 5 pour prise et 25 pour prise longue.&#xD;&#xA;4. Sélection : quatre candidats standard sont comparés, puis un réordonnancement adjacent et une recherche bornée sont essayés si nécessaire.&#xD;&#xA;Résultat : des données invalides, une structure spéciale invalide ou une limite mécanique dure bloquent l’écriture ; une proximité ou un dépassement de butée réduit seulement la priorité.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashDataIncomplete" xml:space="preserve">
+    <value>La configuration d’écrasement ne contient pas toutes les données des bords de tête, de queue ou intermédiaires.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashModeUndefinedForEdge" xml:space="preserve">
+    <value>Le bord {0} possède une valeur de mode d’écrasement non définie : {1}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashEndAngleOutOfRange" xml:space="preserve">
+    <value>Le bord terminal {0} utilise le code d’angle {1:0.###}, hors de la plage 1..8.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashEdgeLengthNotPositive" xml:space="preserve">
+    <value>Le bord {0} utilise le mode {1}, mais sa longueur n’est pas positive.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashEndModeUnsupported" xml:space="preserve">
+    <value>Le bord terminal {0} ne prend pas en charge l’écrasement intermédiaire ; seuls None ou Double sont autorisés.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.DoubleSquashEndAngleOutOfRange" xml:space="preserve">
+    <value>Le bord terminal à double écrasement {0} doit utiliser Angle 1..8 ; valeur actuelle : {1:0.###}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashMiddleAngleInvalid" xml:space="preserve">
+    <value>Le bord intermédiaire {0} numéro {1} doit utiliser ±180° ; valeur actuelle : {2:0.###}°.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashModeUndefinedForStep" xml:space="preserve">
+    <value>L’étape {0} possède une valeur de mode d’écrasement non définie : {1}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashSequenceIncomplete" xml:space="preserve">
+    <value>La séquence {1} commençant à l’étape {0} ne contient pas le prépli ou une étape d’écrasement complète.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashSequenceMismatch" xml:space="preserve">
+    <value>La séquence {1} commençant à l’étape {0} n’est pas continue ou utilise des indices de bord incohérents.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.DoubleSquashSecondMissing" xml:space="preserve">
+    <value>La séquence de double écrasement commençant à l’étape {0} ne contient pas le second écrasement consécutif du même type.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.SquashSequenceTooLong" xml:space="preserve">
+    <value>La séquence {1} commençant à l’étape {0} contient plus d’étapes que la règle ne l’autorise.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.ActionUndefined" xml:space="preserve">
+    <value>L’étape {0} utilise un type d’action non défini : {1}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.GripTypeOutOfRange" xml:space="preserve">
+    <value>L’étape {0} utilise le type de prise {1}, hors de la plage 0..2.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.GripPositionInsufficient" xml:space="preserve">
+    <value>L’étape {0} avec {1} exige une longueur restante supérieure à {2:0.###} ; valeur actuelle : {3:0.###}.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.PackingValueOutOfRange" xml:space="preserve">
+    <value>L’étape {0} contient une valeur hors de la plage de conditionnement short.</value>
+  </data>
+  <data name="AutoView.Validation.Detail.CoordinateIndexOutOfRange" xml:space="preserve">
+    <value>L’étape {0} référence l’indice de coordonnée {1}, hors du profil courant.</value>
+  </data>
+  <data name="AutoView.Protocol.MidSquashCapabilityMissing" xml:space="preserve">
+    <value>Le PLC cible ne déclare pas la capacité du protocole d’écrasement intermédiaire V1. Le téléchargement est refusé sans conversion en pliage normal.</value>
+  </data>
+  <data name="AutoView.Protocol.ExtensionLengthInsufficient" xml:space="preserve">
+    <value>La zone d’extension semi-automatique est trop courte : {0} requis, {1} disponible.</value>
+  </data>
+  <data name="AutoView.Protocol.StepCapacityExceeded" xml:space="preserve">
+    <value>Le nombre d’étapes semi-automatiques {0} dépasse la limite du protocole d’extension : {1}.</value>
+  </data>
+  <data name="AutoView.Protocol.MidSquashStageInvalid" xml:space="preserve">
+    <value>L’étape {0} contient une phase d’écrasement intermédiaire incomplète ou dans un ordre incorrect.</value>
+  </data>
+  <data name="AutoView.Protocol.MidSquashFinalStageMissing" xml:space="preserve">
+    <value>La séquence d’écrasement intermédiaire ne contient pas sa phase finale.</value>
+  </data>
+  <data name="AutoView.CollisionArea.MachineInterior" xml:space="preserve">
+    <value>Zone interdite intérieure</value>
+  </data>
+  <data name="AutoView.CollisionArea.UpperClamp" xml:space="preserve">
+    <value>Pince supérieure</value>
+  </data>
+  <data name="AutoView.CollisionArea.LowerClamp" xml:space="preserve">
+    <value>Pince inférieure</value>
+  </data>
+  <data name="AutoView.CollisionArea.UpperFlapParked" xml:space="preserve">
+    <value>Zone de stationnement du tablier supérieur</value>
+  </data>
+  <data name="AutoView.CollisionArea.LowerFlapParked" xml:space="preserve">
+    <value>Zone de stationnement du tablier inférieur</value>
+  </data>
+  <data name="AutoView.CollisionArea.UpperFlapSweep" xml:space="preserve">
+    <value>Balayage du tablier supérieur</value>
+  </data>
+  <data name="AutoView.CollisionArea.LowerFlapSweep" xml:space="preserve">
+    <value>Balayage du tablier inférieur</value>
+  </data>
+  <data name="AutoView.CollisionArea.PostFlipBelowFeed" xml:space="preserve">
+    <value>Profil après retournement à plus de 2 mm sous le plan d'alimentation</value>
+  </data>
+  <data name="AutoView.CollisionArea.Unknown" xml:space="preserve">
+    <value>Zone de collision inconnue</value>
+  </data>
+  <data name="AutoView.Label.RuntimeMessages" xml:space="preserve">
+    <value>Messages d'ex&#xE9;cution :</value>
+  </data>
+  <data name="AutoView.PlanSummary.Current" xml:space="preserve">
+    <value>Actuel {0}/{1}  RP:{2:0.###}</value>
+  </data>
+  <data name="AutoView.PlanSummary.Confirmed" xml:space="preserve">
+    <value>Plan confirm&#xE9;</value>
+  </data>
+  <data name="AutoView.PlanSummary.Custom" xml:space="preserve">
+    <value>Plan personnalis&#xE9;</value>
+  </data>
+  <data name="AutoView.PlanSummary.Saved" xml:space="preserve">
+    <value>Plan enregistr&#xE9;</value>
+  </data>
+  <data name="AutoView.Runtime.SemiAutoSequenceGenerated" xml:space="preserve">
+    <value>&#xC9;tapes semi-automatiques g&#xE9;n&#xE9;r&#xE9;es : {0}.</value>
+  </data>
+  <data name="Setting.Action.IoDiagnostics" xml:space="preserve"><value>Diagnostic&#xD;&#xA;IO</value></data>
+  <data name="SubOPIO.Title" xml:space="preserve"><value>Diagnostic des signaux IO</value></data>
+  <data name="SubOPIO.Inputs" xml:space="preserve"><value>Signaux d'entr&#xE9;e</value></data>
+  <data name="SubOPIO.Outputs" xml:space="preserve"><value>Signaux de sortie (lecture seule)</value></data>
+  <data name="SubOPIO.Digital" xml:space="preserve"><value>Num&#xE9;rique</value></data>
+  <data name="SubOPIO.Analog" xml:space="preserve"><value>Analogique</value></data>
+  <data name="SubOPIO.ProcessSteps" xml:space="preserve"><value>&#xC9;tapes du processus</value></data>
+  <data name="SubOPIO.ProcessUnit" xml:space="preserve"><value>Unit&#xE9; fonctionnelle</value></data>
+  <data name="SubOPIO.ArrayIndex" xml:space="preserve"><value>Indice du tableau</value></data>
+  <data name="SubOPIO.PlcPath" xml:space="preserve"><value>Chemin PLC</value></data>
+  <data name="SubOPIO.CurrentStep" xml:space="preserve"><value>&#xC9;tape actuelle</value></data>
+  <data name="SubOPIO.Previous" xml:space="preserve"><value>Module pr&#xE9;c&#xE9;dent</value></data>
+  <data name="SubOPIO.Next" xml:space="preserve"><value>Module suivant</value></data>
+  <data name="SubOPIO.Channel" xml:space="preserve"><value>Canal</value></data>
+  <data name="SubOPIO.Symbol" xml:space="preserve"><value>Symbole PLC</value></data>
+  <data name="SubOPIO.Description" xml:space="preserve"><value>Description</value></data>
+  <data name="SubOPIO.State" xml:space="preserve"><value>&#xC9;tat</value></data>
+  <data name="SubOPIO.Connected" xml:space="preserve"><value>PLC connect&#xE9;</value></data>
+  <data name="SubOPIO.Disconnected" xml:space="preserve"><value>PLC d&#xE9;connect&#xE9;</value></data>
+  <data name="SubOPIO.ReadFailed" xml:space="preserve"><value>&#xC9;chec de lecture IO</value></data>
+  <data name="SubOPIO.NotInstalled" xml:space="preserve"><value>Aucun module correspondant</value></data>
+  <data name="MainFrm.Diagnostic.Header" xml:space="preserve"><value>DIAGNOSTIC | {0} | Étape {1} | PLC Step {2}</value></data>
+  <data name="MainFrm.Diagnostic.Action" xml:space="preserve"><value>Action actuelle : {0}</value></data>
+  <data name="MainFrm.Diagnostic.Missing" xml:space="preserve"><value>Conditions non satisfaites : {0}</value></data>
+  <data name="MainFrm.Diagnostic.Ready" xml:space="preserve"><value>Conditions satisfaites ; changement d’état en cours</value></data>
+  <data name="MainFrm.Diagnostic.Footer" xml:space="preserve"><value>Suivant : PLC Step {0} | Temps dans l’état : {1:0.0} s</value></data>
+  <data name="MainFrm.Diagnostic.ConditionSeparator" xml:space="preserve"><value> ; </value></data>
+  <data name="MainFrm.Diagnostic.Process.SemiAuto" xml:space="preserve"><value>Production semi-automatique</value></data>
+  <data name="MainFrm.Diagnostic.Process.Unknown" xml:space="preserve"><value>Processus inconnu</value></data>
+  <data name="MainFrm.Diagnostic.Action.Initialize" xml:space="preserve"><value>Initialiser la séquence</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionBackGauge" xml:space="preserve"><value>Positionner la butée arrière</value></data>
+  <data name="MainFrm.Diagnostic.Action.LockGripper" xml:space="preserve"><value>Verrouiller la pince de butée</value></data>
+  <data name="MainFrm.Diagnostic.Action.ClampWorkpiece" xml:space="preserve"><value>Serrer la pièce</value></data>
+  <data name="MainFrm.Diagnostic.Action.WaitFoldPedal" xml:space="preserve"><value>Attendre la pédale de pliage</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionApron" xml:space="preserve"><value>Positionner le tablier de pliage</value></data>
+  <data name="MainFrm.Diagnostic.Action.Fold" xml:space="preserve"><value>Effectuer le pliage</value></data>
+  <data name="MainFrm.Diagnostic.Action.Squash" xml:space="preserve"><value>Effectuer l’écrasement</value></data>
+  <data name="MainFrm.Diagnostic.Action.Slit" xml:space="preserve"><value>Effectuer le refendage</value></data>
+  <data name="MainFrm.Diagnostic.Action.ReleaseGripper" xml:space="preserve"><value>Libérer la pince de butée</value></data>
+  <data name="MainFrm.Diagnostic.Action.ReleaseClamp" xml:space="preserve"><value>Ouvrir le serre-flan</value></data>
+  <data name="MainFrm.Diagnostic.Action.Flip" xml:space="preserve"><value>Retourner la tôle</value></data>
+  <data name="MainFrm.Diagnostic.Action.Complete" xml:space="preserve"><value>Terminer la tâche</value></data>
+  <data name="MainFrm.Diagnostic.Action.MoveTable" xml:space="preserve"><value>Déplacer la table d’appui</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionClampGauge" xml:space="preserve"><value>Positionner le réglage d’épaisseur</value></data>
+  <data name="MainFrm.Diagnostic.Action.LoadMaterial" xml:space="preserve"><value>Charger la tôle</value></data>
+  <data name="MainFrm.Diagnostic.Action.InternalTransition" xml:space="preserve"><value>Transition interne en cours</value></data>
+  <data name="MainFrm.Diagnostic.Condition.BackGaugeTask" xml:space="preserve"><value>Tâche de butée arrière inachevée</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampTask" xml:space="preserve"><value>Tâche de serrage inachevée</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ApronTask" xml:space="preserve"><value>Tâche du tablier inachevée</value></data>
+  <data name="MainFrm.Diagnostic.Condition.TableTask" xml:space="preserve"><value>Tâche de table inachevée</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SlitterTask" xml:space="preserve"><value>Tâche de refendage inachevée</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FoldPedal" xml:space="preserve"><value>Pédale de pliage non actionnée</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GripperLocked" xml:space="preserve"><value>Pince de butée non verrouillée</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GripperUnlocked" xml:space="preserve"><value>Pince de butée non libérée</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampPressure" xml:space="preserve"><value>Pression de serrage non atteinte</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampBelowHalf" xml:space="preserve"><value>Serre-flan hors hauteur de demi-serrage</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GaugingFront" xml:space="preserve"><value>Position avant non atteinte</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GaugingMid" xml:space="preserve"><value>Position médiane non atteinte</value></data>
+  <data name="MainFrm.Diagnostic.Condition.GaugingRear" xml:space="preserve"><value>Position arrière non atteinte</value></data>
+  <data name="MainFrm.Diagnostic.Condition.BottomSlideWork" xml:space="preserve"><value>Glissière inférieure hors position de travail</value></data>
+  <data name="MainFrm.Diagnostic.Condition.TopSlideWork" xml:space="preserve"><value>Glissière supérieure hors position de travail</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ClampHeight" xml:space="preserve"><value>Hauteur cible du serre-flan non atteinte</value></data>
+  <data name="MainFrm.Diagnostic.Condition.BackGaugeSettled" xml:space="preserve"><value>Temporisation de stabilisation inachevée</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ApronHome" xml:space="preserve"><value>Signal d’origine du tablier absent</value></data>
+  <data name="MainFrm.Diagnostic.Condition.ProcessRoute" xml:space="preserve"><value>Branche de processus incompatible ou non implémentée</value></data>
+  <data name="MainFrm.Diagnostic.Process.FeedAuto" xml:space="preserve"><value>Alimentation automatique</value></data>
+  <data name="MainFrm.Diagnostic.Process.SlitterAuto" xml:space="preserve"><value>Refendage automatique</value></data>
+  <data name="MainFrm.Diagnostic.Process.WholeReset" xml:space="preserve"><value>Réinitialisation machine</value></data>
+  <data name="MainFrm.Diagnostic.Process.RopeRecovery" xml:space="preserve"><value>Récupération sécurité câble</value></data>
+  <data name="MainFrm.Diagnostic.Process.BackGauge" xml:space="preserve"><value>Unité de positionnement butée arrière</value></data>
+  <data name="MainFrm.Diagnostic.Process.Table" xml:space="preserve"><value>Unité de table auxiliaire</value></data>
+  <data name="MainFrm.Diagnostic.Process.FeedAxis" xml:space="preserve"><value>Unité d’axe d’alimentation</value></data>
+  <data name="MainFrm.Diagnostic.Process.BackGaugeHome" xml:space="preserve"><value>Unité de référencement butée arrière</value></data>
+  <data name="MainFrm.Diagnostic.Process.Clamp" xml:space="preserve"><value>Unité de mouvement de serrage</value></data>
+  <data name="MainFrm.Diagnostic.Process.Slitter" xml:space="preserve"><value>Unité d’actionnement de refendage</value></data>
+  <data name="MainFrm.Diagnostic.Process.TopSlide" xml:space="preserve"><value>Unité coulissante tablier supérieur</value></data>
+  <data name="MainFrm.Diagnostic.Process.BottomSlide" xml:space="preserve"><value>Unité coulissante tablier inférieur</value></data>
+  <data name="MainFrm.Diagnostic.Process.TopFold" xml:space="preserve"><value>Unité de pliage tablier supérieur</value></data>
+  <data name="MainFrm.Diagnostic.Process.BottomFold" xml:space="preserve"><value>Unité de pliage tablier inférieur</value></data>
+  <data name="MainFrm.Diagnostic.Action.PositionFeed" xml:space="preserve"><value>Positionner le mécanisme d’alimentation</value></data>
+  <data name="MainFrm.Diagnostic.Action.PickSheet" xml:space="preserve"><value>Saisir la tôle</value></data>
+  <data name="MainFrm.Diagnostic.Action.ReleaseSheet" xml:space="preserve"><value>Libérer la tôle</value></data>
+  <data name="MainFrm.Diagnostic.Action.WaitFeedStart" xml:space="preserve"><value>Attendre les conditions de démarrage alimentation</value></data>
+  <data name="MainFrm.Diagnostic.Action.InitializeSlitter" xml:space="preserve"><value>Initialiser le refendage automatique</value></data>
+  <data name="MainFrm.Diagnostic.Action.ResetMachine" xml:space="preserve"><value>Réinitialiser la machine</value></data>
+  <data name="MainFrm.Diagnostic.Action.RopeRecovery" xml:space="preserve"><value>Effectuer la récupération sécurité câble</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FeedTask" xml:space="preserve"><value>Tâche de l’axe d’alimentation non terminée</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FeedPosition" xml:space="preserve"><value>Position cible d’alimentation non atteinte</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup1On" xml:space="preserve"><value>Retour de prise ventouse 1 absent</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup2On" xml:space="preserve"><value>Retour de prise ventouse 2 absent</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup1Released" xml:space="preserve"><value>Ventouse 1 non libérée</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SuctionCup2Released" xml:space="preserve"><value>Ventouse 2 non libérée</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SheetDetect1" xml:space="preserve"><value>Condition détection tôle 1 non satisfaite</value></data>
+  <data name="MainFrm.Diagnostic.Condition.SheetDetect2" xml:space="preserve"><value>Condition détection tôle 2 non satisfaite</value></data>
+  <data name="MainFrm.Diagnostic.Condition.FeedEnabled" xml:space="preserve"><value>Condition d’activation alimentation non satisfaite</value></data>
+  <data name="MainFrm.Diagnostic.Condition.Delay" xml:space="preserve"><value>Temporisation de stabilisation non terminée</value></data>
+  <data name="MainFrm.Diagnostic.Condition.LoadMaterialSwitch" xml:space="preserve"><value>Commande de chargement ou confirmation de prise absente</value></data>
+  <data name="MainFrm.Diagnostic.Condition.RopeReset" xml:space="preserve"><value>Le contact d’arrêt à câble n’est pas réarmé</value></data>
+  <data name="AutoView.Action.Show3D" xml:space="preserve"><value>Vue 3D</value></data>
+  <data name="AutoView.Action.Show2D" xml:space="preserve"><value>Vue 2D</value></data>
+  <data name="AutoView.Action.Reset3DView" xml:space="preserve"><value>Réinitialiser</value></data>
+  <data name="AutoView.Warning.Preview3DSafety" xml:space="preserve"><value>Faites glisser pour pivoter et utilisez la molette pour zoomer. Rouge : interférence ; jaune : proximité. Cet aperçu ne remplace pas le verrouillage de sécurité API.</value></data>
+  <data name="AutoView.Warning.Preview3DArcInterference" xml:space="preserve"><value>Une interférence évidente existe sur la trajectoire en arc. Arrêtez et vérifiez. Cet aperçu ne remplace pas le verrouillage de sécurité API.</value></data>
+  <data name="AutoView.Warning.Preview3DNoSheetLength" xml:space="preserve"><value>Longueur de tôle absente ; la profondeur est schématique.</value></data>
+  <data name="AutoView.Error.Preview3DUnavailable" xml:space="preserve"><value>L’aperçu 3D est indisponible. Utilisez l’aperçu 2D et vérifiez l’environnement graphique.</value></data>
+  <data name="OutFeed.Title" xml:space="preserve"><value>Plateforme de sortie</value></data>
+  <data name="OutFeed.Manual.Title" xml:space="preserve"><value>Commande manuelle</value></data>
+  <data name="OutFeed.Manual.Hint" xml:space="preserve"><value>Maintenir pour bouger, relâcher pour arrêter</value></data>
+  <data name="OutFeed.Manual.SlopeHint" xml:space="preserve"><value>Maintenir : pente&#xD;&#xA;Relâcher : à plat</value></data>
+  <data name="OutFeed.Manual.CylinderTitle" xml:space="preserve"><value>Commandes vérins</value></data>
+  <data name="OutFeed.Manual.State" xml:space="preserve"><value>État actuel</value></data>
+  <data name="OutFeed.Manual.UpperLimit" xml:space="preserve"><value>Fin de course haute E5.0</value></data>
+  <data name="OutFeed.Manual.LowerLimit" xml:space="preserve"><value>Fin de course basse E5.1</value></data>
+  <data name="OutFeed.Manual.RollerRunning" xml:space="preserve"><value>Retour convoyeur en marche</value></data>
+  <data name="OutFeed.Manual.ExtendedLimit" xml:space="preserve"><value>Fin de course sortie E5.2</value></data>
+  <data name="OutFeed.Manual.RetractedLimit" xml:space="preserve"><value>Fin de course rentrée E5.3</value></data>
+  <data name="OutFeed.Manual.SlopeCommand" xml:space="preserve"><value>Commande levage pente Q3.4</value></data>
+  <data name="OutFeed.Manual.CylinderState" xml:space="preserve"><value>Extension : {0} | Pente : {1}</value></data>
+  <data name="OutFeed.Manual.ModeRequired" xml:space="preserve"><value>Passer en mode manuel</value></data>
+  <data name="OutFeed.Manual.Ready" xml:space="preserve"><value>Réglage manuel disponible</value></data>
+  <data name="OutFeed.Manual.InterlockReady" xml:space="preserve"><value>Interverrouillages validés. Mouvement manuel autorisé.</value></data>
+  <data name="OutFeed.Manual.InterlockBlocked" xml:space="preserve"><value>Mouvement bloqué. Vérifier le mode manuel et la position.</value></data>
+  <data name="OutFeed.Mechanism.Push" xml:space="preserve"><value>Extension plateforme</value></data>
+  <data name="OutFeed.Mechanism.Lift" xml:space="preserve"><value>Servo de levage</value></data>
+  <data name="OutFeed.Mechanism.Slope" xml:space="preserve"><value>Vérin de pente</value></data>
+  <data name="OutFeed.Mechanism.Roller" xml:space="preserve"><value>Rouleaux de sortie</value></data>
+  <data name="OutFeed.Single.Title" xml:space="preserve"><value>Mouvements unitaires</value></data>
+  <data name="OutFeed.Action.Extend" xml:space="preserve"><value>Sortir</value></data>
+  <data name="OutFeed.Action.Retract" xml:space="preserve"><value>Rentrer</value></data>
+  <data name="OutFeed.Action.LiftUp" xml:space="preserve"><value>Monter</value></data>
+  <data name="OutFeed.Action.LiftDown" xml:space="preserve"><value>Descendre</value></data>
+  <data name="OutFeed.Action.SlopeUp" xml:space="preserve"><value>Lever la pente</value></data>
+  <data name="OutFeed.Action.RollerForward" xml:space="preserve"><value>Convoyeur avant</value></data>
+  <data name="OutFeed.Action.RollerReverse" xml:space="preserve"><value>Convoyeur arrière</value></data>
+  <data name="OutFeed.Action.ClearConfirm" xml:space="preserve"><value>Plateforme vide</value></data>
+  <data name="OutFeed.Action.Ack" xml:space="preserve"><value>Acquitter</value></data>
+  <data name="OutFeed.Action.Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="OutFeed.Action.ExecutePush" xml:space="preserve"><value>Déplacer table</value></data>
+  <data name="OutFeed.Action.ExecuteLift" xml:space="preserve"><value>Déplacer levage</value></data>
+  <data name="OutFeed.Action.ExecuteSlope" xml:space="preserve"><value>Régler pente</value></data>
+  <data name="OutFeed.Action.ExecuteRoller" xml:space="preserve"><value>Lancer convoyeur</value></data>
+  <data name="OutFeed.Param.LiftTarget" xml:space="preserve"><value>Cible levage ({0})</value></data>
+  <data name="OutFeed.Param.LiftSpeed" xml:space="preserve"><value>Vitesse levage ({0}/s)</value></data>
+  <data name="OutFeed.Param.RollerDistance" xml:space="preserve"><value>Distance convoyeur ({0})</value></data>
+  <data name="OutFeed.Param.RollerTime" xml:space="preserve"><value>Temps convoyeur (s)</value></data>
+  <data name="OutFeed.Param.RollerSpeed" xml:space="preserve"><value>Vitesse convoyeur ({0}/s)</value></data>
+  <data name="OutFeed.Param.RollerType" xml:space="preserve"><value>Mode convoyeur</value></data>
+  <data name="OutFeed.Param.PushTarget" xml:space="preserve"><value>Cible plateforme</value></data>
+  <data name="OutFeed.Param.SlopeTarget" xml:space="preserve"><value>Cible pente</value></data>
+  <data name="OutFeed.Option.Distance" xml:space="preserve"><value>Distance relative</value></data>
+  <data name="OutFeed.Option.Timed" xml:space="preserve"><value>Marche temporisée</value></data>
+  <data name="OutFeed.Option.Extended" xml:space="preserve"><value>Sortie</value></data>
+  <data name="OutFeed.Option.Retracted" xml:space="preserve"><value>Rentrée</value></data>
+  <data name="OutFeed.Option.Slope" xml:space="preserve"><value>Inclinée</value></data>
+  <data name="OutFeed.Option.Flat" xml:space="preserve"><value>À plat</value></data>
+  <data name="OutFeed.Status.Fault" xml:space="preserve"><value>Défaut OF{0}</value></data>
+  <data name="OutFeed.Status.Busy" xml:space="preserve"><value>En cours | Étape {0}</value></data>
+  <data name="OutFeed.Status.Done" xml:space="preserve"><value>Mouvement terminé</value></data>
+  <data name="OutFeed.Status.ReadyToReceive" xml:space="preserve"><value>Prête à recevoir</value></data>
+  <data name="OutFeed.Status.Ready" xml:space="preserve"><value>Prête</value></data>
+  <data name="OutFeed.Status.Idle" xml:space="preserve"><value>Activée, en attente</value></data>
+  <data name="OutFeed.Status.Unavailable" xml:space="preserve"><value>Désactivée ou axes non prêts</value></data>
+  <data name="OutFeed.Status.Disconnected" xml:space="preserve"><value>Automate hors ligne</value></data>
+  <data name="OutFeed.Feedback.Format" xml:space="preserve"><value>Plateforme : {0} | Levage : {1}&#xD;&#xA;Pente : {2} | Convoyeur : {3}</value></data>
+  <data name="OutFeed.State.Extended" xml:space="preserve"><value>Sortie</value></data>
+  <data name="OutFeed.State.Retracted" xml:space="preserve"><value>Rentrée</value></data>
+  <data name="OutFeed.State.Between" xml:space="preserve"><value>Intermédiaire</value></data>
+  <data name="OutFeed.State.WorkHeight" xml:space="preserve"><value>Hauteur travail</value></data>
+  <data name="OutFeed.State.Low" xml:space="preserve"><value>Basse</value></data>
+  <data name="OutFeed.State.Slope" xml:space="preserve"><value>Commande pente</value></data>
+  <data name="OutFeed.State.Flat" xml:space="preserve"><value>Commande à plat</value></data>
+  <data name="OutFeed.State.Running" xml:space="preserve"><value>En marche</value></data>
+  <data name="OutFeed.State.Stopped" xml:space="preserve"><value>Arrêté</value></data>
+  <data name="OutFeed.Warning.ClearRequired" xml:space="preserve"><value>Confirmer que la plateforme est vide</value></data>
+  <data name="OutFeed.Task.Format" xml:space="preserve"><value>Tâche {0} | Étape {1}</value></data>
+  <data name="OutFeed.Actual.Lift" xml:space="preserve"><value>Levage réel : {0} {1}</value></data>
+  <data name="OutFeed.Actual.Roller" xml:space="preserve"><value>Convoyeur : {0} {2} / {1} {2}/s</value></data>
+  <data name="OutFeed.Input.Unconfirmed" xml:space="preserve"><value>Non confirmé</value></data>
+  <data name="OutFeed.Input.SemiAutoRequired" xml:space="preserve"><value>Mode semi-auto requis</value></data>
+  <data name="OutFeed.Input.Pending" xml:space="preserve"><value>Attente retour automate</value></data>
+  <data name="OutFeed.Input.Confirmed" xml:space="preserve"><value>Confirmé</value></data>
+  <data name="OutFeed.Input.Invalid" xml:space="preserve"><value>Valeur non valide ou hors de la plage autorisée.</value></data>
+  <data name="Setting.OutFeed.Title" xml:space="preserve"><value>Paramètres techniques de sortie</value></data>
+  <data name="Setting.OutFeed.Entry" xml:space="preserve"><value>Paramètres&#xD;&#xA;de sortie</value></data>
+  <data name="Setting.OutFeed.Hint" xml:space="preserve"><value>Les valeurs sont préparées puis validées ensemble par l'automate après Appliquer.</value></data>
+  <data name="Setting.OutFeed.Enable" xml:space="preserve"><value>Fonction activée</value></data>
+  <data name="Setting.OutFeed.ValveValidated" xml:space="preserve"><value>Vanne de pente validée</value></data>
+  <data name="Setting.OutFeed.Apply" xml:space="preserve"><value>Appliquer</value></data>
+  <data name="Setting.OutFeed.Reload" xml:space="preserve"><value>Relire</value></data>
+  <data name="Setting.OutFeed.Column.Parameter" xml:space="preserve"><value>Paramètre</value></data>
+  <data name="Setting.OutFeed.Column.Value" xml:space="preserve"><value>Valeur modifiée</value></data>
+  <data name="Setting.OutFeed.Column.Unit" xml:space="preserve"><value>Unité</value></data>
+  <data name="Setting.OutFeed.Column.Readback" xml:space="preserve"><value>Retour automate</value></data>
+  <data name="Setting.OutFeed.Column.State" xml:space="preserve"><value>État</value></data>
+  <data name="Setting.OutFeed.State.Synced" xml:space="preserve"><value>Synchronisé</value></data>
+  <data name="Setting.OutFeed.State.Edited" xml:space="preserve"><value>À appliquer</value></data>
+  <data name="Setting.OutFeed.State.Invalid" xml:space="preserve"><value>Non valide</value></data>
+  <data name="Setting.OutFeed.State.Offline" xml:space="preserve"><value>Hors ligne</value></data>
+  <data name="Setting.OutFeed.Status.Loaded" xml:space="preserve"><value>Paramètres actuels de l'automate chargés.</value></data>
+  <data name="Setting.OutFeed.Status.Edited" xml:space="preserve"><value>Paramètres modifiés mais non appliqués.</value></data>
+  <data name="Setting.OutFeed.Status.Pending" xml:space="preserve"><value>Paramètres envoyés, validation automate en attente.</value></data>
+  <data name="Setting.OutFeed.Status.Applied" xml:space="preserve"><value>Paramètres acceptés et enregistrés par l'automate.</value></data>
+  <data name="Setting.OutFeed.Status.Rejected" xml:space="preserve"><value>Paramètres refusés. Vérifier les plages et l'ordre.</value></data>
+  <data name="Setting.OutFeed.Status.Disconnected" xml:space="preserve"><value>Automate hors ligne ; paramètres en lecture seule.</value></data>
+  <data name="Setting.OutFeed.Readback.Format" xml:space="preserve"><value>Réel : {0}</value></data>
+  <data name="Setting.OutFeed.Error.InvalidValue" xml:space="preserve"><value>« {0} » est non valide ou hors plage.</value></data>
+  <data name="Setting.OutFeed.Error.LiftOrder" xml:space="preserve"><value>Positions : Min logiciel &lt; Bas sûr &lt; Hauteur réception &lt; Max logiciel.</value></data>
+  <data name="Setting.OutFeed.Error.RollerTimeout" xml:space="preserve"><value>La durée temporisée doit être inférieure au délai du convoyeur.</value></data>
+  <data name="Setting.OutFeed.Error.ValveRequired" xml:space="preserve"><value>Valider le type de vanne sûre avant d'activer la sortie.</value></data>
+  <data name="Setting.OutFeed.Error.Disconnected" xml:space="preserve"><value>Communication automate déconnectée, application impossible.</value></data>
+  <data name="Setting.OutFeed.ConfirmDiscard" xml:space="preserve"><value>Abandonner les modifications non appliquées ?</value></data>
+  <data name="Setting.OutFeed.LiftLow" xml:space="preserve"><value>Position basse sûre</value></data>
+  <data name="Setting.OutFeed.LiftWork" xml:space="preserve"><value>Hauteur de réception</value></data>
+  <data name="Setting.OutFeed.LiftSoftMin" xml:space="preserve"><value>Limite logicielle minimale</value></data>
+  <data name="Setting.OutFeed.LiftSoftMax" xml:space="preserve"><value>Limite logicielle maximale</value></data>
+  <data name="Setting.OutFeed.LiftVelocity" xml:space="preserve"><value>Vitesse auto levage</value></data>
+  <data name="Setting.OutFeed.LiftAcceleration" xml:space="preserve"><value>Accélération levage</value></data>
+  <data name="Setting.OutFeed.LiftDeceleration" xml:space="preserve"><value>Décélération levage</value></data>
+  <data name="Setting.OutFeed.LiftJogVelocity" xml:space="preserve"><value>Vitesse manuelle levage</value></data>
+  <data name="Setting.OutFeed.LiftTolerance" xml:space="preserve"><value>Tolérance en position</value></data>
+  <data name="Setting.OutFeed.RollerVelocity" xml:space="preserve"><value>Vitesse auto convoyeur</value></data>
+  <data name="Setting.OutFeed.RollerJogVelocity" xml:space="preserve"><value>Vitesse manuelle convoyeur</value></data>
+  <data name="Setting.OutFeed.RollerDistance" xml:space="preserve"><value>Distance convoyeur par défaut</value></data>
+  <data name="Setting.OutFeed.RollerTime" xml:space="preserve"><value>Temps convoyeur par défaut</value></data>
+  <data name="Setting.OutFeed.PushTimeout" xml:space="preserve"><value>Délai vérin plateforme</value></data>
+  <data name="Setting.OutFeed.LiftTimeout" xml:space="preserve"><value>Délai mouvement levage</value></data>
+  <data name="Setting.OutFeed.RollerTimeout" xml:space="preserve"><value>Délai mouvement convoyeur</value></data>
+  <data name="Setting.OutFeed.TransferTimeout" xml:space="preserve"><value>Délai transfert pièce</value></data>
+  <data name="Setting.OutFeed.SlopeUpDelay" xml:space="preserve"><value>Stabilisation pente</value></data>
+  <data name="Setting.OutFeed.SlopeDownDelay" xml:space="preserve"><value>Stabilisation à plat</value></data>
+  <data name="Setting.OutFeed.SensorConfirmTime" xml:space="preserve"><value>Confirmation des fins de course</value></data>
+  <data name="AutoView.OutFeed.Status" xml:space="preserve"><value>Sortie : {0} | Étape {1}</value></data>
+  <data name="MainFrm.Action.OutFeed" xml:space="preserve"><value>Unité de&#xD;&#xA;sortie</value></data>
 </root>

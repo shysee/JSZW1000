@@ -230,6 +230,16 @@ namespace JSZW1000A
 
         public static float SpringTop = 0, SpringBtm = 0;
         public static int Lang = 0;
+        /// <summary>边挤压方式（与首尾 Angle 1–8 互斥；绘图录入后续专议）。</summary>
+        public enum SquashMode
+        {
+            None = 0,
+            /// <summary>中间挤压：中段单次压死边。</summary>
+            Mid = 1,
+            /// <summary>双挤压：连续两步挤压+二次后挡。</summary>
+            Double = 2,
+        }
+
         public struct LengAngle
         {
             public double Length;
@@ -238,7 +248,8 @@ namespace JSZW1000A
             public bool YinYang;
             public bool isRayAngle;
             public double RayAngle_R, RayAngle_Num;
-
+            /// <summary>None=常规/外侧(端 Angle1–8)；Mid=中间挤压；Double=双挤压。</summary>
+            public SquashMode 挤压方式;
         }
         public struct SemiAutoType
         {
@@ -247,13 +258,18 @@ namespace JSZW1000A
             public int 折弯序号;
             public int 行动类型, 松开高度, 折弯方向, 翻板收缩值, 抓取类型;
             public double 折弯角度, 后挡位置, 回弹值;
-            public int 长角序号;    //0:无挤压 1:首挤压 99:尾挤压
+            /// <summary>0=首挤压，99=尾挤压，1..98=中段边（中间/双挤压）。</summary>
+            public int 长角序号;
             public int 坐标序号;
             public int 重新抓取;
             public bool is色下;
             public double 锥度斜率;
-            public int 操作提示;    //0:不需要操作 1:翻面
+            public int 操作提示;    //0:不需要操作 1:翻面 2:外侧挤压人工放钳口
             public int 内外选择;    //0:A-B(A在外侧)     1:B-A (B在外侧)
+            /// <summary>ATT OutSideMode：折弯同步外压（HMI 决策；PLC 打包协议未扩字段前仅内存/步骤表保留）。</summary>
+            public bool 同步外压;
+            /// <summary>步骤所属挤压方式（HMI；不打包 PLC）。</summary>
+            public SquashMode 挤压方式;
         }
 
         public struct OrderType
@@ -262,6 +278,10 @@ namespace JSZW1000A
             public bool isSlitter = false;
             public bool 边做边分切启用 = false;
             public bool st逆序 = false, st色下 = false;
+            // 盒形/闭合件标记：置位时允许生成器为避免闭合碰撞而引入翻面（如 CM01）；
+            // 关闭时生成器优先无翻面折序（敞口件如 1234），仅当无翻面完全不可行才翻面。
+            // 现有近碰模型无法自动区分盒形与帽形，故由该显式标记决定，不改碰撞安全校验。
+            public bool 需翻面 = false;
             public double SlitterWid = 0;
             public double 边做边分切整板宽 = 0.0, 边做边分切前废料 = 0.0;
             public int 边做边分切块数 = 0;
@@ -274,6 +294,9 @@ namespace JSZW1000A
             public double TaperWidth = 0.0, TaperLength = 0.0;
             public bool 显示朝向已初始化 = false;
             public double 显示起始角度 = 180.0;
+            public bool 显示色面已初始化 = false;
+            public bool 显示色下 = false;
+            public readonly bool 当前显示色下 => 显示色面已初始化 ? 显示色下 : st色下;
             public bool 生产序列已生成 = false;
             public bool 半自动步骤已手动编辑 = false;
             public string SemiAutoPlanOrigin = "generated-selected";
@@ -298,6 +321,8 @@ namespace JSZW1000A
                 lstSemiAuto.Clear();
                 显示朝向已初始化 = false;
                 显示起始角度 = 180.0;
+                显示色面已初始化 = false;
+                显示色下 = false;
                 半自动步骤已手动编辑 = false;
                 SemiAutoPlanOrigin = "generated-selected";
                 for (int i = 0; i < 100; i++)
@@ -322,25 +347,48 @@ namespace JSZW1000A
         public SubWindows.SubOPAuto subOPAuto1 = null!;
         public SubWindows.SubOPAutoDraw subOPAutoDraw = null!;
         public SubWindows.SubOPAutoView subOPAutoView = null!;
+        private const string FoldPreviewButtonModePreview = "preview";
+        private const string FoldPreviewButtonModeLayout = "layout";
+        private const int AutoWorksheetQuickDraw = 0;
+        private const int AutoWorksheetSetup = 1;
+        private const int AutoWorksheetPreview = 2;
+        private const int AutoWorksheetProduction = 3;
+
+        private enum SemiAutoSendSource
+        {
+            FoldPreview = 0,
+            EngineeringSetup = 1,
+            FoldLayout = 2
+        }
+
+        // 未挂载自动页面时保持旧的“当前正式方案”语义；页面入口会显式覆盖此状态。
+        private SemiAutoSendSource currentSemiAutoSendSource = SemiAutoSendSource.FoldPreview;
         public SubWindows.SubCheckItem SubCheckItem = null!;
 
 
         //ADS
         private ArrayList notificationHandles = null!;
         private TcAdsClient adsClient = null!;
-        private static readonly bool LegacyAdsConnectDisabled = true;
+        //private static readonly bool LegacyAdsConnectDisabled = false;   //屏蔽PLC连接 true屏蔽；false启用（调试用）
+        private static readonly bool LegacyAdsConnectDisabled = true;   //屏蔽PLC连接 true屏蔽；false启用（调试用）
         public static bool AdsConn;
         public int hbb1;
         private int H_bArray, H_iArray, H_rArray;     //PLC变量对应的句柄
-        private int H_iSemiAuto, H_iAuto, H_rSlitter;     //PLC变量对应的句柄
+        private int H_iSemiAuto, H_iSemiAutoExt, H_iSemiAutoExtStatus, H_iAuto, H_rSlitter;     //PLC变量对应的句柄
         private int H_iAngleMapTop, H_iAngleMapBtm, H_iHeightMap;
         private int H_rAdvPara;
+        private short semiAutoDownloadToken;
 
         static public bool[] Hmi_bArray = new bool[300];
         static public Int16[] Hmi_iArray = new Int16[300];
         static public float[] Hmi_rArray = new float[300];
 
-        static public Int16[] Hmi_iSemiAuto = new Int16[300];
+        // 半自动步骤表：100 步 × 10 int/步 = 1000。与 PLC GVL.Hmi_iSemiAuto AT%MW8000:ARRAY[0..999] 一一对应
+        // （占 MW8000–8999，紧邻 AdvPara@MW9000，无重叠）。改此尺寸须同步 5 个 PLC 工程的 GVL 并重新下装。
+        static public Int16[] Hmi_iSemiAuto = new Int16[1000];
+        // 可选的半自动工艺扩展协议。旧十字段保持原义；旧 PLC 不提供对应符号时仅拒绝需要扩展能力的工艺。
+        static public Int16[] Hmi_iSemiAutoExt = new Int16[SemiAutoProtocolExtensionLength];
+        static public Int16[] Plc_iSemiAutoExtStatus = new Int16[SemiAutoProtocolStatusLength];
         static public Int16[] Hmi_iAuto = new Int16[300];
         static public float[] Hmi_rSlitter = new float[30];
         static public Int16[] Hmi_iAngleMapTop = new Int16[200];
@@ -366,6 +414,13 @@ namespace JSZW1000A
         //以下CONST变量的值,为Config.ini文件中  对应行号-1
         public const int L1_GlobalSwitch = 0, L2_ClampHeight = 12, L3_BackgaugeApron = 21;
         public const int L4_PresetLengths = 42, L5_PresetAngles = 54, L6_MachineSetup = 66, L7_ManualOldSelect = 77, L8_AutoFeedPara = 91, L9_OtherConfig = 96;
+        public const int FeedOffsetHmiRealIndex = 131;
+        public const int FeedPositionHmiRealIndex = 132;
+        public const int SetMoveFeedHmiRealIndex = 133;
+        public const int ClampFeedPositionHmiRealIndex = 134;
+        public const int ReleasePositionOffsetHmiRealIndex = 135;
+        public const int ReleasePositionOffsetConfigOffset = 10;
+        public const float DefaultReleasePositionOffset = 100.0F;
 
 
 
@@ -421,6 +476,18 @@ namespace JSZW1000A
             //}
         }
 
+        public void ShowSettingPage()
+        {
+            LoadSettingPage();
+        }
+
+        public void ShowHydraulicSettingPage()
+        {
+            SubWindows.SubOPHydraulic subOPHydraulic = new SubWindows.SubOPHydraulic(this);
+            subOPHydraulic.Show();
+            ShowSubWindow(subOPHydraulic);
+        }
+
         private void LoadSettingPage()
         {
             // 创建 SubOPSetting 实例并设置相关属性
@@ -430,8 +497,7 @@ namespace JSZW1000A
             subOPSetting.Show();
 
             // 清空 gpbSubWin 控件集合，并添加 subOPSetting 控件
-            gpbSubWin.Controls.Clear();
-            gpbSubWin.Controls.Add(subOPSetting);
+            ShowSubWindow(subOPSetting);
 
             // 设置按钮的前景色
             btn导航_设置.ForeColor = Color.FromArgb(96, 176, 255);
@@ -441,8 +507,8 @@ namespace JSZW1000A
             // 隐藏多个面板和按钮
             pnl锥度设定.Visible = false;
             pnl自动4视图.Visible = pnl角度尺寸.Visible = btn折弯预览.Visible = btn重置视图.Visible = false;
-            btn颜色侧翻.Visible = btn发送到半自动.Visible = btn撤消.Visible = btn重复.Visible = false;
-            btn构图完成.Visible = btn保存.Visible = btn另存为.Visible = btn手动强制.Visible = btnFeed.Visible = false;
+            btn三维.Visible = btn发送到半自动.Visible = btn旋转.Visible = btn颜色侧翻.Visible = false;
+            btn构图完成.Visible = btn保存.Visible = btn另存为.Visible = btn手动强制.Visible = btnFeed.Visible = btnOutFeed.Visible = false;
         }
 
         private void btn导航_分条_Click(object sender, EventArgs e)
@@ -453,8 +519,7 @@ namespace JSZW1000A
             subOPSlitter.Show();
 
             // 清空 gpbSubWin 中的控件并添加 SubOPSlitter 控件
-            gpbSubWin.Controls.Clear();
-            gpbSubWin.Controls.Add(subOPSlitter);
+            ShowSubWindow(subOPSlitter);
 
             // 设置按钮颜色，点击的按钮设置为指定颜色，其他导航按钮设置为白色
             btn导航_分条.ForeColor = Color.FromArgb(96, 176, 255);
@@ -463,8 +528,21 @@ namespace JSZW1000A
             // 隐藏多个面板和按钮
             pnl锥度设定.Visible = false;
             pnl自动4视图.Visible = pnl角度尺寸.Visible = btn折弯预览.Visible = btn重置视图.Visible = false;
-            btn颜色侧翻.Visible = btn发送到半自动.Visible = btn撤消.Visible = btn重复.Visible = false;
-            btn构图完成.Visible = btn保存.Visible = btn另存为.Visible = btn手动强制.Visible = btnFeed.Visible = false;
+            btn三维.Visible = btn发送到半自动.Visible = btn旋转.Visible = btn颜色侧翻.Visible = false;
+            btn构图完成.Visible = btn保存.Visible = btn另存为.Visible = btn手动强制.Visible = btnFeed.Visible = btnOutFeed.Visible = false;
+        }
+
+        public void ShowIoDiagnosticsPage()
+        {
+            SubWindows.SubOPIO subOPIO = new(this);
+            subOPIO.Show();
+            ShowSubWindow(subOPIO);
+
+            pnl锥度设定.Visible = false;
+            pnl自动4视图.Visible = pnl角度尺寸.Visible = btn折弯预览.Visible = btn重置视图.Visible = false;
+            btn三维.Visible = btn发送到半自动.Visible = btn旋转.Visible = btn颜色侧翻.Visible = false;
+            btn构图完成.Visible = btn保存.Visible = btn另存为.Visible =
+            btn手动强制.Visible = btnFeed.Visible = btnOutFeed.Visible = false;
         }
 
         private void 导航_CheckItem()
@@ -475,14 +553,13 @@ namespace JSZW1000A
             SubCheckItem.Show();
 
             // 清空 gpbSubWin 中的控件并添加 SubCheckItem 控件
-            gpbSubWin.Controls.Clear();
-            gpbSubWin.Controls.Add(SubCheckItem);
+            ShowSubWindow(SubCheckItem);
 
             // 显示 btn条款确定 按钮
             btn条款确定.Visible = true;
 
             // 隐藏部分按钮和面板
-            btn手动强制.Visible = btnFeed.Visible = btn保存.Visible = btn另存为.Visible = panel9.Visible = false;
+            btn手动强制.Visible = btnFeed.Visible = btnOutFeed.Visible = btn保存.Visible = btn另存为.Visible = panel9.Visible = false;
 
             // 隐藏面板和设置按钮颜色
             pnl锥度设定.Visible = false;
@@ -490,8 +567,8 @@ namespace JSZW1000A
             btn导航_自动.ForeColor = btn导航_库.ForeColor = btn导航_设置.ForeColor = btn导航_分条.ForeColor = Color.White;
 
             // 隐藏多个面板和按钮
-            pnl自动4视图.Visible = pnl角度尺寸.Visible = btn折弯预览.Visible = btn重置视图.Visible = btnFeed.Visible = false;
-            btn颜色侧翻.Visible = btn发送到半自动.Visible = btn撤消.Visible = btn重复.Visible = btn构图完成.Visible = false;
+            pnl自动4视图.Visible = pnl角度尺寸.Visible = btn折弯预览.Visible = btn重置视图.Visible = btnFeed.Visible = btnOutFeed.Visible = false;
+            btn三维.Visible = btn发送到半自动.Visible = btn旋转.Visible = btn颜色侧翻.Visible = btn构图完成.Visible = false;
         }
 
         private void btn导航_手动_Click(object sender, EventArgs e)
@@ -506,11 +583,10 @@ namespace JSZW1000A
             subOPManual.Show();
 
             // 清空 gpbSubWin 中的控件并添加 SubOPManual 控件
-            gpbSubWin.Controls.Clear();
-            gpbSubWin.Controls.Add(subOPManual);
+            ShowSubWindow(subOPManual);
 
             // 显示部分按钮和面板
-            panel9.Visible = btn手动强制.Visible = btnFeed.Visible = btn保存.Visible = btn另存为.Visible = true;
+            panel9.Visible = btn手动强制.Visible = btnOutFeed.Visible = btn保存.Visible = btn另存为.Visible = true;
 
             // 隐藏面板并设置按钮颜色
             pnl锥度设定.Visible = false;
@@ -519,9 +595,10 @@ namespace JSZW1000A
 
             // 隐藏多个面板和按钮
             pnl自动4视图.Visible = pnl角度尺寸.Visible = btn折弯预览.Visible = btn重置视图.Visible =  false;
-            btn颜色侧翻.Visible = btn发送到半自动.Visible = btn撤消.Visible = btn重复.Visible = btn构图完成.Visible = false;
+            btn三维.Visible = btn发送到半自动.Visible = btn旋转.Visible = btn颜色侧翻.Visible = btn构图完成.Visible = false;
 
             btnFeed.Visible = (ConfigData[L1_GlobalSwitch + 10] > 0);
+            btnOutFeed.ForeColor = Color.White;
             
         }
 
@@ -539,8 +616,7 @@ namespace JSZW1000A
             subOPLibrary.Show();
 
             // 清空 gpbSubWin 中的控件并添加 SubOPLibrary 控件
-            gpbSubWin.Controls.Clear();
-            gpbSubWin.Controls.Add(subOPLibrary);
+            ShowSubWindow(subOPLibrary);
 
             // 设置按钮颜色，点击的按钮设置为指定颜色，其他导航按钮设置为白色
             btn导航_库.ForeColor = Color.FromArgb(96, 176, 255);
@@ -549,7 +625,7 @@ namespace JSZW1000A
             // 隐藏面板和按钮
             pnl锥度设定.Visible = false;
             pnl自动4视图.Visible = pnl角度尺寸.Visible = btn折弯预览.Visible = btn重置视图.Visible = false;
-            btn颜色侧翻.Visible = btn发送到半自动.Visible = btn撤消.Visible = btn重复.Visible = btn构图完成.Visible = btn手动强制.Visible = btnFeed.Visible = false;
+            btn三维.Visible = btn发送到半自动.Visible = btn旋转.Visible = btn颜色侧翻.Visible = btn构图完成.Visible = btn手动强制.Visible = btnFeed.Visible = btnOutFeed.Visible = false;
         }
 
         public bool b条款确认 = false;
@@ -647,8 +723,8 @@ namespace JSZW1000A
                 lb工作单_角度尺寸.Font = lb工作单_角度.Font = lb工作单_尺寸.Font = lb工作单_比例.Font = new System.Drawing.Font("宋体", 12.75F);
                 lb锥度设定.Font = lb锥度设定状态.Font = new System.Drawing.Font("宋体", 11.25F);
 
-                btn条款确定.Font = btn构图完成.Font = btn手动强制.Font =
-                btn折弯预览.Font = btn重置视图.Font = btn颜色侧翻.Font = btn发送到半自动.Font = btn撤消.Font = btn重复.Font = btn保存.Font =
+                btn条款确定.Font = btn构图完成.Font = btn手动强制.Font = btnFeed.Font = btnOutFeed.Font =
+                btn折弯预览.Font = btn重置视图.Font = btn三维.Font = btn发送到半自动.Font = btn旋转.Font = btn颜色侧翻.Font = btn保存.Font =
                 btn另存为.Font = new System.Drawing.Font("宋体", 10F);
                 lbOilLevel.Font = new System.Drawing.Font("Microsoft YaHei UI", 10F);
             }
@@ -667,7 +743,7 @@ namespace JSZW1000A
                 lb自动_折弯生产.Font = lb自动_折弯预览.Font = lb自动_工作单设定.Font = lb自动_快速构图.Font =
                 lb工作单_角度尺寸.Font = lb工作单_角度.Font = lb工作单_尺寸.Font = lb工作单_比例.Font = lb锥度设定.Font = new System.Drawing.Font("Calibri", 11F);
 
-                btn条款确定.Font = btn构图完成.Font = btn手动强制.Font = btn折弯预览.Font = btn重置视图.Font = btn颜色侧翻.Font = btn发送到半自动.Font = btn撤消.Font = btn重复.Font = btn保存.Font =
+                btn条款确定.Font = btn构图完成.Font = btn手动强制.Font = btnFeed.Font = btnOutFeed.Font = btn折弯预览.Font = btn重置视图.Font = btn三维.Font = btn发送到半自动.Font = btn旋转.Font = btn颜色侧翻.Font = btn保存.Font =
                 btn另存为.Font = new System.Drawing.Font("Calibri", 10F);
                 lbOilLevel.Font = new System.Drawing.Font("Calibri", 10F);
             }
@@ -710,10 +786,12 @@ namespace JSZW1000A
             btn手动强制.Text = Strings.Get("MainFrm.Action.ManualForce");
             btn折弯预览.Text = Strings.Get("MainFrm.Action.FoldPreview");
             btn重置视图.Text = Strings.Get("MainFrm.Action.ResetView");
-            btn颜色侧翻.Text = Strings.Get("MainFrm.Action.ColorSideFlip");
+            btn三维.Text = Strings.Get("MainFrm.Action.Workpiece3D");
             btn发送到半自动.Text = Strings.Get("MainFrm.Action.SendSemiAuto");
-            btn撤消.Text = Strings.Get("MainFrm.Action.Undo");
-            btn重复.Text = Strings.Get("MainFrm.Action.Redo");
+            btnFeed.Text = Strings.Get("MainFrm.Action.Feed");
+            btnOutFeed.Text = Strings.Get("MainFrm.Action.OutFeed");
+            btn旋转.Text = Strings.Get("MainFrm.Action.Rotate");
+            btn颜色侧翻.Text = Strings.Get("MainFrm.Action.ColorSideFlip");
             btn保存.Text = Strings.Get("MainFrm.Action.Save");
             btn另存为.Text = Strings.Get("MainFrm.Action.SaveAs");
             UpdateFormalPlanActionButtonTexts();
@@ -741,8 +819,8 @@ namespace JSZW1000A
 
         //string path1 = @"C:\Jing Gong Flashings\OrderLibrary.txt";
         string path = MainFrm.ConfigStr[1];
-        string path2 = System.Windows.Forms.Application.StartupPath + @"Config.ini";
-        string path3 = System.Windows.Forms.Application.StartupPath + @"angleAddit.txt";
+        string path2 = RuntimeConfigPaths.MainConfigFile;
+        string path3 = RuntimeConfigPaths.AngleAdditFile;
 
         public void LoadOrderFile(string path)
         {
@@ -780,7 +858,7 @@ namespace JSZW1000A
                     string[] s2 = s1[i].Split("/");
 
                     odrSemi.折弯序号 = (i - 22);
-                    odrSemi.行动类型 = Convert.ToInt32(s2[0]);
+                    odrSemi.行动类型 = NormalizeSemiAutoActionType(Convert.ToInt32(s2[0]));
                     odrSemi.折弯方向 = Convert.ToInt32(s2[1]);
                     odrSemi.折弯角度 = Math.Round(Convert.ToSingle(s2[2]), 3);
                     odrSemi.回弹值 = Math.Round(Convert.ToSingle(s2[3]), 2);
@@ -789,6 +867,7 @@ namespace JSZW1000A
                     odrSemi.松开高度 = Convert.ToInt32(s2[6]);
                     odrSemi.翻板收缩值 = Convert.ToInt32(s2[7]);
                     odrSemi.重新抓取 = Convert.ToInt32(s2[8]);
+                    ReadExtendedSemiAutoFields(s2, ref odrSemi);
                     odr1.lstSemiAuto.Add(odrSemi);
                     i++;
                 }
@@ -820,12 +899,17 @@ namespace JSZW1000A
                     odr1.lengAngle[j].Length = Convert.ToDouble(s2[0]);
                     odr1.lengAngle[j].TaperWidth = Convert.ToDouble(s2[1]);
                     odr1.lengAngle[j].Angle = Convert.ToDouble(s2[2]);
+                    if (s2.Length > 3 && int.TryParse(s2[3], out int squashMode))
+                        odr1.lengAngle[j].挤压方式 = (SquashMode)squashMode;
                     i++; j++;
                 }
                 string[] s22 = s1[i].Split("/");
                 odr1.lengAngle[99].Length = Convert.ToDouble(s22[0]);
                 odr1.lengAngle[99].TaperWidth = Convert.ToDouble(s22[1]);
                 odr1.lengAngle[99].Angle = Convert.ToDouble(s22[2]);
+                if (s22.Length > 3 && int.TryParse(s22[3], out int tailSquashMode))
+                    odr1.lengAngle[99].挤压方式 = (SquashMode)tailSquashMode;
+                BackfillLegacySemiAutoMetadata(ref odr1);
 
                 GblOrder.Add(odr1);
 
@@ -868,7 +952,7 @@ namespace JSZW1000A
                         string[] s2 = s1[i].Split("/");
 
                         odrSemi.折弯序号 = (i - 22);
-                        odrSemi.行动类型 = Convert.ToInt32(s2[0]);
+                        odrSemi.行动类型 = NormalizeSemiAutoActionType(Convert.ToInt32(s2[0]));
                         odrSemi.折弯方向 = Convert.ToInt32(s2[1]);
                         odrSemi.折弯角度 = Math.Round(Convert.ToSingle(s2[2]), 3);
                         odrSemi.回弹值 = Math.Round(Convert.ToSingle(s2[3]), 2);
@@ -877,6 +961,7 @@ namespace JSZW1000A
                         odrSemi.松开高度 = Convert.ToInt32(s2[6]);
                         odrSemi.翻板收缩值 = Convert.ToInt32(s2[7]);
                         odrSemi.重新抓取 = Convert.ToInt32(s2[8]);
+                        ReadExtendedSemiAutoFields(s2, ref odrSemi);
                         odr1.lstSemiAuto.Add(odrSemi);
                         i++;
                     }
@@ -897,12 +982,17 @@ namespace JSZW1000A
                         odr1.lengAngle[j].Length = Convert.ToDouble(s2[0]);
                         odr1.lengAngle[j].TaperWidth = Convert.ToDouble(s2[1]);
                         odr1.lengAngle[j].Angle = Convert.ToDouble(s2[2]);
+                        if (s2.Length > 3 && int.TryParse(s2[3], out int squashMode))
+                            odr1.lengAngle[j].挤压方式 = (SquashMode)squashMode;
                         i++; j++;
                     }
                     string[] s22 = s1[i].Split("/");
                     odr1.lengAngle[99].Length = Convert.ToDouble(s22[0]);
                     odr1.lengAngle[99].TaperWidth = Convert.ToDouble(s22[1]);
                     odr1.lengAngle[99].Angle = Convert.ToDouble(s22[2]);
+                    if (s22.Length > 3 && int.TryParse(s22[3], out int tailSquashMode))
+                        odr1.lengAngle[99].挤压方式 = (SquashMode)tailSquashMode;
+                    BackfillLegacySemiAutoMetadata(ref odr1);
 
                     GblOrder.Add(odr1);
                 }
@@ -916,27 +1006,32 @@ namespace JSZW1000A
                 string[] lines = System.IO.File.ReadAllLines(path2, Encoding.Default);
                 int j = 0, k = 0;
                 bool isStr = false;
+                bool isPreviewCollisionConfig = false;
                 //依次读取每行数据
                 foreach (string s in lines)
                 {
                     if (s == "[GlobalSwitch]")
-                    { ConfigData[j++] = 9990; isStr = false; }
+                    { ConfigData[j++] = 9990; isStr = false; isPreviewCollisionConfig = false; }
                     else if (s == "[ClampHeight]")
-                    { ConfigData[j++] = 9991; isStr = false; }
+                    { ConfigData[j++] = 9991; isStr = false; isPreviewCollisionConfig = false; }
                     else if (s == "[BackgaugeApron]")
-                    { ConfigData[j++] = 9992; isStr = false; }
+                    { ConfigData[j++] = 9992; isStr = false; isPreviewCollisionConfig = false; }
                     else if (s == "[PresetLengths]")
-                    { ConfigData[j++] = 9993; isStr = false; }
+                    { ConfigData[j++] = 9993; isStr = false; isPreviewCollisionConfig = false; }
                     else if (s == "[PresetAngles]")
-                    { ConfigData[j++] = 9994; isStr = false; }
+                    { ConfigData[j++] = 9994; isStr = false; isPreviewCollisionConfig = false; }
                     else if (s == "[MachineSetup]")
-                    { ConfigData[j++] = 9995; isStr = false; }
+                    { ConfigData[j++] = 9995; isStr = false; isPreviewCollisionConfig = false; }
                     else if (s == "[ManualOldSelect]")
-                    { ConfigData[j++] = 9996; isStr = false; }
+                    { ConfigData[j++] = 9996; isStr = false; isPreviewCollisionConfig = false; }
                     else if (s == "[AutoFeedPara]")
-                    { ConfigData[j++] = 9997; isStr = false; }
+                    { ConfigData[j++] = 9997; isStr = false; isPreviewCollisionConfig = false; }
                     else if (s == "[OtherConfig]")
-                    { ConfigData[j++] = 9998; isStr = true; }
+                    { ConfigData[j++] = 9998; isStr = true; isPreviewCollisionConfig = false; }
+                    else if (s == "[PreviewCollision]")
+                    { isPreviewCollisionConfig = true; isStr = false; }
+                    else if (isPreviewCollisionConfig)
+                    { continue; }
                     else if (s.Trim() == "")
                     {
                         if (!isStr)
@@ -959,6 +1054,7 @@ namespace JSZW1000A
                     }
                 }
             }
+            LoadPreviewCollisionConfig(path2);
             if (sel == 0) return;
 
             LoadAngleAdditFile();
@@ -1023,11 +1119,11 @@ namespace JSZW1000A
             MainFrm.Hmi_bArray[0] = Convert.ToBoolean(ConfigData[L1_GlobalSwitch + 1]);
             MainFrm.Hmi_bArray[1] = Convert.ToBoolean(ConfigData[L1_GlobalSwitch + 2]);
             MainFrm.Hmi_bArray[2] = Convert.ToBoolean(ConfigData[L1_GlobalSwitch + 3]);
-            MainFrm.Hmi_bArray[3] = Convert.ToBoolean(ConfigData[L1_GlobalSwitch + 4]);
-            MainFrm.Hmi_bArray[4] = Convert.ToBoolean(ConfigData[L1_GlobalSwitch + 5]);
-            MainFrm.Hmi_bArray[5] = Convert.ToBoolean(ConfigData[L1_GlobalSwitch + 6]);
-            MainFrm.Hmi_bArray[6] = Convert.ToBoolean(ConfigData[L1_GlobalSwitch + 7]);
-            MainFrm.Hmi_bArray[7] = Convert.ToBoolean(ConfigData[L1_GlobalSwitch + 10]);
+            MainFrm.Hmi_bArray[3] = Convert.ToBoolean(ConfigData[L1_GlobalSwitch + 6]);
+            MainFrm.Hmi_bArray[4] = Convert.ToBoolean(ConfigData[L1_GlobalSwitch + 4]);
+            MainFrm.Hmi_bArray[5] = Convert.ToBoolean(ConfigData[L1_GlobalSwitch + 7]);
+            MainFrm.Hmi_bArray[6] = Convert.ToBoolean(ConfigData[L1_GlobalSwitch + 10]);
+            MainFrm.Hmi_bArray[7] = Convert.ToBoolean(ConfigData[L1_GlobalSwitch + 5]);
 
             MainFrm.Hmi_rArray[100] = ConfigData[L2_ClampHeight + 1];
             MainFrm.Hmi_rArray[101] = ConfigData[L2_ClampHeight + 2];
@@ -1062,6 +1158,16 @@ namespace JSZW1000A
             MainFrm.Hmi_rArray[127] = ConfigData[L3_BackgaugeApron + 18];
             MainFrm.Hmi_rArray[128] = ConfigData[L3_BackgaugeApron + 19];
             MainFrm.Hmi_rArray[129] = ConfigData[L6_MachineSetup + 8];
+
+            MainFrm.Hmi_rArray[FeedOffsetHmiRealIndex] = ConfigData[L8_AutoFeedPara + 1];
+            MainFrm.Hmi_rArray[SetMoveFeedHmiRealIndex] = ConfigData[L8_AutoFeedPara + 2];
+            MainFrm.Hmi_rArray[ClampFeedPositionHmiRealIndex] = ConfigData[L8_AutoFeedPara + 3];
+            MainFrm.Hmi_rArray[FeedPositionHmiRealIndex] = ConfigData[L8_AutoFeedPara + 4];
+
+            float releasePositionOffset = ConfigData[L8_AutoFeedPara + ReleasePositionOffsetConfigOffset];
+            if (releasePositionOffset == 9999.0F)
+                releasePositionOffset = DefaultReleasePositionOffset;
+            MainFrm.Hmi_rArray[ReleasePositionOffsetHmiRealIndex] = releasePositionOffset;
 
             MainFrm.Hmi_bArray[45] = Convert.ToBoolean(ConfigData[MainFrm.L7_ManualOldSelect + 1]);
             MainFrm.Hmi_bArray[46] = Convert.ToBoolean(ConfigData[MainFrm.L7_ManualOldSelect + 2]);
@@ -1178,8 +1284,27 @@ namespace JSZW1000A
                         start++;
                     }
                 }
-                else if (type == "[ClampHeight]" || type == "[BackgaugeApron]" || type == "[PresetLengths]" || type == "[PresetAngles]" || type == "[MachineSetup]" || type == "[ManualOldSelect]")
+                else if (type == "[ClampHeight]" || type == "[BackgaugeApron]" || type == "[PresetLengths]" || type == "[PresetAngles]" || type == "[MachineSetup]" || type == "[ManualOldSelect]" || type == "[AutoFeedPara]")
                 {
+                    if (type == "[MachineSetup]" && line == DefaultSemiAutoGripConfigOffset)
+                    {
+                        EnsureConfigLineBeforeSectionSeparator(
+                            ref lines,
+                            idx,
+                            line,
+                            "DefaultGripType",
+                            ConfigData[idx + line]);
+                    }
+                    else if (type == "[AutoFeedPara]" && line == ReleasePositionOffsetConfigOffset)
+                    {
+                        EnsureConfigLineBeforeSectionSeparator(
+                            ref lines,
+                            idx,
+                            line,
+                            "ReleasePositionOffset",
+                            ConfigData[L8_AutoFeedPara + ReleasePositionOffsetConfigOffset]);
+                    }
+
                     while (start <= end && lines[idx + start].Substring(0, 5) != "-----")
                     {
                         string[] s1 = lines[idx + start].Split(" ");
@@ -1209,6 +1334,34 @@ namespace JSZW1000A
             }
         }
 
+        private static void EnsureConfigLineBeforeSectionSeparator(
+            ref string[] lines,
+            int sectionIndex,
+            int line,
+            string key,
+            float defaultValue)
+        {
+            int separatorIndex = sectionIndex + 1;
+            while (separatorIndex < lines.Length && !lines[separatorIndex].StartsWith("-----", StringComparison.Ordinal))
+                separatorIndex++;
+
+            int targetIndex = sectionIndex + line;
+            if (targetIndex < separatorIndex)
+                return;
+
+            List<string> updatedLines = new List<string>(lines);
+            while (separatorIndex <= targetIndex)
+            {
+                string currentKey = separatorIndex == targetIndex
+                    ? key
+                    : "Reserved" + (separatorIndex - sectionIndex).ToString("D2");
+                updatedLines.Insert(separatorIndex, currentKey + " " + string.Format("{0:F2}", defaultValue));
+                separatorIndex++;
+            }
+
+            lines = updatedLines.ToArray();
+        }
+
         private string Generate1Order(string name, IReadOnlyList<SemiAutoType>? stepsOverride = null)
         {
             CurtOrder.Name = name;
@@ -1229,7 +1382,10 @@ namespace JSZW1000A
             {
                 str += steps[i].行动类型.ToString() + "/" + steps[i].折弯方向.ToString() + "/" + steps[i].折弯角度.ToString() + "/";
                 str += steps[i].回弹值.ToString() + "/" + steps[i].后挡位置.ToString() + "/" + steps[i].抓取类型.ToString() + "/";
-                str += steps[i].松开高度.ToString() + "/" + steps[i].翻板收缩值.ToString() + "/" + steps[i].重新抓取.ToString() + ",";
+                str += steps[i].松开高度.ToString() + "/" + steps[i].翻板收缩值.ToString() + "/" + steps[i].重新抓取.ToString() + "/";
+                str += steps[i].长角序号.ToString() + "/" + steps[i].坐标序号.ToString() + "/" + steps[i].内外选择.ToString() + "/";
+                str += (steps[i].is色下 ? "1" : "0") + "/" + steps[i].操作提示.ToString() + "/" + steps[i].锥度斜率.ToString(CultureInfo.InvariantCulture) + "/";
+                str += ((int)steps[i].挤压方式).ToString(CultureInfo.InvariantCulture) + ",";
             }
             str += " pxList:";
             for (int i = 0; i < CurtOrder.pxList.Count; i++)
@@ -1237,14 +1393,14 @@ namespace JSZW1000A
                 str += CurtOrder.pxList[i].X.ToString() + "/" + CurtOrder.pxList[i].Y.ToString() + ",";
             }
             str += "LengthAngle:";
-            str += CurtOrder.lengAngle[0].Length.ToString() + "/" + CurtOrder.lengAngle[0].TaperWidth.ToString() + "/" + CurtOrder.lengAngle[0].Angle.ToString() + ",";
+            str += CurtOrder.lengAngle[0].Length.ToString() + "/" + CurtOrder.lengAngle[0].TaperWidth.ToString() + "/" + CurtOrder.lengAngle[0].Angle.ToString() + "/" + ((int)CurtOrder.lengAngle[0].挤压方式).ToString() + ",";
             int j = 1;
             while (CurtOrder.lengAngle[j].Angle > 0 || CurtOrder.lengAngle[j].Length > 0)
             {
-                str += CurtOrder.lengAngle[j].Length.ToString() + "/" + CurtOrder.lengAngle[j].TaperWidth.ToString() + "/" + CurtOrder.lengAngle[j].Angle.ToString() + ",";
+                str += CurtOrder.lengAngle[j].Length.ToString() + "/" + CurtOrder.lengAngle[j].TaperWidth.ToString() + "/" + CurtOrder.lengAngle[j].Angle.ToString() + "/" + ((int)CurtOrder.lengAngle[j].挤压方式).ToString() + ",";
                 j++;
             }
-            str += CurtOrder.lengAngle[99].Length.ToString() + "/" + CurtOrder.lengAngle[99].TaperWidth.ToString() + "/" + CurtOrder.lengAngle[99].Angle.ToString() + ",";
+            str += CurtOrder.lengAngle[99].Length.ToString() + "/" + CurtOrder.lengAngle[99].TaperWidth.ToString() + "/" + CurtOrder.lengAngle[99].Angle.ToString() + "/" + ((int)CurtOrder.lengAngle[99].挤压方式).ToString() + ",";
 
             return str;
         }
@@ -1252,7 +1408,10 @@ namespace JSZW1000A
         private IReadOnlyList<SemiAutoType>? GetCurrentManualStepsForExport()
         {
             if (subOPManual != null && subOPManual.HasGridSteps())
-                return subOPManual.BuildGridSemiAutoSnapshot();
+            {
+                subOPManual.ApplyGridSnapshotToOrder();
+                return new List<SemiAutoType>(CurtOrder.lstSemiAuto);
+            }
 
             return null;
         }
@@ -1346,6 +1505,7 @@ namespace JSZW1000A
                 H_iHeightMap = adsClient.CreateVariableHandle("GVL.HeightMap");
                 H_rAdvPara = adsClient.CreateVariableHandle("GVL.AdvPara");
                 AdsConn = true;
+                TryConnectSemiAutoExtensionProtocol();
             }
             catch (Exception ex)
             {
@@ -1354,45 +1514,50 @@ namespace JSZW1000A
             }
         }
 
-        bool bNotification;
         public void AdsNotificationEn()
         {
-            bNotification = true;
-            if (bNotification)
+            if (notificationHandles.Count > 0)
             {
-                notificationHandles.Clear();
-                try
-                {
-                    //register notification     
-                    notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.Hmi_bArray", AdsTransMode.OnChange, 300, 0, Hmi_bArray, typeof(Boolean[]), new int[] { 300 }));
-                    notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.Hmi_iArray", AdsTransMode.OnChange, 330, 0, Hmi_iArray, typeof(Int16[]), new int[] { 300 }));
-                    notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.Hmi_rArray", AdsTransMode.OnChange, 370, 0, Hmi_rArray, typeof(float[]), new int[] { 300 }));
-                    notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.Hmi_iSemiAuto", AdsTransMode.OnChange, 1000, 0, Hmi_iSemiAuto, typeof(Int16[]), new int[] { 300 }));
-                    notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.Hmi_iAuto", AdsTransMode.OnChange, 1000, 0, Hmi_iAuto, typeof(Int16[]), new int[] { 300 }));
-                    notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.Hmi_rSlitter", AdsTransMode.OnChange, 1000, 0, Hmi_rSlitter, typeof(float[]), new int[] { 30 }));
-                    notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.AngleMap_Top", AdsTransMode.OnChange, 1099, 0, Hmi_iAngleMapTop, typeof(Int16[]), new int[] { 200 }));
-                    notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.AngleMap_Btm", AdsTransMode.OnChange, 1099, 0, Hmi_iAngleMapBtm, typeof(Int16[]), new int[] { 200 }));
-                    notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.HeightMap", AdsTransMode.OnChange, 1099, 0, Hmi_iHeightMap, typeof(Int16[]), new int[] { 400 }));
-                    notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.AdvPara", AdsTransMode.OnChange, 1000, 0, Hmi_rAdvPara, typeof(float[]), new int[] { 100 }));
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message);
-                }
+                return;
             }
-            else
+
+            try
             {
-                //delete registered notifications.
-                try
+                //register notification
+                notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.Hmi_bArray", AdsTransMode.OnChange, 300, 0, Hmi_bArray, typeof(Boolean[]), new int[] { 300 }));
+                notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.Hmi_iArray", AdsTransMode.OnChange, 330, 0, Hmi_iArray, typeof(Int16[]), new int[] { 300 }));
+                notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.Hmi_rArray", AdsTransMode.OnChange, 370, 0, Hmi_rArray, typeof(float[]), new int[] { 300 }));
+                notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.Hmi_iSemiAuto", AdsTransMode.OnChange, 1000, 0, Hmi_iSemiAuto, typeof(Int16[]), new int[] { 1000 }));
+                notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.Hmi_iAuto", AdsTransMode.OnChange, 1000, 0, Hmi_iAuto, typeof(Int16[]), new int[] { 300 }));
+                notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.Hmi_rSlitter", AdsTransMode.OnChange, 1000, 0, Hmi_rSlitter, typeof(float[]), new int[] { 30 }));
+                notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.AngleMap_Top", AdsTransMode.OnChange, 1099, 0, Hmi_iAngleMapTop, typeof(Int16[]), new int[] { 200 }));
+                notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.AngleMap_Btm", AdsTransMode.OnChange, 1099, 0, Hmi_iAngleMapBtm, typeof(Int16[]), new int[] { 200 }));
+                notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.HeightMap", AdsTransMode.OnChange, 1099, 0, Hmi_iHeightMap, typeof(Int16[]), new int[] { 400 }));
+                notificationHandles.Add(adsClient.AddDeviceNotificationEx("GVL.AdvPara", AdsTransMode.OnChange, 1000, 0, Hmi_rAdvPara, typeof(float[]), new int[] { 100 }));
+            }
+            catch (Exception ex)
+            {
+                List<string> cleanupErrors = new List<string>();
+                foreach (int handle in notificationHandles)
                 {
-                    foreach (int handle in notificationHandles)
+                    try
+                    {
                         adsClient.DeleteDeviceNotification(handle);
+                    }
+                    catch (Exception cleanupEx)
+                    {
+                        cleanupErrors.Add(cleanupEx.Message);
+                    }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message);
-                }
+
                 notificationHandles.Clear();
+                string message = ex.Message;
+                if (cleanupErrors.Count > 0)
+                {
+                    message += Environment.NewLine + string.Join(Environment.NewLine, cleanupErrors);
+                }
+
+                MessageBox.Show(message);
             }
         }
         public void AdsWritePlc()
@@ -1490,11 +1655,53 @@ namespace JSZW1000A
                 try
                 {
                     adsClient.WriteAny(H_iSemiAuto, Hmi_iSemiAuto);
+                    if (H_iSemiAutoExt != 0)
+                        adsClient.WriteAny(H_iSemiAutoExt, Hmi_iSemiAutoExt);
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show(ex.Message);
                 }
+            }
+        }
+
+        private void TryConnectSemiAutoExtensionProtocol()
+        {
+            H_iSemiAutoExt = 0;
+            H_iSemiAutoExtStatus = 0;
+            Array.Clear(Plc_iSemiAutoExtStatus, 0, Plc_iSemiAutoExtStatus.Length);
+
+            try
+            {
+                H_iSemiAutoExt = adsClient.CreateVariableHandle("GVL.Hmi_iSemiAutoExt");
+                H_iSemiAutoExtStatus = adsClient.CreateVariableHandle("GVL.Plc_iSemiAutoExtStatus");
+                RefreshSemiAutoExtensionProtocolStatus();
+            }
+            catch
+            {
+                // 扩展协议是可选能力。旧 PLC 缺少符号时保留基础十字段通信，
+                // 生产下发边界会明确拒绝需要该能力的中间挤压。
+                H_iSemiAutoExt = 0;
+                H_iSemiAutoExtStatus = 0;
+                Array.Clear(Plc_iSemiAutoExtStatus, 0, Plc_iSemiAutoExtStatus.Length);
+            }
+        }
+
+        private void RefreshSemiAutoExtensionProtocolStatus()
+        {
+            if (!AdsConn || H_iSemiAutoExtStatus == 0)
+                return;
+
+            try
+            {
+                Plc_iSemiAutoExtStatus = (short[])adsClient.ReadAny(
+                    H_iSemiAutoExtStatus,
+                    typeof(short[]),
+                    new[] { SemiAutoProtocolStatusLength });
+            }
+            catch
+            {
+                Array.Clear(Plc_iSemiAutoExtStatus, 0, Plc_iSemiAutoExtStatus.Length);
             }
         }
         public void AdsWritePlc_AngleMap()
@@ -1520,6 +1727,22 @@ namespace JSZW1000A
                 try
                 {
                     adsClient.WriteAny(H_rAdvPara, Hmi_rAdvPara);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+            }
+        }
+
+        public void AdsWritePlc1AdvPara(int addr, float value)
+        {
+            if (AdsConn)
+            {
+                try
+                {
+                    int handle = adsClient.CreateVariableHandle("GVL.AdvPara[" + addr.ToString() + "]");
+                    adsClient.WriteAny(handle, value);
                 }
                 catch (Exception ex)
                 {
@@ -1581,141 +1804,228 @@ namespace JSZW1000A
 
         private void sw轻型重型_Click(object sender, EventArgs e)
         {
-            string s0 = "";
-            if (MainFrm.Hmi_bArray[1])
-                s0 = Strings.Get("MainFrm.SwitchHeavyConfirm");
-            else
-                s0 = Strings.Get("MainFrm.SwitchLightConfirm");
+            TrySwitchWeightMode(!MainFrm.Hmi_bArray[1]);
+        }
+
+        private void TrySwitchWeightMode(bool lightMode)
+        {
+            if (MainFrm.Hmi_bArray[1] == lightMode)
+                return;
+
+            string s0 = lightMode
+                ? Strings.Get("MainFrm.SwitchLightConfirm")
+                : Strings.Get("MainFrm.SwitchHeavyConfirm");
             DialogAsk dlgTips = new DialogAsk("", s0);
             dlgTips.StartPosition = FormStartPosition.Manual;
             dlgTips.Location = new Point(500, 200);
 
             if (dlgTips.ShowDialog() == DialogResult.OK)
             {
-                MainFrm.Hmi_bArray[1] = !MainFrm.Hmi_bArray[1];
+                MainFrm.Hmi_bArray[1] = lightMode;
                 sw轻型重型.BackgroundImage = MainFrm.Hmi_bArray[1] ? global::JSZW1000A.Properties.Resources.btm_轻重型1 : global::JSZW1000A.Properties.Resources.btm_轻重型0;
                 AdsWritePlc1Bit(1, MainFrm.Hmi_bArray[1]);
 
                 MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 2] = Convert.ToSingle(MainFrm.Hmi_bArray[1]);
                 wrtConfigFile("[GlobalSwitch]", 2);
             }
-            else
-            {
-                ;
-            }
         }
+
         private void pnl轻型_Click(object sender, EventArgs e)
         {
-            MainFrm.Hmi_bArray[1] = true;
-            AdsWritePlc1Bit(1, MainFrm.Hmi_bArray[1]);
-
-            MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 2] = Convert.ToSingle(MainFrm.Hmi_bArray[1]);
-            wrtConfigFile("[GlobalSwitch]", 2);
+            TrySwitchWeightMode(true);
         }
 
         private void pnl重型_Click(object sender, EventArgs e)
         {
-            MainFrm.Hmi_bArray[1] = false;
-            AdsWritePlc1Bit(1, MainFrm.Hmi_bArray[1]);
-
-            MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 2] = Convert.ToSingle(MainFrm.Hmi_bArray[1]);
-            wrtConfigFile("[GlobalSwitch]", 2);
+            TrySwitchWeightMode(false);
         }
 
-        //private void btn构图完成_Click(object sender, EventArgs e)
-        //{
-        //    MainFrm.CurtOrder.pxList = MainFrm.QuickDrawList.GetRange(0, MainFrm.QuickDrawList.Count);
-        //    //Cancel Mode
-        //    MainFrm.Hmi_iArray[0] = 3;
-        //    AdsWritePlc1Int(0, MainFrm.Hmi_iArray[0]);
-        //    切入自动1(true, true);
-        //}
         private void btn构图完成_Click(object sender, EventArgs e)
         {
-            // 1. 检查当前是否在“快速构图”界面
-            // 确保 subOPAutoDraw 实例存在，且正在显示
             if (subOPAutoDraw == null)
-            {
-                return; // 或者提示错误
-            }
+                return;
 
-            // 2. 遥控子控件进行计算
-            // 调用我们在第一步写的 public 方法
             bool isSuccess = subOPAutoDraw.ExecuteCalculation();
+            if (!isSuccess)
+                return;
 
-            // 如果计算失败（比如没画图），就终止，不跳转
-            if (!isSuccess) return;
-
-            // 3. 写入 PLC 状态 (退出画图模式)
             MainFrm.Hmi_iArray[0] = 3;
             AdsWritePlc1Int(0, MainFrm.Hmi_iArray[0]);
 
-            // 4. 跳转到 Auto1 界面
-            // 参数说明：
-            // isCal = false：数据已经算好了，SubOPAuto1 直接根据数据画图，不要反算
-            // 需生成序列 = true：这是新图，需要生成折弯序列
             切入自动1(false, true);
-        
         }
-        public void 切入自动1(bool isCal, bool 需生成序列)     //是否计算长度角度
+
+        private void ShowAutoSubWindow(Control subWindow)
         {
-            // 设置生产序列已生成状态
-            CurtOrder.生产序列已生成 = !需生成序列;
+            ShowSubWindow(subWindow);
+        }
 
-            // 创建并显示 SubOPAuto1 子窗口
-            subOPAuto1 = new SubWindows.SubOPAuto(this, isCal);
-            subOPAuto1.Show();
+        private void ShowSubWindow(Control subWindow)
+        {
+            Control[] previousControls = new Control[gpbSubWin.Controls.Count];
+            gpbSubWin.Controls.CopyTo(previousControls, 0);
 
-            // 清空并添加子窗口到控件集合
-            gpbSubWin.Controls.Clear();
-            gpbSubWin.Controls.Add(subOPAuto1);
+            gpbSubWin.SuspendLayout();
+            try
+            {
+                gpbSubWin.Controls.Clear();
+                gpbSubWin.Controls.Add(subWindow);
+            }
+            finally
+            {
+                gpbSubWin.ResumeLayout();
+            }
 
-            // 更改锥度设定
-            Change锥度设定(CurtOrder.isTaper);
+            foreach (Control previousControl in previousControls)
+            {
+                if (!ReferenceEquals(previousControl, subWindow))
+                {
+                    ClearSubWindowReference(previousControl);
+                    previousControl.Dispose();
+                }
+            }
+        }
 
-            // 设置自动工作单选值并显示工作单
-            db自动工作单选 = 1;
-            工作单显示();
+        private void ClearSubWindowReference(Control subWindow)
+        {
+            if (ReferenceEquals(subWindow, subOPManual))
+                subOPManual = null!;
+            if (ReferenceEquals(subWindow, subOPSetting))
+                subOPSetting = null!;
+            if (ReferenceEquals(subWindow, subOPSlitter))
+                subOPSlitter = null!;
+            if (ReferenceEquals(subWindow, subOPLibrary))
+                subOPLibrary = null!;
+            if (ReferenceEquals(subWindow, subOPAutoSet))
+                subOPAutoSet = null!;
+            if (ReferenceEquals(subWindow, subOPAuto1))
+                subOPAuto1 = null!;
+            if (ReferenceEquals(subWindow, subOPAutoDraw))
+                subOPAutoDraw = null!;
+            if (ReferenceEquals(subWindow, subOPAutoView))
+                subOPAutoView = null!;
+            if (ReferenceEquals(subWindow, SubCheckItem))
+                SubCheckItem = null!;
+        }
 
-            // 设置面板可见性
-            pnl锥度设定.Visible = pnl自动4视图.Visible = pnl角度尺寸.Visible = true;
-            txb锥度长度.Visible = lb锥度单位.Visible = false;
-
-            // 设置按钮可见性
-            btn折弯预览.Visible = true;
-            btn折弯预览.Text = Strings.Get("MainFrm.FoldPreview.Layout");
-            btn折弯预览.Image = global::JSZW1000A.Properties.Resources._123;
-            btn折弯预览.Tag = "layout";
-            btn重置视图.Visible = btn颜色侧翻.Visible = btn发送到半自动.Visible = btn撤消.Visible = btn重复.Visible = true;
-            btn构图完成.Visible = btn手动强制.Visible = btnFeed.Visible = false;
-
-
-            // 设置导航按钮颜色
+        private void HighlightAutoNavigation()
+        {
             btn导航_自动.ForeColor = Color.FromArgb(96, 176, 255);
             btn导航_手动.ForeColor = btn导航_库.ForeColor = btn导航_设置.ForeColor = btn导航_分条.ForeColor = Color.White;
         }
 
+        private void SelectAutoWorksheet(int index)
+        {
+            if (index == AutoWorksheetSetup)
+                currentSemiAutoSendSource = SemiAutoSendSource.EngineeringSetup;
+            else if (index == AutoWorksheetPreview || index == AutoWorksheetProduction)
+                currentSemiAutoSendSource = SemiAutoSendSource.FoldPreview;
+            db自动工作单选 = index;
+            工作单显示();
+        }
+
+        private void SetFoldPreviewEntryButton(bool visible, string text, object? image, string? mode)
+        {
+            btn折弯预览.Visible = visible;
+            if (visible)
+            {
+                btn折弯预览.Text = text;
+                btn折弯预览.Image = (Image?)image;
+            }
+
+            btn折弯预览.Tag = mode;
+        }
+
+        private void ConfigureAuto1ActionButtons()
+        {
+            SetFoldPreviewEntryButton(true, Strings.Get("MainFrm.Action.FoldPreview"), global::JSZW1000A.Properties.Resources._123, FoldPreviewButtonModePreview);
+            btn三维.Text = Strings.Get("MainFrm.Action.Workpiece3D");
+            btn旋转.Text = Strings.Get("MainFrm.Action.Rotate");
+            btn颜色侧翻.Text = Strings.Get("MainFrm.Action.ColorSideFlip");
+            btn旋转.Image = global::JSZW1000A.Properties.Resources.Undo;
+            btn颜色侧翻.Image = global::JSZW1000A.Properties.Resources.ReverseColours1;
+            btn重置视图.Visible = btn三维.Visible = btn发送到半自动.Visible = btn旋转.Visible = btn颜色侧翻.Visible = true;
+            btn构图完成.Visible = btn手动强制.Visible = btnFeed.Visible = btnOutFeed.Visible = false;
+        }
+
+        private void ConfigureAutoDrawActionButtons()
+        {
+            btn折弯预览.Visible = btn重置视图.Visible = btn三维.Visible = btn发送到半自动.Visible = btn旋转.Visible = btn颜色侧翻.Visible = false;
+            btn构图完成.Visible = true;
+        }
+
+        private void ConfigureFoldPreviewActionButtons(bool previewMode)
+        {
+            currentSemiAutoSendSource = previewMode
+                ? SemiAutoSendSource.FoldPreview
+                : SemiAutoSendSource.FoldLayout;
+            btn三维.Visible = btn旋转.Visible = btn颜色侧翻.Visible = false;
+            btn构图完成.Visible = false;
+
+            if (previewMode)
+            {
+                btn重置视图.Visible = true;
+                btn发送到半自动.Visible = true;
+                btn保存.Visible = true;
+                btn另存为.Visible = true;
+                SetFoldPreviewEntryButton(true, Strings.Get("MainFrm.FoldPreview.Layout"), global::JSZW1000A.Properties.Resources._123, FoldPreviewButtonModeLayout);
+                return;
+            }
+
+            btn重置视图.Visible = false;
+            btn发送到半自动.Visible = false;
+            btn保存.Visible = false;
+            btn另存为.Visible = false;
+            SetFoldPreviewEntryButton(true, Strings.Get("MainFrm.Action.FoldPreview"), global::JSZW1000A.Properties.Resources._123, FoldPreviewButtonModePreview);
+        }
+
+        private void PrepareSemiAutoPlanForFoldPreview()
+        {
+            if (HasManualSemiAutoEdits())
+            {
+                NormalizeGeneratedSemiAutoSequence();
+                CurtOrder.生产序列已生成 = true;
+                return;
+            }
+
+            if (CurtOrder.lstSemiAuto.Count > 0 && HasValidSemiAutoGeometryData())
+            {
+                MarkLoadedFormalPlan();
+                CurtOrder.生产序列已生成 = true;
+                return;
+            }
+
+            if (!CurtOrder.生产序列已生成)
+            {
+                create生产序列(showFailureMessage: false);
+                CurtOrder.生产序列已生成 = true;
+            }
+        }
+        public void 切入自动1(bool isCal, bool 需生成序列)     //是否计算长度角度
+        {
+            CurtOrder.生产序列已生成 = !需生成序列;
+
+            subOPAuto1 = new SubWindows.SubOPAuto(this, isCal);
+            subOPAuto1.Show();
+            ShowAutoSubWindow(subOPAuto1);
+            Change锥度设定(CurtOrder.isTaper);
+            SelectAutoWorksheet(AutoWorksheetSetup);
+            pnl锥度设定.Visible = pnl自动4视图.Visible = pnl角度尺寸.Visible = true;
+            txb锥度长度.Visible = lb锥度单位.Visible = false;
+            ConfigureAuto1ActionButtons();
+            HighlightAutoNavigation();
+        }
+
         public void 切入自动绘图()
         {
-            // 创建并显示 SubOPAutoDraw 子窗口
             subOPAutoDraw = new SubWindows.SubOPAutoDraw(this);
             subOPAutoDraw.Show();
-
-            // 清空并添加子窗口到控件集合
-            gpbSubWin.Controls.Clear();
-            gpbSubWin.Controls.Add(subOPAutoDraw);
-
-            // 设置面板可见性
+            ShowAutoSubWindow(subOPAutoDraw);
+            SelectAutoWorksheet(AutoWorksheetQuickDraw);
             pnl锥度设定.Visible = pnl角度尺寸.Visible = false;
             pnl自动4视图.Visible = true;
-
-            // 设置按钮可见性
-            btn折弯预览.Visible = btn重置视图.Visible = btn颜色侧翻.Visible = btn发送到半自动.Visible = btn撤消.Visible = btn重复.Visible = false;
-            btn构图完成.Visible = true;
-
-            // 设置导航按钮颜色
-            btn导航_自动.ForeColor = Color.FromArgb(96, 176, 255);
-            btn导航_手动.ForeColor = btn导航_库.ForeColor = btn导航_设置.ForeColor = Color.White;
+            ConfigureAutoDrawActionButtons();
+            HighlightAutoNavigation();
         }
 
         public double db工作单子项 = 0;
@@ -1812,7 +2122,10 @@ namespace JSZW1000A
         {
             saveFileDialog1.Filter = Strings.Get("MainFrm.Save.FileFilter");
             saveFileDialog1.Title = Strings.Get("MainFrm.Save.FileDialogTitle");
-            saveFileDialog1.InitialDirectory = @"C:\Jing Gong Flashings\Library";
+            string libraryDirectory = MainFrm.ConfigStr[1];
+            saveFileDialog1.InitialDirectory = Directory.Exists(libraryDirectory)
+                ? libraryDirectory
+                : string.Empty;
             string Autosavename = AutoLoadName();
             saveFileDialog1.FileName = Autosavename;
             DialogResult result = saveFileDialog1.ShowDialog();
@@ -1832,6 +2145,7 @@ namespace JSZW1000A
                         File.WriteAllText(filePath, "");
                         // 写入新内容
                         File.AppendAllText(filePath, s);
+                        RememberOrderLibraryDirectory(filePath);
                         Console.WriteLine(Strings.Get("MainFrm.Save.LogOverwritten"));
                     }
                     catch (Exception ex)
@@ -1845,6 +2159,7 @@ namespace JSZW1000A
                     {
                         // 创建新文件并写入内容
                         File.WriteAllText(filePath, s);
+                        RememberOrderLibraryDirectory(filePath);
                         Console.WriteLine(Strings.Get("MainFrm.Save.LogCreated"));
                     }
                     catch (Exception ex)
@@ -1857,6 +2172,16 @@ namespace JSZW1000A
             {
                 Console.WriteLine(Strings.Get("MainFrm.Save.LogCancelled"));
             }
+        }
+
+        private void RememberOrderLibraryDirectory(string filePath)
+        {
+            string? directory = Path.GetDirectoryName(filePath);
+            if (string.IsNullOrWhiteSpace(directory))
+                return;
+
+            MainFrm.ConfigStr[1] = directory;
+            wrtConfigFile("[OtherConfig]", 2);
         }
 
         private string AutoLoadName()
@@ -1875,113 +2200,51 @@ namespace JSZW1000A
 
         private void lb自动_折弯预览_Click(object sender, EventArgs e)
         {
-            db自动工作单选 = 2;
+            db自动工作单选 = AutoWorksheetPreview;
             切入折弯预览(true);
         }
 
         private void lb自动_折弯生产_Click(object sender, EventArgs e)
         {
-            db自动工作单选 = 3;
+            db自动工作单选 = AutoWorksheetProduction;
             切入折弯预览(true);
-            btn折弯预览.Visible = false;
+
         }
 
         private void 切入折弯预览(bool proc)      //true:折弯预览 false:折弯设置
         {
-            // 手动在 set 页调整过步骤时，预览直接使用当前步骤表，不再重建覆盖。
-            if (HasManualSemiAutoEdits())
-            {
-                NormalizeGeneratedSemiAutoSequence();
-                CurtOrder.生产序列已生成 = true;
-            }
-            else if (CurtOrder.lstSemiAuto.Count > 0 && HasValidSemiAutoGeometryData())
-            {
-                MarkLoadedFormalPlan();
-                CurtOrder.生产序列已生成 = true;
-            }
-            // 检查生产序列是否生成，若未生成则创建
-            else if (!CurtOrder.生产序列已生成)
-            {
-                create生产序列();
-                CurtOrder.生产序列已生成 = true;
-            }
+            int initialFoldOrder = proc ? 0 : subOPAutoView?.CurrentPreviewFoldOrderForLayout ?? 0;
+            PrepareSemiAutoPlanForFoldPreview();
 
-            // 创建并显示 SubOPAutoView 子窗口
             if (proc)
             {
                 subOPAutoView = new SubWindows.SubOPAutoView(this, true);
                 subOPAutoView.Show();
-            }
-
-            // 清空并添加子窗口到控件集合
-            gpbSubWin.Controls.Clear();
-            if (proc)
-            {
-                gpbSubWin.Controls.Add(subOPAutoView);
+                ShowAutoSubWindow(subOPAutoView);
+                SelectAutoWorksheet(AutoWorksheetPreview);
             }
             else
             {
-                subOPAutoSet = new SubWindows.SubOPAutoSet(this);
+                subOPAutoSet = new SubWindows.SubOPAutoSet(this, initialFoldOrder);
                 subOPAutoSet.Show();
-                gpbSubWin.Controls.Add(subOPAutoSet);
+                ShowAutoSubWindow(subOPAutoSet);
             }
 
-            if (!proc)
-            {
-                db自动工作单选 = 1;
-            }
+            SelectAutoWorksheet(AutoWorksheetPreview);
 
-            // 显示工作单
-            工作单显示();
-
-            // 设置面板可见性
             pnl锥度设定.Visible = false;
             pnl自动4视图.Visible = true;
             pnl角度尺寸.Visible = false;
-
-            // 设置按钮可见性
-            if (proc)
-            {
-                btn重置视图.Visible = true;
-                btn发送到半自动.Visible = true;
-                btn保存.Visible = true;
-                btn另存为.Visible = true;
-            }
-            else
-            {
-                btn重置视图.Visible = false;
-                btn发送到半自动.Visible = false;
-                btn保存.Visible = false;
-                btn另存为.Visible = false;
-            }
-            btn颜色侧翻.Visible = btn撤消.Visible = btn重复.Visible = false;
-            btn构图完成.Visible = false;
-
-            // 设置按钮文本和图片
-            if (proc)
-            {
-                btn折弯预览.Visible = false;
-                btn折弯预览.Tag = null;
-            }
-            else
-            {
-                btn折弯预览.Visible = false;
-                btn折弯预览.Tag = null;
-            }
+            ConfigureFoldPreviewActionButtons(proc);
+            HighlightAutoNavigation();
         }
-
         private void lb自动_快速构图_Click(object sender, EventArgs e)
         {
             切入自动绘图();
-            db自动工作单选 = 0;
-            工作单显示();
         }
-
         private void lb自动_工作单设定_Click(object sender, EventArgs e)
         {
             切入自动1(false, false);
-            db自动工作单选 = 1;
-            工作单显示();
         }
 
         private void btn自动_工作单选_Click(object sender, EventArgs e)
@@ -1989,13 +2252,13 @@ namespace JSZW1000A
             db自动工作单选++;
             db自动工作单选 = (db自动工作单选) % 4;
             工作单显示();
-            if (db自动工作单选 == 0)
+            if (db自动工作单选 == AutoWorksheetQuickDraw)
                 切入自动绘图();
-            else if (db自动工作单选 == 1)
+            else if (db自动工作单选 == AutoWorksheetSetup)
                 切入自动1(false, false);
-            else if (db自动工作单选 == 2)
+            else if (db自动工作单选 == AutoWorksheetPreview)
                 切入折弯预览(true);
-            else if (db自动工作单选 == 3)
+            else if (db自动工作单选 == AutoWorksheetProduction)
             {
                 切入折弯预览(true);
             }
@@ -2021,19 +2284,19 @@ namespace JSZW1000A
 
         private void 工作单显示()
         {
-            if ((int)db自动工作单选 == 0)
+            if ((int)db自动工作单选 == AutoWorksheetQuickDraw)
                 btn自动_工作单选.Image = global::JSZW1000A.Properties.Resources.btm_4档开关1;
-            else if ((int)db自动工作单选 == 1)
+            else if ((int)db自动工作单选 == AutoWorksheetSetup)
                 btn自动_工作单选.Image = global::JSZW1000A.Properties.Resources.btm_4档开关2;
-            else if ((int)db自动工作单选 == 2)
+            else if ((int)db自动工作单选 == AutoWorksheetPreview)
                 btn自动_工作单选.Image = global::JSZW1000A.Properties.Resources.btm_4档开关3;
-            else if ((int)db自动工作单选 == 3)
+            else if ((int)db自动工作单选 == AutoWorksheetProduction)
                 btn自动_工作单选.Image = global::JSZW1000A.Properties.Resources.btm_4档开关4;
 
-            lb自动_快速构图.ForeColor = ((int)db自动工作单选 == 0) ? Color.FromArgb(96, 176, 255) : Color.White;
-            lb自动_工作单设定.ForeColor = ((int)db自动工作单选 == 1) ? Color.FromArgb(96, 176, 255) : Color.White;
-            lb自动_折弯预览.ForeColor = ((int)db自动工作单选 == 2) ? Color.FromArgb(96, 176, 255) : Color.White;
-            lb自动_折弯生产.ForeColor = ((int)db自动工作单选 == 3) ? Color.FromArgb(96, 176, 255) : Color.White;
+            lb自动_快速构图.ForeColor = ((int)db自动工作单选 == AutoWorksheetQuickDraw) ? Color.FromArgb(96, 176, 255) : Color.White;
+            lb自动_工作单设定.ForeColor = ((int)db自动工作单选 == AutoWorksheetSetup) ? Color.FromArgb(96, 176, 255) : Color.White;
+            lb自动_折弯预览.ForeColor = ((int)db自动工作单选 == AutoWorksheetPreview) ? Color.FromArgb(96, 176, 255) : Color.White;
+            lb自动_折弯生产.ForeColor = ((int)db自动工作单选 == AutoWorksheetProduction) ? Color.FromArgb(96, 176, 255) : Color.White;
         }
 
         private void cbx材料选择_SelectedIndexChanged(object? sender, EventArgs e)
@@ -2058,42 +2321,110 @@ namespace JSZW1000A
             wrtConfigFile("[ManualOldSelect]", 9);
         }
 
+        internal bool TryApproveSemiAutoPlanForProduction(IReadOnlyList<SemiAutoType> executionSteps)
+        {
+            SemiAutoPlanValidationResult validation = ValidateCurrentFormalSemiAutoPlan(executionSteps);
+            if (!validation.IsAccepted)
+            {
+                MessageBox.Show(
+                    this,
+                    validation.Message,
+                    Strings.Get("AutoView.Validation.BlockedTitle"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return false;
+            }
+
+            if (!validation.RequiresConfirmation)
+                return true;
+
+            DialogResult result = MessageBox.Show(
+                this,
+                Strings.Format("AutoView.Validation.ContinuePrompt", validation.Message),
+                Strings.Get("AutoView.Validation.ConfirmTitle"),
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+            return result == DialogResult.Yes;
+        }
+
         private void btn发送到半自动_Click(object sender, EventArgs e)
         {
-            if (HasManualSemiAutoEdits())
-            {
-                NormalizeGeneratedSemiAutoSequence();
-                CurtOrder.生产序列已生成 = true;
-            }
-            else
-            {
-                create生产序列();
-            }
-            subOPManual?.LoadGridFromCurrentOrder();
+            if (!PrepareCurrentSemiAutoPlanForSend())
+                return;
+
+            List<SemiAutoType> executionSteps = BuildExecutionSemiAutoSteps();
+            if (!TryApproveSemiAutoPlanForProduction(executionSteps))
+                return;
+
             ConfirmCurrentSemiAutoPlanSent();
             MainFrm.Hmi_bArray[60] = false;
             btn导航_手动.PerformClick();
+            subOPManual?.LoadGridFromSteps(executionSteps);
         }
 
-        public void create生产序列()
+        internal bool PrepareCurrentSemiAutoPlanForSend()
+        {
+            // 工程单设置页始终按当前正/逆序与上料色面重新生成；
+            // 预览页/折弯设置页只发送当前正式方案，绝不重新调用评分器替换它。
+            if (currentSemiAutoSendSource == SemiAutoSendSource.EngineeringSetup)
+                return create生产序列();
+
+            bool hasCurrentFormalPlan = CurtOrder.lstSemiAuto.Count > 0
+                && CurtOrder.生产序列已生成
+                && (HasValidSemiAutoGeometryData()
+                    || (currentSemiAutoSendSource == SemiAutoSendSource.FoldPreview
+                        && string.Equals(
+                            CurtOrder.SemiAutoPlanOrigin,
+                            SemiAutoPlanOriginGeneratedSelected,
+                            StringComparison.Ordinal)));
+            if (HasManualSemiAutoEdits() || hasCurrentFormalPlan)
+            {
+                // 发送必须采用操作员当前正在预览/编辑的正式步骤。
+                // 这里只同步派生状态，不重新调用评分器选择其他候选。
+                NormalizeGeneratedSemiAutoSequence();
+                RebuildSemiAutoDerivedState(ref CurtOrder);
+                CurtOrder.生产序列已生成 = true;
+                return true;
+            }
+
+            // 尚未形成可预览方案时才允许生成器兜底创建首个候选。
+            return create生产序列();
+        }
+
+        public bool create生产序列(bool showFailureMessage = true)
         {
             ResetSemiAutoManualEditFlag();
+            MainFrm.CurtOrder.TaperLength = MainFrm.ParseDisplayLengthOrZero(txb锥度长度.Text);
             SemiAutoGenerationContext context = new SemiAutoGenerationContext(CurtOrder);
             SemiAutoGenerationResult result = GenerateSemiAutoSequence(context);
             if (!result.Success)
             {
                 ClearSemiAutoPlanSummary();
                 CurtOrder.lstSemiAuto.Clear();
-                MessageBox.Show(result.FailureMessage, result.FailureCode);
-                return;
+                if (showFailureMessage)
+                {
+                    MessageBox.Show(
+                        this,
+                        Strings.Format(
+                            "AutoView.Validation.GenerationFailure",
+                            result.FailureCode,
+                            result.FailureMessage),
+                        Strings.Get("AutoView.Validation.BlockedTitle"),
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+                return false;
             }
 
             CurtOrder.lstSemiAuto = new List<SemiAutoType>(result.Steps);
             MarkCurrentPlanAsGeneratedSelected();
             NormalizeGeneratedSemiAutoSequence();
             RebuildSemiAutoDerivedState(ref CurtOrder);
-            if (!string.IsNullOrWhiteSpace(result.DecisionSummary))
-                AddRuntimeMessage("半自动序列生成: " + result.DecisionSummary);
+            // 候选生成阶段已联合后挡位置完成夹持求解；基础四模板可能仍有 Hard，
+            // 但必须保留给布置页人工调整。正式下发前 ValidateCurrentFormalSemiAutoPlan
+            // 会按调整后的实际步骤重新执行硬校验。
+            SetPreviewMessageResource("AutoView.Runtime.SemiAutoSequenceGenerated", result.Steps.Count);
+            return true;
         }
 
         private SemiAutoGenerationResult GenerateSemiAutoSequence(SemiAutoGenerationContext context)
@@ -2101,303 +2432,306 @@ namespace JSZW1000A
             return GenerateStandardFoldSequence(context);
         }
 
-        private bool TryGenerateInlineSlitSequence(
-            SemiAutoGenerationContext context,
-            out SemiAutoGenerationResult result)
-        {
-            result = default;
-            if (!TryGetInlineSlitPlan(out InlineSlitPlan plan))
-            {
-                return false;
-            }
-
-            bool savedSlitter = CurtOrder.isSlitter;
-            CurtOrder.isSlitter = false;
-            create标准生产序列();
-
-            List<SemiAutoType> baseSteps = new List<SemiAutoType>(CurtOrder.lstSemiAuto);
-            bool built = TryBuildInlineSlitSequence(baseSteps, plan, out List<SemiAutoType> sequence);
-            if (built)
-            {
-                SetSemiAutoPlanSummary(1, 1, 0.0);
-                result = SemiAutoGenerationResult.Ok(
-                    "InlineSlitStrategy",
-                    sequence,
-                    $"InlineSlitStrategy: steps={sequence.Count}, productCount={plan.ProductWidths.Count}, offcutFirst={plan.OffcutFirst}");
-            }
-
-            CurtOrder.isSlitter = savedSlitter;
-            return built;
-        }
-
         private SemiAutoGenerationResult GenerateStandardFoldSequence(SemiAutoGenerationContext context)
         {
-            List<FoldSequenceCandidate> candidates = BuildStandardFoldCandidates(context);
-            List<FoldSequenceCandidate> rankedCandidates = RankPreviewableSemiAutoCandidates(
-                candidates,
-                context.IsReverse,
-                context.IsColorDown);
-            FoldSequenceCandidate? best = rankedCandidates.FirstOrDefault();
-            if (best == null)
+            if (!TryValidateSpecialSquashConfiguration(CurtOrder, out string failureCode, out string failureMessage))
             {
                 ClearSemiAutoPlanSummary();
                 return SemiAutoGenerationResult.Fail(
                     "FoldSequencePlanner",
-                    "NoFeasibleCandidate",
+                    failureCode,
+                    failureMessage);
+            }
+
+            List<FoldSequenceCandidate> candidates = BuildStandardFoldCandidates(context);
+            List<FoldSequenceCandidate> browsableCandidates = BuildBrowsableSemiAutoCandidates(
+                candidates,
+                context.IsReverse,
+                context.IsColorDown,
+                preferNoFlip: !context.RequiresFlip);
+            FoldSequenceCandidate? selected = SelectPreferredBrowsableSemiAutoCandidate(
+                browsableCandidates,
+                context.IsReverse,
+                context.IsColorDown,
+                preferNoFlip: !context.RequiresFlip);
+            if (selected == null)
+            {
+                ClearSemiAutoPlanSummary();
+                return SemiAutoGenerationResult.Fail(
+                    "FoldSequencePlanner",
+                    "NoEditableCandidate",
                     BuildFoldGenerationFailureMessage(candidates));
             }
 
-            int selectedIndex = rankedCandidates.FindIndex(candidate => ReferenceEquals(candidate, best)) + 1;
+            int selectedIndex = browsableCandidates.FindIndex(candidate => ReferenceEquals(candidate, selected)) + 1;
             if (selectedIndex <= 0)
                 selectedIndex = 1;
-            SetPreviewableSemiAutoCandidates(rankedCandidates, best);
-            SetSemiAutoPlanSummary(selectedIndex, rankedCandidates.Count, best.ScorePenalty);
+            // 候选是按自身的正逆序/色面标志评估通过的；必须回写到当前工作单，
+            // 否则派生重算和下发校验会按旧标志重新模拟，把已可行方案误判为硬拒（下发失败）。
+            AdoptSemiAutoCandidateOrientation(selected);
+            SetPreviewableSemiAutoCandidates(browsableCandidates, selected);
+            SetSemiAutoPlanSummary(selectedIndex, browsableCandidates.Count, selected.ScorePenalty);
 
             if (context.IsTaper)
                 CurtOrder.isSlitter = true;
 
-            return SemiAutoGenerationResult.Ok(best.StrategyName, new List<SemiAutoType>(best.Steps), best.DecisionSummary);
+            return SemiAutoGenerationResult.Ok(
+                selected.StrategyName,
+                new List<SemiAutoType>(selected.Steps),
+                selected.DecisionSummary);
         }
 
-        private void create标准生产序列()
+        // 由图形边长/角度构造标准折弯步骤序列。只读取传入的 order，不修改任何全局状态，
+        // 因此可以安全地为不同"正逆序 × 色面"组合构造候选方案。
+        private List<SemiAutoType> BuildStandardFoldSteps(OrderType order, bool is逆序, bool is色下)
         {
-            bool is逆序 = MainFrm.CurtOrder.st逆序;
-            bool is色下 = MainFrm.CurtOrder.st色下;
-
-            MainFrm.CurtOrder.TaperLength = MainFrm.ParseDisplayLengthOrZero(txb锥度长度.Text);
             int idx0 = 1;
-            double TaperExWidth = 0;
-            while (MainFrm.CurtOrder.lengAngle[idx0].TaperWidth > 0)
+            double taperExWidth = 0;
+            while (order.lengAngle[idx0].TaperWidth > 0)
             {
-                TaperExWidth += MainFrm.CurtOrder.lengAngle[idx0].TaperWidth;
+                taperExWidth += order.lengAngle[idx0].TaperWidth;
                 idx0++;
             }
-            TaperExWidth += MainFrm.CurtOrder.lengAngle[0].TaperWidth;
-            TaperExWidth += MainFrm.CurtOrder.lengAngle[99].TaperWidth;
+            taperExWidth += order.lengAngle[0].TaperWidth;
+            taperExWidth += order.lengAngle[99].TaperWidth;
 
-            if (MainFrm.CurtOrder.isTaper)
-                CurtOrder.isSlitter = true;
-
-            CurtOrder.lstSemiAuto.Clear();
+            List<SemiAutoType> steps = new List<SemiAutoType>();
             int idx = 0;
-            double ExLength = CurtOrder.Width;
+            double ExLength = order.Width;
             SemiAutoType odrSemi = new SemiAutoType();
-            if (CurtOrder.isSlitter)
-            {
-                odrSemi.折弯序号 = (idx + 1);
-                odrSemi.行动类型 = SemiAutoActionSlit;
-                odrSemi.折弯方向 = 0;
-                odrSemi.折弯角度 = 888.00;
-                odrSemi.回弹值 = 4.00;
-                odrSemi.后挡位置 = RoundBackGaugePosition(ExLength);
-                odrSemi.抓取类型 = 1;
-                odrSemi.松开高度 = 0;
-                odrSemi.翻板收缩值 = GetDefaultSemiAutoRetractValue();
-                odrSemi.重新抓取 = 0;
-                odrSemi.锥度斜率 = (CurtOrder.TaperLength == 0) ? 0 : (TaperExWidth - ExLength) / CurtOrder.TaperLength * 100000;
-                idx++;
-                CurtOrder.lstSemiAuto.Add(odrSemi);
-            }
 
-            // 处理首尾挤压/拍扁操作时，添加逆序超程逻辑0
-            int i1 = 0, iAddr = 0;
-            if (!is逆序)  //正序
-                iAddr = 99;
-            else
-                iAddr = 0;
+            // 首尾挤压/拍扁：每条挤压边生成"预折占位步 + 挤压步"两步，并处理逆序超程逻辑。
+            int i1 = 0;
+            int iAddr = is逆序 ? 0 : 99;
             while (i1 < 2)
             {
-                if (CurtOrder.lengAngle[iAddr].Angle > 0 && CurtOrder.lengAngle[iAddr].Length > 0)
+                LengAngle endEdge = order.lengAngle[iAddr];
+                bool hasEndFamily = endEdge.挤压方式 == SquashMode.None && endEdge.Angle > 0 && endEdge.Length > 0;
+                bool hasEndDouble = endEdge.挤压方式 == SquashMode.Double && endEdge.Length > 0;
+                if (hasEndFamily || hasEndDouble)
                 {
-                    int _bSquashDir = 0;    //0:向上  1:向下
-                    ExLength -= CurtOrder.lengAngle[iAddr].Length;
-                    TaperExWidth -= CurtOrder.lengAngle[iAddr].TaperWidth;
+                    int squashDirection = ResolveSquashDirectionFromEdge(endEdge, is色下);
+                    int endAngle = Convert.ToInt32(endEdge.Angle);
+                    bool isOuterSquash = IsOuterSquashEndAngle(endAngle);
+                    SquashMode endMode = hasEndDouble ? SquashMode.Double : SquashMode.None;
+                    ExLength -= endEdge.Length;
+                    taperExWidth -= endEdge.TaperWidth;
                     odrSemi.折弯序号 = (idx + 1);
                     odrSemi.行动类型 = SemiAutoActionFold;
-                    if ((!is色下 && (CurtOrder.lengAngle[iAddr].Angle == 2 || CurtOrder.lengAngle[iAddr].Angle == 4))
-                        || (is色下 && (CurtOrder.lengAngle[iAddr].Angle == 1 || CurtOrder.lengAngle[iAddr].Angle == 3)))
-                        odrSemi.折弯方向 = _bSquashDir = 1;
-                    else
-                        odrSemi.折弯方向 = _bSquashDir = 0;
-                    odrSemi.折弯角度 = (iAddr == 0) ? 3.001 : 3.99;
+                    odrSemi.折弯方向 = squashDirection;
+                    odrSemi.折弯角度 = (iAddr == 0) ? LegacySemiAutoHeadAngle : LegacySemiAutoTailAngle;
                     odrSemi.回弹值 = 0.00;
                     odrSemi.后挡位置 = RoundBackGaugePosition(ExLength);
-                    if (i1 == 0)
-                        odrSemi.抓取类型 = 1;
-                    else
-                        odrSemi.抓取类型 = 2;
-
-                    if (odrSemi.折弯方向 == 0)
-                        odrSemi.松开高度 = 0;
-                    else
-                        odrSemi.松开高度 = 1;
-
-
-
+                    odrSemi.抓取类型 = SelectSemiAutoGripType(ExLength);
+                    odrSemi.松开高度 = (odrSemi.折弯方向 == 0) ? 0 : 1;
                     odrSemi.翻板收缩值 = GetDefaultSemiAutoRetractValue();
                     odrSemi.重新抓取 = 0;
-                    odrSemi.锥度斜率 = (CurtOrder.TaperLength == 0) ? 0 : (TaperExWidth - ExLength) / CurtOrder.TaperLength * 100000;
+                    odrSemi.锥度斜率 = CalcTaperSlope(order.TaperLength, taperExWidth, ExLength);
                     odrSemi.长角序号 = (iAddr == 0) ? 0 : 99;
                     odrSemi.is色下 = is色下;
-                    odrSemi.操作提示 = 0;
+                    odrSemi.操作提示 = isOuterSquash ? SemiAutoHintPlaceAtClamp : 0;
+                    odrSemi.同步外压 = false;
+                    odrSemi.挤压方式 = endMode;
 
                     if ((iAddr == 0 && is逆序) || (iAddr == 99 && !is逆序))        //首挤压+逆序,
                     {
                         is色下 = !is色下;
 
-                        odrSemi.操作提示 = 1;
+                        if (!isOuterSquash)
+                            odrSemi.操作提示 = 1;
                         is逆序 = !is逆序;       //这种条件下的第1下拍扁为换序
                     }
                     odrSemi.内外选择 = is逆序 ? 1 : 0;
                     if (odrSemi.操作提示 == 1)
                         is逆序 = !is逆序;       //如翻面,再换序
-                    if (iAddr == 99)
-                        odrSemi.坐标序号 = MainFrm.CurtOrder.pxList.Count - 1;
-                    else
-                        odrSemi.坐标序号 = 0;
+                    odrSemi.坐标序号 = (iAddr == 99) ? order.pxList.Count - 1 : 0;
 
                     idx++;
-                    CurtOrder.lstSemiAuto.Add(odrSemi);
+                    steps.Add(odrSemi);
 
-
-                    //  注释挤压作为单独条目程序
+                    //  挤压作为单独条目
                     odrSemi.折弯序号 = (idx + 1);
-                    odrSemi.行动类型 = (CurtOrder.lengAngle[iAddr].Angle == 1 || CurtOrder.lengAngle[iAddr].Angle == 2)
-                        ? SemiAutoActionSquash
-                        : SemiAutoActionOpenSquash;
-                    odrSemi.折弯方向 = (CurtOrder.lengAngle[iAddr].Angle == 2 || CurtOrder.lengAngle[iAddr].Angle == 4) ? 1 : 0;
+                    odrSemi.行动类型 = ResolveSquashActionTypeFromEdge(endEdge);
+                    odrSemi.折弯方向 = squashDirection;
                     odrSemi.折弯角度 = 0.0;
                     odrSemi.回弹值 = 0.00;
-                    double d1 = 0;
-                    if (_bSquashDir == 0 && (CurtOrder.lengAngle[iAddr].Angle == 1 || CurtOrder.lengAngle[iAddr].Angle == 2))
-                        d1 = Hmi_rArray[115];
-                    else if (_bSquashDir == 0 && (CurtOrder.lengAngle[iAddr].Angle == 3 || CurtOrder.lengAngle[iAddr].Angle == 4))
-                        d1 = Hmi_rArray[118];
-                    else if (_bSquashDir == 1 && (CurtOrder.lengAngle[iAddr].Angle == 1 || CurtOrder.lengAngle[iAddr].Angle == 2))
-                        d1 = Hmi_rArray[116];
-                    else if (_bSquashDir == 1 && (CurtOrder.lengAngle[iAddr].Angle == 3 || CurtOrder.lengAngle[iAddr].Angle == 4))
-                        d1 = Hmi_rArray[119];
-
-                    odrSemi.后挡位置 = RoundBackGaugePosition(ExLength + d1);
-                    odrSemi.抓取类型 = CurtOrder.lstSemiAuto[CurtOrder.lstSemiAuto.Count - 1].抓取类型;
-
-                    if (i1 == 0 && CurtOrder.lengAngle[99 - iAddr].Angle > 0 && CurtOrder.lengAngle[99 - iAddr].Length > 0)
-                        odrSemi.松开高度 = 2;
-                    else
-                        odrSemi.松开高度 = 0;
+                    odrSemi.后挡位置 = RoundBackGaugePosition(ExLength + GetSquashBackGaugeCompensation(odrSemi.行动类型, squashDirection));
+                    odrSemi.抓取类型 = steps[steps.Count - 1].抓取类型;
+                    odrSemi.松开高度 = (i1 == 0 && order.lengAngle[99 - iAddr].Angle > 0 && order.lengAngle[99 - iAddr].Length > 0)
+                        ? 2
+                        : 0;
                     odrSemi.翻板收缩值 = GetDefaultSemiAutoRetractValue();
                     odrSemi.重新抓取 = 0;
-                    odrSemi.锥度斜率 = (CurtOrder.TaperLength == 0) ? 0 : (TaperExWidth - ExLength) / CurtOrder.TaperLength * 100000;
+                    odrSemi.锥度斜率 = CalcTaperSlope(order.TaperLength, taperExWidth, ExLength);
+                    odrSemi.长角序号 = (iAddr == 0) ? 0 : 99;
+                    odrSemi.坐标序号 = (iAddr == 0) ? 0 : order.pxList.Count - 1;
+                    odrSemi.操作提示 = isOuterSquash ? SemiAutoHintPlaceAtClamp : 0;
+                    odrSemi.同步外压 = false;
+                    odrSemi.挤压方式 = endMode;
                     idx++;
-                    CurtOrder.lstSemiAuto.Add(odrSemi);
+                    steps.Add(odrSemi);
+
+                    if (hasEndDouble)
+                        idx = AppendDoubleSquashFollowUpStep(steps, ref odrSemi, ref idx, ExLength, taperExWidth, order.TaperLength);
                 }
                 iAddr = 99 - iAddr;
                 i1++;
             }
 
-            int i = 1;
-            int max = 0;
-            while (CurtOrder.lengAngle[i].Length > 0)
-                i++;
-            max = i; i = 1;
+            int max = 1;
+            while (order.lengAngle[max].Length > 0)
+                max++;
 
-            if (!is逆序)   //b正逆序 false时,为正序
+            // 中间折弯边：长角序号始终关联被消耗的实体边；坐标序号才是图形折弯点。
+            // 正序从 1 折到 max-2（角度取下一条边，实体边与折弯点同号），
+            // 逆序从 max-1 折到 2（角度取本边，实体边 j 在折弯点 j-1 处折）。
+            // 中间/双挤压边若落在残余基准边（正序 max-1 / 逆序 1）仍须生成挤压步。
+            bool forward = !is逆序;
+            for (int j = forward ? 1 : max - 1; forward ? j <= max - 1 : j >= 1; j += forward ? 1 : -1)
             {
-                for (int j = 1; j < max - 1; j++)      //正序
+                bool isResidualBase = forward ? j == max - 1 : j == 1;
+                if (IsSpecialSquashEdge(order.lengAngle[j]))
                 {
-                    ExLength -= CurtOrder.lengAngle[j].Length;
-                    TaperExWidth -= CurtOrder.lengAngle[j].TaperWidth;
-                    odrSemi.折弯序号 = (idx + 1);
-                    odrSemi.行动类型 = SemiAutoActionFold;
-                    if ((!is色下 && (CurtOrder.lengAngle[j + 1].Angle > 0)
-                            || (is色下 && CurtOrder.lengAngle[j + 1].Angle < 0)))
-                        odrSemi.折弯方向 = 0;
-                    else
-                        odrSemi.折弯方向 = 1;
-                    odrSemi.折弯角度 = Math.Abs(CurtOrder.lengAngle[j + 1].Angle);
-                    odrSemi.回弹值 = (CurtOrder.lengAngle[j + 1].Angle > 0) ? CurtOrder.TopSpring : CurtOrder.BtmSpring;
-                    odrSemi.后挡位置 = RoundBackGaugePosition(ExLength);
-                    if (CurtOrder.lengAngle[99].Angle != 0)
-                    {
-                        odrSemi.抓取类型 = 2; // 挤压操作强制超程夹取
-                    }
-                    else
-                    {
-                        if (ExLength >= 20 && ExLength <= 45 && odrSemi.抓取类型 == 2)
-                            odrSemi.抓取类型 = 1;
-                        else if (ExLength < 20)
-                            odrSemi.抓取类型 = 0;
-                        else if (CurtOrder.lstSemiAuto.Count() > 0)
-                            odrSemi.抓取类型 = CurtOrder.lstSemiAuto[CurtOrder.lstSemiAuto.Count() - 1].抓取类型;
-                        else
-                            odrSemi.抓取类型 = 1;
-                    }
-                    odrSemi.松开高度 = 0;
-                    odrSemi.翻板收缩值 = GetDefaultSemiAutoRetractValue();
-                    odrSemi.重新抓取 = 0;
-                    odrSemi.锥度斜率 = (CurtOrder.TaperLength == 0) ? 0 : (TaperExWidth - ExLength) / CurtOrder.TaperLength * 100000;
-                    odrSemi.操作提示 = 0;
-                    odrSemi.长角序号 = j;
-                    odrSemi.坐标序号 = j;
-                    odrSemi.内外选择 = is逆序 ? 1 : 0;
-                    odrSemi.is色下 = is色下;
-                    idx++;
-                    CurtOrder.lstSemiAuto.Add(odrSemi);
-                    i++;
+                    idx = AppendMiddleSpecialSquashSteps(
+                        steps,
+                        order,
+                        j,
+                        ref ExLength,
+                        ref taperExWidth,
+                        ref is逆序,
+                        is色下,
+                        ref idx);
+                    continue;
                 }
-            }
-            else        //b正逆序 true时,为逆序
-            {
-                for (int j = max - 1; j > 1; j--)     //反序
-                {
-                    ExLength -= CurtOrder.lengAngle[j].Length;
-                    TaperExWidth -= CurtOrder.lengAngle[j].TaperWidth;
-                    odrSemi.折弯序号 = (idx + 1);
-                    odrSemi.行动类型 = SemiAutoActionFold;
-                    if ((!is色下 && CurtOrder.lengAngle[j].Angle > 0)
-                            || (is色下 && CurtOrder.lengAngle[j].Angle < 0))
-                        odrSemi.折弯方向 = 0;
-                    else
-                        odrSemi.折弯方向 = 1;
-                    odrSemi.折弯角度 = Math.Abs(CurtOrder.lengAngle[j].Angle);
-                    odrSemi.回弹值 = (CurtOrder.lengAngle[j].Angle > 0) ? CurtOrder.TopSpring : CurtOrder.BtmSpring;
-                    odrSemi.后挡位置 = RoundBackGaugePosition(ExLength);
-                    if (is逆序 && (CurtOrder.lengAngle[0].Angle != 0))
-                    {
-                        odrSemi.抓取类型 = 2; // 挤压操作强制超程夹取
-                    }
-                    else
-                    {
-                        if (ExLength >= 20 && ExLength <= 45 && odrSemi.抓取类型 == 2)
-                            odrSemi.抓取类型 = 1;
-                        else if (ExLength < 20)
-                            odrSemi.抓取类型 = 0;
-                        else if (CurtOrder.lstSemiAuto.Count() > 0)
-                            odrSemi.抓取类型 = CurtOrder.lstSemiAuto[CurtOrder.lstSemiAuto.Count() - 1].抓取类型;
-                        else
-                            odrSemi.抓取类型 = 1;
-                    }
-                    odrSemi.松开高度 = 0;
-                    odrSemi.翻板收缩值 = GetDefaultSemiAutoRetractValue();
-                    odrSemi.重新抓取 = 0;
-                    odrSemi.锥度斜率 = (CurtOrder.TaperLength == 0) ? 0 : (TaperExWidth - ExLength) / CurtOrder.TaperLength * 100000;
-                    odrSemi.长角序号 = j - 1;
-                    odrSemi.操作提示 = 0;
-                    odrSemi.坐标序号 = j - 1;
-                    odrSemi.内外选择 = is逆序 ? 1 : 0;
-                    odrSemi.is色下 = is色下;
-                    idx++;
-                    CurtOrder.lstSemiAuto.Add(odrSemi);
-                    i++;
-                }
+
+                if (isResidualBase)
+                    continue;
+                if (forward && j >= max - 1)
+                    continue;
+                if (!forward && j <= 1)
+                    continue;
+
+                int angleIndex = forward ? j + 1 : j;
+                int coordinateIndex = forward ? j : j - 1;
+                double edgeAngle = order.lengAngle[angleIndex].Angle;
+                // 下一边是中间/双挤压时，拐入角取本边 Angle，避免把 ±180 当成普通折。
+                if (forward && angleIndex < order.lengAngle.Length && IsSpecialSquashEdge(order.lengAngle[angleIndex]))
+                    edgeAngle = order.lengAngle[j].Angle;
+
+                ExLength -= order.lengAngle[j].Length;
+                taperExWidth -= order.lengAngle[j].TaperWidth;
+                odrSemi.折弯序号 = (idx + 1);
+                odrSemi.行动类型 = SemiAutoActionFold;
+                odrSemi.折弯方向 = ((!is色下 && edgeAngle > 0) || (is色下 && edgeAngle < 0)) ? 0 : 1;
+                odrSemi.折弯角度 = Math.Abs(edgeAngle);
+                odrSemi.回弹值 = (edgeAngle > 0) ? order.TopSpring : order.BtmSpring;
+                odrSemi.后挡位置 = RoundBackGaugePosition(ExLength);
+                odrSemi.抓取类型 = SelectSemiAutoGripType(ExLength);
+                odrSemi.松开高度 = 0;
+                odrSemi.翻板收缩值 = GetDefaultSemiAutoRetractValue();
+                odrSemi.重新抓取 = 0;
+                odrSemi.锥度斜率 = CalcTaperSlope(order.TaperLength, taperExWidth, ExLength);
+                odrSemi.操作提示 = 0;
+                odrSemi.同步外压 = false;
+                odrSemi.挤压方式 = SquashMode.None;
+                odrSemi.长角序号 = j;
+                odrSemi.坐标序号 = coordinateIndex;
+                odrSemi.内外选择 = is逆序 ? 1 : 0;
+                odrSemi.is色下 = is色下;
+                idx++;
+                steps.Add(odrSemi);
             }
 
-            NormalizeGeneratedSemiAutoSequence();
+            return steps;
+        }
+
+        private int AppendMiddleSpecialSquashSteps(
+            List<SemiAutoType> steps,
+            OrderType order,
+            int edgeIndex,
+            ref double remainingLength,
+            ref double remainingTaperWidth,
+            ref bool isReverse,
+            bool isColorDown,
+            ref int idx)
+        {
+            LengAngle edge = order.lengAngle[edgeIndex];
+            SquashMode mode = edge.挤压方式;
+            int squashDir = ResolveSquashDirectionFromEdge(edge, isColorDown);
+            int actionType = ResolveSquashActionTypeFromEdge(edge);
+            remainingLength -= edge.Length;
+            remainingTaperWidth -= edge.TaperWidth;
+
+            SemiAutoType placeholder = new SemiAutoType
+            {
+                折弯序号 = idx + 1,
+                行动类型 = SemiAutoActionFold,
+                折弯方向 = squashDir,
+                折弯角度 = MidSquashPlaceholderAngle,
+                回弹值 = 0,
+                后挡位置 = RoundBackGaugePosition(remainingLength),
+                抓取类型 = SelectSemiAutoGripType(remainingLength),
+                松开高度 = squashDir == 0 ? 0 : 1,
+                翻板收缩值 = GetDefaultSemiAutoRetractValue(),
+                重新抓取 = 0,
+                锥度斜率 = CalcTaperSlope(order.TaperLength, remainingTaperWidth, remainingLength),
+                长角序号 = edgeIndex,
+                坐标序号 = edgeIndex,
+                is色下 = isColorDown,
+                内外选择 = isReverse ? 1 : 0,
+                操作提示 = 0,
+                同步外压 = false,
+                挤压方式 = mode,
+            };
+            idx++;
+            steps.Add(placeholder);
+
+            SemiAutoType squash = placeholder;
+            squash.折弯序号 = idx + 1;
+            squash.行动类型 = actionType;
+            squash.折弯角度 = 0;
+            squash.后挡位置 = RoundBackGaugePosition(
+                remainingLength + GetSquashBackGaugeCompensation(actionType, squashDir));
+            squash.松开高度 = 0;
+            squash.抓取类型 = placeholder.抓取类型;
+            squash.挤压方式 = mode;
+            idx++;
+            steps.Add(squash);
+
+            if (mode == SquashMode.Double)
+                idx = AppendDoubleSquashFollowUpStep(steps, ref squash, ref idx, remainingLength, remainingTaperWidth, order.TaperLength);
+
+            return idx;
+        }
+
+        private static int AppendDoubleSquashFollowUpStep(
+            List<SemiAutoType> steps,
+            ref SemiAutoType primarySquash,
+            ref int idx,
+            double remainingLength,
+            double remainingTaperWidth,
+            double taperLength)
+        {
+            SemiAutoType second = primarySquash;
+            second.折弯序号 = idx + 1;
+            second.后挡位置 = RoundBackGaugePosition(primarySquash.后挡位置 + GetDoubleSquashBackGaugeOffset());
+            second.锥度斜率 = CalcTaperSlope(taperLength, remainingTaperWidth, remainingLength);
+            second.挤压方式 = SquashMode.Double;
+            second.松开高度 = 0;
+            idx++;
+            steps.Add(second);
+            primarySquash = second;
+            return idx;
+        }
+
+        private static double CalcTaperSlope(double taperLength, double remainingTaperWidth, double remainingLength)
+        {
+            return taperLength == 0 ? 0 : (remainingTaperWidth - remainingLength) / taperLength * 100000;
         }
 
         private void btnMsgClr_Click(object sender, EventArgs e)
         {
-            runtimeMessages = "";
+            runtimeMessages.Clear();
             richMsgInfo.Clear();
         }
 
@@ -2410,7 +2744,10 @@ namespace JSZW1000A
             if (result != DialogResult.OK)
                 e.Cancel = true;
             if (AdsConn)
+            {
+                ReleaseIoReadHandles();
                 adsClient.Dispose();
+            }
         }
 
         private void sw锥度设定_Click(object sender, EventArgs e)
@@ -2462,11 +2799,11 @@ namespace JSZW1000A
         private void btn折弯预览_Click(object sender, EventArgs e)
         {
             string? mode = btn折弯预览.Tag as string;
-            if (mode == "preview")
+            if (mode == FoldPreviewButtonModePreview)
             {
                 切入折弯预览(true);
             }
-            else if (mode == "layout")
+            else if (mode == FoldPreviewButtonModeLayout)
             {
                 切入折弯预览(false);
             }
@@ -2625,6 +2962,7 @@ namespace JSZW1000A
             if (Hmi_iArray[22] != lastTipCode22 && Hmi_iArray[22] > 0)
                 msgAdd(Strings.Get("MainFrm.TipPrefix") + LocalizationText.TipMessage(0, Hmi_iArray[22]));
             lastTipCode22 = Hmi_iArray[22];
+            RefreshRuntimeDiagnostics();
 
 
 
@@ -2632,16 +2970,12 @@ namespace JSZW1000A
             if ((Hmi_iArray[22]) != (lastTipWinCode22) && Hmi_iArray[22] > 0)
             {
                 lastTipWinCode22 = Hmi_iArray[22];
-                FrmTips dlgTips = new FrmTips(this, LocalizationText.TipMessage(0, Hmi_iArray[22]));
-                dlgTips.StartPosition = FormStartPosition.Manual;
-                dlgTips.Location = new Point(500, 200);
-                bTipFlag = true;
-                dlgTips.ShowDialog();
+                ShowOrReplaceTip(LocalizationText.TipMessage(0, Hmi_iArray[22]));
             }
             if (Hmi_iArray[22] == 0)
             {
                 lastTipWinCode22 = Hmi_iArray[22];
-                bTipFlag = false;
+                CloseActiveTip();
             }
 
 
@@ -2671,17 +3005,48 @@ namespace JSZW1000A
         short lastTipCode22 = 0;
         short lastTipWinCode22 = 0;
         public bool bTipFlag = false;
-        private string runtimeMessages = "";
+        private FrmTips? activeTip;
+        private readonly List<RuntimeMessage> runtimeMessages = new();
+        private RuntimeMessage? previewMessage;
+
+        private sealed class RuntimeMessage
+        {
+            private readonly DateTime timestamp;
+            private readonly string? resourceKey;
+            private readonly object[] arguments;
+            private readonly string? literalText;
+
+            private RuntimeMessage(DateTime timestamp, string? resourceKey, object[] arguments, string? literalText)
+            {
+                this.timestamp = timestamp;
+                this.resourceKey = resourceKey;
+                this.arguments = arguments;
+                this.literalText = literalText;
+            }
+
+            public static RuntimeMessage FromLiteral(string text)
+            {
+                return new RuntimeMessage(DateTime.Now, null, Array.Empty<object>(), text);
+            }
+
+            public static RuntimeMessage FromResource(string key, object[] arguments)
+            {
+                return new RuntimeMessage(DateTime.Now, key, arguments, null);
+            }
+
+            public string ToDisplayText()
+            {
+                string text = resourceKey == null
+                    ? literalText ?? string.Empty
+                    : FormatRuntimeMessage(resourceKey, arguments);
+                return "[" + timestamp.ToString("T", DateTimeFormatInfo.InvariantInfo) + "] " + text;
+            }
+        }
 
         void msgAdd(string s)      //i:  0-msg  1:warn   2:error
         {
-            string sDT = "[" + DateTime.Now.ToString("T", DateTimeFormatInfo.InvariantInfo) + "] ";
-            if (string.IsNullOrEmpty(runtimeMessages))
-                runtimeMessages = sDT + s;
-            else
-                runtimeMessages = sDT + s + "\r\n" + runtimeMessages;
-
-            richMsgInfo.Clear();
+            runtimeMessages.Insert(0, RuntimeMessage.FromLiteral(s));
+            RenderRuntimeMessageArea();
         }
 
         public void AddRuntimeMessage(string s)
@@ -2689,17 +3054,69 @@ namespace JSZW1000A
             msgAdd(s);
         }
 
+        public void AddRuntimeMessageResource(string resourceKey, params object[] arguments)
+        {
+            runtimeMessages.Insert(0, RuntimeMessage.FromResource(resourceKey, arguments));
+            RenderRuntimeMessageArea();
+        }
+
+        public void SetPreviewMessageResource(string resourceKey, params object[] arguments)
+        {
+            previewMessage = RuntimeMessage.FromResource(resourceKey, arguments);
+        }
+
+        internal static string FormatRuntimeMessage(string resourceKey, params object[] arguments)
+        {
+            return Strings.Format(resourceKey, arguments);
+        }
+
         public string GetRuntimeMessagesSnapshot()
         {
-            return runtimeMessages;
+            string history = string.Join(Environment.NewLine, runtimeMessages.ConvertAll(message => message.ToDisplayText()));
+            return string.Join(
+                Environment.NewLine,
+                new[] { runtimeDiagnosticText, history }.Where(text => !string.IsNullOrWhiteSpace(text)));
+        }
+
+        public string GetPreviewMessageSnapshot()
+        {
+            return previewMessage?.ToDisplayText() ?? string.Empty;
         }
 
         public void ShowTips(int i, int j)
         {
-            FrmTips dlgTips = new FrmTips(this, LocalizationText.TipMessage(i, j));
-            dlgTips.StartPosition = FormStartPosition.Manual;
-            dlgTips.Location = new Point(500, 200);
-            dlgTips.ShowDialog();
+            ShowOrReplaceTip(LocalizationText.TipMessage(i, j));
+        }
+
+        private void ShowOrReplaceTip(string message)
+        {
+            CloseActiveTip();
+
+            FrmTips tip = new(this, message)
+            {
+                StartPosition = FormStartPosition.Manual,
+                Location = new Point(500, 200)
+            };
+            activeTip = tip;
+            bTipFlag = true;
+            tip.Disposed += (_, _) =>
+            {
+                if (ReferenceEquals(activeTip, tip))
+                {
+                    activeTip = null;
+                    bTipFlag = false;
+                }
+            };
+            tip.Show(this);
+        }
+
+        private void CloseActiveTip()
+        {
+            FrmTips? tip = activeTip;
+            activeTip = null;
+            bTipFlag = false;
+            if (tip != null && !tip.IsDisposed)
+                tip.Close();
         }
 
         public void gbl装载材料MouseDown()
@@ -2722,10 +3139,13 @@ namespace JSZW1000A
             }
             if (IsCreate)
             {
-                create生产序列();           //  --->MainFrm.CurtOrder.lstSemiAuto
+                if (!create生产序列())           //  --->MainFrm.CurtOrder.lstSemiAuto
+                    return;
             }
 
-            Create生产数据(IsSlitter);      //  --->MainFrm.Hmi_iSemiAuto
+            if (!Create生产数据(IsSlitter))      //  --->MainFrm.Hmi_iSemiAuto
+                return;
+
             AdsWritePlc_SemiAuto();
         }
         public void gbl开始自动MouseDown()
@@ -2756,10 +3176,36 @@ namespace JSZW1000A
         }
 
 
-        private void Create生产数据(bool IsSlitter)
+        private bool Create生产数据(bool IsSlitter)
         {
             List<SemiAutoType> executionSteps = BuildExecutionSemiAutoSteps();
-            PackSemiAutoStepsToPlc(executionSteps, MainFrm.Hmi_iSemiAuto);
+            if (!TryApproveSemiAutoPlanForProduction(executionSteps))
+                return false;
+
+            RefreshSemiAutoExtensionProtocolStatus();
+            if (HasMidSquashPlcCapability(MainFrm.Plc_iSemiAutoExtStatus))
+                semiAutoDownloadToken = MainFrm.Plc_iSemiAutoExtStatus[2];
+            semiAutoDownloadToken = semiAutoDownloadToken >= short.MaxValue || semiAutoDownloadToken < 0
+                ? (short)1
+                : (short)(semiAutoDownloadToken + 1);
+            if (!TryPackSemiAutoPlanForPlc(
+                    executionSteps,
+                    MainFrm.Hmi_iSemiAuto,
+                    MainFrm.Hmi_iSemiAutoExt,
+                    MainFrm.Plc_iSemiAutoExtStatus,
+                    semiAutoDownloadToken,
+                    out string protocolError))
+            {
+                MessageBox.Show(
+                    this,
+                    protocolError,
+                    Strings.Get("AutoView.Validation.BlockedTitle"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return false;
+            }
+
+            return true;
         }
 
         private void btnFeed_Click(object sender, EventArgs e)
@@ -2773,13 +3219,36 @@ namespace JSZW1000A
 
         }
 
+        private void btnOutFeed_Click(object sender, EventArgs e)
+        {
+            using FrmOutFeed dlgOutFeed = new(this);
+            dlgOutFeed.StartPosition = FormStartPosition.Manual;
+            dlgOutFeed.Location = new Point(300, 180);
+            dlgOutFeed.ShowDialog();
+        }
+
+        private void btn三维_Click(object sender, EventArgs e)
+        {
+            subOPAuto1?.ToggleWorkpiece3D();
+        }
+
+        private void btn旋转_Click(object sender, EventArgs e)
+        {
+            subOPAuto1?.RotateWorkpieceView(clockwise: true);
+        }
+
+        private void btn颜色侧翻_Click(object sender, EventArgs e)
+        {
+            subOPAuto1?.FlipColorSide();
+        }
+
         private void btn重置视图_Click(object sender, EventArgs e)
         {
             if (HasManualSemiAutoEdits())
             {
                 DialogResult result = MessageBox.Show(
-                    "当前步骤表已手工修改，重置视图将丢弃这些修改并重新生成候选方案。是否继续？",
-                    "确认重置视图",
+                    Strings.Get("MainFrm.ResetViewManualEdits.Message", "当前步骤表已手工修改，重置视图将丢弃这些修改并重新生成候选方案。是否继续？"),
+                    Strings.Get("MainFrm.ResetViewManualEdits.Title", "确认重置视图"),
                     MessageBoxButtons.OKCancel,
                     MessageBoxIcon.Question);
                 if (result != DialogResult.OK)
@@ -2787,7 +3256,7 @@ namespace JSZW1000A
             }
 
             ResetSemiAutoManualEditFlag();
-            create生产序列();
+            create生产序列(showFailureMessage: false);
             CurtOrder.生产序列已生成 = true;
             subOPAutoView?.stPreView();
         }

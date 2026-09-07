@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="E_HydState" Id="{603de0f7-701d-4ca2-9f9c-24b1188c5b34}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_HydState :
+(
+	eHydState_Idle		:= 0,
+	eHydState_Request	:= 10,
+	eHydState_Active	:= 20,
+	eHydState_Hold		:= 30,
+	eHydState_Done		:= 40,
+	eHydState_Abort		:= 90
+) DINT;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

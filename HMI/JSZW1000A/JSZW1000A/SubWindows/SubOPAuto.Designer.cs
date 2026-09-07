@@ -93,6 +93,7 @@
             label12 = new Label();
             label19 = new Label();
             panel1 = new Panel();
+            glWorkpiece3D = new OpenTK.GLControl.GLControl();
             timer1 = new System.Windows.Forms.Timer(components);
             panel10.SuspendLayout();
             pnl左工具栏1.SuspendLayout();
@@ -140,20 +141,21 @@
             // 
             // button3
             // 
-            button3.BackgroundImage = Properties.Resources.bg_中按钮1;
+            button3.BackgroundImage = Properties.Resources.bg_小按钮;
             button3.FlatAppearance.BorderSize = 0;
             button3.FlatStyle = FlatStyle.Flat;
-            button3.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            button3.Font = new Font("宋体", 11.25F);
             button3.ForeColor = Color.FromArgb(208, 208, 208);
             button3.Image = Properties.Resources.Angle;
-            button3.Location = new Point(1222, 27);
+            button3.Location = new Point(1236, 23);
             button3.Name = "button3";
-            button3.Size = new Size(113, 54);
+            button3.Size = new Size(101, 59);
             button3.TabIndex = 50;
             button3.Text = "边做\r\n分切";
             button3.TextAlign = ContentAlignment.MiddleRight;
             button3.TextImageRelation = TextImageRelation.ImageBeforeText;
             button3.UseVisualStyleBackColor = true;
+            button3.Visible = false;
             button3.Click += button3_Click;
             // 
             // sw继续步骤
@@ -174,7 +176,7 @@
             // lb步骤
             // 
             lb步骤.BackColor = Color.Transparent;
-            lb步骤.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb步骤.Font = new Font("宋体", 11.25F);
             lb步骤.ForeColor = Color.FromArgb(208, 208, 208);
             lb步骤.Location = new Point(303, 66);
             lb步骤.Name = "lb步骤";
@@ -186,7 +188,7 @@
             // lb继续
             // 
             lb继续.BackColor = Color.Transparent;
-            lb继续.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb继续.Font = new Font("宋体", 11.25F);
             lb继续.ForeColor = Color.FromArgb(208, 208, 208);
             lb继续.Location = new Point(276, 18);
             lb继续.Name = "lb继续";
@@ -200,7 +202,7 @@
             btn重置计数.BackgroundImage = Properties.Resources.bg_小按钮;
             btn重置计数.FlatAppearance.BorderSize = 0;
             btn重置计数.FlatStyle = FlatStyle.Flat;
-            btn重置计数.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn重置计数.Font = new Font("宋体", 11.25F);
             btn重置计数.ForeColor = Color.FromArgb(208, 208, 208);
             btn重置计数.Image = Properties.Resources.ResetCount;
             btn重置计数.Location = new Point(1343, 23);
@@ -217,7 +219,7 @@
             // 
             lb颜色面.AutoSize = true;
             lb颜色面.BackColor = Color.Transparent;
-            lb颜色面.Font = new Font("微软雅黑", 10.5F, FontStyle.Regular, GraphicsUnit.Point);
+            lb颜色面.Font = new Font("微软雅黑", 10.5F);
             lb颜色面.ForeColor = Color.White;
             lb颜色面.Location = new Point(1137, 72);
             lb颜色面.Name = "lb颜色面";
@@ -231,7 +233,7 @@
             sw颜色面.BackgroundImage = Properties.Resources.sw_左右小开关0;
             sw颜色面.FlatAppearance.BorderSize = 0;
             sw颜色面.FlatStyle = FlatStyle.Flat;
-            sw颜色面.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            sw颜色面.Font = new Font("宋体", 11.25F);
             sw颜色面.ForeColor = Color.White;
             sw颜色面.Location = new Point(1127, 32);
             sw颜色面.Name = "sw颜色面";
@@ -247,7 +249,7 @@
             btn装载材料.BackgroundImage = Properties.Resources.bg_中按钮1;
             btn装载材料.FlatAppearance.BorderSize = 0;
             btn装载材料.FlatStyle = FlatStyle.Flat;
-            btn装载材料.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn装载材料.Font = new Font("宋体", 11.25F);
             btn装载材料.ForeColor = Color.White;
             btn装载材料.Image = Properties.Resources.LoadMaterial;
             btn装载材料.Location = new Point(136, 26);
@@ -265,7 +267,7 @@
             // 
             txb计数.BackColor = Color.FromArgb(104, 110, 114);
             txb计数.BorderStyle = BorderStyle.FixedSingle;
-            txb计数.Font = new Font("Calibri", 20F, FontStyle.Regular, GraphicsUnit.Point);
+            txb计数.Font = new Font("Calibri", 20F);
             txb计数.ForeColor = Color.White;
             txb计数.Location = new Point(1450, 39);
             txb计数.Name = "txb计数";
@@ -278,7 +280,7 @@
             // 
             lb正逆序.AutoSize = true;
             lb正逆序.BackColor = Color.Transparent;
-            lb正逆序.Font = new Font("微软雅黑", 10.5F, FontStyle.Regular, GraphicsUnit.Point);
+            lb正逆序.Font = new Font("微软雅黑", 10.5F);
             lb正逆序.ForeColor = Color.White;
             lb正逆序.Location = new Point(1036, 72);
             lb正逆序.Name = "lb正逆序";
@@ -307,7 +309,7 @@
             sw正逆序.BackgroundImage = Properties.Resources.sw_左右小开关0;
             sw正逆序.FlatAppearance.BorderSize = 0;
             sw正逆序.FlatStyle = FlatStyle.Flat;
-            sw正逆序.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            sw正逆序.Font = new Font("宋体", 11.25F);
             sw正逆序.ForeColor = Color.White;
             sw正逆序.Location = new Point(1030, 32);
             sw正逆序.Name = "sw正逆序";
@@ -320,7 +322,7 @@
             // 
             // txbSpringBtm
             // 
-            txbSpringBtm.Font = new Font("Calibri", 15F, FontStyle.Regular, GraphicsUnit.Point);
+            txbSpringBtm.Font = new Font("Calibri", 15F);
             txbSpringBtm.Location = new Point(719, 55);
             txbSpringBtm.Name = "txbSpringBtm";
             txbSpringBtm.Size = new Size(52, 32);
@@ -330,7 +332,7 @@
             // 
             // txbSpringTop
             // 
-            txbSpringTop.Font = new Font("Calibri", 15F, FontStyle.Regular, GraphicsUnit.Point);
+            txbSpringTop.Font = new Font("Calibri", 15F);
             txbSpringTop.Location = new Point(719, 12);
             txbSpringTop.Name = "txbSpringTop";
             txbSpringTop.Size = new Size(52, 32);
@@ -342,7 +344,7 @@
             // 
             txb计算总宽.BackColor = Color.FromArgb(104, 110, 114);
             txb计算总宽.BorderStyle = BorderStyle.FixedSingle;
-            txb计算总宽.Font = new Font("Calibri", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
+            txb计算总宽.Font = new Font("Calibri", 14.25F);
             txb计算总宽.ForeColor = Color.White;
             txb计算总宽.Location = new Point(830, 41);
             txb计算总宽.Name = "txb计算总宽";
@@ -353,7 +355,7 @@
             // lb分条关
             // 
             lb分条关.BackColor = Color.Transparent;
-            lb分条关.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb分条关.Font = new Font("宋体", 11.25F);
             lb分条关.ForeColor = Color.FromArgb(208, 208, 208);
             lb分条关.Location = new Point(489, 69);
             lb分条关.Name = "lb分条关";
@@ -365,7 +367,7 @@
             // lb分条开
             // 
             lb分条开.BackColor = Color.Transparent;
-            lb分条开.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb分条开.Font = new Font("宋体", 11.25F);
             lb分条开.ForeColor = Color.FromArgb(208, 208, 208);
             lb分条开.Location = new Point(470, 40);
             lb分条开.Name = "lb分条开";
@@ -378,7 +380,7 @@
             // 
             label8.AutoSize = true;
             label8.BackColor = Color.Transparent;
-            label8.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label8.Font = new Font("宋体", 11.25F);
             label8.ForeColor = Color.FromArgb(208, 208, 208);
             label8.Location = new Point(895, 48);
             label8.Name = "label8";
@@ -389,7 +391,7 @@
             // label22
             // 
             label22.BackColor = Color.Transparent;
-            label22.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label22.Font = new Font("宋体", 11.25F);
             label22.ForeColor = Color.FromArgb(208, 208, 208);
             label22.Location = new Point(656, 53);
             label22.Name = "label22";
@@ -402,7 +404,7 @@
             // 
             label24.AutoSize = true;
             label24.BackColor = Color.Transparent;
-            label24.Font = new Font("宋体", 15F, FontStyle.Regular, GraphicsUnit.Point);
+            label24.Font = new Font("宋体", 15F);
             label24.ForeColor = Color.FromArgb(208, 208, 208);
             label24.Location = new Point(771, 58);
             label24.Name = "label24";
@@ -414,7 +416,7 @@
             // 
             label23.AutoSize = true;
             label23.BackColor = Color.Transparent;
-            label23.Font = new Font("宋体", 15F, FontStyle.Regular, GraphicsUnit.Point);
+            label23.Font = new Font("宋体", 15F);
             label23.ForeColor = Color.FromArgb(208, 208, 208);
             label23.Location = new Point(771, 10);
             label23.Name = "label23";
@@ -425,7 +427,7 @@
             // label21
             // 
             label21.BackColor = Color.Transparent;
-            label21.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label21.Font = new Font("宋体", 11.25F);
             label21.ForeColor = Color.FromArgb(208, 208, 208);
             label21.Location = new Point(657, 13);
             label21.Name = "label21";
@@ -438,7 +440,7 @@
             // 
             label26.AutoSize = true;
             label26.BackColor = Color.Transparent;
-            label26.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label26.Font = new Font("宋体", 11.25F);
             label26.ForeColor = Color.FromArgb(208, 208, 208);
             label26.Location = new Point(1450, 18);
             label26.Name = "label26";
@@ -450,7 +452,7 @@
             // 
             label25.AutoSize = true;
             label25.BackColor = Color.Transparent;
-            label25.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label25.Font = new Font("宋体", 11.25F);
             label25.ForeColor = Color.FromArgb(208, 208, 208);
             label25.Location = new Point(1126, 13);
             label25.Name = "label25";
@@ -462,7 +464,7 @@
             // 
             label14.AutoSize = true;
             label14.BackColor = Color.Transparent;
-            label14.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label14.Font = new Font("宋体", 11.25F);
             label14.ForeColor = Color.FromArgb(208, 208, 208);
             label14.Location = new Point(1030, 13);
             label14.Name = "label14";
@@ -474,7 +476,7 @@
             // 
             label7.AutoSize = true;
             label7.BackColor = Color.Transparent;
-            label7.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label7.Font = new Font("宋体", 11.25F);
             label7.ForeColor = Color.FromArgb(208, 208, 208);
             label7.Location = new Point(828, 14);
             label7.Name = "label7";
@@ -519,7 +521,7 @@
             // 
             // txb备注
             // 
-            txb备注.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb备注.Font = new Font("Calibri", 13F);
             txb备注.Location = new Point(98, 284);
             txb备注.Name = "txb备注";
             txb备注.Size = new Size(147, 29);
@@ -528,7 +530,7 @@
             // 
             // txb厚度
             // 
-            txb厚度.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb厚度.Font = new Font("Calibri", 13F);
             txb厚度.Location = new Point(98, 239);
             txb厚度.Name = "txb厚度";
             txb厚度.Size = new Size(147, 29);
@@ -537,7 +539,7 @@
             // 
             // txb长度
             // 
-            txb长度.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb长度.Font = new Font("Calibri", 13F);
             txb长度.Location = new Point(98, 194);
             txb长度.Name = "txb长度";
             txb长度.Size = new Size(147, 29);
@@ -546,7 +548,7 @@
             // 
             // txb材料
             // 
-            txb材料.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb材料.Font = new Font("Calibri", 13F);
             txb材料.Location = new Point(98, 149);
             txb材料.Name = "txb材料";
             txb材料.Size = new Size(147, 29);
@@ -555,7 +557,7 @@
             // 
             // txb客户
             // 
-            txb客户.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb客户.Font = new Font("Calibri", 13F);
             txb客户.Location = new Point(98, 104);
             txb客户.Name = "txb客户";
             txb客户.Size = new Size(147, 29);
@@ -566,7 +568,7 @@
             // 
             label17.AutoSize = true;
             label17.BackColor = Color.Transparent;
-            label17.Font = new Font("微软雅黑", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label17.Font = new Font("微软雅黑", 12F);
             label17.ForeColor = Color.FromArgb(208, 208, 208);
             label17.Location = new Point(22, 292);
             label17.Name = "label17";
@@ -576,7 +578,7 @@
             // 
             // txb工作单名称
             // 
-            txb工作单名称.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb工作单名称.Font = new Font("Calibri", 13F);
             txb工作单名称.Location = new Point(114, 49);
             txb工作单名称.Name = "txb工作单名称";
             txb工作单名称.Size = new Size(147, 29);
@@ -587,7 +589,7 @@
             // 
             label6.AutoSize = true;
             label6.BackColor = Color.Transparent;
-            label6.Font = new Font("微软雅黑", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label6.Font = new Font("微软雅黑", 12F);
             label6.ForeColor = Color.FromArgb(208, 208, 208);
             label6.Location = new Point(22, 245);
             label6.Name = "label6";
@@ -599,7 +601,7 @@
             // 
             label5.AutoSize = true;
             label5.BackColor = Color.Transparent;
-            label5.Font = new Font("微软雅黑", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label5.Font = new Font("微软雅黑", 12F);
             label5.ForeColor = Color.FromArgb(208, 208, 208);
             label5.Location = new Point(22, 198);
             label5.Name = "label5";
@@ -611,7 +613,7 @@
             // 
             label16.AutoSize = true;
             label16.BackColor = Color.Transparent;
-            label16.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label16.Font = new Font("宋体", 11.25F);
             label16.ForeColor = Color.FromArgb(208, 208, 208);
             label16.Location = new Point(251, 251);
             label16.Name = "label16";
@@ -623,7 +625,7 @@
             // 
             label15.AutoSize = true;
             label15.BackColor = Color.Transparent;
-            label15.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label15.Font = new Font("宋体", 11.25F);
             label15.ForeColor = Color.FromArgb(208, 208, 208);
             label15.Location = new Point(251, 206);
             label15.Name = "label15";
@@ -635,7 +637,7 @@
             // 
             label4.AutoSize = true;
             label4.BackColor = Color.Transparent;
-            label4.Font = new Font("微软雅黑", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label4.Font = new Font("微软雅黑", 12F);
             label4.ForeColor = Color.FromArgb(208, 208, 208);
             label4.Location = new Point(22, 151);
             label4.Name = "label4";
@@ -647,7 +649,7 @@
             // 
             label3.AutoSize = true;
             label3.BackColor = Color.Transparent;
-            label3.Font = new Font("微软雅黑", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label3.Font = new Font("微软雅黑", 12F);
             label3.ForeColor = Color.FromArgb(208, 208, 208);
             label3.Location = new Point(22, 104);
             label3.Name = "label3";
@@ -659,7 +661,7 @@
             // 
             label2.AutoSize = true;
             label2.BackColor = Color.Transparent;
-            label2.Font = new Font("微软雅黑", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label2.Font = new Font("微软雅黑", 12F);
             label2.ForeColor = Color.FromArgb(208, 208, 208);
             label2.Location = new Point(14, 49);
             label2.Name = "label2";
@@ -673,7 +675,7 @@
             pnl左工具栏2.Controls.Add(pnl角度功能选);
             pnl左工具栏2.Controls.Add(pnl长度功能选);
             pnl左工具栏2.Controls.Add(pnl挤压功能选);
-            pnl左工具栏2.Location = new Point(19, 2);
+            pnl左工具栏2.Location = new Point(4, 3);
             pnl左工具栏2.Name = "pnl左工具栏2";
             pnl左工具栏2.Size = new Size(330, 809);
             pnl左工具栏2.TabIndex = 3;
@@ -700,7 +702,7 @@
             // txb分段数
             // 
             txb分段数.BackColor = Color.White;
-            txb分段数.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb分段数.Font = new Font("Calibri", 13F);
             txb分段数.Location = new Point(180, 156);
             txb分段数.Name = "txb分段数";
             txb分段数.Size = new Size(59, 29);
@@ -713,7 +715,7 @@
             // 
             lab11.AutoSize = true;
             lab11.BackColor = Color.Transparent;
-            lab11.Font = new Font("微软雅黑", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            lab11.Font = new Font("微软雅黑", 12F);
             lab11.ForeColor = Color.FromArgb(208, 208, 208);
             lab11.Location = new Point(178, 132);
             lab11.Name = "lab11";
@@ -725,7 +727,7 @@
             // txb半径
             // 
             txb半径.BackColor = Color.White;
-            txb半径.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb半径.Font = new Font("Calibri", 13F);
             txb半径.Location = new Point(180, 98);
             txb半径.Name = "txb半径";
             txb半径.Size = new Size(59, 29);
@@ -738,7 +740,7 @@
             // 
             lab12.AutoSize = true;
             lab12.BackColor = Color.Transparent;
-            lab12.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lab12.Font = new Font("宋体", 11.25F);
             lab12.ForeColor = Color.FromArgb(208, 208, 208);
             lab12.Location = new Point(242, 109);
             lab12.Name = "lab12";
@@ -756,9 +758,9 @@
             btn角度换向.FlatAppearance.BorderSize = 0;
             btn角度换向.FlatAppearance.MouseOverBackColor = Color.Red;
             btn角度换向.FlatStyle = FlatStyle.Flat;
-            btn角度换向.Font = new Font("Microsoft Sans Serif", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            btn角度换向.Font = new Font("Microsoft Sans Serif", 13F);
             btn角度换向.ForeColor = Color.PaleTurquoise;
-            btn角度换向.Location = new Point(186, 21);
+            btn角度换向.Location = new Point(172, 21);
             btn角度换向.Name = "btn角度换向";
             btn角度换向.Size = new Size(80, 38);
             btn角度换向.TabIndex = 50;
@@ -770,7 +772,7 @@
             // 
             lab10.AutoSize = true;
             lab10.BackColor = Color.Transparent;
-            lab10.Font = new Font("微软雅黑", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            lab10.Font = new Font("微软雅黑", 12F);
             lab10.ForeColor = Color.FromArgb(208, 208, 208);
             lab10.Location = new Point(180, 74);
             lab10.Name = "lab10";
@@ -784,7 +786,7 @@
             btn删除角度.BackgroundImage = Properties.Resources.bg_中按钮1;
             btn删除角度.FlatAppearance.BorderSize = 0;
             btn删除角度.FlatStyle = FlatStyle.Flat;
-            btn删除角度.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn删除角度.Font = new Font("宋体", 11.25F);
             btn删除角度.ForeColor = Color.FromArgb(208, 208, 208);
             btn删除角度.Image = Properties.Resources.Remove;
             btn删除角度.Location = new Point(20, 13);
@@ -800,7 +802,7 @@
             // label9
             // 
             label9.BackColor = Color.Transparent;
-            label9.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label9.Font = new Font("宋体", 11.25F);
             label9.ForeColor = Color.White;
             label9.Location = new Point(117, 138);
             label9.Name = "label9";
@@ -812,7 +814,7 @@
             // 
             label1.AutoSize = true;
             label1.BackColor = Color.Transparent;
-            label1.Font = new Font("微软雅黑", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label1.Font = new Font("微软雅黑", 12F);
             label1.ForeColor = Color.FromArgb(208, 208, 208);
             label1.Location = new Point(33, 98);
             label1.Name = "label1";
@@ -825,7 +827,7 @@
             btn放射角.BackgroundImage = Properties.Resources.sw_左右小开关0;
             btn放射角.FlatAppearance.BorderSize = 0;
             btn放射角.FlatStyle = FlatStyle.Flat;
-            btn放射角.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn放射角.Font = new Font("宋体", 11.25F);
             btn放射角.ForeColor = Color.White;
             btn放射角.Location = new Point(33, 120);
             btn放射角.Name = "btn放射角";
@@ -850,7 +852,7 @@
             btn插入角度.BackgroundImage = Properties.Resources.bg_中按钮1;
             btn插入角度.FlatAppearance.BorderSize = 0;
             btn插入角度.FlatStyle = FlatStyle.Flat;
-            btn插入角度.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn插入角度.Font = new Font("宋体", 11.25F);
             btn插入角度.ForeColor = Color.FromArgb(208, 208, 208);
             btn插入角度.Image = Properties.Resources.Angle;
             btn插入角度.Location = new Point(20, 26);
@@ -879,7 +881,7 @@
             // txb挤压长度
             // 
             txb挤压长度.BackColor = Color.White;
-            txb挤压长度.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb挤压长度.Font = new Font("Calibri", 13F);
             txb挤压长度.Location = new Point(151, 79);
             txb挤压长度.Name = "txb挤压长度";
             txb挤压长度.Size = new Size(59, 29);
@@ -891,7 +893,7 @@
             // 
             label11.AutoSize = true;
             label11.BackColor = Color.Transparent;
-            label11.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label11.Font = new Font("宋体", 11.25F);
             label11.ForeColor = Color.FromArgb(208, 208, 208);
             label11.Location = new Point(213, 86);
             label11.Name = "label11";
@@ -901,7 +903,7 @@
             // 
             // cbx挤压类型
             // 
-            cbx挤压类型.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            cbx挤压类型.Font = new Font("Microsoft YaHei UI", 12F);
             cbx挤压类型.FormattingEnabled = true;
             cbx挤压类型.Items.AddRange(new object[] { "没有", "向上", "向下", "打开向上", "打开向下" });
             cbx挤压类型.Location = new Point(151, 31);
@@ -914,7 +916,7 @@
             // 
             label12.AutoSize = true;
             label12.BackColor = Color.Transparent;
-            label12.Font = new Font("微软雅黑", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label12.Font = new Font("微软雅黑", 12F);
             label12.ForeColor = Color.FromArgb(208, 208, 208);
             label12.Location = new Point(20, 83);
             label12.Name = "label12";
@@ -926,7 +928,7 @@
             // 
             label19.AutoSize = true;
             label19.BackColor = Color.Transparent;
-            label19.Font = new Font("微软雅黑", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label19.Font = new Font("微软雅黑", 12F);
             label19.ForeColor = Color.FromArgb(208, 208, 208);
             label19.Location = new Point(23, 34);
             label19.Name = "label19";
@@ -944,6 +946,26 @@
             panel1.TabIndex = 4;
             panel1.Click += panel1_Click;
             // 
+            // glWorkpiece3D
+            // 
+            glWorkpiece3D.API = OpenTK.Windowing.Common.ContextAPI.OpenGL;
+            glWorkpiece3D.APIVersion = new Version(1, 1, 0, 0);
+            glWorkpiece3D.BackColor = Color.Black;
+            glWorkpiece3D.Flags = OpenTK.Windowing.Common.ContextFlags.Default;
+            glWorkpiece3D.IsEventDriven = true;
+            glWorkpiece3D.Location = new Point(334, 101);
+            glWorkpiece3D.Name = "glWorkpiece3D";
+            glWorkpiece3D.Profile = OpenTK.Windowing.Common.ContextProfile.Any;
+            glWorkpiece3D.Size = new Size(1180, 805);
+            glWorkpiece3D.TabIndex = 5;
+            glWorkpiece3D.Visible = false;
+            glWorkpiece3D.Paint += glWorkpiece3D_Paint;
+            glWorkpiece3D.Resize += glWorkpiece3D_Resize;
+            glWorkpiece3D.MouseDown += glWorkpiece3D_MouseDown;
+            glWorkpiece3D.MouseMove += glWorkpiece3D_MouseMove;
+            glWorkpiece3D.MouseUp += glWorkpiece3D_MouseUp;
+            glWorkpiece3D.MouseWheel += glWorkpiece3D_MouseWheel;
+            // 
             // timer1
             // 
             timer1.Enabled = true;
@@ -955,6 +977,7 @@
             AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.Black;
             Controls.Add(panel10);
+            Controls.Add(glWorkpiece3D);
             Controls.Add(panel1);
             Controls.Add(pnl左工具栏1);
             Name = "SubOPAuto";
@@ -1004,6 +1027,7 @@
         private ComboBox cbx挤压类型;
         private Label label19;
         private Panel panel1;
+        private OpenTK.GLControl.GLControl glWorkpiece3D;
         private TextBox txb挤压长度;
         private Label label11;
         private Panel pnl角度功能选;

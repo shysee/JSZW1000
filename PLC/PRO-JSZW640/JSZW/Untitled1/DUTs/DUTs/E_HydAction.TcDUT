@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="E_HydAction" Id="{43dfe941-60f6-4c42-b8d7-c1d25fd2a63d}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_HydAction :
+(
+	eHydAct_None			:= 0,
+	eHydAct_TopSlideFwd		:= 10,
+	eHydAct_TopSlideBwd		:= 11,
+	eHydAct_BtmSlideFwd		:= 12,
+	eHydAct_BtmSlideBwd		:= 13,
+	eHydAct_TopFoldFwd		:= 20,
+	eHydAct_TopFoldBwd		:= 21,
+	eHydAct_BtmFoldFwd		:= 22,
+	eHydAct_BtmFoldBwd		:= 23,
+	eHydAct_ClampUp			:= 30,
+	eHydAct_ClampDown		:= 31,
+	eHydAct_Gauging			:= 40,
+	eHydAct_RopeStop		:= 90
+) DINT;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

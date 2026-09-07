@@ -16,6 +16,9 @@ namespace JSZW1000A.SubWindows
 
         bool dgvCellValEn = false;
         bool semiAutoGridDirty = false;
+        List<SemiAutoType> activeSemiAutoExecutionSteps = new List<SemiAutoType>();
+        int old步序 = -1;
+        int lastPromptedPushStepIndex = -1;
         bool wholeResetUiActive = false;
         bool wholeResetPulsePending = false;
         DateTime wholeResetPulseStartedAt = DateTime.MinValue;
@@ -69,11 +72,13 @@ namespace JSZW1000A.SubWindows
             TextBoxInputBehavior.AttachSelectAllOnFocus(txb桌板定位);
             TextBoxInputBehavior.AttachSelectAllOnFocus(txb开始序);
 
-            if (MainFrm.CurtOrder.lstSemiAuto.Count > 0)
-                FillDataGrid(MainFrm.CurtOrder.lstSemiAuto);
+            IReadOnlyList<SemiAutoType> displaySteps = mf.GetManualPageDisplaySteps();
+            if (displaySteps.Count > 0)
+                FillDataGrid(new List<SemiAutoType>(displaySteps));
 
             dgvCellValEn = true;
             SetSemiAutoGridDirty(false);
+            ResetPushStepPromptTracking();
             timer500ms.Enabled = true;
             wholeResetStatusKey = "";
 
@@ -230,12 +235,19 @@ namespace JSZW1000A.SubWindows
 
         public void LoadGridFromCurrentOrder()
         {
+            LoadGridFromSteps(MainFrm.CurtOrder.lstSemiAuto);
+        }
+
+        public void LoadGridFromSteps(IReadOnlyList<SemiAutoType> steps)
+        {
             dgvCellValEn = false;
             dataGridView1.Rows.Clear();
-            if (MainFrm.CurtOrder.lstSemiAuto.Count > 0)
-                FillDataGrid(MainFrm.CurtOrder.lstSemiAuto);
+            if (steps.Count > 0)
+                FillDataGrid(new List<SemiAutoType>(steps));
             dgvCellValEn = true;
             SetSemiAutoGridDirty(false);
+            activeSemiAutoExecutionSteps.Clear();
+            ResetPushStepPromptTracking();
         }
 
         List<SemiAutoType> lstSemiAuto2 = new List<SemiAutoType>();
@@ -452,7 +464,8 @@ namespace JSZW1000A.SubWindows
                     row.Cells[3].Value = global::JSZW1000A.Properties.Resources.null0;
                     row.Cells[4].Value = "";
                 }
-                else if (odr[i].行动类型 == 8)      //flip
+                else if (odr[i].行动类型 == MainFrm.SemiAutoActionFlip
+                    || odr[i].行动类型 == MainFrm.SemiAutoActionFlipLegacy)      //flip
                 {
                     row.Cells[1].Tag = 8;
                     row.Cells[1].Value = global::JSZW1000A.Properties.Resources.Flip;
@@ -770,6 +783,39 @@ namespace JSZW1000A.SubWindows
 
         private void btn整机初始化_Click(object sender, EventArgs e)
         {
+            RequestLegacyMachineReset();
+            return;
+        }
+
+        private void RequestLegacyMachineReset()
+        {
+            if (!MainFrm.AdsConn)
+            {
+                mf.AddRuntimeMessage(Strings.Get("Manual.MachineReset.Blocked.PlcOffline"));
+                return;
+            }
+
+            wholeResetUiActive = false;
+            wholeResetPulsePending = true;
+            wholeResetPulseStartedAt = DateTime.Now;
+            wholeResetSawPlcActiveStatus = false;
+            SetWholeResetButtonsEnabled(true);
+            ApplyLegacyMachineResetCommandState(MainFrm.Hmi_bArray);
+            mf.AdsWritePlc();
+        }
+
+        internal static void ApplyLegacyMachineResetCommandState(bool[] commands)
+        {
+            ArgumentNullException.ThrowIfNull(commands);
+            if (commands.Length <= 53)
+                throw new ArgumentException("Manual command array is incomplete.", nameof(commands));
+
+            commands[41] = true;
+
+        }
+
+        private void RequestWholeMachineReset()
+        {
             if (wholeResetUiActive)
             {
                 mf.AddRuntimeMessage(Strings.Get("Manual.MachineReset.Blocked.Busy"));
@@ -808,12 +854,18 @@ namespace JSZW1000A.SubWindows
         private void button9_Click(object sender, EventArgs e)
         {
             CommitGridEdits();
+            if (semiAutoGridDirty)
+                ApplyGridSnapshotToOrder();
+
             for (int i = 0; i < MainFrm.Hmi_iSemiAuto.Length; i++)
             {
                 MainFrm.Hmi_iSemiAuto[i] = 0;
             }
 
             下载存生产数据();
+            if (!mf.TryApproveSemiAutoPlanForProduction(activeSemiAutoExecutionSteps))
+                return;
+
             mf.AdsWritePlc_SemiAuto();
         }
 
@@ -825,8 +877,9 @@ namespace JSZW1000A.SubWindows
 
         private void 下载存生产数据()
         {
-            List<SemiAutoType> steps = BuildGridSemiAutoSnapshot();
-            MainFrm.PackSemiAutoStepsToPlc(steps, MainFrm.Hmi_iSemiAuto);
+            List<SemiAutoType> executionSteps = mf.BuildExecutionSemiAutoSteps(CurtOrder.lstSemiAuto);
+            activeSemiAutoExecutionSteps = executionSteps;
+            MainFrm.PackSemiAutoStepsToPlc(executionSteps, MainFrm.Hmi_iSemiAuto);
         }
 
         //for (int i = 0; i<CurtOrder.lstSemiAuto.Count; i++)
@@ -883,9 +936,10 @@ namespace JSZW1000A.SubWindows
                     odrSemi.行动类型 = 3;
                     odrSemi.折弯方向 = 0;
                 }
-                else if (Convert.ToInt16(dataGridView1[1, i].Tag) == 8)     //翻面
+                else if (Convert.ToInt16(dataGridView1[1, i].Tag) == MainFrm.SemiAutoActionFlip
+                    || Convert.ToInt16(dataGridView1[1, i].Tag) == MainFrm.SemiAutoActionFlipLegacy)     //翻面
                 {
-                    odrSemi.行动类型 = 8;
+                    odrSemi.行动类型 = MainFrm.SemiAutoActionFlip;
                     odrSemi.折弯方向 = 1;
                 }
 
@@ -954,6 +1008,10 @@ namespace JSZW1000A.SubWindows
                     odrSemi.内外选择 = 0;
                 }
 
+                // 翻面只是工件姿态变化，不属于任何实体边；避免它在锥度重算时扣减边宽。
+                if (odrSemi.行动类型 == MainFrm.SemiAutoActionFlip)
+                    odrSemi.长角序号 = -1;
+
                 steps.Add(odrSemi);
             }
 
@@ -963,8 +1021,14 @@ namespace JSZW1000A.SubWindows
         public void ApplyGridSnapshotToOrder()
         {
             List<SemiAutoType> steps = BuildGridSemiAutoSnapshot();
-            CurtOrder.lstSemiAuto = steps;
-            mf.NormalizeGeneratedSemiAutoSequence();
+            mf.ApplyManualSemiAutoSnapshot(steps);
+            if (CurtOrder.lstSemiAuto.Count != dataGridView1.RowCount)
+            {
+                LoadGridFromCurrentOrder();
+                SetSemiAutoGridDirty(false);
+                return;
+            }
+
             for (int i = 0; i < CurtOrder.lstSemiAuto.Count && i < dataGridView1.RowCount; i++)
             {
                 dataGridView1.Rows[i].Cells[5].Value = MainFrm.FormatDisplayLength(CurtOrder.lstSemiAuto[i].后挡位置);
@@ -972,7 +1036,6 @@ namespace JSZW1000A.SubWindows
                 dataGridView1.Rows[i].Tag = CurtOrder.lstSemiAuto[i];
             }
 
-            mf.MarkSemiAutoStepsManuallyEdited();
             SetSemiAutoGridDirty(false);
         }
 
@@ -1302,7 +1365,7 @@ namespace JSZW1000A.SubWindows
         {
             if (dataGridView1.CurrentRow == null)
                 return;
-            this.dataGridView1.CurrentRow.Cells[1].Tag = 8;
+            this.dataGridView1.CurrentRow.Cells[1].Tag = MainFrm.SemiAutoActionFlip;
             this.dataGridView1.CurrentRow.Cells[1].Value = global::JSZW1000A.Properties.Resources.Flip;
             this.dataGridView1.CurrentRow.Cells[2].Value = LocalizationText.ManualStepAction(MainFrm.SemiAutoActionFlip);
             this.dataGridView1.CurrentRow.Cells[3].Value = global::JSZW1000A.Properties.Resources.null0;
@@ -1316,7 +1379,48 @@ namespace JSZW1000A.SubWindows
             cancelMode();
         }
 
-        int old步序 = 0;
+        private static bool ShouldShowPushStepPrompt(
+            IReadOnlyList<SemiAutoType> executionSteps,
+            int currentStepIndex,
+            int lastPromptedStepIndex)
+        {
+            if (currentStepIndex < 0
+                || currentStepIndex >= executionSteps.Count
+                || currentStepIndex == lastPromptedStepIndex)
+            {
+                return false;
+            }
+
+            SemiAutoType step = executionSteps[currentStepIndex];
+            bool isPushableAction = step.行动类型 == MainFrm.SemiAutoActionFold
+                || step.行动类型 == MainFrm.SemiAutoActionSquash
+                || step.行动类型 == MainFrm.SemiAutoActionOpenSquash;
+
+            return isPushableAction && step.抓取类型 == MainFrm.SemiAutoGripPush;
+        }
+
+        private void ResetPushStepPromptTracking()
+        {
+            old步序 = -1;
+            lastPromptedPushStepIndex = -1;
+        }
+
+        private void ShowPushStepPromptIfNeeded(int currentStepIndex)
+        {
+            if (!ShouldShowPushStepPrompt(
+                    activeSemiAutoExecutionSteps,
+                    currentStepIndex,
+                    lastPromptedPushStepIndex))
+            {
+                return;
+            }
+
+            lastPromptedPushStepIndex = currentStepIndex;
+            mf.AddRuntimeMessageResource(
+                "Manual.Prompt.PushRequired.Message",
+                currentStepIndex + 1);
+        }
+
         private void timer500ms_Tick(object sender, EventArgs e)
         {
             //if (dataGridView1.Rows.Count >0)
@@ -1337,14 +1441,22 @@ namespace JSZW1000A.SubWindows
             //        b1 = false;
             //    }
             //}));
-
-
-            if (MainFrm.Hmi_iArray[61] != old步序 && dataGridView1.Rows.Count > 0 && (MainFrm.Hmi_iArray[61]) < dataGridView1.Rows.Count)
+            int currentStepIndex = MainFrm.Hmi_iArray[61];
+            if (currentStepIndex != old步序)
             {
-                //dataGridView1.CurrentCell = null;
-                dataGridView1.ClearSelection();
-                dataGridView1.Rows[MainFrm.Hmi_iArray[61]].Selected = true;
-                old步序 = MainFrm.Hmi_iArray[61];
+                if (currentStepIndex < old步序)
+                    lastPromptedPushStepIndex = -1;
+
+                if (dataGridView1.Rows.Count > 0
+                    && currentStepIndex >= 0
+                    && currentStepIndex < dataGridView1.Rows.Count)
+                {
+                    dataGridView1.ClearSelection();
+                    dataGridView1.Rows[currentStepIndex].Selected = true;
+                }
+
+                old步序 = currentStepIndex;
+                ShowPushStepPromptIfNeeded(currentStepIndex);
             }
 
             pnlManual.BackgroundImage = MainFrm.Hmi_iArray[20] == 3 ? global::JSZW1000A.Properties.Resources.Manual1 : global::JSZW1000A.Properties.Resources.Manual;
@@ -1563,6 +1675,10 @@ namespace JSZW1000A.SubWindows
         private void pnl半自动开关_Click(object sender, EventArgs e)
         {
             CommitGridEdits();
+            if (semiAutoGridDirty)
+                ApplyGridSnapshotToOrder();
+
+            ResetPushStepPromptTracking();
 
 
             for (int i = 0; i < MainFrm.Hmi_iSemiAuto.Length; i++)
@@ -1570,9 +1686,10 @@ namespace JSZW1000A.SubWindows
                 MainFrm.Hmi_iSemiAuto[i] = 0;
             }
 
-            下载存生产数据();
-
             if (!SlitterValid())
+                return;
+
+            if (!mf.TryApproveSemiAutoPlanForProduction(activeSemiAutoExecutionSteps))
                 return;
 
             mf.AdsWritePlc_SemiAuto();

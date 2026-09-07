@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
+  <POU Name="FB_FoldAbsPos" Id="{df0a5a65-a048-4ca9-bf6d-28e73835fb7d}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_FoldAbsPos
+VAR_INPUT
+	Top_Enable	:BOOL;	
+	Top_Target	:REAL;
+	Btm_Enable	:BOOL;
+	Btm_Target	:REAL;
+	AutoFold	:BOOL;	(*true: Auto Fold and Back*)
+	Rst	:BOOL;
+END_VAR
+VAR_OUTPUT
+	TopDone	:BOOL;
+	BtmDone	:BOOL;
+	bOutApronTop_FoldFWD	:BOOL;
+	bOutApronTop_FoldBWD	:BOOL;
+	bOutApronBtm_FoldFWD	:BOOL;
+	bOutApronBtm_FoldBWD	:BOOL;
+	bApronFold_AtSlow: INPUT;
+	Top_Target_Angle	:REAL;		(*上折弯目标角度,供PID使用*)
+	Btm_Target_Angle	:REAL;		(*下折弯目标角度,供PID使用*)
+	TopHydraulicActive	:BOOL;
+	BtmHydraulicActive	:BOOL;
+	TopDirFwd			:BOOL;
+	BtmDirFwd			:BOOL;
+END_VAR
+VAR
+	tMan10,tMan20	:TON;
+	iApronBtmFoldAbs: INT;
+	iApronTopFoldAbs: INT;
+
+	i2: INT;
+	j2: INT;
+	i1: INT;
+	j1: INT;
+	tonTop1: Ton;
+	tonBtm1: Ton;
+	Btm_Target1,Top_Target1: REAL;
+	Btm_Target_Max: REAL;
+	Top_Target_Max: REAL;
+	
+	BB: BOOL;
+	tMan11: Ton;
+	tMan21: Ton;
+	tonTopHold	: Ton;
+	tonBtmHold	: Ton;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF Rst THEN
+	iApronTopFoldAbs	:=50;
+	iApronBtmFoldAbs	:=50;
+	tonTopHold(IN:=FALSE);
+	tonBtmHold(IN:=FALSE);
+END_IF
+
+Top_Target_Max:= SEL( stFolder.Status.Clamp_AtZeroPoint,110,147);
+Top_Target1:=LIMIT(0, 180-Top_Target,Top_Target_Max);
+Top_Target_Angle	:= Top_Target1;	(*输出目标角度供PID使用*)
+(*上折弯定位+自由折弯*)
+CASE iApronTopFoldAbs OF
+	0:
+		TopDone	:=FALSE;
+		IF Top_Enable THEN
+			tMan20(IN:=FALSE);
+			IF stFolder.Status.ApronTopSlide_AtWork AND (NOT stFolder.Status.ApronBtmSlide_AtWork) AND stFolder.Status.Slitter_AtHome THEN
+				IF Hmi_bArray[43] THEN
+					iApronTopFoldAbs:=31;
+				ELSIF Top_Target1>stFolder.ApronTop_Fold_ActAngle THEN
+					iApronTopFoldAbs:=10;
+				ELSIF Top_Target1<stFolder.ApronTop_Fold_ActAngle THEN
+					iApronTopFoldAbs:=20;
+				ELSE
+					iApronTopFoldAbs:=50;
+				END_IF
+			ELSE
+				Hmi_iArray[25]:=Hmi_iArray[25] OR 16#0002;
+				iApronTopFoldAbs	:=60;
+			END_IF
+		END_IF
+	10:
+		IF stFolder.ApronTop_Fold_ActAngle < (Top_Target1 - CNST_FOLD_PID_DEADBAND) THEN
+			bOutApronTop_FoldFWD	:=TRUE;
+			bOutApronTop_FoldBWD	:=FALSE;
+		ELSE
+			iApronTopFoldAbs	:= 40;
+		END_IF;
+	20:
+		IF stFolder.ApronTop_Fold_ActAngle > (Top_Target1 + CNST_FOLD_PID_DEADBAND) THEN
+			bOutApronTop_FoldFWD	:=FALSE;
+			bOutApronTop_FoldBWD	:=TRUE;
+		END_IF;
+		IF stFolder.ApronTop_Fold_ActAngle <= (Top_Target1 + CNST_FOLD_PID_DEADBAND) OR stFolder.Status.ApronTopFold_AtHome THEN
+			iApronTopFoldAbs	:= 40;
+		END_IF;
+	40:
+		bOutApronTop_FoldFWD	:=bOutApronTop_FoldBWD	:=FALSE;
+		tonTopHold(IN:=FALSE);
+		(*保压计时统一由FB_FoldPID内部tonHold管理,这里等待保压结束信号*)
+		IF NOT stFolder.Status.TopFoldHoldActive THEN
+			IF AutoFold THEN
+				iApronTopFoldAbs	:= 30;
+			ELSE
+				iApronTopFoldAbs	:= 50;
+			END_IF
+		END_IF
+	30:
+		bOutApronTop_FoldFWD	:=bOutApronTop_FoldBWD	:=FALSE;
+		tMan20(IN:=TRUE , PT:=T#200MS , Q=> , ET=> );
+		IF NOT stFolder.Status.Flip_WorkDone THEN
+			iApronTopFoldAbs	:=SEL(tMan20.Q,30,31);
+		END_IF
+	31:
+		IF stFolder.ApronTop_Fold_ActAngle > 0 THEN
+			Top_Target1:=0;
+			Top_Target_Angle	:= 0.0;	(*返回时PID目标为0*)
+			bOutApronTop_FoldFWD	:=FALSE;
+			bOutApronTop_FoldBWD	:=TRUE;
+		ELSE
+			iApronTopFoldAbs	:= 50;
+		END_IF
+	50:
+		bOutApronTop_FoldFWD	:=bOutApronTop_FoldBWD	:=FALSE;
+		tonTopHold(IN:=FALSE);
+		tMan21(IN:=TRUE , PT:=T#40MS , Q=> , ET=> );	//此处的40ms延迟，不然会有顿响
+		IF tMan21.Q THEN
+			iApronTopFoldAbs	:= 51;
+		END_IF
+	51:
+		TopDone	:=TRUE;
+		iApronTopFoldAbs	:= 60;
+	60:
+		iApronTopFoldAbs	:= 0;
+		tonTopHold(IN:=FALSE);
+		tMan20(IN:=FALSE);tMan21(IN:=FALSE);
+		Top_Enable	:=FALSE;
+END_CASE
+
+
+
+
+Btm_Target_Max:= SEL( stFolder.Status.Clamp_AtPressPoint,95,147);	//Limit Fold Angle ,when Clamp isn't at PressPoint
+Btm_Target1:= LIMIT(0, 180-Btm_Target,Btm_Target_Max);
+Btm_Target_Angle	:= Btm_Target1;	(*输出目标角度供PID使用*)
+CASE iApronBtmFoldAbs OF
+	0:
+		BtmDone	:=FALSE;
+		IF Btm_Enable THEN
+			tMan10(IN:=false);
+			IF stFolder.Status.ApronBtmSlide_AtWork AND (NOT stFolder.Status.ApronTopSlide_AtWork) AND stFolder.Status.Slitter_AtHome THEN
+				IF Hmi_bArray[43] THEN	//翻板向下
+					iApronBtmFoldAbs:=31;
+				ELSIF Btm_Target1>stFolder.ApronBtm_Fold_ActAngle THEN
+					iApronBtmFoldAbs:=10;
+				ELSIF Btm_Target1<stFolder.ApronBtm_Fold_ActAngle THEN
+					iApronBtmFoldAbs:=20;
+				ELSE
+					iApronBtmFoldAbs:=50;
+				END_IF
+			ELSE
+				Hmi_iArray[25]:=Hmi_iArray[25] OR 16#0002;
+				iApronBtmFoldAbs	:=60;
+			END_IF
+		END_IF
+	10:
+		IF stFolder.ApronBtm_Fold_ActAngle < (Btm_Target1 - CNST_FOLD_PID_DEADBAND) THEN
+			bOutApronBtm_FoldFWD	:=TRUE;
+			bOutApronBtm_FoldBWD	:=FALSE;
+		ELSE
+			iApronBtmFoldAbs	:= 40;
+		END_IF;
+	20:
+		IF stFolder.ApronBtm_Fold_ActAngle > (Btm_Target1 + CNST_FOLD_PID_DEADBAND) THEN
+			bOutApronBtm_FoldFWD	:=FALSE;
+			bOutApronBtm_FoldBWD	:=TRUE;
+		END_IF;
+		IF stFolder.ApronBtm_Fold_ActAngle <= (Btm_Target1 + CNST_FOLD_PID_DEADBAND) OR stFolder.Status.ApronBtmFold_AtHome THEN
+			iApronBtmFoldAbs	:= 40;
+		END_IF;
+	40:
+		bOutApronBtm_FoldFWD	:=bOutApronBtm_FoldBWD	:=FALSE;
+		tonBtmHold(IN:=FALSE);
+		(*保压计时统一由FB_FoldPID内部tonHold管理,这里等待保压结束信号*)
+		IF NOT stFolder.Status.BtmFoldHoldActive THEN
+			IF AutoFold THEN
+				iApronBtmFoldAbs	:= 30;
+			ELSE
+				iApronBtmFoldAbs	:= 50;
+			END_IF
+		END_IF
+	30:
+		bOutApronBtm_FoldFWD	:=bOutApronBtm_FoldBWD	:=FALSE;
+		tMan10(IN:=TRUE , PT:=T#200MS , Q=> , ET=> );
+		iApronBtmFoldAbs	:=SEL(tMan10.Q,30,31);
+	31:
+		IF stFolder.ApronBtm_Fold_ActAngle <= CNST_FOLD_PID_DEADBAND   THEN
+			iApronBtmFoldAbs	:= 50;
+		ELSE
+			Btm_Target1:=0;
+			Btm_Target_Angle	:= 0.0;	(*返回时PID目标为0*)
+			bOutApronBtm_FoldFWD	:=FALSE;
+			bOutApronBtm_FoldBWD	:=TRUE;
+		END_IF
+	50:
+		bOutApronBtm_FoldFWD	:=bOutApronBtm_FoldBWD	:=FALSE;
+		tonBtmHold(IN:=FALSE);
+		tMan11(IN:=TRUE , PT:=T#40MS , Q=> , ET=> );				//此处的40ms延迟，不然会有顿响
+		IF tMan11.Q THEN
+			iApronBtmFoldAbs	:= 51;
+		END_IF
+	51:		
+		BtmDone	:=TRUE;
+		iApronBtmFoldAbs	:= 60;
+	60:		
+		iApronBtmFoldAbs	:= 0;
+		tonBtmHold(IN:=FALSE);
+		tMan10(IN:=FALSE);tMan11(IN:=FALSE);
+		Btm_Enable	:=FALSE;
+END_CASE
+
+TopHydraulicActive	:= (iApronTopFoldAbs = 10) OR (iApronTopFoldAbs = 20) OR (iApronTopFoldAbs = 31) OR (iApronTopFoldAbs = 40);
+BtmHydraulicActive	:= (iApronBtmFoldAbs = 10) OR (iApronBtmFoldAbs = 20) OR (iApronBtmFoldAbs = 31) OR (iApronBtmFoldAbs = 40);
+IF iApronTopFoldAbs = 10 THEN
+	TopDirFwd	:= TRUE;
+ELSIF (iApronTopFoldAbs = 20) OR (iApronTopFoldAbs = 31) THEN
+	TopDirFwd	:= FALSE;
+END_IF
+IF iApronBtmFoldAbs = 10 THEN
+	BtmDirFwd	:= TRUE;
+ELSIF (iApronBtmFoldAbs = 20) OR (iApronBtmFoldAbs = 31) THEN
+	BtmDirFwd	:= FALSE;
+END_IF
+
+//bApronFold_AtSlow(PT_OFF:=T#50MS);
+//IF     (iApronTopFoldAbs>0 AND bOutApronTop_FoldFWD AND stFolder.ApronTop_Fold_ActAngle>110.0 AND ABS(stFolder.ApronTop_Fold_ActAngle-Top_Target1)<CONST_APRON_FOLD_DECWINDOW+20 )
+//	OR (iApronTopFoldAbs>0 AND bOutApronTop_FoldFWD AND stFolder.ApronTop_Fold_ActAngle<=110.0 AND ABS(stFolder.ApronTop_Fold_ActAngle-Top_Target1)<CONST_APRON_FOLD_DECWINDOW )
+//	OR (iApronTopFoldAbs>0 AND bOutApronTop_FoldBWD AND ABS(stFolder.ApronTop_Fold_ActAngle-Top_Target1)<CONST_APRON_FOLD_DECWINDOW+29 )
+//	OR (iApronBtmFoldAbs>0 AND bOutApronBtm_FoldFWD AND stFolder.ApronBtm_Fold_ActAngle>110.0 AND ABS(stFolder.ApronBtm_Fold_ActAngle-Btm_Target1)<CONST_APRON_FOLD_DECWINDOW+20) 
+//	OR (iApronBtmFoldAbs>0 AND bOutApronBtm_FoldFWD AND stFolder.ApronBtm_Fold_ActAngle<=110.0 AND  ABS(stFolder.ApronBtm_Fold_ActAngle-Btm_Target1)<CONST_APRON_FOLD_DECWINDOW)
+//	OR (iApronBtmFoldAbs>0 AND bOutApronBtm_FoldBWD AND ABS(stFolder.ApronBtm_Fold_ActAngle-Btm_Target1)<CONST_APRON_FOLD_DECWINDOW+28) 
+//THEN
+//	bApronFold_AtSlow.INPUT	:=TRUE;
+			
+//ELSE
+//	bApronFold_AtSlow.INPUT	:=FALSE;
+//END_IF
+
+bApronFold_AtSlow(PT_OFF:=T#50MS);
+IF (iApronTopFoldAbs>0 AND bOutApronTop_FoldFWD AND stFolder.ApronTop_Fold_ActAngle>110.0 AND ABS(stFolder.ApronTop_Fold_ActAngle-Top_Target1)< CNST_APRON_TOPFOLD_BWD_DecDis )
+	OR (iApronTopFoldAbs>0 AND bOutApronTop_FoldFWD AND stFolder.ApronTop_Fold_ActAngle<=110.0 AND ABS(stFolder.ApronTop_Fold_ActAngle-Top_Target1)<CNST_APRON_TOPFOLD_FWD_DecDis_LE110 )
+	OR (iApronTopFoldAbs>0 AND bOutApronTop_FoldBWD AND ABS(stFolder.ApronTop_Fold_ActAngle-Top_Target1)<CNST_APRON_TOPFOLD_BWD_DecDis )
+	OR (iApronBtmFoldAbs>0 AND bOutApronBtm_FoldFWD AND stFolder.ApronBtm_Fold_ActAngle>110.0 AND ABS(stFolder.ApronBtm_Fold_ActAngle-Btm_Target1)<CNST_APRON_BTMFOLD_FWD_DecDis_GT110) 
+	OR (iApronBtmFoldAbs>0 AND bOutApronBtm_FoldFWD AND stFolder.ApronBtm_Fold_ActAngle<=110.0 AND  ABS(stFolder.ApronBtm_Fold_ActAngle-Btm_Target1)<CNST_APRON_BTMFOLD_FWD_DecDis_LE110)
+	OR (iApronBtmFoldAbs>0 AND bOutApronBtm_FoldBWD AND ABS(stFolder.ApronBtm_Fold_ActAngle-Btm_Target1)<CNST_APRON_BTMFOLD_BWD_DecDis ) 
+THEN
+	bApronFold_AtSlow.INPUT	:=TRUE;
+ELSE
+	bApronFold_AtSlow.INPUT	:=FALSE;
+END_IF
+	
+
+
+
+
+
+tonTop1(IN:=TopDone , PT:=T#500MS , Q=> , ET=> );
+IF tonTop1.Q THEN
+	TopDone	:=FALSE;
+END_IF;
+tonBtm1(IN:=BtmDone , PT:=T#500MS , Q=> , ET=> );
+IF tonBtm1.Q THEN
+	BtmDone	:=FALSE;
+END_IF
+
+
+
+
+]]></ST>
+    </Implementation>
+    <LineIds Name="FB_FoldAbsPos">
+      <LineId Id="718" Count="0" />
+      <LineId Id="720" Count="0" />
+      <LineId Id="722" Count="0" />
+      <LineId Id="721" Count="0" />
+      <LineId Id="719" Count="0" />
+      <LineId Id="612" Count="0" />
+      <LineId Id="184" Count="0" />
+      <LineId Id="235" Count="4" />
+      <LineId Id="516" Count="0" />
+      <LineId Id="240" Count="0" />
+      <LineId Id="311" Count="0" />
+      <LineId Id="322" Count="0" />
+      <LineId Id="316" Count="1" />
+      <LineId Id="319" Count="0" />
+      <LineId Id="442" Count="2" />
+      <LineId Id="315" Count="0" />
+      <LineId Id="242" Count="5" />
+      <LineId Id="422" Count="1" />
+      <LineId Id="419" Count="0" />
+      <LineId Id="424" Count="2" />
+      <LineId Id="428" Count="1" />
+      <LineId Id="427" Count="0" />
+      <LineId Id="420" Count="1" />
+      <LineId Id="433" Count="3" />
+      <LineId Id="825" Count="0" />
+      <LineId Id="824" Count="0" />
+      <LineId Id="437" Count="4" />
+      <LineId Id="430" Count="1" />
+      <LineId Id="531" Count="0" />
+      <LineId Id="265" Count="0" />
+      <LineId Id="1068" Count="1" />
+      <LineId Id="266" Count="1" />
+      <LineId Id="994" Count="0" />
+      <LineId Id="558" Count="0" />
+      <LineId Id="269" Count="5" />
+      <LineId Id="813" Count="0" />
+      <LineId Id="819" Count="2" />
+      <LineId Id="815" Count="0" />
+      <LineId Id="814" Count="0" />
+      <LineId Id="277" Count="0" />
+      <LineId Id="1030" Count="0" />
+      <LineId Id="1026" Count="0" />
+      <LineId Id="1028" Count="1" />
+      <LineId Id="1027" Count="0" />
+      <LineId Id="167" Count="0" />
+      <LineId Id="604" Count="0" />
+      <LineId Id="731" Count="1" />
+      <LineId Id="611" Count="0" />
+      <LineId Id="608" Count="0" />
+      <LineId Id="229" Count="0" />
+      <LineId Id="458" Count="3" />
+      <LineId Id="517" Count="0" />
+      <LineId Id="462" Count="2" />
+      <LineId Id="467" Count="26" />
+      <LineId Id="823" Count="0" />
+      <LineId Id="494" Count="7" />
+      <LineId Id="530" Count="0" />
+      <LineId Id="502" Count="3" />
+      <LineId Id="507" Count="1" />
+      <LineId Id="864" Count="1" />
+      <LineId Id="863" Count="0" />
+      <LineId Id="510" Count="2" />
+      <LineId Id="808" Count="0" />
+      <LineId Id="810" Count="2" />
+      <LineId Id="805" Count="0" />
+      <LineId Id="515" Count="0" />
+      <LineId Id="1025" Count="0" />
+      <LineId Id="1020" Count="0" />
+      <LineId Id="1023" Count="1" />
+      <LineId Id="1021" Count="0" />
+      <LineId Id="447" Count="0" />
+      <LineId Id="950" Count="0" />
+      <LineId Id="944" Count="5" />
+      <LineId Id="649" Count="0" />
+      <LineId Id="951" Count="4" />
+      <LineId Id="552" Count="0" />
+      <LineId Id="956" Count="0" />
+      <LineId Id="682" Count="0" />
+      <LineId Id="553" Count="0" />
+      <LineId Id="906" Count="0" />
+      <LineId Id="601" Count="0" />
+      <LineId Id="561" Count="0" />
+      <LineId Id="905" Count="0" />
+      <LineId Id="595" Count="0" />
+      <LineId Id="594" Count="0" />
+      <LineId Id="593" Count="0" />
+      <LineId Id="555" Count="0" />
+      <LineId Id="664" Count="0" />
+      <LineId Id="520" Count="0" />
+      <LineId Id="681" Count="0" />
+      <LineId Id="544" Count="3" />
+      <LineId Id="518" Count="0" />
+      <LineId Id="521" Count="0" />
+      <LineId Id="519" Count="0" />
+      <LineId Id="9" Count="0" />
+      <LineId Id="523" Count="0" />
+      <LineId Id="112" Count="0" />
+      <LineId Id="526" Count="0" />
+      <LineId Id="528" Count="1" />
+      <LineId Id="527" Count="0" />
+      <LineId Id="115" Count="2" />
+      <LineId Id="111" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

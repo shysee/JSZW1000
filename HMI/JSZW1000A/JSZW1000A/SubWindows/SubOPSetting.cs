@@ -12,6 +12,7 @@ namespace JSZW1000A.SubWindows
         private readonly TextBox[] txbFlipParameters;
         private readonly Label[] lblFlipParameterUnits;
         private int lastAngleMappingIndex;
+        private readonly Dictionary<Control, bool> outFeedPreviousVisibility = new();
         public SubOPSetting()
         {
             InitializeComponent();
@@ -35,6 +36,9 @@ namespace JSZW1000A.SubWindows
             gbxDisplayUnit.Visible = true;
             RefreshAngleMappingLayer();
             RefreshFlipParameterVisibility();
+            outFeedSettingControl.Bind(mf);
+            outFeedSettingControl.CloseRequested -= OutFeedSettingControl_CloseRequested;
+            outFeedSettingControl.CloseRequested += OutFeedSettingControl_CloseRequested;
 
             lb后挡参数14.Visible = lb后挡参数15.Visible = lb后挡参数16.Visible = lb后挡参数17.Visible =
             lb后挡参数mm14.Visible = lb后挡参数mm15.Visible = lb后挡参数mm16.Visible = lb后挡参数mm17.Visible =
@@ -55,8 +59,9 @@ namespace JSZW1000A.SubWindows
             //gbxFlipParameters.Location = new Point(1080, 205);
             //gbxFlipParameters.Size = new Size(420, 244);
             lblFlipFormula.Location = new Point(1085, 455);
-            btn解耦归零.Location = new Point(564, 833);
-            btn导入进阶参数.Location = new Point(818, 833);
+            //btn解耦归零.Location = new Point(564, 833);
+            //btn导入进阶参数.Location = new Point(795, 833);
+            //btnHydraulicDebug.Location = new Point(944, 833);
         }
 
         private void RefreshAngleMappingLayer()
@@ -78,7 +83,7 @@ namespace JSZW1000A.SubWindows
 
         private void RefreshFlipParameterVisibility()
         {
-            bool visible = MainFrm.Hmi_bArray[6];
+            bool visible = MainFrm.Hmi_bArray[5];
             gbxFlipParameters.Visible = visible;
             lblFlipFormula.Visible = visible;
         }
@@ -89,11 +94,11 @@ namespace JSZW1000A.SubWindows
 
             if (MainFrm.Lang == 0)
             {
-                label5.Font = label1.Font = label2.Font = label3.Font = label4.Font = label6.Font = label9.Font = label11.Font = label13.Font =
-                label16.Font = label19.Font = label20.Font = label18.Font = label15.Font = label21.Font = label22.Font = label23.Font =
+                lbl分条机速度.Font = lbl加载桌板.Font = lbl自动下料.Font = lbl自动松爪.Font = lbl自动翻面.Font = label6.Font = label9.Font = label11.Font = label13.Font =
+                label16.Font = label19.Font = label20.Font = label133.Font = label18.Font = label15.Font = label21.Font = label22.Font = label23.Font =
                 label24.Font = label25.Font = label26.Font = label27.Font = label28.Font = label73.Font = label71.Font = label72.Font = label70.Font = label51.Font =
                 label50.Font = label69.Font = label53.Font = label52.Font = new System.Drawing.Font("微软雅黑", 12F);
-                label74.Font = label75.Font = label76.Font = label77.Font = label78.Font =
+                lbl分条机速度状态.Font = lbl加载桌板状态.Font = lbl自动松爪状态.Font = lbl自动翻面状态.Font = lbl自动进料状态.Font = lbl自动下料状态.Font =
                 label7.Font = label8.Font = label10.Font = label12.Font = label14.Font = label17.Font = label33.Font = label34.Font =
                 label35.Font = label36.Font = label37.Font = label38.Font = label39.Font = label40.Font = label41.Font =
                 label48.Font = label49.Font = label97.Font = label98.Font = label99.Font = label100.Font = label101.Font = label102.Font = label103.Font =
@@ -104,16 +109,16 @@ namespace JSZW1000A.SubWindows
                 foreach (Label label in lblFlipParameterUnits)
                     label.Font = new Font("微软雅黑", 10F);
                 lblFlipFormula.Font = new Font("微软雅黑", 9.5F);
-                btn解耦归零.Font = btn导入角度映像.Font = btn导入进阶参数.Font = btn角度映射保存.Font = btn角度映射下载.Font =
+                btn解耦归零.Font = btn导入角度映像.Font = btn导入进阶参数.Font = btnHydraulicDebug.Font = btnIODiagnostics.Font = btn角度映射保存.Font = btn角度映射下载.Font =
                     btn角度映射新增.Font = btn角度映射删除.Font = new System.Drawing.Font("宋体", 10F);
             }
             else
             {
-                label5.Font = label1.Font = label2.Font = label3.Font = label4.Font = label6.Font = label9.Font = label11.Font = label13.Font =
-                label16.Font = label19.Font = label20.Font = label18.Font = label15.Font = label21.Font = label22.Font = label23.Font =
+                lbl分条机速度.Font = lbl加载桌板.Font = lbl自动下料.Font = lbl自动松爪.Font = lbl自动翻面.Font = label6.Font = label9.Font = label11.Font = label13.Font =
+                label16.Font = label19.Font = label20.Font = label133.Font = label18.Font = label15.Font = label21.Font = label22.Font = label23.Font =
                 label24.Font = label25.Font = label26.Font = label27.Font = label28.Font = label73.Font = label71.Font = label72.Font = label70.Font = label51.Font =
                 label50.Font = label69.Font = label53.Font = label52.Font = new System.Drawing.Font("Calibri", 12F);
-                label74.Font = label75.Font = label76.Font = label77.Font = label78.Font =
+                lbl分条机速度状态.Font = lbl加载桌板状态.Font = lbl自动松爪状态.Font = lbl自动翻面状态.Font = lbl自动进料状态.Font = lbl自动下料状态.Font =
                 label7.Font = label8.Font = label10.Font = label12.Font = label14.Font = label17.Font = label33.Font = label34.Font =
                 label35.Font = label36.Font = label37.Font = label38.Font = label39.Font = label40.Font = label41.Font =
                 label48.Font = label49.Font = label97.Font = label98.Font = label99.Font = label100.Font = label101.Font = label102.Font = label103.Font =
@@ -124,7 +129,7 @@ namespace JSZW1000A.SubWindows
                 foreach (Label label in lblFlipParameterUnits)
                     label.Font = new Font("Calibri", 10F);
                 lblFlipFormula.Font = new Font("Calibri", 9.5F);
-                btn解耦归零.Font = btn导入角度映像.Font = btn导入进阶参数.Font = btn角度映射保存.Font = btn角度映射下载.Font =
+                btn解耦归零.Font = btn导入角度映像.Font = btn导入进阶参数.Font = btnHydraulicDebug.Font = btnIODiagnostics.Font = btn角度映射保存.Font = btn角度映射下载.Font =
                     btn角度映射新增.Font = btn角度映射删除.Font = new System.Drawing.Font("Calibri", 10F);
             }
             lblLanguage.Text = Strings.Get("Setting.Language.Label");
@@ -141,12 +146,12 @@ namespace JSZW1000A.SubWindows
             groupBox6.Text = Strings.Get("Setting.Group.Feed");
             gbxFlipParameters.Text = Strings.Get("Setting.Group.FlipParameters");
             gbx角度映射.Text = Strings.Get("Setting.Group.AngleMap");
-            label5.Text = Strings.Get("Setting.Option.SlitterSpeed");
-            label1.Text = Strings.Get("Setting.Option.LoadingTables");
-            label2.Text = Strings.Get("Setting.Option.AngleDisplay");
-            label3.Text = Strings.Get("Setting.Option.UnclampMode");
-            label4.Text = Strings.Get("Setting.Option.AutoFlip");
-            label30.Text = Strings.Get("Setting.Option.AutoFeed");
+            lbl分条机速度.Text = Strings.Get("Setting.Option.SlitterSpeed");
+            lbl自动松爪.Text = Strings.Get("Setting.Option.AutoUnclamp");
+            lbl加载桌板.Text = Strings.Get("Setting.Option.LoadingTables");
+            lbl自动翻面.Text = Strings.Get("Setting.Option.AutoFlip");
+            lbl自动进料.Text = Strings.Get("Setting.Option.AutoFeed");
+            lbl自动下料.Text = Strings.Get("Setting.Option.AutoUnload");
             label6.Text = Strings.Get("Setting.ReleaseHeight.Low");
             label9.Text = Strings.Get("Setting.ReleaseHeight.Medium");
             label11.Text = Strings.Get("Setting.ReleaseHeight.High");
@@ -156,6 +161,7 @@ namespace JSZW1000A.SubWindows
             label20.Text = Strings.Get("Setting.Clamp.LastFoldUnclampHeight");
             label130.Text = Strings.Get("Setting.Clamp.DefaultApronRetract");
             label131.Text = Strings.Get("Setting.Clamp.OpenSquashCloseHeight");
+            label133.Text = Strings.Get("Setting.Clamp.DefaultGripType");
             label18.Text = Strings.Get("Setting.BackGauge.MaxPosition");
             label15.Text = Strings.Get("Setting.BackGauge.MinPosition");
             label21.Text = Strings.Get("Setting.BackGauge.SlitOffset");
@@ -181,14 +187,22 @@ namespace JSZW1000A.SubWindows
             label69.Text = Strings.Get("Setting.AngleMap.FoldAngleRange");
             label53.Text = Strings.Get("Setting.AngleMap.BottomOffset");
             label52.Text = Strings.Get("Setting.AngleMap.TopOffset");
-            label74.Text = Strings.Get("Setting.AngleMap.Half");
+            lbl分条机速度状态.Text = Strings.Get("Setting.AngleMap.Half");
             label120.Text = Strings.Get("Setting.Feed.ZeroOffset");
             label121.Text = Strings.Get("Setting.Feed.HeadPickupOffset");
             label122.Text = Strings.Get("Setting.Feed.PickupJawHeight");
             label123.Text = Strings.Get("Setting.Feed.Position");
+            label2.Text = Strings.Get("Setting.Feed.ReleasePositionOffset", "放料位置偏移");
             btn解耦归零.Text = Strings.Get("Setting.Action.DecoupleServoZero");
             btn导入角度映像.Text = Strings.Get("Setting.Action.LoadImageFile");
             btn导入进阶参数.Text = Strings.Get("Setting.Action.LoadAdvancedParameters");
+            btnHydraulicDebug.Text = MainFrm.Lang == 0 ? " 液压  \r\n调试" : "Hydraulic\r\nDebug";
+            btnIODiagnostics.Text = Strings.Get("Setting.Action.IoDiagnostics", "IO");
+            btnOutFeedSettings.Text = Strings.Get("Setting.OutFeed.Entry");
+            btnOutFeedSettings.Font = MainFrm.Lang == 0
+                ? new Font("宋体", 10F)
+                : new Font("Calibri", 9.5F);
+            outFeedSettingControl.ApplyLocalization();
             btn角度映射保存.Text = Strings.Get("Setting.Action.SaveAngleMap");
             btn角度映射下载.Text = Strings.Get("Setting.Action.DownloadAngleMap");
             btn角度映射新增.Text = Strings.Get("Setting.Action.AddAngleMap");
@@ -198,14 +212,16 @@ namespace JSZW1000A.SubWindows
             string deg = Strings.Get("Common.Deg");
             foreach (Label unitLabel in lblFlipParameterUnits)
                 unitLabel.Text = mm;
+            lblFlipParameterUnits[3].Text = deg;
             lb后挡参数mm10.Text = lb后挡参数mm11.Text = lb后挡参数mm12.Text = lb后挡参数mm13.Text =
                 lb后挡参数mm14.Text = lb后挡参数mm15.Text = lb后挡参数mm16.Text = lb后挡参数mm17.Text = lb后挡参数mm18.Text = mm;
             label7.Text = label8.Text = label10.Text = label12.Text = label14.Text = label17.Text = label116.Text = label132.Text = label33.Text = label34.Text =
                 label35.Text = label36.Text = label37.Text = label38.Text = label39.Text = label40.Text = label41.Text =
                 label48.Text = label49.Text = label97.Text = label98.Text = label99.Text = label100.Text = label101.Text = label102.Text = label103.Text =
-                label124.Text = label125.Text = label126.Text = label127.Text = mm;
+                label1.Text = label124.Text = label125.Text = label126.Text = label127.Text = mm;
             label47.Text = label81.Text = label82.Text = label83.Text = label84.Text = label85.Text = label86.Text = label87.Text = label88.Text = deg;
             RefreshReleaseHeightSelector();
+            RefreshDefaultGripTypeSelector();
             RefreshLanguageSelector();
         }
 
@@ -222,6 +238,17 @@ namespace JSZW1000A.SubWindows
             cbx末次抬钳高.SelectedIndexChanged += cbx末次抬钳高_SelectedIndexChanged;
         }
 
+        private void RefreshDefaultGripTypeSelector()
+        {
+            int selectedIndex = cbx默认抓取方式.SelectedIndex;
+            cbx默认抓取方式.SelectedIndexChanged -= cbx默认抓取方式_SelectedIndexChanged;
+            cbx默认抓取方式.Items.Clear();
+            cbx默认抓取方式.Items.Add(Strings.Get("Setting.GripType.Standard"));
+            cbx默认抓取方式.Items.Add(Strings.Get("Setting.GripType.OverGrip"));
+            cbx默认抓取方式.SelectedIndex = Math.Clamp(selectedIndex, 0, cbx默认抓取方式.Items.Count - 1);
+            cbx默认抓取方式.SelectedIndexChanged += cbx默认抓取方式_SelectedIndexChanged;
+        }
+
         private bool lastAdsConn = false;
         private int Delay0 = 0;
         private void timer1_Tick(object sender, EventArgs e)
@@ -230,11 +257,12 @@ namespace JSZW1000A.SubWindows
             RefreshFlipParameterVisibility();
             sw角度映射.BackgroundImage = sw_角度映射 ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
             sw分条机速度.BackgroundImage = MainFrm.Hmi_bArray[2] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
-            sw加载桌板.BackgroundImage = MainFrm.Hmi_bArray[3] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
-            sw角度显示.BackgroundImage = MainFrm.Hmi_bArray[4] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
-            sw松开方式1.BackgroundImage = MainFrm.Hmi_bArray[5] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
-            sw自动翻转.BackgroundImage = MainFrm.Hmi_bArray[6] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
-            sw自动进料.BackgroundImage = MainFrm.Hmi_bArray[7] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
+            sw自动松爪.BackgroundImage = MainFrm.Hmi_bArray[3] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
+            sw加载桌板.BackgroundImage = MainFrm.Hmi_bArray[4] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
+            sw自动翻面.BackgroundImage = MainFrm.Hmi_bArray[5] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
+            sw自动进料.BackgroundImage = MainFrm.Hmi_bArray[6] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
+            sw自动下料.BackgroundImage = MainFrm.Hmi_bArray[7] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
+            btnOutFeedSettings.ForeColor = MainFrm.Hmi_bArray[280] ? Color.FromArgb(96, 176, 255) : Color.FromArgb(208, 208, 208);
             //PLC连接跳变时,刷新一次
             switch (Delay0)
             {
@@ -255,6 +283,41 @@ namespace JSZW1000A.SubWindows
 
             }
 
+        }
+
+        private void btnOutFeedSettings_Click(object sender, EventArgs e)
+        {
+            outFeedPreviousVisibility.Clear();
+            foreach (Control control in Controls)
+            {
+                if (control == outFeedSettingControl)
+                    continue;
+
+                outFeedPreviousVisibility[control] = control.Visible;
+                control.Visible = false;
+            }
+
+            outFeedSettingControl.Visible = true;
+            outFeedSettingControl.BringToFront();
+        }
+
+        private void OutFeedSettingControl_CloseRequested(object? sender, EventArgs e)
+        {
+            HideOutFeedSettings();
+        }
+
+        private void HideOutFeedSettings()
+        {
+            outFeedSettingControl.Visible = false;
+            foreach ((Control control, bool wasVisible) in outFeedPreviousVisibility)
+                control.Visible = wasVisible;
+            outFeedPreviousVisibility.Clear();
+        }
+
+        private void SubOPSetting_VisibleChanged(object sender, EventArgs e)
+        {
+            if (!Visible)
+                HideOutFeedSettings();
         }
 
         private void sw角度映射_Click(object sender, EventArgs e)
@@ -289,13 +352,21 @@ namespace JSZW1000A.SubWindows
                 defaultRetractValue = 4;
             cbx默认滑台收缩值.SelectedIndex = defaultRetractValue - 2;
 
+            int defaultGripType = Convert.ToInt32(MainFrm.ConfigData[MainFrm.L6_MachineSetup + MainFrm.DefaultSemiAutoGripConfigOffset]);
+            if (defaultGripType != MainFrm.SemiAutoGripGrip && defaultGripType != MainFrm.SemiAutoGripOvergrip)
+                defaultGripType = MainFrm.SemiAutoGripOvergrip;
+            cbx默认抓取方式.SelectedIndex = defaultGripType == MainFrm.SemiAutoGripGrip ? 0 : 1;
+
             txb开口挤压下降高度.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[129]);
             TextBoxInputBehavior.AttachSelectAllOnFocus(txb开口挤压下降高度);
 
-            txb进料参数00.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[107]);
-            txb进料参数03.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[108]);
-            txb进料参数01.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[109]);
-            txb进料参数02.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[94]);
+            txb进料参数00.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[MainFrm.FeedOffsetHmiRealIndex]);
+            txb进料参数03.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[MainFrm.FeedPositionHmiRealIndex]);
+            txb进料参数01.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[MainFrm.SetMoveFeedHmiRealIndex]);
+            txb进料参数02.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[MainFrm.ClampFeedPositionHmiRealIndex]);
+            textBox1.Text = MainFrm.FormatDisplayLength(
+                MainFrm.Hmi_rArray[MainFrm.ReleasePositionOffsetHmiRealIndex]);
+            TextBoxInputBehavior.AttachSelectAllOnFocus(textBox1);
             LoadFlipParameters();
 
             for (int i = 0; i < MainFrm.L3_BackgaugeApron - 2; i++)
@@ -343,17 +414,20 @@ namespace JSZW1000A.SubWindows
 
         private void UpdateToggleStateTexts()
         {
-            label75.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[3]);
-            label77.Text = LocalizationText.AutoManual(MainFrm.Hmi_bArray[5]);
-            label78.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[6]);
-            label29.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[7]);
+            lbl自动松爪状态.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[3]);
+            lbl加载桌板状态.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[4]);
+            lbl自动翻面状态.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[5]);
+            lbl自动进料状态.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[6]);
+            lbl自动下料状态.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[7]);
         }
 
         private void LoadFlipParameters()
         {
             for (int i = 0; i < txbFlipParameters.Length; i++)
             {
-                txbFlipParameters[i].Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[95 + i]);
+                txbFlipParameters[i].Text = i == 3
+                    ? MainFrm.Hmi_rArray[95 + i].ToString("0.###", CultureInfo.CurrentCulture)
+                    : MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[95 + i]);
             }
         }
 
@@ -369,8 +443,23 @@ namespace JSZW1000A.SubWindows
         {
             for (int i = 0; i < txbFlipParameters.Length; i++)
             {
-                MainFrm.Hmi_rArray[95 + i] = MainFrm.ParseDisplayLengthFloatOrZero(txbFlipParameters[i].Text);
-                txbFlipParameters[i].Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[95 + i]);
+                if (i == 3)
+                {
+                    string text = txbFlipParameters[i].Text.Trim();
+                    if (!float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out float angle)
+                        && !float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out angle))
+                    {
+                        angle = 0.0F;
+                    }
+
+                    MainFrm.Hmi_rArray[95 + i] = angle;
+                    txbFlipParameters[i].Text = angle.ToString("0.###", CultureInfo.CurrentCulture);
+                }
+                else
+                {
+                    MainFrm.Hmi_rArray[95 + i] = MainFrm.ParseDisplayLengthFloatOrZero(txbFlipParameters[i].Text);
+                    txbFlipParameters[i].Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[95 + i]);
+                }
                 MainFrm.ConfigData[MainFrm.L8_AutoFeedPara + 5 + i] = MainFrm.Hmi_rArray[95 + i];
             }
 
@@ -473,56 +562,57 @@ namespace JSZW1000A.SubWindows
             mf.wrtConfigFile("[GlobalSwitch]", 3);
         }
 
-        private void sw加载桌板_Click(object sender, EventArgs e)
+        private void sw自动松爪_Click(object sender, EventArgs e)
         {
             MainFrm.Hmi_bArray[3] = !MainFrm.Hmi_bArray[3];
-            sw加载桌板.BackgroundImage = MainFrm.Hmi_bArray[3] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
-            label75.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[3]);
+            sw自动松爪.BackgroundImage = MainFrm.Hmi_bArray[3] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
+            lbl自动松爪状态.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[3]);
             mf.AdsWritePlc1Bit(3, MainFrm.Hmi_bArray[3]);
-            MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 4] = Convert.ToSingle(MainFrm.Hmi_bArray[3]);
-            mf.wrtConfigFile("[GlobalSwitch]", 4);
-        }
-
-        private void sw角度显示_Click(object sender, EventArgs e)
-        {
-            MainFrm.Hmi_bArray[4] = !MainFrm.Hmi_bArray[4];
-            sw角度显示.BackgroundImage = MainFrm.Hmi_bArray[4] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
-            mf.AdsWritePlc1Bit(4, MainFrm.Hmi_bArray[4]);
-            MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 5] = Convert.ToSingle(MainFrm.Hmi_bArray[4]);
-            mf.wrtConfigFile("[GlobalSwitch]", 5);
-        }
-
-        private void sw松开方式1_Click(object sender, EventArgs e)
-        {
-            MainFrm.Hmi_bArray[5] = !MainFrm.Hmi_bArray[5];
-            sw松开方式1.BackgroundImage = MainFrm.Hmi_bArray[5] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
-            label77.Text = LocalizationText.AutoManual(MainFrm.Hmi_bArray[5]);
-            mf.AdsWritePlc1Bit(5, MainFrm.Hmi_bArray[5]);
-            MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 6] = Convert.ToSingle(MainFrm.Hmi_bArray[5]);
+            MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 6] = Convert.ToSingle(MainFrm.Hmi_bArray[3]);
             mf.wrtConfigFile("[GlobalSwitch]", 6);
         }
 
-        private void sw自动翻转_Click(object sender, EventArgs e)
+        private void sw加载桌板_Click(object sender, EventArgs e)
         {
-            MainFrm.Hmi_bArray[6] = !MainFrm.Hmi_bArray[6];
-            sw自动翻转.BackgroundImage = MainFrm.Hmi_bArray[6] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
-            label78.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[6]);
-            mf.AdsWritePlc1Bit(6, MainFrm.Hmi_bArray[6]);
-            MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 7] = Convert.ToSingle(MainFrm.Hmi_bArray[6]);
+            MainFrm.Hmi_bArray[4] = !MainFrm.Hmi_bArray[4];
+            sw加载桌板.BackgroundImage = MainFrm.Hmi_bArray[4] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
+            lbl加载桌板状态.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[4]);
+            mf.AdsWritePlc1Bit(4, MainFrm.Hmi_bArray[4]);
+            MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 4] = Convert.ToSingle(MainFrm.Hmi_bArray[4]);
+            mf.wrtConfigFile("[GlobalSwitch]", 4);
+        }
+
+        private void sw自动翻面_Click(object sender, EventArgs e)
+        {
+            MainFrm.Hmi_bArray[5] = !MainFrm.Hmi_bArray[5];
+            sw自动翻面.BackgroundImage = MainFrm.Hmi_bArray[5] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
+            lbl自动翻面状态.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[5]);
+            mf.AdsWritePlc1Bit(5, MainFrm.Hmi_bArray[5]);
+            MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 7] = Convert.ToSingle(MainFrm.Hmi_bArray[5]);
             mf.wrtConfigFile("[GlobalSwitch]", 7);
             RefreshFlipParameterVisibility();
         }
 
         private void sw自动进料_Click(object sender, EventArgs e)
         {
-            MainFrm.Hmi_bArray[7] = !MainFrm.Hmi_bArray[7];
-            sw自动进料.BackgroundImage = MainFrm.Hmi_bArray[7] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
-            label29.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[7]);
-            mf.AdsWritePlc1Bit(7, MainFrm.Hmi_bArray[7]);
-            MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 10] = Convert.ToSingle(MainFrm.Hmi_bArray[7]);
+            MainFrm.Hmi_bArray[6] = !MainFrm.Hmi_bArray[6];
+            sw自动进料.BackgroundImage = MainFrm.Hmi_bArray[6] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
+            lbl自动进料状态.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[6]);
+            mf.AdsWritePlc1Bit(6, MainFrm.Hmi_bArray[6]);
+            MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 10] = Convert.ToSingle(MainFrm.Hmi_bArray[6]);
             mf.wrtConfigFile("[GlobalSwitch]", 10);
 
             groupBox6.Visible = (MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 10] > 0);
+        }
+
+        private void sw自动下料_Click(object sender, EventArgs e)
+        {
+            MainFrm.Hmi_bArray[7] = !MainFrm.Hmi_bArray[7];
+            sw自动下料.BackgroundImage = MainFrm.Hmi_bArray[7] ? global::JSZW1000A.Properties.Resources.sw_左右小开关1 : global::JSZW1000A.Properties.Resources.sw_左右小开关0;
+            lbl自动下料状态.Text = LocalizationText.EnabledDisabled(MainFrm.Hmi_bArray[7]);
+            mf.AdsWritePlc1Bit(7, MainFrm.Hmi_bArray[7]);
+            MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 5] = Convert.ToSingle(MainFrm.Hmi_bArray[7]);
+            mf.wrtConfigFile("[GlobalSwitch]", 5);
         }
 
         //后挡参数列中,有任何一个敲回车,下载该列数据到PLC并存入config.ini
@@ -593,6 +683,15 @@ namespace JSZW1000A.SubWindows
         {
             MainFrm.ConfigData[MainFrm.L6_MachineSetup + 9] = Convert.ToSingle(cbx默认滑台收缩值.SelectedIndex + 2);
             mf.wrtConfigFile("[MachineSetup]", 9);
+        }
+
+        private void cbx默认抓取方式_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            int gripType = cbx默认抓取方式.SelectedIndex == 0
+                ? MainFrm.SemiAutoGripGrip
+                : MainFrm.SemiAutoGripOvergrip;
+            MainFrm.ConfigData[MainFrm.L6_MachineSetup + MainFrm.DefaultSemiAutoGripConfigOffset] = gripType;
+            mf.wrtConfigFile("[MachineSetup]", MainFrm.DefaultSemiAutoGripConfigOffset);
         }
 
         private void txb开口挤压下降高度_KeyDown(object sender, KeyEventArgs e)
@@ -875,7 +974,7 @@ namespace JSZW1000A.SubWindows
             return Convert.ToSingle(text);
         }
 
-        string filename = Path.Combine(System.Windows.Forms.Application.StartupPath, "AngleMap.xlsx");
+        string filename = RuntimeConfigPaths.AngleMapWorkbook;
         private void btn导入角度映像_Click(object sender, EventArgs e)
         {
             using XLWorkbook wbk = new XLWorkbook(filename);
@@ -906,7 +1005,12 @@ namespace JSZW1000A.SubWindows
             MessageBox.Show(Strings.Get("Setting.AngleMapUpdated"));
         }
 
-        string filename2 = Path.Combine(System.Windows.Forms.Application.StartupPath, "Folder data values.xlsx");
+        private static string ResolveAdvancedParameterWorkbookPath()
+        {
+            return RuntimeConfigPaths.AdvancedParameterWorkbook;
+        }
+
+        string filename2 = ResolveAdvancedParameterWorkbookPath();
         private void btn导入进阶参数_Click(object sender, EventArgs e)
         {
             string s0 = Strings.Get("Setting.ImportAdvancedParametersConfirm");
@@ -936,6 +1040,16 @@ namespace JSZW1000A.SubWindows
 
         }
 
+        private void btnHydraulicDebug_Click(object sender, EventArgs e)
+        {
+            mf.ShowHydraulicSettingPage();
+        }
+
+        private void btnIODiagnostics_Click(object sender, EventArgs e)
+        {
+            mf.ShowIoDiagnosticsPage();
+        }
+
         private void btn解耦归零_MouseDown(object sender, MouseEventArgs e)
         {
             MainFrm.Hmi_bArray[11] = true;
@@ -956,25 +1070,32 @@ namespace JSZW1000A.SubWindows
             // 判断：如果输入的是回车键
             if (e.KeyCode == Keys.Enter)
             {
-                MainFrm.Hmi_rArray[107] = MainFrm.ParseDisplayLengthFloatOrZero(txb进料参数00.Text);
-                MainFrm.Hmi_rArray[109] = MainFrm.ParseDisplayLengthFloatOrZero(txb进料参数01.Text);
-                MainFrm.Hmi_rArray[94] = MainFrm.ParseDisplayLengthFloatOrZero(txb进料参数02.Text);
-                MainFrm.Hmi_rArray[108] = MainFrm.ParseDisplayLengthFloatOrZero(txb进料参数03.Text);
-                txb进料参数00.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[107]);
-                txb进料参数01.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[109]);
-                txb进料参数02.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[94]);
-                txb进料参数03.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[108]);
+                MainFrm.Hmi_rArray[MainFrm.FeedOffsetHmiRealIndex] = MainFrm.ParseDisplayLengthFloatOrZero(txb进料参数00.Text);
+                MainFrm.Hmi_rArray[MainFrm.SetMoveFeedHmiRealIndex] = MainFrm.ParseDisplayLengthFloatOrZero(txb进料参数01.Text);
+                MainFrm.Hmi_rArray[MainFrm.ClampFeedPositionHmiRealIndex] = MainFrm.ParseDisplayLengthFloatOrZero(txb进料参数02.Text);
+                MainFrm.Hmi_rArray[MainFrm.FeedPositionHmiRealIndex] = MainFrm.ParseDisplayLengthFloatOrZero(txb进料参数03.Text);
+                MainFrm.Hmi_rArray[MainFrm.ReleasePositionOffsetHmiRealIndex] =
+                    MainFrm.ParseDisplayLengthFloatOrZero(textBox1.Text);
+                txb进料参数00.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[MainFrm.FeedOffsetHmiRealIndex]);
+                txb进料参数01.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[MainFrm.SetMoveFeedHmiRealIndex]);
+                txb进料参数02.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[MainFrm.ClampFeedPositionHmiRealIndex]);
+                txb进料参数03.Text = MainFrm.FormatDisplayLength(MainFrm.Hmi_rArray[MainFrm.FeedPositionHmiRealIndex]);
+                textBox1.Text = MainFrm.FormatDisplayLength(
+                    MainFrm.Hmi_rArray[MainFrm.ReleasePositionOffsetHmiRealIndex]);
 
-                MainFrm.ConfigData[MainFrm.L8_AutoFeedPara + 1] = MainFrm.Hmi_rArray[107];
-                MainFrm.ConfigData[MainFrm.L8_AutoFeedPara + 2] = MainFrm.Hmi_rArray[109];
-                MainFrm.ConfigData[MainFrm.L8_AutoFeedPara + 3] = MainFrm.Hmi_rArray[94];
-                MainFrm.ConfigData[MainFrm.L8_AutoFeedPara + 4] = MainFrm.Hmi_rArray[108];
+                MainFrm.ConfigData[MainFrm.L8_AutoFeedPara + 1] = MainFrm.Hmi_rArray[MainFrm.FeedOffsetHmiRealIndex];
+                MainFrm.ConfigData[MainFrm.L8_AutoFeedPara + 2] = MainFrm.Hmi_rArray[MainFrm.SetMoveFeedHmiRealIndex];
+                MainFrm.ConfigData[MainFrm.L8_AutoFeedPara + 3] = MainFrm.Hmi_rArray[MainFrm.ClampFeedPositionHmiRealIndex];
+                MainFrm.ConfigData[MainFrm.L8_AutoFeedPara + 4] = MainFrm.Hmi_rArray[MainFrm.FeedPositionHmiRealIndex];
+                MainFrm.ConfigData[MainFrm.L8_AutoFeedPara + MainFrm.ReleasePositionOffsetConfigOffset] =
+                    MainFrm.Hmi_rArray[MainFrm.ReleasePositionOffsetHmiRealIndex];
 
                 mf.AdsWritePlcFloat();
                 mf.wrtConfigFile("[AutoFeedPara]", 1);
                 mf.wrtConfigFile("[AutoFeedPara]", 2);
                 mf.wrtConfigFile("[AutoFeedPara]", 3);
                 mf.wrtConfigFile("[AutoFeedPara]", 4);
+                mf.wrtConfigFile("[AutoFeedPara]", MainFrm.ReleasePositionOffsetConfigOffset);
             }
         }
 

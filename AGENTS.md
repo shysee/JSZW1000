@@ -1,5 +1,6 @@
 # JSZW400 Agent Notes
 
+- Repository-local read-only inspection is pre-approved. Agents may read files, list directories, search text, and run non-mutating status or metadata checks without requesting confirmation for each command. This does not authorize writes, moves, deletions, dependency changes, or other side effects.
 - For WinForms Designer issues, preserve a complete designer-openable program. Do not rename, move, delete, or hide `.Designer.cs`, `.resx`, `.csproj.user`, `.sln`, `.csproj`, or `.vs` state as a workaround unless the user explicitly approves that exact action.
 - When debugging Designer failures, fix the root cause in place and keep the project usable in Visual Studio. A successful `dotnet build` alone is not enough if the requested outcome is opening the design surface.
 

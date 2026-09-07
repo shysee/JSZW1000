@@ -169,16 +169,17 @@
             btn自动_工作单选 = new Button();
             btn重置视图 = new Button();
             btn发送到半自动 = new Button();
-            btn重复 = new Button();
+            btn颜色侧翻 = new Button();
             btn另存为 = new Button();
             btn条款确定 = new Button();
             btn构图完成 = new Button();
             btn折弯预览 = new Button();
-            btn颜色侧翻 = new Button();
-            btn撤消 = new Button();
+            btn三维 = new Button();
+            btn旋转 = new Button();
             btn保存 = new Button();
             btn手动强制 = new Button();
             btnFeed = new Button();
+            btnOutFeed = new Button();
             timer1s = new System.Windows.Forms.Timer(components);
             toolTip1 = new ToolTip(components);
             saveFileDialog1 = new SaveFileDialog();
@@ -196,11 +197,15 @@
             panel14.SuspendLayout();
             panel8.SuspendLayout();
             pnlOperator2.SuspendLayout();
+            pnl重型.SuspendLayout();
+            pnl轻型.SuspendLayout();
             panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel2.SuspendLayout();
             gpbSubWin.SuspendLayout();
             panel12.SuspendLayout();
+            pnl双工.SuspendLayout();
+            pnl单工.SuspendLayout();
             panel7.SuspendLayout();
             plload.SuspendLayout();
             pnl锥度设定.SuspendLayout();
@@ -713,6 +718,7 @@
             resources.ApplyResources(richMsgInfo, "richMsgInfo");
             richMsgInfo.ForeColor = Color.LightYellow;
             richMsgInfo.Name = "richMsgInfo";
+            richMsgInfo.ReadOnly = true;
             // 
             // pnlOperator2
             // 
@@ -754,47 +760,43 @@
             cbx材料选择.SelectedIndexChanged += cbx材料选择_SelectedIndexChanged;
             // 
             // pnl重型
-            //
+            // 
             pnl重型.BackColor = Color.Transparent;
             pnl重型.BackgroundImage = Properties.Resources.Heavy2;
-            pnl重型.Controls.Add(lbl重型覆盖);
             resources.ApplyResources(pnl重型, "pnl重型");
+            pnl重型.Controls.Add(lbl重型覆盖);
             pnl重型.Name = "pnl重型";
             pnl重型.Click += pnl重型_Click;
-            //
+            // 
             // lbl重型覆盖
-            //
-            resources.ApplyResources(lbl重型覆盖, "lbl重型覆盖");
+            // 
             lbl重型覆盖.BackColor = Color.Transparent;
             lbl重型覆盖.Cursor = Cursors.Hand;
-            lbl重型覆盖.Dock = DockStyle.Fill;
+            resources.ApplyResources(lbl重型覆盖, "lbl重型覆盖");
             lbl重型覆盖.ForeColor = Color.White;
             lbl重型覆盖.Name = "lbl重型覆盖";
-            lbl重型覆盖.TextAlign = ContentAlignment.MiddleCenter;
             lbl重型覆盖.Click += pnl重型_Click;
-            //
+            // 
             // pnl轻型
-            //
+            // 
             pnl轻型.BackColor = Color.Transparent;
             pnl轻型.BackgroundImage = Properties.Resources.Light2;
-            pnl轻型.Controls.Add(lbl轻型覆盖);
             resources.ApplyResources(pnl轻型, "pnl轻型");
+            pnl轻型.Controls.Add(lbl轻型覆盖);
             pnl轻型.Name = "pnl轻型";
             pnl轻型.Click += pnl轻型_Click;
-            //
+            // 
             // lbl轻型覆盖
-            //
-            resources.ApplyResources(lbl轻型覆盖, "lbl轻型覆盖");
+            // 
             lbl轻型覆盖.BackColor = Color.Transparent;
             lbl轻型覆盖.Cursor = Cursors.Hand;
-            lbl轻型覆盖.Dock = DockStyle.Fill;
+            resources.ApplyResources(lbl轻型覆盖, "lbl轻型覆盖");
             lbl轻型覆盖.ForeColor = Color.White;
             lbl轻型覆盖.Name = "lbl轻型覆盖";
-            lbl轻型覆盖.TextAlign = ContentAlignment.MiddleCenter;
             lbl轻型覆盖.Click += pnl轻型_Click;
-            //
+            // 
             // sw轻型重型
-            //
+            // 
             sw轻型重型.BackgroundImage = Properties.Resources.btm_轻重型1;
             resources.ApplyResources(sw轻型重型, "sw轻型重型");
             sw轻型重型.FlatAppearance.BorderColor = Color.FromArgb(67, 67, 67);
@@ -1047,45 +1049,41 @@
             sw单工双工.Click += sw单工双工_Click;
             // 
             // pnl双工
-            //
+            // 
             pnl双工.BackColor = Color.Transparent;
             pnl双工.BackgroundImage = Properties.Resources.Duplex3_zh_CHS;
-            pnl双工.Controls.Add(lbl双工覆盖);
             resources.ApplyResources(pnl双工, "pnl双工");
+            pnl双工.Controls.Add(lbl双工覆盖);
             pnl双工.Name = "pnl双工";
             pnl双工.Click += pnl双工_Click;
-            //
+            // 
             // lbl双工覆盖
-            //
-            resources.ApplyResources(lbl双工覆盖, "lbl双工覆盖");
+            // 
             lbl双工覆盖.BackColor = Color.Transparent;
             lbl双工覆盖.Cursor = Cursors.Hand;
-            lbl双工覆盖.Dock = DockStyle.Fill;
+            resources.ApplyResources(lbl双工覆盖, "lbl双工覆盖");
             lbl双工覆盖.ForeColor = Color.White;
             lbl双工覆盖.Name = "lbl双工覆盖";
-            lbl双工覆盖.TextAlign = ContentAlignment.MiddleCenter;
             lbl双工覆盖.Click += pnl双工_Click;
-            //
+            // 
             // pnl单工
-            //
+            // 
             pnl单工.BackColor = Color.Transparent;
             pnl单工.BackgroundImage = Properties.Resources.Simplex3_zh_CHS;
-            pnl单工.Controls.Add(lbl单工覆盖);
             resources.ApplyResources(pnl单工, "pnl单工");
+            pnl单工.Controls.Add(lbl单工覆盖);
             pnl单工.Name = "pnl单工";
             pnl单工.Click += pnl单工_Click;
-            //
+            // 
             // lbl单工覆盖
-            //
-            resources.ApplyResources(lbl单工覆盖, "lbl单工覆盖");
+            // 
             lbl单工覆盖.BackColor = Color.Transparent;
             lbl单工覆盖.Cursor = Cursors.Hand;
-            lbl单工覆盖.Dock = DockStyle.Fill;
+            resources.ApplyResources(lbl单工覆盖, "lbl单工覆盖");
             lbl单工覆盖.ForeColor = Color.White;
             lbl单工覆盖.Name = "lbl单工覆盖";
-            lbl单工覆盖.TextAlign = ContentAlignment.MiddleCenter;
             lbl单工覆盖.Click += pnl单工_Click;
-            //
+            // 
             // panel7
             // 
             panel7.BackgroundImage = Properties.Resources.bg_MenuNav_null;
@@ -1097,16 +1095,17 @@
             panel7.Controls.Add(pnl自动4视图);
             panel7.Controls.Add(btn重置视图);
             panel7.Controls.Add(btn发送到半自动);
-            panel7.Controls.Add(btn重复);
+            panel7.Controls.Add(btn颜色侧翻);
             panel7.Controls.Add(btn另存为);
             panel7.Controls.Add(btn条款确定);
             panel7.Controls.Add(btn构图完成);
             panel7.Controls.Add(btn折弯预览);
-            panel7.Controls.Add(btn颜色侧翻);
-            panel7.Controls.Add(btn撤消);
+            panel7.Controls.Add(btn三维);
+            panel7.Controls.Add(btn旋转);
             panel7.Controls.Add(btn保存);
             panel7.Controls.Add(btn手动强制);
             panel7.Controls.Add(btnFeed);
+            panel7.Controls.Add(btnOutFeed);
             panel7.Name = "panel7";
             // 
             // plload
@@ -1399,15 +1398,16 @@
             btn发送到半自动.UseVisualStyleBackColor = true;
             btn发送到半自动.Click += btn发送到半自动_Click;
             // 
-            // btn重复
+            // btn颜色侧翻
             // 
-            btn重复.BackgroundImage = Properties.Resources.bg_中按钮;
-            btn重复.FlatAppearance.BorderSize = 0;
-            resources.ApplyResources(btn重复, "btn重复");
-            btn重复.ForeColor = Color.White;
-            btn重复.Image = Properties.Resources.Redo1;
-            btn重复.Name = "btn重复";
-            btn重复.UseVisualStyleBackColor = true;
+            btn颜色侧翻.BackgroundImage = Properties.Resources.bg_中按钮;
+            btn颜色侧翻.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(btn颜色侧翻, "btn颜色侧翻");
+            btn颜色侧翻.ForeColor = Color.White;
+            btn颜色侧翻.Image = Properties.Resources.ReverseColours1;
+            btn颜色侧翻.Name = "btn颜色侧翻";
+            btn颜色侧翻.UseVisualStyleBackColor = true;
+            btn颜色侧翻.Click += btn颜色侧翻_Click;
             // 
             // btn另存为
             // 
@@ -1453,25 +1453,27 @@
             btn折弯预览.UseVisualStyleBackColor = true;
             btn折弯预览.Click += btn折弯预览_Click;
             // 
-            // btn颜色侧翻
+            // btn三维
             // 
-            btn颜色侧翻.BackgroundImage = Properties.Resources.bg_中按钮;
-            btn颜色侧翻.FlatAppearance.BorderSize = 0;
-            resources.ApplyResources(btn颜色侧翻, "btn颜色侧翻");
-            btn颜色侧翻.ForeColor = Color.White;
-            btn颜色侧翻.Image = Properties.Resources.ReverseColours1;
-            btn颜色侧翻.Name = "btn颜色侧翻";
-            btn颜色侧翻.UseVisualStyleBackColor = true;
+            btn三维.BackgroundImage = Properties.Resources.bg_中按钮;
+            btn三维.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(btn三维, "btn三维");
+            btn三维.ForeColor = Color.White;
+            btn三维.Image = Properties.Resources.Preview;
+            btn三维.Name = "btn三维";
+            btn三维.UseVisualStyleBackColor = true;
+            btn三维.Click += btn三维_Click;
             // 
-            // btn撤消
+            // btn旋转
             // 
-            btn撤消.BackgroundImage = Properties.Resources.bg_中按钮;
-            btn撤消.FlatAppearance.BorderSize = 0;
-            resources.ApplyResources(btn撤消, "btn撤消");
-            btn撤消.ForeColor = Color.White;
-            btn撤消.Image = Properties.Resources.Undo;
-            btn撤消.Name = "btn撤消";
-            btn撤消.UseVisualStyleBackColor = true;
+            btn旋转.BackgroundImage = Properties.Resources.bg_中按钮;
+            btn旋转.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(btn旋转, "btn旋转");
+            btn旋转.ForeColor = Color.White;
+            btn旋转.Image = Properties.Resources.Undo;
+            btn旋转.Name = "btn旋转";
+            btn旋转.UseVisualStyleBackColor = true;
+            btn旋转.Click += btn旋转_Click;
             // 
             // btn保存
             // 
@@ -1504,6 +1506,25 @@
             btnFeed.Name = "btnFeed";
             btnFeed.UseVisualStyleBackColor = true;
             btnFeed.Click += btnFeed_Click;
+            // 
+            // btnOutFeed
+            // 
+            btnOutFeed.BackgroundImage = Properties.Resources.bg_中按钮;
+            btnOutFeed.FlatAppearance.BorderSize = 0;
+            btnOutFeed.FlatStyle = FlatStyle.Flat;
+            btnOutFeed.Font = new Font("宋体", 10F);
+            btnOutFeed.ForeColor = Color.White;
+            btnOutFeed.Image = Properties.Resources.Tables;
+            btnOutFeed.Location = new Point(134, 718);
+            btnOutFeed.Name = "btnOutFeed";
+            btnOutFeed.Size = new Size(113, 54);
+            btnOutFeed.TabIndex = 85;
+            btnOutFeed.Text = "出料\r\n装置";
+            btnOutFeed.TextAlign = ContentAlignment.MiddleRight;
+            btnOutFeed.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnOutFeed.UseVisualStyleBackColor = true;
+            btnOutFeed.Visible = false;
+            btnOutFeed.Click += btnOutFeed_Click;
             // 
             // timer1s
             // 
@@ -1552,12 +1573,16 @@
             panel14.PerformLayout();
             panel8.ResumeLayout(false);
             pnlOperator2.ResumeLayout(false);
+            pnl重型.ResumeLayout(false);
+            pnl轻型.ResumeLayout(false);
             panel4.ResumeLayout(false);
             panel4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel2.ResumeLayout(false);
             gpbSubWin.ResumeLayout(false);
             panel12.ResumeLayout(false);
+            pnl双工.ResumeLayout(false);
+            pnl单工.ResumeLayout(false);
             panel7.ResumeLayout(false);
             plload.ResumeLayout(false);
             plload.PerformLayout();
@@ -1609,10 +1634,10 @@
         private ToolTip toolTip1;
         private Button btn重置视图;
         private Button btn发送到半自动;
-        private Button btn重复;
-        private Button btn折弯预览;
         private Button btn颜色侧翻;
-        private Button btn撤消;
+        private Button btn折弯预览;
+        private Button btn三维;
+        private Button btn旋转;
         private Button btn构图完成;
         private Panel pnl角度尺寸;
         private Panel pnl自动4视图;
@@ -1720,6 +1745,7 @@
         private Label lb纵切0L;
         private Label lb纵切0S;
         private Button btnFeed;
+        private Button btnOutFeed;
         private Panel plload;
         private TextBox tbload;
         private Button btn登录;

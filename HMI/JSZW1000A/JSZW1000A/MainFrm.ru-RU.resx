@@ -3802,40 +3802,40 @@
   <data name="&gt;&gt;btn发送到半自动.ZOrder" xml:space="preserve">
     <value>6</value>
   </data>
-  <data name="btn重复.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+  <data name="btn颜色侧翻.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
-  <data name="btn重复.Font" type="System.Drawing.Font, System.Drawing">
+  <data name="btn颜色侧翻.Font" type="System.Drawing.Font, System.Drawing">
     <value>宋体, 10pt</value>
   </data>
-  <data name="btn重复.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="btn颜色侧翻.Location" type="System.Drawing.Point, System.Drawing">
     <value>132, 758</value>
   </data>
-  <data name="btn重复.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="btn颜色侧翻.Size" type="System.Drawing.Size, System.Drawing">
     <value>113, 54</value>
   </data>
-  <data name="btn重复.TabIndex" type="System.Int32, mscorlib">
+  <data name="btn颜色侧翻.TabIndex" type="System.Int32, mscorlib">
     <value>54</value>
   </data>
-  <data name="btn重复.Text" xml:space="preserve">
-    <value>Повторить</value>
+  <data name="btn颜色侧翻.Text" xml:space="preserve">
+    <value>Цветовой боковой переворот</value>
   </data>
-  <data name="btn重复.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+  <data name="btn颜色侧翻.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleRight</value>
   </data>
-  <data name="btn重复.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+  <data name="btn颜色侧翻.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
     <value>ImageBeforeText</value>
   </data>
-  <data name="&gt;&gt;btn重复.Name" xml:space="preserve">
-    <value>btn重复</value>
+  <data name="&gt;&gt;btn颜色侧翻.Name" xml:space="preserve">
+    <value>btn颜色侧翻</value>
   </data>
-  <data name="&gt;&gt;btn重复.Type" xml:space="preserve">
+  <data name="&gt;&gt;btn颜色侧翻.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;btn重复.Parent" xml:space="preserve">
+  <data name="&gt;&gt;btn颜色侧翻.Parent" xml:space="preserve">
     <value>panel7</value>
   </data>
-  <data name="&gt;&gt;btn重复.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;btn颜色侧翻.ZOrder" xml:space="preserve">
     <value>7</value>
   </data>
   <data name="btn另存为.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
@@ -3982,76 +3982,76 @@
   <data name="&gt;&gt;btn折弯预览.ZOrder" xml:space="preserve">
     <value>11</value>
   </data>
-  <data name="btn颜色侧翻.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+  <data name="btn三维.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
-  <data name="btn颜色侧翻.Font" type="System.Drawing.Font, System.Drawing">
+  <data name="btn三维.Font" type="System.Drawing.Font, System.Drawing">
     <value>宋体, 10pt</value>
   </data>
-  <data name="btn颜色侧翻.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="btn三维.Location" type="System.Drawing.Point, System.Drawing">
     <value>15, 692</value>
   </data>
-  <data name="btn颜色侧翻.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="btn三维.Size" type="System.Drawing.Size, System.Drawing">
     <value>113, 54</value>
   </data>
-  <data name="btn颜色侧翻.TabIndex" type="System.Int32, mscorlib">
+  <data name="btn三维.TabIndex" type="System.Int32, mscorlib">
     <value>53</value>
   </data>
-  <data name="btn颜色侧翻.Text" xml:space="preserve">
-    <value>Цветовой боковой переворот</value>
+  <data name="btn三维.Text" xml:space="preserve">
+    <value>3D-просмотр</value>
   </data>
-  <data name="btn颜色侧翻.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+  <data name="btn三维.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleRight</value>
   </data>
-  <data name="btn颜色侧翻.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+  <data name="btn三维.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
     <value>ImageBeforeText</value>
   </data>
-  <data name="&gt;&gt;btn颜色侧翻.Name" xml:space="preserve">
-    <value>btn颜色侧翻</value>
+  <data name="&gt;&gt;btn三维.Name" xml:space="preserve">
+    <value>btn三维</value>
   </data>
-  <data name="&gt;&gt;btn颜色侧翻.Type" xml:space="preserve">
+  <data name="&gt;&gt;btn三维.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;btn颜色侧翻.Parent" xml:space="preserve">
+  <data name="&gt;&gt;btn三维.Parent" xml:space="preserve">
     <value>panel7</value>
   </data>
-  <data name="&gt;&gt;btn颜色侧翻.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;btn三维.ZOrder" xml:space="preserve">
     <value>12</value>
   </data>
-  <data name="btn撤消.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+  <data name="btn旋转.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
-  <data name="btn撤消.Font" type="System.Drawing.Font, System.Drawing">
+  <data name="btn旋转.Font" type="System.Drawing.Font, System.Drawing">
     <value>宋体, 10pt</value>
   </data>
-  <data name="btn撤消.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="btn旋转.Location" type="System.Drawing.Point, System.Drawing">
     <value>13, 758</value>
   </data>
-  <data name="btn撤消.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="btn旋转.Size" type="System.Drawing.Size, System.Drawing">
     <value>113, 54</value>
   </data>
-  <data name="btn撤消.TabIndex" type="System.Int32, mscorlib">
+  <data name="btn旋转.TabIndex" type="System.Int32, mscorlib">
     <value>53</value>
   </data>
-  <data name="btn撤消.Text" xml:space="preserve">
-    <value>Отменить</value>
+  <data name="btn旋转.Text" xml:space="preserve">
+    <value>По часовой</value>
   </data>
-  <data name="btn撤消.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+  <data name="btn旋转.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleRight</value>
   </data>
-  <data name="btn撤消.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+  <data name="btn旋转.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
     <value>ImageBeforeText</value>
   </data>
-  <data name="&gt;&gt;btn撤消.Name" xml:space="preserve">
-    <value>btn撤消</value>
+  <data name="&gt;&gt;btn旋转.Name" xml:space="preserve">
+    <value>btn旋转</value>
   </data>
-  <data name="&gt;&gt;btn撤消.Type" xml:space="preserve">
+  <data name="&gt;&gt;btn旋转.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;btn撤消.Parent" xml:space="preserve">
+  <data name="&gt;&gt;btn旋转.Parent" xml:space="preserve">
     <value>panel7</value>
   </data>
-  <data name="&gt;&gt;btn撤消.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;btn旋转.ZOrder" xml:space="preserve">
     <value>13</value>
   </data>
   <data name="btn保存.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">

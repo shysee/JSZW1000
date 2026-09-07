@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="ST_HydCommand" Id="{ee7893f4-25d6-40f6-a1ed-694f940f91c4}">
+    <Declaration><![CDATA[TYPE ST_HydCommand :
+STRUCT
+	ActiveAction	: E_HydAction;
+	State			: E_HydState;
+	PumpSelect		: E_HydPumpSelect;
+	Profile			: ST_HydProfile;
+	LoadA			: BOOL;
+	LoadB			: BOOL;
+	FlowA_Target	: REAL;
+	FlowB_Target	: REAL;
+	PressA_Target	: REAL;
+	PressB_Target	: REAL;
+	ExistingFlowA_Raw	: INT;
+	ExistingFlowB_Raw	: INT;
+	ExistingPressA_Raw	: INT;
+	ExistingPressB_Raw	: INT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

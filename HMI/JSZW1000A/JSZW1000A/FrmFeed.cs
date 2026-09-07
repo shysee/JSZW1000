@@ -12,6 +12,7 @@ namespace JSZW1000A
             InitializeComponent();
             this.mf = mf1;
             setLang();
+            GroupsNeeded.ReadOnly = false;
         }
 
         private void setLang()
@@ -66,23 +67,12 @@ namespace JSZW1000A
             return MainFrm.FormatDisplayLengthWithUnit(mm);
         }
 
-
-        // 后夹送位置和间距参数
-        private const double PositionT1 = 783.5;
-        private const double PositionT2 = 1303.5;
-        private const double PositionT3 = 2098.5;
-        private const double PositionT4 = 2618.5;
-        private const double PositionT5 = 3685;
-        private const double PositionT6 = 5000;
-        private const double PositionT7 = 6315;
-        private const double PositionT8 = 7358.5;
-        private const double PositionT8B = 7878.5;
-        private const double PositionT9 = 8673.5;
-        private const double PositionT9B = 9193.5;
-
-        private const int MaxLength = 10000;
-
         private double ReleasePos1, ReleasePos2, ReleasePos3, ReleasePos4;//释放板材位置1,2,3,4
+
+        private static FeedSpecConfig GetCurrentFeedSpec()
+        {
+            return FeedSpecConfig.FromConfiguredMachine(MainFrm.ConfigData[MainFrm.L1_GlobalSwitch + 9]);
+        }
 
         public class PlateInfo
         {
@@ -95,13 +85,6 @@ namespace JSZW1000A
             public int Batch { get; set; } // 一次折板需要送料的批次
             public int Total => Quantity * Groups; // 总数 = 数量 × 组数
         }
-
-        private class PositionResult
-        {
-            public double Value { get; set; }
-            public bool IsValid { get; set; }
-        }
-
         List<PlateInfo> plates = new List<PlateInfo>();
         int FlodNum = 0;
 
@@ -130,6 +113,16 @@ namespace JSZW1000A
             try
             {
                 var plates = new List<PlateInfo>();
+                FeedSpecConfig feedSpec = GetCurrentFeedSpec();
+                if (!feedSpec.HasTPoints)
+                {
+                    MessageBox.Show(Strings.Get(
+                        "Feed.Error.FeedSpecMissingTPoints",
+                        "当前规格后夹送参数未配置，无法计算自动送料位置。"));
+                    return;
+                }
+
+                var layoutCalculator = new FeedLayoutCalculator(feedSpec);
                 foreach (DataGridViewRow row in dataGridView1.Rows)
                 {
                     if (row.IsNewRow) continue;
@@ -146,6 +139,18 @@ namespace JSZW1000A
                         MessageBox.Show(string.Format(System.Globalization.CultureInfo.InvariantCulture, Strings.Get("Feed.Error.InvalidWidth"), index));
                         return;
                     }
+
+                    if (!FeedSpecConfig.IsWidthWithinRange(widthMm))
+                    {
+                        MessageBox.Show(string.Format(
+                            System.Globalization.CultureInfo.InvariantCulture,
+                            Strings.Get("Feed.Error.WidthOutOfRange", "板材{0}宽度必须在{1}至{2}之间"),
+                            index,
+                            FormatFeedLength(FeedSpecConfig.MinWidth),
+                            FormatFeedLength(FeedSpecConfig.MaxWidth)));
+                        return;
+                    }
+
                     int width = Convert.ToInt32(Math.Round(widthMm, MidpointRounding.AwayFromZero));
 
                     if (!MainFrm.TryParseDisplayLength(row.Cells["Length"].Value?.ToString(), out double lengthMm))
@@ -173,6 +178,12 @@ namespace JSZW1000A
                         return;
                     }
 
+                    if (batch < 1)
+                    {
+                        MessageBox.Show(Strings.Get("Feed.Error.PlateCountRange1To4"));
+                        return;
+                    }
+
                     var plate = new PlateInfo
                     {
                         Index = index,
@@ -185,30 +196,51 @@ namespace JSZW1000A
                     };
 
                     // 校验长度
-                    if (plate.Length < 600 || plate.Length > 10000)
+                    if (plate.Length < FeedSpecConfig.MinLength || plate.Length > feedSpec.MaxLength)
                     {
-                        MessageBox.Show(Strings.Format("Feed.Error.LengthOutOfRange", plate.Index, FormatFeedLength(600), FormatFeedLength(10000)));
-                        return;
-                    }
-
-                    // 校验宽度
-                    if (plate.Width > 1200)
-                    {
-                        MessageBox.Show(Strings.Format("Feed.Error.WidthTooLarge", plate.Index, FormatFeedLength(1200)));
+                        MessageBox.Show(Strings.Format(
+                            "Feed.Error.LengthOutOfRange",
+                            plate.Index,
+                            FormatFeedLength(FeedSpecConfig.MinLength),
+                            FormatFeedLength(feedSpec.MaxLength)));
                         return;
                     }
 
                     // 校验组数
-                    if (plate.Groups < 1 || plate.Groups > 3)
+                    if (plate.Groups < 1 || plate.Groups > feedSpec.MaxSuctionGroups)
                     {
-                        MessageBox.Show(string.Format(System.Globalization.CultureInfo.InvariantCulture, Strings.Get("Feed.Error.GroupsOutOfRange"), plate.Index));
+                        MessageBox.Show(string.Format(
+                            System.Globalization.CultureInfo.InvariantCulture,
+                            Strings.Get("Feed.Error.GroupsOutOfSpecRange", "板材{0}组数需在 1 - {1}之间"),
+                            plate.Index,
+                            feedSpec.MaxSuctionGroups));
+                        return;
+                    }
+
+                    int totalFeedWidth = plate.Width * plate.Groups;
+                    if (totalFeedWidth > FeedSpecConfig.MaxWidth)
+                    {
+                        MessageBox.Show(string.Format(
+                            System.Globalization.CultureInfo.InvariantCulture,
+                            Strings.Get("Feed.Error.TotalFeedWidthOutOfRange", "板材{0}并排总宽度{1}超过最大允许宽度{2}"),
+                            plate.Index,
+                            FormatFeedLength(totalFeedWidth),
+                            FormatFeedLength(FeedSpecConfig.MaxWidth)));
                         return;
                     }
 
                     // 更新表格数据
+                    row.Cells["GroupsNeeded"].Value = plate.Groups;
                     row.Cells["Total"].Value = plate.Total;
-                    FlodNum = plate.Groups * plate.Batch;
-                    var positions = CalculateReleasePos(plate.Length, FlodNum);
+                    int feedPlacementCount = plate.Groups * plate.Batch;
+                    if (feedPlacementCount < 1 || feedPlacementCount > 4)
+                    {
+                        MessageBox.Show(Strings.Get("Feed.Error.PlateCountRange1To4"));
+                        return;
+                    }
+
+                    FlodNum = feedPlacementCount;
+                    var positions = layoutCalculator.CalculateReleasePositions(plate.Length, FlodNum);
 
                     ReleasePos1 = positions.ReleasePos1;
                     ReleasePos2 = positions.ReleasePos2;
@@ -234,265 +266,12 @@ namespace JSZW1000A
 
 
 
-        // 核心计算方法：返回4个释放位置（0表示未使用）
         public (double ReleasePos1, double ReleasePos2, double ReleasePos3, double ReleasePos4)
             CalculateReleasePos(int length, int groupCount)
         {
-            // 基础校验：长度/组数范围
-            if (length < 600 || length > 10000)
-                throw new ArgumentException(Strings.Format("Feed.Error.PlateLengthRange60010000", FormatFeedLength(600), FormatFeedLength(10000)));
-            if (groupCount < 1 || groupCount > 4)
-                throw new ArgumentException(Strings.Get("Feed.Error.PlateCountRange1To4"));
-
-            return groupCount switch
-            {
-                1 => CalculateSingleGroup(length),
-                2 => CalculateTwoGroups(length),
-                3 => CalculateThreeGroups(length),
-                4 => CalculateFourGroups(length),
-                _ => throw new InvalidOperationException(Strings.Get("Feed.Error.InvalidGroupCount"))
-            };
+            var positions = new FeedLayoutCalculator(GetCurrentFeedSpec()).CalculateReleasePositions(length, groupCount);
+            return (positions.ReleasePos1, positions.ReleasePos2, positions.ReleasePos3, positions.ReleasePos4);
         }
-        #region 1块板材计算逻辑（含T3-T4强制覆盖）
-        private (double, double, double, double) CalculateSingleGroup(int length)
-        {
-            if (length < 600 || length > 10000)
-                throw new ArgumentException(Strings.Get("Feed.Error.InvalidPlateLength"));
-
-            if (length < 5000)
-            {
-                // 强制覆盖T3-T4夹送组，满足T < 2088.5且H > 2628.5
-                double t3 = PositionT3;
-                double t4 = PositionT4;
-                double minH = t4 + 10;  // 头部≥2628.5
-                double maxT = t3 - 10;  // 尾部≤2088.5
-
-                // 计算最小长度：L_min = minH - maxT = 2628.5 - 2088.5 = 540mm（已由L≥600保证）
-                if (length < 540)
-                    throw new ArgumentException(Strings.Get("Feed.Error.LengthCannotCoverT3T4"));
-
-                // 以T3-T4中心为基准，调整至满足约束
-                double groupCenter = (t3 + t4) / 2;  // 2358.5mm
-                double idealH = groupCenter + length / 2;  // 理想头部位置
-
-                // 应用约束：H ≥ minH 且 T = H - L ≤ maxT
-                if (idealH < minH)
-                {
-                    // 头部不足下限，需右移至minH
-                    idealH = minH;
-                }
-                else if (idealH - length > maxT)
-                {
-                    // 尾部超出上限，需左移至T=maxT → H=maxT+L
-                    idealH = maxT + length;
-                }
-
-                // 验证最终位置有效性
-                if (idealH < minH || idealH - length > maxT)
-                    throw new InvalidOperationException(Strings.Get("Feed.Error.CannotPlaceOnT3T4"));
-
-                return (idealH, 0, 0, 0);  // 返回头部位置
-            }
-            else
-            {
-                // 长板材逻辑（L≥5000mm），以设备中点5000mm为中心
-                double center = 5000;
-                double headPos = center + length / 2;  // 头部位置=中心+L/2
-                //headPos = Math.Max(headPos, 10000);  // 头部≤10000
-                //headPos = Math.Min(0, length);  // 尾部≥0 → 头部≥L
-                return (headPos, 0, 0, 0);
-            }
-        }
-        #endregion
-
-        #region 2块板材计算逻辑
-        private (double, double, double, double) CalculateTwoGroups(int length)
-        {
-            if (length > 5000)  // 长板材无法双组放置
-                throw new ArgumentException(Strings.Format("Feed.Error.TwoGroupsLengthMax5000", FormatFeedLength(5000)));
-
-            // 候选夹送组对（左→右，不重叠）
-            var groupPairs = new (double TRight1, double TLeft1, double TRight2, double TLeft2)[]
-            {
-                (PositionT1, PositionT2, PositionT3, PositionT4),    // 左侧两组
-                (PositionT2, PositionT3, PositionT5, PositionT6),    // 跨区组合
-                (PositionT2, PositionT4, PositionT6, PositionT7)    // 中部两组
-            };
-
-            foreach (var pair in groupPairs)
-            {
-                var pos1 = CalculatePosition(length, pair.TRight1, pair.TLeft1);
-                var pos2 = CalculatePosition(length, pair.TRight2, pair.TLeft2);
-
-                if (pos1.IsValid && pos2.IsValid &&
-                    pos2.Value - (pos1.Value + length) >= 50)  // 头尾间距≥50
-                {
-                    return (pos1.Value, pos2.Value, 0, 0);
-                }
-            }
-
-            throw new InvalidOperationException(Strings.Get("Feed.Error.NoTwoGroupPosition"));
-        }
-        #endregion
-
-        #region 3块板材计算逻辑
-        private (double, double, double, double) CalculateThreeGroups(int length)
-        {
-            if (length < 800 || length > 2500)
-                throw new ArgumentException(Strings.Format("Feed.Error.ThreeGroupsLengthRange8002500", FormatFeedLength(800), FormatFeedLength(2500)));
-
-            // 候选夹送组对（左→中→右）
-            var groupTriples = new (double T1, double T2, double T3, double T4, double T5, double T6)[]
-            {
-              // T1-T2, T3-T4, T8-T8B
-            (PositionT1, PositionT2, PositionT3, PositionT4, PositionT8, PositionT8B),
-            // T2-T3, T5-T6, T9-T9B
-            (PositionT2, PositionT3, PositionT5, PositionT6, PositionT9, PositionT9B)
-            };
-
-            foreach (var triple in groupTriples)
-            {
-                var pos1 = CalculatePosition(length, triple.T1, triple.T2);
-                var pos2 = CalculatePosition(length, triple.T3, triple.T4);
-                var pos3 = CalculatePosition(length, triple.T5, triple.T6);
-
-                if (pos1.IsValid && pos2.IsValid && pos3.IsValid &&
-                    pos2.Value - (pos1.Value + length) >= 50 &&  // 1→2间距
-                    pos3.Value - (pos2.Value + length) >= 50)     // 2→3间距
-                {
-                    return (pos1.Value, pos2.Value, pos3.Value, 0);
-                }
-            }
-
-            throw new InvalidOperationException(Strings.Get("Feed.Error.NoThreeGroupPosition"));
-        }
-        #endregion
-
-        #region 4块板材计算逻辑
-        private (double, double, double, double) CalculateFourGroups(int length)
-        {
-            if (length < 600 || length >= 1300)
-                throw new ArgumentException(Strings.Format("Feed.Error.FourGroupsLengthRange6001300", FormatFeedLength(600), FormatFeedLength(1300)));
-
-            // 固定使用密集夹送组对（间距520）
-            var pos1 = CalculatePosition(length, PositionT1, PositionT2);
-            var pos2 = CalculatePosition(length, PositionT3, PositionT4);
-            var pos3 = CalculatePosition(length, PositionT8, PositionT8B);
-            var pos4 = CalculatePosition(length, PositionT9, PositionT9B);
-
-            if (!pos1.IsValid || !pos2.IsValid || !pos3.IsValid || !pos4.IsValid)
-                throw new InvalidOperationException(Strings.Get("Feed.Error.DenseGroupPositionInvalid"));
-
-            // 验证组间间隔（1→2, 2→3, 3→4）
-            if (pos2.Value - (pos1.Value + length) < 50 ||
-                pos3.Value - (pos2.Value + length) < 50 ||
-                pos4.Value - (pos3.Value + length) < 50)
-            {
-                throw new InvalidOperationException(Strings.Get("Feed.Error.FourGroupSpacingInsufficient"));
-            }
-
-            return (pos1.Value, pos2.Value, pos3.Value, pos4.Value);
-        }
-        #endregion
-
-        // 辅助方法：计算板材释放位置（中心对准+边缘安全距离）
-        private (bool IsValid, double Value) CalculatePosition(int length, double tRight, double tLeft)
-        {
-            // 夹送组间距
-            double groupSpan = tLeft - tRight;
-
-            // 板材需覆盖夹送组：H ≥ tLeft + 10（头部安全距离）
-            // T = H - length ≤ tRight - 10（尾部安全距离）
-            double minH = tLeft + 10;                 // 最小头部位置
-            double maxH = tRight - 10 + length;       // 最大头部位置（T ≤ tRight - 10）
-
-            if (minH > maxH) return (false, 0);      // 长度不足覆盖夹送组
-
-            // 优先中心对准（板材中心=夹送组中心）
-            double groupCenter = (tLeft + tRight) / 2;
-            double plateCenter = groupCenter;
-            double headPos = plateCenter + length / 2;  // 头部位置 = 中心 + L/2
-
-            // 确保头部位置在安全范围内
-            if (headPos > minH || headPos < maxH)
-                headPos = Math.Clamp(headPos, minH, maxH);  // 超出则取边界
-
-            // 验证最终位置有效性
-            double tailPos = headPos - length;  // 计算尾部位置用于验证
-            if (headPos < tLeft + 10 || tailPos > tRight - 10)
-                return (false, 0);
-
-            return (true, headPos);
-        }
-        //public (double ReleasePos1, double ReleasePos2, double ReleasePos3, double ReleasePos4) CalculateReleasePos(int length, int groupCount)
-        //{
-        //    if (length < 600 || length > 4000)
-        //        throw new ArgumentException("板材长度无效，必须介于705mm和4000mm之间");
-        //    // 新增组数判断逻辑
-        //    if (groupCount == 1)//单组逻辑
-        //    {
-        //        if (length < 795)
-        //        {
-        //            // 计算夹送组1-2位置
-        //            var group12 = CalculatePosition(length, PositionT1, PositionT2);
-
-        //            return (group12.Value, 0, 0,0);
-        //        }
-        //        else
-        //        {
-        //            // 计算夹送组2-3位置
-        //            var group23 = CalculatePosition(length, PositionT2, PositionT3);
-
-        //            return (group23.Value, 0, 0, 0);
-        //        }
-        //    }
-
-        //    if (groupCount == 2)//2组逻辑
-        //    {
-        //        if (length > 1800)
-        //            throw new ArgumentException("双组放置时板材长度必须小于1800mm");
-
-        //        // 计算夹送组1-2位置
-        //        var group12 = CalculatePosition(length, PositionT1, PositionT2);
-        //        // 计算夹送组3-4位置
-        //        var group34 = CalculatePosition(length, PositionT3, PositionT4);
-
-        //        if (!group12.IsValid || !group34.IsValid)
-        //            throw new InvalidOperationException("夹送组位置无效");
-
-        //        // 验证位置不冲突
-        //        if (group34.Value - group12.Value < length)
-        //            throw new InvalidOperationException("两组位置间隔不足，无法避免重叠");
-
-        //        return (group12.Value, group34.Value, 0,0);
-        //    }
-
-        //    throw new InvalidOperationException("无法找到满足条件的夹送组位置。");
-
-        //}
-
-        //private PositionResult CalculatePosition(int length, double C_i, double C_j)
-        //{
-        //    double C_center = (C_i + C_j) / 2.0;
-        //    double X = C_center + (length / 2.0) - OffsetToHead;
-
-        //    // 计算允许范围
-        //    int lowerBound = Math.Max((int)(C_j - OffsetToHead), length - OffsetToHead);
-        //    int upperBound = Math.Min((int)(C_i + length - OffsetToHead), 3950);
-
-        //    // 调整到有效范围
-        //    X = Math.Clamp(X, lowerBound, upperBound);
-
-        //    // 验证夹持条件
-        //    double H = X + OffsetToHead;
-        //    double T = H - length;
-
-        //    return new PositionResult
-        //    {
-        //        Value = (double)Math.Round(X),
-        //        IsValid = H >= C_j && T <= C_i && T >= 0 && H <= 4000
-        //    };
-        //}
 
         private void btn列表插入_Click(object sender, EventArgs e)
         {
@@ -628,7 +407,7 @@ namespace JSZW1000A
                 foreach (DataGridViewCell cell in row.Cells)
                 {
                     string columnName = dataGridView1.Columns[cell.ColumnIndex].Name;
-                        rowData[columnName] = cell.Value ?? string.Empty;
+                    rowData[columnName] = cell.Value ?? string.Empty;
                 }
                 rows.Add(rowData);
             }

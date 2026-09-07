@@ -121,7 +121,7 @@
   <data name="btn翻面.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        EwAACxMBAJqcGAAADIxJREFUWEe9mAlYlHUex9ft0LUUiWMEBAdQBhnumQEpU4FQ5BoOS9YEKbVjyStJ
+        EgAACxIB0t1+/AAADIxJREFUWEe9mAlYlHUex9ft0LUUiWMEBAdQBhnumQEpU4FQ5BoOS9YEKbVjyStJ
         i9VSyjW2rHZ10Vxby7K0rGy94lFXKzAVEXXBvBJvRO65T979fsd5XWDRbbNnfZ6PL+/1/3//v+v/e+dX
         tsjIn0sf8Gsnd4G7ndzTBZ7zHuFzfKe3sW5JrxdvgyiKE1JAX/AbcD8YCFzAoC7wfADoD/qBe4EomuP0
         Nkc3er3YC6IwDs5JRFEU4Q4kwAf4Aj8w1HkcAryAB3gAcBEUy4Vxgf9VaK8Xe9DVYrSCKIyTUpQUDAcj
@@ -242,6 +242,6 @@
     <value>17, 17</value>
   </metadata>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>39</value>
+    <value>38</value>
   </metadata>
 </root>

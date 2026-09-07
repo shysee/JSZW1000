@@ -222,7 +222,7 @@
             // 
             txb底部翻板val2.BackColor = Color.FromArgb(104, 110, 114);
             txb底部翻板val2.BorderStyle = BorderStyle.FixedSingle;
-            txb底部翻板val2.Font = new Font("Calibri", 12.75F, FontStyle.Bold, GraphicsUnit.Point);
+            txb底部翻板val2.Font = new Font("Calibri", 12.75F, FontStyle.Bold);
             txb底部翻板val2.ForeColor = Color.White;
             txb底部翻板val2.Location = new Point(15, 734);
             txb底部翻板val2.Name = "txb底部翻板val2";
@@ -235,7 +235,7 @@
             // 
             txb桌板定位val.BackColor = Color.FromArgb(104, 110, 114);
             txb桌板定位val.BorderStyle = BorderStyle.FixedSingle;
-            txb桌板定位val.Font = new Font("Calibri", 12.75F, FontStyle.Bold, GraphicsUnit.Point);
+            txb桌板定位val.Font = new Font("Calibri", 12.75F, FontStyle.Bold);
             txb桌板定位val.ForeColor = Color.White;
             txb桌板定位val.Location = new Point(15, 850);
             txb桌板定位val.Name = "txb桌板定位val";
@@ -246,7 +246,7 @@
             // 
             // txb桌板定位
             // 
-            txb桌板定位.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb桌板定位.Font = new Font("Calibri", 13F);
             txb桌板定位.Location = new Point(15, 818);
             txb桌板定位.Name = "txb桌板定位";
             txb桌板定位.Size = new Size(67, 29);
@@ -259,7 +259,7 @@
             // 
             label2.AutoSize = true;
             label2.BackColor = Color.Transparent;
-            label2.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label2.Font = new Font("宋体", 11.25F);
             label2.ForeColor = Color.FromArgb(208, 208, 208);
             label2.Location = new Point(83, 856);
             label2.Name = "label2";
@@ -271,7 +271,7 @@
             // 
             label3.AutoSize = true;
             label3.BackColor = Color.Transparent;
-            label3.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label3.Font = new Font("宋体", 11.25F);
             label3.ForeColor = Color.FromArgb(208, 208, 208);
             label3.Location = new Point(83, 824);
             label3.Name = "label3";
@@ -284,7 +284,7 @@
             btn加载桌板.BackgroundImage = Properties.Resources.bg_大按钮;
             btn加载桌板.FlatAppearance.BorderSize = 0;
             btn加载桌板.FlatStyle = FlatStyle.Flat;
-            btn加载桌板.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn加载桌板.Font = new Font("宋体", 11.25F);
             btn加载桌板.ForeColor = Color.White;
             btn加载桌板.Image = Properties.Resources.Tables;
             btn加载桌板.Location = new Point(126, 822);
@@ -302,7 +302,7 @@
             // 
             lb折弯模式自动.AutoSize = true;
             lb折弯模式自动.BackColor = Color.Transparent;
-            lb折弯模式自动.Font = new Font("宋体", 8F, FontStyle.Regular, GraphicsUnit.Point);
+            lb折弯模式自动.Font = new Font("宋体", 8F);
             lb折弯模式自动.ForeColor = Color.FromArgb(208, 208, 208);
             lb折弯模式自动.Location = new Point(74, 390);
             lb折弯模式自动.Name = "lb折弯模式自动";
@@ -314,7 +314,7 @@
             // 
             lb折弯模式点动.AutoSize = true;
             lb折弯模式点动.BackColor = Color.Transparent;
-            lb折弯模式点动.Font = new Font("宋体", 8F, FontStyle.Regular, GraphicsUnit.Point);
+            lb折弯模式点动.Font = new Font("宋体", 8F);
             lb折弯模式点动.ForeColor = Color.FromArgb(208, 208, 208);
             lb折弯模式点动.Location = new Point(17, 390);
             lb折弯模式点动.Name = "lb折弯模式点动";
@@ -326,7 +326,7 @@
             // 
             txb底部翻板val.BackColor = Color.FromArgb(104, 110, 114);
             txb底部翻板val.BorderStyle = BorderStyle.FixedSingle;
-            txb底部翻板val.Font = new Font("Calibri", 12.75F, FontStyle.Bold, GraphicsUnit.Point);
+            txb底部翻板val.Font = new Font("Calibri", 12.75F, FontStyle.Bold);
             txb底部翻板val.ForeColor = Color.White;
             txb底部翻板val.Location = new Point(15, 700);
             txb底部翻板val.Name = "txb底部翻板val";
@@ -339,7 +339,7 @@
             // 
             txb顶部翻板val.BackColor = Color.FromArgb(104, 110, 114);
             txb顶部翻板val.BorderStyle = BorderStyle.FixedSingle;
-            txb顶部翻板val.Font = new Font("Calibri", 12.75F, FontStyle.Bold, GraphicsUnit.Point);
+            txb顶部翻板val.Font = new Font("Calibri", 12.75F, FontStyle.Bold);
             txb顶部翻板val.ForeColor = Color.White;
             txb顶部翻板val.Location = new Point(15, 625);
             txb顶部翻板val.Name = "txb顶部翻板val";
@@ -350,7 +350,7 @@
             // 
             // txb底部翻板定位
             // 
-            txb底部翻板定位.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb底部翻板定位.Font = new Font("Calibri", 13F);
             txb底部翻板定位.Location = new Point(15, 668);
             txb底部翻板定位.Name = "txb底部翻板定位";
             txb底部翻板定位.Size = new Size(67, 29);
@@ -361,7 +361,7 @@
             // 
             // txb顶部翻板定位
             // 
-            txb顶部翻板定位.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb顶部翻板定位.Font = new Font("Calibri", 13F);
             txb顶部翻板定位.Location = new Point(15, 593);
             txb顶部翻板定位.Name = "txb顶部翻板定位";
             txb顶部翻板定位.Size = new Size(67, 29);
@@ -372,7 +372,7 @@
             // 
             // txb后挡块定位
             // 
-            txb后挡块定位.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            txb后挡块定位.Font = new Font("Microsoft YaHei UI", 11F);
             txb后挡块定位.Location = new Point(15, 534);
             txb后挡块定位.Name = "txb后挡块定位";
             txb后挡块定位.Size = new Size(67, 26);
@@ -386,7 +386,7 @@
             btnManFoldMode.BackgroundImage = Properties.Resources.sw_左右小开关0;
             btnManFoldMode.FlatAppearance.BorderSize = 0;
             btnManFoldMode.FlatStyle = FlatStyle.Flat;
-            btnManFoldMode.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btnManFoldMode.Font = new Font("宋体", 11.25F);
             btnManFoldMode.ForeColor = Color.White;
             btnManFoldMode.Location = new Point(20, 405);
             btnManFoldMode.Name = "btnManFoldMode";
@@ -401,7 +401,7 @@
             // 
             label10.AutoSize = true;
             label10.BackColor = Color.Transparent;
-            label10.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label10.Font = new Font("宋体", 11.25F);
             label10.ForeColor = Color.FromArgb(208, 208, 208);
             label10.Location = new Point(101, 40);
             label10.Name = "label10";
@@ -413,7 +413,7 @@
             // 
             label9.AutoSize = true;
             label9.BackColor = Color.Transparent;
-            label9.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label9.Font = new Font("宋体", 11.25F);
             label9.ForeColor = Color.FromArgb(208, 208, 208);
             label9.Location = new Point(83, 539);
             label9.Name = "label9";
@@ -425,7 +425,7 @@
             // 
             lb底部翻板val2.AutoSize = true;
             lb底部翻板val2.BackColor = Color.Transparent;
-            lb底部翻板val2.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb底部翻板val2.Font = new Font("宋体", 11.25F);
             lb底部翻板val2.ForeColor = Color.FromArgb(208, 208, 208);
             lb底部翻板val2.Location = new Point(83, 747);
             lb底部翻板val2.Name = "lb底部翻板val2";
@@ -437,7 +437,7 @@
             // 
             label8.AutoSize = true;
             label8.BackColor = Color.Transparent;
-            label8.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label8.Font = new Font("宋体", 11.25F);
             label8.ForeColor = Color.FromArgb(208, 208, 208);
             label8.Location = new Point(83, 706);
             label8.Name = "label8";
@@ -449,7 +449,7 @@
             // 
             label7.AutoSize = true;
             label7.BackColor = Color.Transparent;
-            label7.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label7.Font = new Font("宋体", 11.25F);
             label7.ForeColor = Color.FromArgb(208, 208, 208);
             label7.Location = new Point(83, 674);
             label7.Name = "label7";
@@ -461,7 +461,7 @@
             // 
             label6.AutoSize = true;
             label6.BackColor = Color.Transparent;
-            label6.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label6.Font = new Font("宋体", 11.25F);
             label6.ForeColor = Color.FromArgb(208, 208, 208);
             label6.Location = new Point(83, 629);
             label6.Name = "label6";
@@ -473,7 +473,7 @@
             // 
             label5.AutoSize = true;
             label5.BackColor = Color.Transparent;
-            label5.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label5.Font = new Font("宋体", 11.25F);
             label5.ForeColor = Color.FromArgb(208, 208, 208);
             label5.Location = new Point(93, 457);
             label5.Name = "label5";
@@ -485,7 +485,7 @@
             // 
             label4.AutoSize = true;
             label4.BackColor = Color.Transparent;
-            label4.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label4.Font = new Font("宋体", 11.25F);
             label4.ForeColor = Color.FromArgb(208, 208, 208);
             label4.Location = new Point(83, 601);
             label4.Name = "label4";
@@ -496,7 +496,7 @@
             // lb折弯点
             // 
             lb折弯点.BackColor = Color.Transparent;
-            lb折弯点.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb折弯点.Font = new Font("宋体", 11.25F);
             lb折弯点.ForeColor = Color.FromArgb(208, 208, 208);
             lb折弯点.Location = new Point(138, 439);
             lb折弯点.Name = "lb折弯点";
@@ -508,7 +508,7 @@
             // lb分条点
             // 
             lb分条点.BackColor = Color.Transparent;
-            lb分条点.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb分条点.Font = new Font("宋体", 11.25F);
             lb分条点.ForeColor = Color.FromArgb(208, 208, 208);
             lb分条点.Location = new Point(139, 388);
             lb分条点.Name = "lb分条点";
@@ -536,7 +536,7 @@
             // 
             label1.AutoSize = true;
             label1.BackColor = Color.Transparent;
-            label1.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label1.Font = new Font("宋体", 11.25F);
             label1.ForeColor = Color.FromArgb(208, 208, 208);
             label1.Location = new Point(25, 369);
             label1.Name = "label1";
@@ -546,7 +546,7 @@
             // 
             // txb手动折弯角
             // 
-            txb手动折弯角.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb手动折弯角.Font = new Font("Calibri", 13F);
             txb手动折弯角.Location = new Point(20, 451);
             txb手动折弯角.Name = "txb手动折弯角";
             txb手动折弯角.Size = new Size(67, 29);
@@ -560,7 +560,7 @@
             btn滑动双向翻板.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn滑动双向翻板.FlatAppearance.BorderSize = 0;
             btn滑动双向翻板.FlatStyle = FlatStyle.Flat;
-            btn滑动双向翻板.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn滑动双向翻板.Font = new Font("宋体", 11.25F);
             btn滑动双向翻板.ForeColor = Color.White;
             btn滑动双向翻板.Image = Properties.Resources.BothApronsSlide;
             btn滑动双向翻板.Location = new Point(126, 746);
@@ -579,7 +579,7 @@
             btn滑动底部翻板.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn滑动底部翻板.FlatAppearance.BorderSize = 0;
             btn滑动底部翻板.FlatStyle = FlatStyle.Flat;
-            btn滑动底部翻板.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn滑动底部翻板.Font = new Font("宋体", 11.25F);
             btn滑动底部翻板.ForeColor = Color.White;
             btn滑动底部翻板.Image = Properties.Resources.BotApronSlide2;
             btn滑动底部翻板.Location = new Point(126, 671);
@@ -598,7 +598,7 @@
             btn滑动顶部翻板.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn滑动顶部翻板.FlatAppearance.BorderSize = 0;
             btn滑动顶部翻板.FlatStyle = FlatStyle.Flat;
-            btn滑动顶部翻板.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn滑动顶部翻板.Font = new Font("宋体", 11.25F);
             btn滑动顶部翻板.ForeColor = Color.White;
             btn滑动顶部翻板.Image = Properties.Resources.TopApronSlide2;
             btn滑动顶部翻板.Location = new Point(126, 593);
@@ -617,7 +617,7 @@
             btn移动后挡块.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn移动后挡块.FlatAppearance.BorderSize = 0;
             btn移动后挡块.FlatStyle = FlatStyle.Flat;
-            btn移动后挡块.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn移动后挡块.Font = new Font("宋体", 11.25F);
             btn移动后挡块.ForeColor = Color.White;
             btn移动后挡块.Image = Properties.Resources.MoveBackgauge1;
             btn移动后挡块.Location = new Point(126, 519);
@@ -636,7 +636,7 @@
             btn分条机归原位.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn分条机归原位.FlatAppearance.BorderSize = 0;
             btn分条机归原位.FlatStyle = FlatStyle.Flat;
-            btn分条机归原位.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn分条机归原位.Font = new Font("宋体", 11.25F);
             btn分条机归原位.ForeColor = Color.White;
             btn分条机归原位.Image = Properties.Resources.Park1;
             btn分条机归原位.Location = new Point(117, 296);
@@ -655,7 +655,7 @@
             btn翻板向下.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn翻板向下.FlatAppearance.BorderSize = 0;
             btn翻板向下.FlatStyle = FlatStyle.Flat;
-            btn翻板向下.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn翻板向下.Font = new Font("宋体", 11.25F);
             btn翻板向下.ForeColor = Color.White;
             btn翻板向下.Image = Properties.Resources.ApronDown;
             btn翻板向下.Location = new Point(117, 235);
@@ -674,7 +674,7 @@
             btn后挡归原位.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn后挡归原位.FlatAppearance.BorderSize = 0;
             btn后挡归原位.FlatStyle = FlatStyle.Flat;
-            btn后挡归原位.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn后挡归原位.Font = new Font("宋体", 11.25F);
             btn后挡归原位.ForeColor = Color.White;
             btn后挡归原位.Image = Properties.Resources.Home3;
             btn后挡归原位.Location = new Point(117, 174);
@@ -693,7 +693,7 @@
             btn整机初始化.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn整机初始化.FlatAppearance.BorderSize = 0;
             btn整机初始化.FlatStyle = FlatStyle.Flat;
-            btn整机初始化.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn整机初始化.Font = new Font("宋体", 11.25F);
             btn整机初始化.ForeColor = Color.White;
             btn整机初始化.Image = Properties.Resources.Home2;
             btn整机初始化.Location = new Point(117, 113);
@@ -723,7 +723,7 @@
             // 
             lb底部翻板val11.AutoSize = true;
             lb底部翻板val11.BackColor = Color.Transparent;
-            lb底部翻板val11.Font = new Font("Calibri", 14.25F, FontStyle.Bold, GraphicsUnit.Point);
+            lb底部翻板val11.Font = new Font("Calibri", 14.25F, FontStyle.Bold);
             lb底部翻板val11.ForeColor = Color.FromArgb(208, 208, 208);
             lb底部翻板val11.Location = new Point(-2, 701);
             lb底部翻板val11.Name = "lb底部翻板val11";
@@ -735,7 +735,7 @@
             // 
             lb底部翻板val22.AutoSize = true;
             lb底部翻板val22.BackColor = Color.Transparent;
-            lb底部翻板val22.Font = new Font("Calibri", 14.25F, FontStyle.Bold, GraphicsUnit.Point);
+            lb底部翻板val22.Font = new Font("Calibri", 14.25F, FontStyle.Bold);
             lb底部翻板val22.ForeColor = Color.FromArgb(208, 208, 208);
             lb底部翻板val22.Location = new Point(-2, 736);
             lb底部翻板val22.Name = "lb底部翻板val22";
@@ -937,10 +937,10 @@
             btn翻面.BackgroundImage = Properties.Resources.bg_中按钮;
             btn翻面.FlatAppearance.BorderSize = 0;
             btn翻面.FlatStyle = FlatStyle.Flat;
-            btn翻面.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn翻面.Font = new Font("宋体", 11.25F);
             btn翻面.ForeColor = Color.White;
             btn翻面.Image = (Image)resources.GetObject("btn翻面.Image");
-            btn翻面.Location = new Point(740, 188);
+            btn翻面.Location = new Point(650, 177);
             btn翻面.Name = "btn翻面";
             btn翻面.Size = new Size(113, 54);
             btn翻面.TabIndex = 57;
@@ -954,7 +954,7 @@
             // 
             label12.AutoSize = true;
             label12.BackColor = Color.Transparent;
-            label12.Font = new Font("Microsoft YaHei UI", 15F, FontStyle.Regular, GraphicsUnit.Point);
+            label12.Font = new Font("Microsoft YaHei UI", 15F);
             label12.ForeColor = Color.FromArgb(208, 208, 208);
             label12.Location = new Point(3, 291);
             label12.Name = "label12";
@@ -970,7 +970,7 @@
             btn确认步骤表.FlatAppearance.BorderSize = 0;
             btn确认步骤表.FlatAppearance.MouseOverBackColor = Color.Red;
             btn确认步骤表.FlatStyle = FlatStyle.Flat;
-            btn确认步骤表.Font = new Font("宋体", 10F, FontStyle.Regular, GraphicsUnit.Point);
+            btn确认步骤表.Font = new Font("宋体", 10F);
             btn确认步骤表.ForeColor = Color.PaleTurquoise;
             btn确认步骤表.Location = new Point(923, 237);
             btn确认步骤表.Name = "btn确认步骤表";
@@ -988,7 +988,7 @@
             button9.FlatAppearance.BorderSize = 0;
             button9.FlatAppearance.MouseOverBackColor = Color.Red;
             button9.FlatStyle = FlatStyle.Flat;
-            button9.Font = new Font("宋体", 10F, FontStyle.Regular, GraphicsUnit.Point);
+            button9.Font = new Font("宋体", 10F);
             button9.ForeColor = Color.PaleTurquoise;
             button9.Location = new Point(923, 297);
             button9.Name = "button9";
@@ -1016,7 +1016,7 @@
             // lb桌板关闭
             // 
             lb桌板关闭.BackColor = Color.Transparent;
-            lb桌板关闭.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb桌板关闭.Font = new Font("宋体", 11.25F);
             lb桌板关闭.ForeColor = Color.FromArgb(208, 208, 208);
             lb桌板关闭.Location = new Point(345, 274);
             lb桌板关闭.Name = "lb桌板关闭";
@@ -1028,7 +1028,7 @@
             // lb桌板打开
             // 
             lb桌板打开.BackColor = Color.Transparent;
-            lb桌板打开.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb桌板打开.Font = new Font("宋体", 11.25F);
             lb桌板打开.ForeColor = Color.FromArgb(208, 208, 208);
             lb桌板打开.Location = new Point(344, 226);
             lb桌板打开.Name = "lb桌板打开";
@@ -1048,7 +1048,7 @@
             pnl半自动开关.TabIndex = 4;
             pnl半自动开关.Click += pnl半自动开关_Click;
             pnl半自动开关.MouseDown += pnl半自动开关_MouseDown;
-            pnl半自动开关.MouseUp += pnl半自动开关_MouseDown;
+            pnl半自动开关.MouseUp += pnl半自动开关_MouseUp;
             // 
             // dataGridView1
             // 
@@ -1057,14 +1057,14 @@
             dataGridView1.AllowUserToResizeColumns = false;
             dataGridView1.AllowUserToResizeRows = false;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(137, 137, 137);
-            dataGridViewCellStyle1.Font = new Font("Cambria", 10.5F, FontStyle.Regular, GraphicsUnit.Point);
+            dataGridViewCellStyle1.Font = new Font("Cambria", 10.5F);
             dataGridViewCellStyle1.ForeColor = Color.Black;
             dataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dataGridView1.BackgroundColor = Color.FromArgb(137, 137, 137);
             dataGridView1.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = SystemColors.Control;
-            dataGridViewCellStyle2.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            dataGridViewCellStyle2.Font = new Font("Microsoft YaHei UI", 9F);
             dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
             dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
@@ -1074,7 +1074,7 @@
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { 序号, 行动类型, 折弯角度, 回弹图, 回弹值, 后挡位置, 抓取图, 抓取类型, 松开高度, 翻板收缩值, 翻板收缩图 });
             dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle12.BackColor = Color.FromArgb(137, 137, 137);
-            dataGridViewCellStyle12.Font = new Font("Cambria", 10.5F, FontStyle.Regular, GraphicsUnit.Point);
+            dataGridViewCellStyle12.Font = new Font("Cambria", 10.5F);
             dataGridViewCellStyle12.ForeColor = SystemColors.ControlText;
             dataGridViewCellStyle12.SelectionBackColor = Color.FromArgb(83, 83, 83);
             dataGridViewCellStyle12.SelectionForeColor = SystemColors.HighlightText;
@@ -1084,7 +1084,7 @@
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersVisible = false;
             dataGridViewCellStyle13.BackColor = Color.FromArgb(137, 137, 137);
-            dataGridViewCellStyle13.Font = new Font("Cambria", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            dataGridViewCellStyle13.Font = new Font("Cambria", 12F);
             dataGridViewCellStyle13.ForeColor = Color.Black;
             dataGridViewCellStyle13.SelectionBackColor = Color.FromArgb(83, 83, 83);
             dataGridViewCellStyle13.SelectionForeColor = Color.White;
@@ -1117,7 +1117,7 @@
             // 
             // 折弯角度
             // 
-            dataGridViewCellStyle3.Font = new Font("宋体", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
+            dataGridViewCellStyle3.Font = new Font("宋体", 14.25F);
             dataGridViewCellStyle3.ForeColor = Color.White;
             折弯角度.DefaultCellStyle = dataGridViewCellStyle3;
             折弯角度.HeaderText = "折弯角度";
@@ -1137,7 +1137,7 @@
             // 回弹值
             // 
             dataGridViewCellStyle5.BackColor = Color.FromArgb(137, 137, 137);
-            dataGridViewCellStyle5.Font = new Font("宋体", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
+            dataGridViewCellStyle5.Font = new Font("宋体", 14.25F);
             dataGridViewCellStyle5.ForeColor = Color.White;
             回弹值.DefaultCellStyle = dataGridViewCellStyle5;
             回弹值.HeaderText = "回弹值";
@@ -1148,7 +1148,7 @@
             // 
             // 后挡位置
             // 
-            dataGridViewCellStyle6.Font = new Font("宋体", 14.25F, FontStyle.Regular, GraphicsUnit.Point);
+            dataGridViewCellStyle6.Font = new Font("宋体", 14.25F);
             dataGridViewCellStyle6.ForeColor = Color.White;
             后挡位置.DefaultCellStyle = dataGridViewCellStyle6;
             后挡位置.HeaderText = "后挡位置";
@@ -1170,7 +1170,7 @@
             // 抓取类型
             // 
             dataGridViewCellStyle8.BackColor = Color.FromArgb(137, 137, 137);
-            dataGridViewCellStyle8.Font = new Font("微软雅黑", 14.25F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle8.Font = new Font("微软雅黑", 14.25F, FontStyle.Bold);
             dataGridViewCellStyle8.ForeColor = Color.White;
             dataGridViewCellStyle8.SelectionBackColor = Color.FromArgb(137, 137, 137);
             dataGridViewCellStyle8.SelectionForeColor = Color.White;
@@ -1184,7 +1184,7 @@
             // 
             dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle9.BackColor = Color.FromArgb(137, 137, 137);
-            dataGridViewCellStyle9.Font = new Font("微软雅黑", 14.25F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle9.Font = new Font("微软雅黑", 14.25F, FontStyle.Bold);
             dataGridViewCellStyle9.ForeColor = Color.White;
             dataGridViewCellStyle9.SelectionBackColor = Color.FromArgb(137, 137, 137);
             dataGridViewCellStyle9.SelectionForeColor = Color.White;
@@ -1199,7 +1199,7 @@
             // 
             dataGridViewCellStyle10.Alignment = DataGridViewContentAlignment.MiddleRight;
             dataGridViewCellStyle10.BackColor = Color.FromArgb(137, 137, 137);
-            dataGridViewCellStyle10.Font = new Font("宋体", 14.25F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle10.Font = new Font("宋体", 14.25F, FontStyle.Bold);
             dataGridViewCellStyle10.ForeColor = Color.White;
             dataGridViewCellStyle10.SelectionBackColor = Color.FromArgb(137, 137, 137);
             dataGridViewCellStyle10.SelectionForeColor = Color.White;
@@ -1245,7 +1245,7 @@
             // btnPreAngle12
             // 
             btnPreAngle12.BackColor = Color.FromArgb(70, 70, 70);
-            btnPreAngle12.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            btnPreAngle12.Font = new Font("Microsoft YaHei UI", 11F);
             btnPreAngle12.ForeColor = Color.White;
             btnPreAngle12.Location = new Point(130, 120);
             btnPreAngle12.Name = "btnPreAngle12";
@@ -1258,7 +1258,7 @@
             // btnPreAngle11
             // 
             btnPreAngle11.BackColor = Color.FromArgb(70, 70, 70);
-            btnPreAngle11.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            btnPreAngle11.Font = new Font("Microsoft YaHei UI", 11F);
             btnPreAngle11.ForeColor = Color.White;
             btnPreAngle11.Location = new Point(130, 82);
             btnPreAngle11.Name = "btnPreAngle11";
@@ -1271,7 +1271,7 @@
             // btnPreAngle8
             // 
             btnPreAngle8.BackColor = Color.FromArgb(70, 70, 70);
-            btnPreAngle8.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            btnPreAngle8.Font = new Font("Microsoft YaHei UI", 11F);
             btnPreAngle8.ForeColor = Color.White;
             btnPreAngle8.Location = new Point(69, 120);
             btnPreAngle8.Name = "btnPreAngle8";
@@ -1284,7 +1284,7 @@
             // btnPreAngle7
             // 
             btnPreAngle7.BackColor = Color.FromArgb(70, 70, 70);
-            btnPreAngle7.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            btnPreAngle7.Font = new Font("Microsoft YaHei UI", 11F);
             btnPreAngle7.ForeColor = Color.White;
             btnPreAngle7.Location = new Point(69, 82);
             btnPreAngle7.Name = "btnPreAngle7";
@@ -1297,7 +1297,7 @@
             // btnPreAngle4
             // 
             btnPreAngle4.BackColor = Color.FromArgb(70, 70, 70);
-            btnPreAngle4.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            btnPreAngle4.Font = new Font("Microsoft YaHei UI", 11F);
             btnPreAngle4.ForeColor = Color.White;
             btnPreAngle4.Location = new Point(8, 120);
             btnPreAngle4.Name = "btnPreAngle4";
@@ -1310,7 +1310,7 @@
             // btnPreAngle3
             // 
             btnPreAngle3.BackColor = Color.FromArgb(70, 70, 70);
-            btnPreAngle3.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            btnPreAngle3.Font = new Font("Microsoft YaHei UI", 11F);
             btnPreAngle3.ForeColor = Color.White;
             btnPreAngle3.Location = new Point(8, 82);
             btnPreAngle3.Name = "btnPreAngle3";
@@ -1323,7 +1323,7 @@
             // btnPreAngle10
             // 
             btnPreAngle10.BackColor = Color.FromArgb(70, 70, 70);
-            btnPreAngle10.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            btnPreAngle10.Font = new Font("Microsoft YaHei UI", 11F);
             btnPreAngle10.ForeColor = Color.White;
             btnPreAngle10.Location = new Point(130, 44);
             btnPreAngle10.Name = "btnPreAngle10";
@@ -1336,7 +1336,7 @@
             // btnPreAngle9
             // 
             btnPreAngle9.BackColor = Color.FromArgb(70, 70, 70);
-            btnPreAngle9.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            btnPreAngle9.Font = new Font("Microsoft YaHei UI", 11F);
             btnPreAngle9.ForeColor = Color.White;
             btnPreAngle9.Location = new Point(130, 6);
             btnPreAngle9.Name = "btnPreAngle9";
@@ -1349,7 +1349,7 @@
             // btnPreAngle6
             // 
             btnPreAngle6.BackColor = Color.FromArgb(70, 70, 70);
-            btnPreAngle6.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            btnPreAngle6.Font = new Font("Microsoft YaHei UI", 11F);
             btnPreAngle6.ForeColor = Color.White;
             btnPreAngle6.Location = new Point(69, 44);
             btnPreAngle6.Name = "btnPreAngle6";
@@ -1362,7 +1362,7 @@
             // btnPreAngle5
             // 
             btnPreAngle5.BackColor = Color.FromArgb(70, 70, 70);
-            btnPreAngle5.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            btnPreAngle5.Font = new Font("Microsoft YaHei UI", 11F);
             btnPreAngle5.ForeColor = Color.White;
             btnPreAngle5.Location = new Point(69, 6);
             btnPreAngle5.Name = "btnPreAngle5";
@@ -1376,7 +1376,7 @@
             // 
             btnPreAngle2.BackColor = Color.FromArgb(70, 70, 70);
             btnPreAngle2.FlatAppearance.BorderColor = Color.Black;
-            btnPreAngle2.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            btnPreAngle2.Font = new Font("Microsoft YaHei UI", 11F);
             btnPreAngle2.ForeColor = Color.White;
             btnPreAngle2.Location = new Point(8, 44);
             btnPreAngle2.Name = "btnPreAngle2";
@@ -1391,7 +1391,7 @@
             btnPreAngle1.BackColor = Color.FromArgb(70, 70, 70);
             btnPreAngle1.FlatAppearance.BorderColor = Color.Black;
             btnPreAngle1.FlatAppearance.BorderSize = 0;
-            btnPreAngle1.Font = new Font("Microsoft YaHei UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            btnPreAngle1.Font = new Font("Microsoft YaHei UI", 11F);
             btnPreAngle1.ForeColor = Color.White;
             btnPreAngle1.Location = new Point(8, 6);
             btnPreAngle1.Name = "btnPreAngle1";
@@ -1406,10 +1406,10 @@
             btn开口挤压.BackgroundImage = Properties.Resources.bg_中按钮1;
             btn开口挤压.FlatAppearance.BorderSize = 0;
             btn开口挤压.FlatStyle = FlatStyle.Flat;
-            btn开口挤压.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn开口挤压.Font = new Font("宋体", 11.25F);
             btn开口挤压.ForeColor = Color.White;
             btn开口挤压.Image = Properties.Resources.SquashOpen;
-            btn开口挤压.Location = new Point(740, 248);
+            btn开口挤压.Location = new Point(650, 237);
             btn开口挤压.Name = "btn开口挤压";
             btn开口挤压.Size = new Size(113, 54);
             btn开口挤压.TabIndex = 42;
@@ -1424,10 +1424,10 @@
             btn挤压.BackgroundImage = Properties.Resources.bg_中按钮1;
             btn挤压.FlatAppearance.BorderSize = 0;
             btn挤压.FlatStyle = FlatStyle.Flat;
-            btn挤压.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn挤压.Font = new Font("宋体", 11.25F);
             btn挤压.ForeColor = Color.White;
             btn挤压.Image = Properties.Resources.Squash;
-            btn挤压.Location = new Point(619, 248);
+            btn挤压.Location = new Point(529, 237);
             btn挤压.Name = "btn挤压";
             btn挤压.Size = new Size(113, 54);
             btn挤压.TabIndex = 42;
@@ -1442,7 +1442,7 @@
             btn装载材料.BackgroundImage = Properties.Resources.bg_中按钮1;
             btn装载材料.FlatAppearance.BorderSize = 0;
             btn装载材料.FlatStyle = FlatStyle.Flat;
-            btn装载材料.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn装载材料.Font = new Font("宋体", 11.25F);
             btn装载材料.ForeColor = Color.White;
             btn装载材料.Image = Properties.Resources.LoadMaterial;
             btn装载材料.Location = new Point(197, 26);
@@ -1461,10 +1461,10 @@
             btn分条.BackgroundImage = Properties.Resources.bg_中按钮1;
             btn分条.FlatAppearance.BorderSize = 0;
             btn分条.FlatStyle = FlatStyle.Flat;
-            btn分条.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn分条.Font = new Font("宋体", 11.25F);
             btn分条.ForeColor = Color.White;
             btn分条.Image = Properties.Resources.Slit7;
-            btn分条.Location = new Point(619, 188);
+            btn分条.Location = new Point(529, 177);
             btn分条.Name = "btn分条";
             btn分条.Size = new Size(113, 54);
             btn分条.TabIndex = 41;
@@ -1479,7 +1479,7 @@
             btn重置计数.BackgroundImage = Properties.Resources.bg_中按钮1;
             btn重置计数.FlatAppearance.BorderSize = 0;
             btn重置计数.FlatStyle = FlatStyle.Flat;
-            btn重置计数.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn重置计数.Font = new Font("宋体", 11.25F);
             btn重置计数.ForeColor = Color.White;
             btn重置计数.Image = Properties.Resources.ResetCount;
             btn重置计数.Location = new Point(528, 842);
@@ -1498,7 +1498,7 @@
             // 
             txb计数.BackColor = Color.FromArgb(104, 110, 114);
             txb计数.BorderStyle = BorderStyle.FixedSingle;
-            txb计数.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb计数.Font = new Font("Calibri", 13F);
             txb计数.ForeColor = Color.White;
             txb计数.Location = new Point(342, 861);
             txb计数.Name = "txb计数";
@@ -1511,7 +1511,7 @@
             // 
             txb下一步序.BackColor = Color.FromArgb(104, 110, 114);
             txb下一步序.BorderStyle = BorderStyle.FixedSingle;
-            txb下一步序.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb下一步序.Font = new Font("Calibri", 13F);
             txb下一步序.ForeColor = Color.White;
             txb下一步序.Location = new Point(197, 861);
             txb下一步序.Name = "txb下一步序";
@@ -1522,7 +1522,7 @@
             // 
             // txb开始序
             // 
-            txb开始序.Font = new Font("Calibri", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            txb开始序.Font = new Font("Calibri", 13F);
             txb开始序.Location = new Point(34, 860);
             txb开始序.Name = "txb开始序";
             txb开始序.Size = new Size(67, 29);
@@ -1535,7 +1535,7 @@
             sw推动连续.BackgroundImage = Properties.Resources.sw_左右小开关0;
             sw推动连续.FlatAppearance.BorderSize = 0;
             sw推动连续.FlatStyle = FlatStyle.Flat;
-            sw推动连续.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            sw推动连续.Font = new Font("宋体", 11.25F);
             sw推动连续.ForeColor = Color.White;
             sw推动连续.Location = new Point(164, 151);
             sw推动连续.Name = "sw推动连续";
@@ -1551,7 +1551,7 @@
             sw后档块开关.BackgroundImage = Properties.Resources.sw_左右小开关0;
             sw后档块开关.FlatAppearance.BorderSize = 0;
             sw后档块开关.FlatStyle = FlatStyle.Flat;
-            sw后档块开关.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            sw后档块开关.Font = new Font("宋体", 11.25F);
             sw后档块开关.ForeColor = Color.White;
             sw后档块开关.Location = new Point(34, 151);
             sw后档块开关.Name = "sw后档块开关";
@@ -1597,7 +1597,7 @@
             btn列表_切换重新抓取.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn列表_切换重新抓取.FlatAppearance.BorderSize = 0;
             btn列表_切换重新抓取.FlatStyle = FlatStyle.Flat;
-            btn列表_切换重新抓取.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn列表_切换重新抓取.Font = new Font("宋体", 11.25F);
             btn列表_切换重新抓取.ForeColor = Color.White;
             btn列表_切换重新抓取.Image = Properties.Resources.Regrip;
             btn列表_切换重新抓取.Location = new Point(896, 756);
@@ -1615,7 +1615,7 @@
             btn列表_复制.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn列表_复制.FlatAppearance.BorderSize = 0;
             btn列表_复制.FlatStyle = FlatStyle.Flat;
-            btn列表_复制.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn列表_复制.Font = new Font("宋体", 11.25F);
             btn列表_复制.ForeColor = Color.White;
             btn列表_复制.Image = Properties.Resources.Copy;
             btn列表_复制.Location = new Point(896, 689);
@@ -1633,7 +1633,7 @@
             btn列表_下移.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn列表_下移.FlatAppearance.BorderSize = 0;
             btn列表_下移.FlatStyle = FlatStyle.Flat;
-            btn列表_下移.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn列表_下移.Font = new Font("宋体", 11.25F);
             btn列表_下移.ForeColor = Color.White;
             btn列表_下移.Image = Properties.Resources.MoveDown1;
             btn列表_下移.Location = new Point(896, 622);
@@ -1651,7 +1651,7 @@
             btn列表_上移.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn列表_上移.FlatAppearance.BorderSize = 0;
             btn列表_上移.FlatStyle = FlatStyle.Flat;
-            btn列表_上移.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn列表_上移.Font = new Font("宋体", 11.25F);
             btn列表_上移.ForeColor = Color.White;
             btn列表_上移.Image = Properties.Resources.MoveUp1;
             btn列表_上移.Location = new Point(896, 555);
@@ -1669,7 +1669,7 @@
             btn列表_清除.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn列表_清除.FlatAppearance.BorderSize = 0;
             btn列表_清除.FlatStyle = FlatStyle.Flat;
-            btn列表_清除.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            btn列表_清除.Font = new Font("宋体", 11.25F);
             btn列表_清除.ForeColor = Color.White;
             btn列表_清除.Image = Properties.Resources.Remove;
             btn列表_清除.Location = new Point(896, 488);
@@ -1687,7 +1687,7 @@
             btn列表_之后插入.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn列表_之后插入.FlatAppearance.BorderSize = 0;
             btn列表_之后插入.FlatStyle = FlatStyle.Flat;
-            btn列表_之后插入.Font = new Font("宋体", 10F, FontStyle.Regular, GraphicsUnit.Point);
+            btn列表_之后插入.Font = new Font("宋体", 10F);
             btn列表_之后插入.ForeColor = Color.White;
             btn列表_之后插入.Image = Properties.Resources.InsertAfter;
             btn列表_之后插入.Location = new Point(896, 421);
@@ -1705,7 +1705,7 @@
             btn列表_之前插入.BackgroundImage = Properties.Resources.bg_大按钮1;
             btn列表_之前插入.FlatAppearance.BorderSize = 0;
             btn列表_之前插入.FlatStyle = FlatStyle.Flat;
-            btn列表_之前插入.Font = new Font("宋体", 10F, FontStyle.Regular, GraphicsUnit.Point);
+            btn列表_之前插入.Font = new Font("宋体", 10F);
             btn列表_之前插入.ForeColor = Color.White;
             btn列表_之前插入.Image = Properties.Resources.InsertBefore;
             btn列表_之前插入.Location = new Point(896, 354);
@@ -1722,7 +1722,7 @@
             // 
             label29.AutoSize = true;
             label29.BackColor = Color.Transparent;
-            label29.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label29.Font = new Font("宋体", 11.25F);
             label29.ForeColor = Color.FromArgb(208, 208, 208);
             label29.Location = new Point(342, 842);
             label29.Name = "label29";
@@ -1734,7 +1734,7 @@
             // 
             label28.AutoSize = true;
             label28.BackColor = Color.Transparent;
-            label28.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label28.Font = new Font("宋体", 11.25F);
             label28.ForeColor = Color.FromArgb(208, 208, 208);
             label28.Location = new Point(197, 842);
             label28.Name = "label28";
@@ -1746,7 +1746,7 @@
             // 
             label27.AutoSize = true;
             label27.BackColor = Color.Transparent;
-            label27.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label27.Font = new Font("宋体", 11.25F);
             label27.ForeColor = Color.FromArgb(208, 208, 208);
             label27.Location = new Point(37, 842);
             label27.Name = "label27";
@@ -1758,7 +1758,7 @@
             // 
             label26.AutoSize = true;
             label26.BackColor = Color.Transparent;
-            label26.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label26.Font = new Font("宋体", 11.25F);
             label26.ForeColor = Color.FromArgb(208, 208, 208);
             label26.Location = new Point(712, 330);
             label26.Name = "label26";
@@ -1770,7 +1770,7 @@
             // 
             label25.AutoSize = true;
             label25.BackColor = Color.Transparent;
-            label25.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label25.Font = new Font("宋体", 11.25F);
             label25.ForeColor = Color.FromArgb(208, 208, 208);
             label25.Location = new Point(619, 315);
             label25.Name = "label25";
@@ -1782,7 +1782,7 @@
             // 
             label24.AutoSize = true;
             label24.BackColor = Color.Transparent;
-            label24.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label24.Font = new Font("宋体", 11.25F);
             label24.ForeColor = Color.FromArgb(208, 208, 208);
             label24.Location = new Point(481, 330);
             label24.Name = "label24";
@@ -1794,7 +1794,7 @@
             // 
             label23.AutoSize = true;
             label23.BackColor = Color.Transparent;
-            label23.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label23.Font = new Font("宋体", 11.25F);
             label23.ForeColor = Color.FromArgb(208, 208, 208);
             label23.Location = new Point(363, 330);
             label23.Name = "label23";
@@ -1806,7 +1806,7 @@
             // 
             label22.AutoSize = true;
             label22.BackColor = Color.Transparent;
-            label22.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label22.Font = new Font("宋体", 11.25F);
             label22.ForeColor = Color.FromArgb(208, 208, 208);
             label22.Location = new Point(259, 330);
             label22.Name = "label22";
@@ -1818,7 +1818,7 @@
             // 
             label21.AutoSize = true;
             label21.BackColor = Color.Transparent;
-            label21.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label21.Font = new Font("宋体", 11.25F);
             label21.ForeColor = Color.FromArgb(208, 208, 208);
             label21.Location = new Point(73, 330);
             label21.Name = "label21";
@@ -1830,7 +1830,7 @@
             // 
             label20.AutoSize = true;
             label20.BackColor = Color.Transparent;
-            label20.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label20.Font = new Font("宋体", 11.25F);
             label20.ForeColor = Color.FromArgb(208, 208, 208);
             label20.Location = new Point(152, 330);
             label20.Name = "label20";
@@ -1842,7 +1842,7 @@
             // 
             lb重复开关.AutoSize = true;
             lb重复开关.BackColor = Color.Transparent;
-            lb重复开关.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb重复开关.Font = new Font("宋体", 11.25F);
             lb重复开关.ForeColor = Color.FromArgb(208, 208, 208);
             lb重复开关.Location = new Point(250, 164);
             lb重复开关.Name = "lb重复开关";
@@ -1854,7 +1854,7 @@
             // 
             lb后挡块开关.AutoSize = true;
             lb后挡块开关.BackColor = Color.Transparent;
-            lb后挡块开关.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb后挡块开关.Font = new Font("宋体", 11.25F);
             lb后挡块开关.ForeColor = Color.FromArgb(208, 208, 208);
             lb后挡块开关.Location = new Point(118, 169);
             lb后挡块开关.Name = "lb后挡块开关";
@@ -1865,7 +1865,7 @@
             // lb分条关
             // 
             lb分条关.BackColor = Color.Transparent;
-            lb分条关.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb分条关.Font = new Font("宋体", 11.25F);
             lb分条关.ForeColor = Color.FromArgb(208, 208, 208);
             lb分条关.Location = new Point(359, 174);
             lb分条关.Name = "lb分条关";
@@ -1877,7 +1877,7 @@
             // lb分条开
             // 
             lb分条开.BackColor = Color.Transparent;
-            lb分条开.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb分条开.Font = new Font("宋体", 11.25F);
             lb分条开.ForeColor = Color.FromArgb(208, 208, 208);
             lb分条开.Location = new Point(359, 146);
             lb分条开.Name = "lb分条开";
@@ -1889,7 +1889,7 @@
             // label15
             // 
             label15.BackColor = Color.Transparent;
-            label15.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label15.Font = new Font("宋体", 11.25F);
             label15.ForeColor = Color.FromArgb(208, 208, 208);
             label15.Location = new Point(167, 133);
             label15.Name = "label15";
@@ -1901,7 +1901,7 @@
             // 
             label14.AutoSize = true;
             label14.BackColor = Color.Transparent;
-            label14.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label14.Font = new Font("宋体", 11.25F);
             label14.ForeColor = Color.FromArgb(208, 208, 208);
             label14.Location = new Point(38, 133);
             label14.Name = "label14";
@@ -1912,7 +1912,7 @@
             // lb步骤
             // 
             lb步骤.BackColor = Color.Transparent;
-            lb步骤.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb步骤.Font = new Font("宋体", 11.25F);
             lb步骤.ForeColor = Color.FromArgb(208, 208, 208);
             lb步骤.Location = new Point(359, 79);
             lb步骤.Name = "lb步骤";
@@ -1924,7 +1924,7 @@
             // lb连续
             // 
             lb连续.BackColor = Color.Transparent;
-            lb连续.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            lb连续.Font = new Font("宋体", 11.25F);
             lb连续.ForeColor = Color.FromArgb(208, 208, 208);
             lb连续.Location = new Point(344, 28);
             lb连续.Name = "lb连续";
@@ -1937,7 +1937,7 @@
             // 
             label11.AutoSize = true;
             label11.BackColor = Color.Transparent;
-            label11.Font = new Font("宋体", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
+            label11.Font = new Font("宋体", 11.25F);
             label11.ForeColor = Color.FromArgb(208, 208, 208);
             label11.Location = new Point(118, 40);
             label11.Name = "label11";

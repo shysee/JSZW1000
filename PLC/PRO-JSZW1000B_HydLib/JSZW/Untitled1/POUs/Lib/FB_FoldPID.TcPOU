@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="FB_FoldPID" Id="{b3c4d5e6-f7a8-9012-bcde-f12345678901}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_FoldPID
+(*=========================================================================*)
+(* 折弯角度闭环控制 — 参考进口机三级PID架构                                *)
+(*                                                                         *)
+(* 第一级：速度前馈（Velocity Profile FeedForward）                        *)
+(*   根据距目标距离生成目标速度剖面，类似进口机 fSetVelo + fFeedForward     *)
+(*   距离远→全速，距离近→线性减速到0                                       *)
+(*   前馈输出 = 目标速度 × FF_Gain，提供"主力"泵频率                       *)
+(*                                                                         *)
+(* 第二级：PID滞后修正（Lag Controller）                                   *)
+(*   对前馈未能覆盖的偏差进行修正，类似进口机 fLagAmp × fPosError           *)
+(*   PID输出 = Kp×err + Ki×∫err + Kd×derr，仅做小量修正                    *)
+(*   抗积分饱和 + 积分分离 + 误差缩小衰减                                  *)
+(*                                                                         *)
+(* 第三级：合成输出（FF + PID → 限幅 → 斜坡）                              *)
+(*   最终输出 = 前馈输出 + PID修正量，限幅到[0, MaxOutput]                 *)
+(*   类似进口机 fOutput = fFeedForward×fSetVelo + fLagCtrlOutput           *)
+(*=========================================================================*)
+VAR_INPUT
+	Enable		: BOOL;			(*使能：TRUE=PID控制，FALSE=关闭输出*)
+	Setpoint	: REAL;			(*目标角度*)
+	Actual		: REAL;			(*实际角度*)
+	MaxOutput	: REAL;			(*输出上限(泵频率最大值,如800)*)
+	MinOutput	: REAL;			(*输出下限(爬行频率,如100)*)
+	Kp			: REAL;			(*比例系数(滞后控制器增益,修正量)*)
+	Ki			: REAL;			(*积分系数*)
+	Kd			: REAL;			(*微分系数*)
+	DeadBand	: REAL;			(*死区(角度),到位判定*)
+	Rst			: BOOL;			(*复位*)
+	ReturnMode	: BOOL;			(*TRUE=返回模式(如归零),减速区间加倍*)
+	FF_Gain		: REAL;			(*前馈增益(0.0~1.0,推荐0.8,前馈占主力)*)
+	DecelStart	: REAL;			(*减速起始距离(角度),距目标此距离开始线性减速*)
+	PreCloseDist: REAL;			(*预关断距离(角度),距目标此距离前馈归零,靠惯性滑行,补偿开关阀响应滞后*)
+	HoldTime	: TIME;			(*到位保压时间,折弯到位后保持压力减少回弹*)
+	HoldPress	: REAL;			(*保压压力(泵频率,约50Hz=143),保压期间维持低流量*)
+END_VAR
+VAR_OUTPUT
+	Output		: REAL;			(*最终输出(泵频率给定) = FF + PID修正*)
+	AtTarget	: BOOL;			(*到位标志*)
+	PreCloseActive	: BOOL;		(*预关断窗口标志*)
+	HoldActive	: BOOL;			(*保压阶段标志*)
+	Err			: REAL;			(*当前偏差(带方向)*)
+	Monitor_Flow: REAL;			(*监控：最终流量/频率输出*)
+	Monitor_FF	: REAL;			(*监控：前馈输出(主力)*)
+	Monitor_PID	: REAL;			(*监控：PID修正量*)
+	Monitor_VeloSet: REAL;		(*监控：目标速度(速度剖面)*)
+	Monitor_VeloAct: REAL;		(*监控：实际角速度(°/周期)*)
+	Monitor_Dist: REAL;			(*监控：距目标距离*)
+END_VAR
+VAR
+	rErrAbs		: REAL;			(*偏差绝对值*)
+	rErrAbsLast	: REAL;			(*上次偏差绝对值*)
+	rIntegral	: REAL;			(*积分累计*)
+	rDeriv		: REAL;			(*微分项*)
+	rFFOut		: REAL;			(*前馈输出*)
+	rPIDOut		: REAL;			(*PID修正输出*)
+	rVeloSet	: REAL;			(*目标速度(速度剖面)*)
+	rVeloAct	: REAL;			(*实际角速度*)
+	rActLast	: REAL;			(*上次实际角度*)
+	rDistToTarget: REAL;		(*距目标距离*)
+	rDecelRange	: REAL;			(*当前减速区间*)
+	bInit		: BOOL;			(*首次周期标志*)
+	eStage		: INT;			(*阶段:0=正常控制 1=保压 2=保压结束*)
+	tonHold		: TON;			(*保压定时器*)
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[(*--- 复位/禁用处理 ---*)
+IF Rst OR NOT Enable THEN
+	rErrAbs		:= 0.0;
+	rErrAbsLast	:= 0.0;
+	rIntegral	:= 0.0;
+	rDeriv		:= 0.0;
+	rFFOut		:= 0.0;
+	rPIDOut		:= 0.0;
+	rVeloSet	:= 0.0;
+	rVeloAct	:= 0.0;
+	rActLast	:= Actual;
+	rDistToTarget	:= 0.0;
+	bInit		:= TRUE;
+	eStage		:= 0;
+	tonHold(IN := FALSE);
+	Output		:= 0.0;
+	AtTarget	:= FALSE;
+	PreCloseActive	:= FALSE;
+	HoldActive	:= FALSE;
+	Err			:= 0.0;
+	Monitor_Flow	:= 0.0;
+	Monitor_FF		:= 0.0;
+	Monitor_PID		:= 0.0;
+	Monitor_VeloSet	:= 0.0;
+	Monitor_VeloAct	:= 0.0;
+	Monitor_Dist	:= 0.0;
+	RETURN;
+END_IF
+
+(*--- 首次周期：初始化实际角度，防止速度突变 ---*)
+IF bInit THEN
+	rActLast	:= Actual;
+	bInit		:= FALSE;
+END_IF
+
+(*=== 基础计算 ===*)
+(*偏差(带方向)*)
+Err			:= Setpoint - Actual;
+(*偏差绝对值(泵频率只能为正,方向由阀门控制)*)
+rErrAbs		:= ABS(Setpoint - Actual);
+(*距目标距离*)
+rDistToTarget	:= rErrAbs;
+(*实际角速度(°/周期)*)
+rVeloAct	:= Actual - rActLast;
+rActLast	:= Actual;
+
+(*--- 到位判定 ---*)
+AtTarget	:= rErrAbs < DeadBand;
+
+(*--- 选择减速区间：返回模式加倍，防止空载惯性撞击 ---*)
+IF ReturnMode THEN
+	rDecelRange	:= DecelStart * 2.5;	(*返回时减速区间扩大2.5倍*)
+ELSE
+	rDecelRange	:= DecelStart;
+END_IF
+
+(*=========================================================================*)
+(* 阶段状态机：eStage                                                      *)
+(*   0 = 正常控制（含预关断）                                              *)
+(*   1 = 到位保压（AtTarget触发，定时HoldTime）                            *)
+(*   2 = 保压结束（输出归零）                                              *)
+(*=========================================================================*)
+
+PreCloseActive	:= FALSE;
+
+CASE eStage OF
+
+0:	(*=== 正常控制阶段 ===*)
+
+	(*=========================================================================*)
+	(* 第一级：速度前馈（Velocity Profile FeedForward）                        *)
+	(*   距离≥DecelRange → 全速                                                *)
+	(*   距离<DecelRange  → 线性减速到0                                        *)
+	(*   距离<PreCloseDist → 预关断：前馈归零，靠惯性滑行到位                  *)
+	(*=========================================================================*)
+	IF AtTarget THEN
+		rVeloSet	:= 0.0;
+	ELSIF rDistToTarget >= rDecelRange THEN
+		(*距离远，目标速度=全速*)
+		rVeloSet	:= MaxOutput;
+	ELSIF rDistToTarget < PreCloseDist THEN
+		(*预关断区：目标速度归零，补偿开关阀响应滞后，利用液压惯性滑行到位*)
+		rVeloSet	:= 0.0;
+	ELSE
+		(*减速区：目标速度线性衰减到0*)
+		rVeloSet	:= MaxOutput * (rDistToTarget / rDecelRange);
+	END_IF
+
+	PreCloseActive	:= (NOT AtTarget) AND (rDistToTarget < PreCloseDist);
+
+	(*前馈输出 = 目标速度 × 前馈增益*)
+	rFFOut	:= rVeloSet * FF_Gain;
+
+	(*=========================================================================*)
+	(* 第二级：PID滞后修正（Lag Controller）                                   *)
+	(*=========================================================================*)
+	IF AtTarget THEN
+		rIntegral	:= 0.0;
+		rPIDOut		:= 0.0;
+	ELSE
+		(*微分项：误差变化率*)
+		rDeriv		:= rErrAbs - rErrAbsLast;
+		rErrAbsLast	:= rErrAbs;
+
+		(*PID计算*)
+		rPIDOut		:= Kp * rErrAbs + Ki * rIntegral + Kd * rDeriv;
+
+		(*抗积分饱和 + 积分分离 + 误差缩小衰减*)
+		IF (rFFOut + rPIDOut) >= MaxOutput THEN
+			rPIDOut		:= MaxOutput - rFFOut;
+		ELSIF rErrAbs > 30.0 THEN
+			rIntegral	:= 0.0;
+		ELSIF rDeriv < 0.0 THEN
+			rIntegral	:= rIntegral * 0.85;
+			rIntegral	:= LIMIT(0.0, rIntegral, 1000.0);
+		ELSE
+			rIntegral	:= rIntegral + rErrAbs;
+			rIntegral	:= LIMIT(0.0, rIntegral, 1000.0);
+		END_IF
+
+		(*预关断区：前馈归零后，PID修正也限幅，防止冲过目标*)
+		IF rDistToTarget < PreCloseDist THEN
+			rPIDOut	:= LIMIT(0.0, rPIDOut, MinOutput * 0.5);
+		END_IF
+	END_IF
+
+	(*=========================================================================*)
+	(* 第三级：合成输出（FF + PID → 限幅）                                     *)
+	(*=========================================================================*)
+	IF AtTarget THEN
+		IF ReturnMode THEN
+			(*返回模式:归零不保压,直接进入结束阶段*)
+			eStage		:= 2;
+			tonHold(IN := FALSE);
+			HoldActive	:= FALSE;
+			Output		:= 0.0;
+		ELSE
+			(*折弯模式:到位进入保压阶段,减少回弹*)
+			eStage		:= 1;
+			tonHold(IN := TRUE, PT := HoldTime);
+			HoldActive	:= TRUE;
+			Output		:= HoldPress;
+		END_IF
+	ELSE
+		Output	:= rFFOut + rPIDOut;
+
+		(*--- 输出限幅：误差<2°时允许低于MinOutput，软着陆 ---*)
+		IF rErrAbs < 2.0 THEN
+			Output	:= LIMIT(0.0, Output, MaxOutput);
+		ELSE
+			Output	:= LIMIT(MinOutput, Output, MaxOutput);
+		END_IF
+	END_IF
+
+1:	(*=== 到位保压阶段 ===*)
+	(*到位后维持保压压力，减少材料回弹，类似进口机 fClampingOutput*)
+	tonHold(IN := TRUE, PT := HoldTime);
+	Output	:= HoldPress;
+	AtTarget:= TRUE;
+	PreCloseActive	:= FALSE;
+
+	IF tonHold.Q THEN
+		eStage		:= 2;
+		tonHold(IN := FALSE);
+		HoldActive	:= FALSE;
+	END_IF
+
+2:	(*=== 保压结束阶段 ===*)
+	Output	:= 0.0;
+	PreCloseActive	:= FALSE;
+	(*动态判定:偏离死区时回到正常控制,防止机械回弹/振动导致卡死*)
+	IF rErrAbs >= DeadBand THEN
+		AtTarget	:= FALSE;
+		eStage		:= 0;
+		tonHold(IN := FALSE);
+	ELSE
+		AtTarget	:= TRUE;
+	END_IF
+
+END_CASE
+
+(*--- 监控输出 ---*)
+Monitor_Flow	:= Output;
+Monitor_FF		:= rFFOut;
+Monitor_PID		:= rPIDOut;
+Monitor_VeloSet	:= rVeloSet;
+Monitor_VeloAct	:= rVeloAct;
+Monitor_Dist	:= rDistToTarget;
+]]></ST>
+    </Implementation>
+    <LineIds Name="FB_FoldPID">
+      <LineId Id="1" Count="0" />
+      <LineId Id="2" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

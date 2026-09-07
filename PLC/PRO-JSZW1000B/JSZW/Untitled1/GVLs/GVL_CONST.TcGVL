@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
+  <GVL Name="GVL_CONST" Id="{7d242ea1-2a14-4640-bbdd-3e8d7bf75777}">
+    <Declaration><![CDATA[VAR_GLOBAL CONSTANT
+	PUMP_FREQ_IDLE: USINT  :=143;
+	
+	
+	CONST_APRON_SLIDE_DECWINDOW		:REAL	:=35.0;				(*台板滑动减速距离*)
+	CONST_APRON_SLIDE_WINDOW		:REAL	:=5.0;				(*台板滑动定位窗口*)
+	CONST_APRON_TOPSLIDE_POS0		:REAL	:=0.0;			(*AtWork时为0*)
+	CONST_APRON_TOPSLIDE_POS1		:REAL	:=50.0;
+	CONST_APRON_TOPSLIDE_POS2		:REAL	:=100.0;
+	CONST_APRON_TOPSLIDE_POS3		:REAL	:=200.0;		(*退回时为200*)
+
+	CONST_APRON_BTMSLIDE_POS0		:REAL	:=0.0;			(*AtWork时为0*)
+	CONST_APRON_BTMSLIDE_POS1		:REAL	:=50.0;
+	CONST_APRON_BTMSLIDE_POS2		:REAL	:=100.0;
+	CONST_APRON_BTMSLIDE_POS3		:REAL	:=200.0;		(*退回时为200*)
+
+	
+	CONST_APRON_FOLD_DECWINDOW			:REAL	:=10.0;				(*台板折弯减速距离*)
+	CONST_APRON_FOLD_WINDOW				:REAL	:=20.0;				(*台板折弯定位窗口*)
+	CONST_APRON_TOPFOLD_POS_MAX			:REAL	:=200.0;
+	CONST_APRON_TOPFOLD_POS_MIN			:REAL	:=0.0;
+	CONST_APRON_BTMFOLD_POS_Max			:REAL	:=200.0;
+	CONST_APRON_BTMFOLD_POS_MIN			:REAL	:=0.0;
+	CONST_APRON_TOPFOLD_LIMIT			:REAL	:=150.0;		(*上翻板折弯 -- 机械极限*)
+	CONST_APRON_BTMFOLD_LIMIT			:REAL	:=150.0;		(*下翻板折弯 -- 机械极限*)
+	
+	CONST_CLAMP_LIGHT_PRESSURE_SETPOINT	:real	:=7.0;		(*钳口压紧的压力值*)	
+	CONST_CLAMP_HEAVY_PRESSURE_SETPOINT	:INT	:=100;
+	CONST_CLAMP_POS_CALIBRATION	:INT	:=4;		(*CLAMP calibration 定义为认为闭合的位置*)//
+	CONST_CLAMP_POS_HALF	:INT	:=45;
+	CONST_CLAMP_POS_LOW	:INT	:=3;					//
+	CONST_CLAMP_SPEED_CREEP	:INT	:=500;
+	CONST_CLAMP_SPEED_HIGH	:INT	:=4000;
+	CONST_CLAMP_MAXCONVERT		:DINT	:=10000;			(*模拟量为32767时对应的值*)
+	
+	CONST_BACKGAUGE_SPEED_HIGH	:INT	:=200;
+	CONST_BACKGAUGE_SPEED_LOW	:INT	:=50;
+	CONST_BACKGAUGE_SPEED_CREEP	:INT	:=20;
+	CONST_BACKGAUGE_POS_ZERO	:INT	:=0;	//
+	CONST_BACKGAUGE_POS_NegPlus	:INT	:=-20;	//
+	CONST_BACKGAUGE_POS_Window	:REAL	:=2.0;	//
+	CONST_BACKGAUGE_ATTACH_PUSH		:REAL	:=0.0;		(*附加量-PUSH*)
+	CONST_BACKGAUGE_ATTACH_GRIP		:REAL	:=5.0;		(*附加量-GRIP*)
+	CONST_BACKGAUGE_ATTACH_OVERGRIP	:REAL	:=25.0;		(*附加量-OVERGRIP*)
+	CONST_BACKGAUGE_ATTACH_BACK		:REAL	:=55.0;		(*附加量-BACK*)
+	
+	CONST_TABLE_SPEED_HIGH	:INT	:=300;
+	CONST_TABLE_POS_MAX		:INT	:=800;
+	CONST_TABLE_POS_MIN		:INT	:=0;
+	
+
+	CNST_HYD_PRESS_ACC_STEP				:REAL	:=25.0;		(*折弯压力斜坡加速步长*)
+	CNST_HYD_PRESS_DEC_STEP				:REAL	:=40.0;		(*折弯压力斜坡减速步长*)
+	CNST_HYD_PRESS_IDLE					:REAL	:=5.0;		(*空载/待机压力给定*)
+	CNST_HYD_PRESS_SLOW					:REAL	:=700.0;	(*低速/爬行阶段压力给定*)
+	CNST_HYD_PRESS_WORK					:REAL	:=1000.0;	(*正常折弯阶段压力给定*)
+	CNST_HYD_PRESS_HOLD					:REAL	:=650.0;	(*到位保压阶段压力给定*)
+	CNST_FOLD_VALVE_CLOSE_DIST			:REAL	:=0.5;		(*折弯开关阀预关断距离*)
+END_VAR
+
+VAR_GLOBAL 
+	CNST_HYD_IDLE_SPD					:REAL	:=0.0;	//	油泵待机速度
+							
+	CNST_APRON_TOPSLIDE_FWD_SPD			:REAL	:=0.0;	//	上翻板滑动，前进，工作速度
+	CNST_APRON_TOPSLIDE_FWD_CREEP_SPD	:REAL	:=0.0;	//	上翻板滑动，前进，爬行速度
+	CNST_APRON_TOPSLIDE_BWD_SPD			:REAL	:=0.0;	//	上翻板滑动，后退，工作速度
+	CNST_APRON_TOPSLIDE_BWD_CREEP_SPD	:REAL	:=0.0;	//	上翻板滑动，后退，爬行速度
+								
+	CNST_APRON_BTMSLIDE_FWD_SPD			:REAL	:=0.0;	//	下翻板滑动，前进，工作速度
+	CNST_APRON_BTMSLIDE_FWD_CREEP_SPD	:REAL	:=0.0;	//	下翻板滑动，前进，爬行速度
+	CNST_APRON_BTMSLIDE_BWD_SPD			:REAL	:=0.0;	//	下翻板滑动，后退，工作速度
+	CNST_APRON_BTMSLIDE_BWD_CREEP_SPD	:REAL	:=0.0;	//	下翻板滑动，后退，爬行速度
+							
+	CNST_APRON_TOPSLIDE_FWD_DecDis		:REAL	:=0.0;	//	上翻板滑动，前进，减速距离
+	CNST_APRON_TOPSLIDE_BWD_DecDis		:REAL	:=0.0;	//	上翻板滑动，后退，减速距离
+	CNST_APRON_BTMSLIDE_FWD_DecDis		:REAL	:=0.0;	//	下翻板滑动，前进，减速距离
+	CNST_APRON_BTMSLIDE_BWD_DecDis		:REAL	:=0.0;	//	下翻板滑动，后退，减速距离
+	CNST_APRON_SLIDE_WINDOWS			:REAL	:=0.0;	//	翻板滑动，停止窗口
+	CNST_APRON_TOPSLIDE_POS0			:REAL	:=0.0;	//	上翻板滑动，位置0
+	CNST_APRON_TOPSLIDE_POS1			:REAL	:=0.0;	//	上翻板滑动，位置1
+	CNST_APRON_TOPSLIDE_POS2			:REAL	:=0.0;	//	上翻板滑动，位置2
+	CNST_APRON_TOPSLIDE_POS3			:REAL	:=0.0;	//	上翻板滑动，位置3
+	CNST_APRON_BTMSLIDE_POS0			:REAL	:=0.0;	//	上翻板滑动，位置0
+	CNST_APRON_BTMSLIDE_POS1			:REAL	:=0.0;	//	上翻板滑动，位置1
+	CNST_APRON_BTMSLIDE_POS2			:REAL	:=0.0;	//	上翻板滑动，位置2
+	CNST_APRON_BTMSLIDE_POS3			:REAL	:=0.0;	//	上翻板滑动，位置3
+							
+	CNST_APRON_TOPFOLD_FWD_SPD			:REAL	:=0.0;	//	上翻板折弯，前进，工作速度
+	CNST_APRON_TOPFOLD_FWD_CREEP_SPD	:REAL	:=0.0;	//	上翻板折弯，前进，爬行速度
+	CNST_APRON_TOPFOLD_BWD_SPD			:REAL	:=0.0;	//	上翻板折弯，后退，工作速度
+	CNST_APRON_TOPFOLD_BWD_CREEP_SPD	:REAL	:=0.0;	//	上翻板折弯，后退，爬行速度
+	CNST_APRON_BTMFOLD_FWD_SPD			:REAL	:=0.0;	//	下翻板折弯，前进，工作速度
+	CNST_APRON_BTMFOLD_FWD_CREEP_SPD	:REAL	:=0.0;	//	下翻板折弯，前进，爬行速度
+	CNST_APRON_BTMFOLD_BWD_SPD			:REAL	:=0.0;	//	下翻板折弯，后退，工作速度
+	CNST_APRON_BTMFOLD_BWD_CREEP_SPD	:REAL	:=0.0;	//	下翻板折弯，后退，爬行速度
+							
+	CNST_APRON_TOPFOLD_FWD_DecDis_GT110	:REAL	:=0.0;	//	上翻板折弯，前进，>110度时，减速距离
+	CNST_APRON_TOPFOLD_FWD_DecDis_LE110	:REAL	:=0.0;	//	上翻板折弯，后退，≤110度时，减速距离
+	CNST_APRON_TOPFOLD_BWD_DecDis		:REAL	:=0.0;	//	上翻板折弯，后退，减速距离
+	CNST_APRON_BTMFOLD_FWD_DecDis_GT110	:REAL	:=0.0;	//	下翻板折弯，前进，>110度时，减速距离
+	CNST_APRON_BTMFOLD_FWD_DecDis_LE110	:REAL	:=0.0;	//	下翻板折弯，前进，≤110度时，减速距离
+	CNST_APRON_BTMFOLD_BWD_DecDis		:REAL	:=0.0;	//	下翻板折弯，后退，减速距离
+	CNST_APRON_FOLD_WINDOWS				:REAL	:=0.0;	//	翻板折弯，停止窗口
+	CNST_APRON_TOPFOLD_MIN				:REAL	:=0.0;	//	上翻板折弯，最小极限
+	CNST_APRON_TOPFOLD_MAX				:REAL	:=0.0;	//	上翻板折弯，最大极限
+	CNST_APRON_BTMFOLD_MIN				:REAL	:=0.0;	//	下翻板折弯，最小极限
+	CNST_APRON_BTMFOLD_MAX				:REAL	:=0.0;	//	下翻板折弯，最大极限
+						
+	CNST_CLAMP_OPEN_SPD_LT_HALF			:REAL	:=0.0;	//	钳口打开速度，低于半钳口位（手动模式）
+	CNST_CLAMP_OPEN_SPD_GT_HALF			:REAL	:=0.0;	//	钳口打开速度，高于半钳口位
+	CNST_CLAMP_CLOSE_SPD_LT_HALF		:REAL	:=0.0;	//	钳口下降速度，低于半钳口位
+	CNST_CLAMP_CLOSE_SPD_GT_HALF		:REAL	:=0.0;	//	钳口下降速度，高于半钳口位
+	CNST_CLAMP_LIGHT_PRESSURE_SETPOINT	:REAL	:=0.0;	//	钳口压紧时的压力值_轻型
+	CNST_CLAMP_HEAVY_PRESSURE_SETPOINT	:REAL	:=0.0;	//	钳口压紧时的压力值_重型
+	CNST_CLAMP_POS_CLOSED				:REAL	:=0.0;	//	钳口闭合位置
+								
+	CNST_BACKGAUGE_SPEED_HIGH			:REAL	:=0.0;	//	后夹送速度_高速
+	CNST_BACKGAUGE_SPEED_LOW			:REAL	:=0.0;	//	后夹送速度_低速
+	CNST_BACKGAUGE_ATTACH_PUSH			:REAL	:=0.0;	//	后夹送位置附加值_推动
+	CNST_BACKGAUGE_ATTACH_GRIP			:REAL	:=0.0;	//	后夹送位置附加值_浅夹
+	CNST_BACKGAUGE_ATTACH_OVERGRIP		:REAL	:=0.0;	//	后夹送位置附加值_深夹
+	CNST_BACKGAUGE_ATTACH_BACK			:REAL	:=0.0;	//	后夹送位置附加值_后退
+							
+	CNST_TABLE_SPEED_HIGH				:REAL	:=0.0;	//	桌板速度_高速
+	CNST_TABLE_POS_MAX					:REAL	:=0.0;	//	桌板限定位置_最大值
+	CNST_TABLE_POS_MIN					:REAL	:=0.0;	//	桌板限定位置_最小值
+								
+	CNST_SLITTER_FWD_SPD				:REAL	:=0.0;	//	纵切前进，工作速度
+	CNST_SLITTER_FWD_CREEP_SPD			:REAL	:=0.0;	//	纵切前进，爬行速度
+	CNST_SLITTER_BWD_SPD				:REAL	:=0.0;	//	纵切后退，工作速度
+	CNST_SLITTER_BWD_CREEP_SPD			:REAL	:=0.0;	//	纵切后退，爬行速度
+								
+	CNST_ANGLE_LIMIT_HEAVY				:REAL	:=0.0;	//	最大限制角度 重型
+	CNST_ANGLE_LIMIT_LIGHT				:REAL	:=0.0;	//	最大限制角度 轻型
+								
+	CNST_LUBE_HYP_COUNTS				:REAL	:=0.0;	//	润滑泵注油动作计数
+	CNST_LUBE_DURATION_WORK				:REAL	:=0.0;	//	润滑泵注油持续时间
+
+	CNST_TAPER_REF_T1					:REAL	:=200.0;	//	锥度折弯 基准-T1距离
+	CNST_TAPER_REF_T2					:REAL	:=720.0;	//	锥度折弯 基准-T2距离
+	CNST_TAPER_REF_T3					:REAL	:=1515.0;	//	锥度折弯 基准-T3距离
+	CNST_TAPER_REF_T4					:REAL	:=2035.0;	//	锥度折弯 基准-T4距离
+	CNST_TAPER_REF_T5					:REAL	:=3101.5;	//	锥度折弯 基准-T5距离
+	CNST_TAPER_REF_T6					:REAL	:=4416.5;	//	锥度折弯 基准-T6距离
+	CNST_TAPER_REF_T7					:REAL	:=5731.5;	//	锥度折弯 基准-T7距离
+	CNST_TAPER_REF_T8					:REAL	:=6775.0;	//	锥度折弯 基准-T8距离
+	CNST_TAPER_REF_T9					:REAL	:=8090.0;	//	锥度折弯 基准-T9距离
+	
+	CNST_FEED_SPEED_HIGH				:INT	:=1000;
+	CNST_FEED_SPEED_LOW					:INT	:=300;
+	CNST_FEED_SPEED_CREEP				:INT	:=20;
+	CNST_FEED_POS_ZERO					:INT	:=0;
+	CNST_FEED_POS_NegPlus				:INT	:=-20;
+	CNST_FEED_POS_Window				:REAL	:=2.0;
+	CNST_FEED_POS_MAX					:INT	:=10000;
+	CNST_FEED_POS_MIN					:INT	:=-640;
+
+	(*--- 泵频率斜坡参数 ---*)
+	CNST_HYD_PUMP_ACC_STEP				:REAL	:=100.0;	(*加速步长/周期*)
+	CNST_HYD_PUMP_DEC_STEP				:REAL	:=200.0;	(*减速步长/周期，加快减速*)
+	CNST_HYD_PRESS_IDLE_SET				:REAL	:=5.0;
+	CNST_HYD_PRESS_TOPSLIDE_WORK		:REAL	:=450.0;
+	CNST_HYD_PRESS_TOPSLIDE_SLOW		:REAL	:=320.0;
+	CNST_HYD_PRESS_BTMSLIDE_WORK		:REAL	:=600.0;
+	CNST_HYD_PRESS_BTMSLIDE_SLOW		:REAL	:=450.0;
+	CNST_HYD_PRESS_TOPFOLD_WORK			:REAL	:=820.0;
+	CNST_HYD_PRESS_TOPFOLD_SLOW			:REAL	:=780.0;
+	CNST_HYD_PRESS_TOPFOLD_HOLD			:REAL	:=700.0;
+	CNST_HYD_PRESS_BTMFOLD_WORK			:REAL	:=920.0;
+	CNST_HYD_PRESS_BTMFOLD_SLOW			:REAL	:=880.0;
+	CNST_HYD_PRESS_BTMFOLD_HOLD			:REAL	:=800.0;
+	CNST_HYD_PRESS_ACC_STEP_SET			:REAL	:=25.0;
+	CNST_HYD_PRESS_DEC_STEP_SET			:REAL	:=40.0;
+	CNST_FOLD_VALVE_CLOSE_DIST_SET		:REAL	:=0.5;
+
+	(*--- 分段压力扩展：回程段 + 折弯接近段（按设计文档 HYD_SEGMENTED_PRESSURE_TABLE）---*)
+	CNST_HYD_PRESS_TOPSLIDE_RETURN		:REAL	:=380.0;	(*上滑台回程压力，独立于 Move/Slow*)
+	CNST_HYD_PRESS_BTMSLIDE_RETURN		:REAL	:=520.0;	(*下滑台回程压力，抗自滑*)
+	CNST_HYD_PRESS_TOPFOLD_APPROACH		:REAL	:=700.0;	(*上折弯接近段压力，距目标角 > ApproachDist*)
+	CNST_HYD_PRESS_TOPFOLD_RETURN		:REAL	:=480.0;	(*上折弯回程压力，独立于成形段*)
+	CNST_HYD_PRESS_BTMFOLD_APPROACH		:REAL	:=820.0;	(*下折弯接近段压力*)
+	CNST_HYD_PRESS_BTMFOLD_RETURN		:REAL	:=560.0;	(*下折弯回程压力*)
+	CNST_HYD_PRESS_FOLD_APPROACH_DIST	:REAL	:=30.0;	(*折弯 Approach/Forming 分段阈值(角度)，距目标 > 此值为 Approach*)
+
+	(*--- 折弯角度闭环 PID 参数（三级架构：前馈+PID滞后修正+斜坡）---*)
+	(*第一级：速度前馈*)
+	CNST_FOLD_PID_FF_GAIN				:REAL	:=0.8;		(*前馈增益(0.0~1.0,前馈提供80%主力泵频率)*)
+	CNST_FOLD_PID_DECEL_START			:REAL	:=12.0;		(*减速起始距离(角度),距目标12°开始线性减速;返回时自动×2.5=30°*)
+
+	(*第二级：PID滞后修正(仅修正前馈未覆盖的偏差)*)
+	CNST_FOLD_PID_KP					:REAL	:=5.0;		(*比例系数(滞后控制器增益,前馈已提供主力,Kp减小)*)
+	CNST_FOLD_PID_KI					:REAL	:=1.0;		(*积分系数*)
+	CNST_FOLD_PID_KD					:REAL	:=0.0;		(*微分系数*)
+	CNST_FOLD_PID_DEADBAND				:REAL	:=0.5;		(*到位死区(角度)*)
+	CNST_FOLD_PID_MIN_SPD				:REAL	:=100.0;	(*PID输出下限(爬行频率)*)
+	CNST_FOLD_PID_MAX_SPD				:REAL	:=800.0;	(*PID输出上限(全速频率)*)
+
+	(*--- 到位保压+预关断(借鉴ATT进口机) ---*)
+	CNST_FOLD_PID_PRECLOSE_DIST			:REAL	:=1.5;		(*预关断距离(角度),距目标1.5°前馈归零,靠惯性滑行,补偿开关阀响应滞后*)
+	CNST_FOLD_PID_HOLD_TIME				:TIME	:=T#300MS;	(*到位保压时间,折弯到位后维持压力减少回弹*)
+	CNST_FOLD_PID_HOLD_PRESS			:REAL	:=143.0;	(*保压压力(泵频率约50Hz),保压期间维持低流量*)
+
+END_VAR
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

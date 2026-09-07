@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
+  <POU Name="INPUT_1" Id="{f4172db6-0c70-42dc-adee-08984eae6205}" SpecialFunc="None">
+    <Declaration><![CDATA[{attribute 'no_check'}
+FUNCTION_BLOCK INPUT_1
+VAR_INPUT
+	Force													:	BOOL := FALSE; (* Simulate Input *)
+	Invert													:	BOOL := FALSE; (* invert the Hardware Input *)
+	PT_ON													:	TIME := T#0MS;	(*INPUT is ON, delay Time Q turn ON; INPUT turn OFF , Q is OFF*)
+	PT_OFF													:	TIME := T#0MS;	(*INPUT is ON, Q is ON; when INPUT turn OFF , delay Time Q turn OFF*)
+	INPUT										(*	AT  %I* *): BOOL; (* Hardware Input *)
+	TrigDly_In												:BOOL;
+END_VAR             										
+VAR_OUTPUT          										
+	Q														:	BOOL; (* Signal Delay *)
+	Q_RT													:	BOOL;	(* R_Trig Signal of Q *)
+	Q_FT													:	BOOL;	(* F_Trig Signal of Q *)
+	Q_DIRECT												:	BOOL; (* Signal Direkt *)
+	TrigDly_Out									:BOOL;
+//	INPUT											AT  %I* : BOOL; (* Hardware Input *)
+END_VAR
+VAR
+	TON														:	TON;
+	rtTemp1 : R_TRIG;
+	q_prev  : BOOL;         (* Q的上一周期状态，用于生成边沿信号 *)
+	bTemp1  : BOOL;
+	tonTemp1: Ton;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[(* Input/Sensor Functionblock with On/Off	attenuation and rising / fallen edge 	V2.0	*)
+(********************************************************************************************)
+
+(************************************)
+IF NOT Q THEN
+	TON(IN := (INPUT OR Force) XOR Invert, PT := PT_ON);
+	Q 														:= TON.Q;
+	Q_RT 													:= Q;
+	Q_FT 													:= FALSE;
+	Q_DIRECT 												:= TON.IN;
+ELSE
+	TON(IN := NOT ((INPUT OR Force) XOR Invert), PT := PT_OFF);
+	Q 														:= Q AND NOT TON.Q;
+	Q_RT 													:= FALSE;
+	Q_FT 													:= NOT Q;
+	Q_DIRECT 												:= Q AND NOT TON.IN;
+END_IF
+(********************************************************************************************)
+rtTemp1(CLK:=TrigDly_In , Q=> );
+TrigDly_Out	:=rtTemp1.Q;
+tonTemp1(IN:=TrigDly_Out , PT:=T#100MS , Q=> , ET=> );
+IF tonTemp1.Q THEN 
+	TrigDly_Out:=FALSE;
+	TrigDly_In:=FALSE;
+END_IF
+
+
+bTemp1 := (INPUT OR Force) XOR Invert;
+
+
+IF NOT Q THEN
+    TON(IN := bTemp1, PT := PT_ON);
+    Q := TON.Q;
+    Q_DIRECT := TON.IN; 
+ELSE
+    TON(IN := NOT bTemp1, PT := PT_OFF);
+    Q := Q AND NOT TON.Q; 
+    Q_DIRECT := Q AND NOT TON.IN;
+END_IF
+
+
+Q_RT := Q AND NOT q_prev;
+Q_FT := NOT Q AND q_prev;
+q_prev := Q;
+
+
+rtTemp1(CLK := TrigDly_In, Q => bTemp1); 
+
+IF rtTemp1.Q THEN
+    TrigDly_Out := TRUE;
+    tonTemp1.IN := TRUE; 
+END_IF
+
+
+tonTemp1(IN := tonTemp1.IN, PT := T#100MS, Q => , ET => );
+
+IF tonTemp1.Q THEN
+    TrigDly_Out := FALSE;  
+    tonTemp1.IN := FALSE;  
+
+    rtTemp1(clk := FALSE); 
+    rtTemp1(clk := FALSE); 
+END_IF
+
+
+]]></ST>
+    </Implementation>
+    <LineIds Name="INPUT_1">
+      <LineId Id="3" Count="16" />
+      <LineId Id="2" Count="0" />
+      <LineId Id="40" Count="4" />
+      <LineId Id="82" Count="0" />
+      <LineId Id="39" Count="0" />
+      <LineId Id="52" Count="0" />
+      <LineId Id="83" Count="4" />
+      <LineId Id="89" Count="3" />
+      <LineId Id="94" Count="5" />
+      <LineId Id="101" Count="0" />
+      <LineId Id="103" Count="0" />
+      <LineId Id="105" Count="1" />
+      <LineId Id="108" Count="1" />
+      <LineId Id="111" Count="7" />
+      <LineId Id="120" Count="6" />
+      <LineId Id="54" Count="2" />
+      <LineId Id="51" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

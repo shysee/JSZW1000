@@ -71,6 +71,7 @@
             pnl折弯方向_向上 = new Panel();
             label9 = new Label();
             btn折弯方向 = new Button();
+            btnConfirmLayout = new Button();
             panel5 = new Panel();
             label11 = new Label();
             lb内外选择_B在外 = new Label();
@@ -93,7 +94,6 @@
             lb松开高度_中 = new Label();
             lb松开高度_低 = new Label();
             btn松开高度 = new Button();
-            btnConfirmLayout = new Button();
             button2 = new Button();
             panel6 = new Panel();
             btnMinus = new Button();
@@ -488,7 +488,7 @@
             panel8.Controls.Add(label12);
             panel8.Controls.Add(label16);
             panel8.Controls.Add(label1);
-            panel8.Location = new Point(235, 12);
+            panel8.Location = new Point(14, 683);
             panel8.Name = "panel8";
             panel8.Size = new Size(133, 90);
             panel8.TabIndex = 78;
@@ -649,6 +649,24 @@
             btn折弯方向.Size = new Size(89, 66);
             btn折弯方向.TabIndex = 37;
             btn折弯方向.UseVisualStyleBackColor = true;
+            // 
+            // btnConfirmLayout
+            // 
+            btnConfirmLayout.BackgroundImage = Properties.Resources.bg_小按钮;
+            btnConfirmLayout.FlatAppearance.BorderSize = 0;
+            btnConfirmLayout.FlatStyle = FlatStyle.Flat;
+            btnConfirmLayout.Font = new Font("宋体", 11.25F);
+            btnConfirmLayout.ForeColor = Color.FromArgb(208, 208, 208);
+            btnConfirmLayout.Image = Properties.Resources.tick1;
+            btnConfirmLayout.ImageAlign = ContentAlignment.MiddleLeft;
+            btnConfirmLayout.Location = new Point(181, 28);
+            btnConfirmLayout.Name = "btnConfirmLayout";
+            btnConfirmLayout.Size = new Size(100, 59);
+            btnConfirmLayout.TabIndex = 79;
+            btnConfirmLayout.Text = "确 认";
+            btnConfirmLayout.TextAlign = ContentAlignment.MiddleRight;
+            btnConfirmLayout.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnConfirmLayout.UseVisualStyleBackColor = true;
             // 
             // panel5
             // 
@@ -826,7 +844,7 @@
             btnMoveRear.Font = new Font("宋体", 11.25F);
             btnMoveRear.ForeColor = Color.FromArgb(208, 208, 208);
             btnMoveRear.Image = Properties.Resources.MoveDown1;
-            btnMoveRear.Location = new Point(67, 15);
+            btnMoveRear.Location = new Point(41, 15);
             btnMoveRear.Name = "btnMoveRear";
             btnMoveRear.Size = new Size(101, 59);
             btnMoveRear.TabIndex = 49;
@@ -843,7 +861,7 @@
             btnMoveFront.Font = new Font("宋体", 11.25F);
             btnMoveFront.ForeColor = Color.FromArgb(208, 208, 208);
             btnMoveFront.Image = Properties.Resources.MoveUp1;
-            btnMoveFront.Location = new Point(174, 15);
+            btnMoveFront.Location = new Point(165, 15);
             btnMoveFront.Name = "btnMoveFront";
             btnMoveFront.Size = new Size(101, 59);
             btnMoveFront.TabIndex = 72;
@@ -943,24 +961,6 @@
             btn松开高度.TabIndex = 37;
             btn松开高度.UseVisualStyleBackColor = true;
             // 
-            // btnConfirmLayout
-            // 
-            btnConfirmLayout.BackgroundImage = Properties.Resources.bg_小按钮;
-            btnConfirmLayout.FlatAppearance.BorderSize = 0;
-            btnConfirmLayout.FlatStyle = FlatStyle.Flat;
-            btnConfirmLayout.Font = new Font("宋体", 11.25F);
-            btnConfirmLayout.ForeColor = Color.FromArgb(208, 208, 208);
-            btnConfirmLayout.Image = Properties.Resources.tick1;
-            btnConfirmLayout.ImageAlign = ContentAlignment.MiddleLeft;
-            btnConfirmLayout.Location = new Point(129, 28);
-            btnConfirmLayout.Name = "btnConfirmLayout";
-            btnConfirmLayout.Size = new Size(100, 59);
-            btnConfirmLayout.TabIndex = 79;
-            btnConfirmLayout.Text = "确 认";
-            btnConfirmLayout.TextAlign = ContentAlignment.MiddleRight;
-            btnConfirmLayout.TextImageRelation = TextImageRelation.ImageBeforeText;
-            btnConfirmLayout.UseVisualStyleBackColor = true;
-            // 
             // button2
             // 
             button2.BackgroundImage = Properties.Resources.bg_小按钮;
@@ -969,7 +969,7 @@
             button2.Font = new Font("宋体", 11.25F);
             button2.ForeColor = Color.FromArgb(208, 208, 208);
             button2.Image = Properties.Resources.ResetView;
-            button2.Location = new Point(22, 28);
+            button2.Location = new Point(56, 28);
             button2.Name = "button2";
             button2.Size = new Size(101, 59);
             button2.TabIndex = 49;

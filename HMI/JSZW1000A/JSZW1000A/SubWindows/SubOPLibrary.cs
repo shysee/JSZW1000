@@ -388,7 +388,6 @@ namespace JSZW1000A.SubWindows
                 //Cancel Mode
                 MainFrm.Hmi_iArray[0] = 3;
                 MF.AdsWritePlc1Int(0, MainFrm.Hmi_iArray[0]);
-                MF.subOPManual?.LoadGridFromCurrentOrder();
                 MF.切入自动1(false, true);
             }
 

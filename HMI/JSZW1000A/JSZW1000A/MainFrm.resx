@@ -513,24 +513,6 @@
   <data name="&gt;&gt;lbMT1.ZOrder" xml:space="preserve">
     <value>12</value>
   </data>
-  <data name="label24.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 12pt</value>
-  </data>
-  <data name="label24.Location" type="System.Drawing.Point, System.Drawing">
-    <value>2, -3</value>
-  </data>
-  <data name="label24.Size" type="System.Drawing.Size, System.Drawing">
-    <value>54, 21</value>
-  </data>
-  <data name="label24.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label24.Text" xml:space="preserve">
-    <value>MT9</value>
-  </data>
-  <data name="label24.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>TopCenter</value>
-  </data>
   <data name="&gt;&gt;label24.Name" xml:space="preserve">
     <value>label24</value>
   </data>
@@ -542,24 +524,6 @@
   </data>
   <data name="&gt;&gt;label24.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="label25.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label25.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 8.25pt</value>
-  </data>
-  <data name="label25.Location" type="System.Drawing.Point, System.Drawing">
-    <value>10, 15</value>
-  </data>
-  <data name="label25.Size" type="System.Drawing.Size, System.Drawing">
-    <value>35, 16</value>
-  </data>
-  <data name="label25.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label25.Text" xml:space="preserve">
-    <value>[mm]</value>
   </data>
   <data name="&gt;&gt;label25.Name" xml:space="preserve">
     <value>label25</value>
@@ -594,24 +558,6 @@
   <data name="&gt;&gt;pnlMT9.ZOrder" xml:space="preserve">
     <value>13</value>
   </data>
-  <data name="label21.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 12pt</value>
-  </data>
-  <data name="label21.Location" type="System.Drawing.Point, System.Drawing">
-    <value>2, -3</value>
-  </data>
-  <data name="label21.Size" type="System.Drawing.Size, System.Drawing">
-    <value>54, 21</value>
-  </data>
-  <data name="label21.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label21.Text" xml:space="preserve">
-    <value>MT8</value>
-  </data>
-  <data name="label21.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>TopCenter</value>
-  </data>
   <data name="&gt;&gt;label21.Name" xml:space="preserve">
     <value>label21</value>
   </data>
@@ -623,24 +569,6 @@
   </data>
   <data name="&gt;&gt;label21.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="label23.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label23.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 8.25pt</value>
-  </data>
-  <data name="label23.Location" type="System.Drawing.Point, System.Drawing">
-    <value>10, 15</value>
-  </data>
-  <data name="label23.Size" type="System.Drawing.Size, System.Drawing">
-    <value>35, 16</value>
-  </data>
-  <data name="label23.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label23.Text" xml:space="preserve">
-    <value>[mm]</value>
   </data>
   <data name="&gt;&gt;label23.Name" xml:space="preserve">
     <value>label23</value>
@@ -675,24 +603,6 @@
   <data name="&gt;&gt;pnlMT8.ZOrder" xml:space="preserve">
     <value>14</value>
   </data>
-  <data name="label17.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 12pt</value>
-  </data>
-  <data name="label17.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1, 0</value>
-  </data>
-  <data name="label17.Size" type="System.Drawing.Size, System.Drawing">
-    <value>54, 21</value>
-  </data>
-  <data name="label17.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label17.Text" xml:space="preserve">
-    <value>MT7</value>
-  </data>
-  <data name="label17.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>TopCenter</value>
-  </data>
   <data name="&gt;&gt;label17.Name" xml:space="preserve">
     <value>label17</value>
   </data>
@@ -704,24 +614,6 @@
   </data>
   <data name="&gt;&gt;label17.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="label18.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label18.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 8.25pt</value>
-  </data>
-  <data name="label18.Location" type="System.Drawing.Point, System.Drawing">
-    <value>10, 17</value>
-  </data>
-  <data name="label18.Size" type="System.Drawing.Size, System.Drawing">
-    <value>35, 16</value>
-  </data>
-  <data name="label18.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label18.Text" xml:space="preserve">
-    <value>[mm]</value>
   </data>
   <data name="&gt;&gt;label18.Name" xml:space="preserve">
     <value>label18</value>
@@ -756,24 +648,6 @@
   <data name="&gt;&gt;pnlMT7.ZOrder" xml:space="preserve">
     <value>15</value>
   </data>
-  <data name="label15.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 12pt</value>
-  </data>
-  <data name="label15.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1, 0</value>
-  </data>
-  <data name="label15.Size" type="System.Drawing.Size, System.Drawing">
-    <value>54, 21</value>
-  </data>
-  <data name="label15.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label15.Text" xml:space="preserve">
-    <value>MT6</value>
-  </data>
-  <data name="label15.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>TopCenter</value>
-  </data>
   <data name="&gt;&gt;label15.Name" xml:space="preserve">
     <value>label15</value>
   </data>
@@ -785,24 +659,6 @@
   </data>
   <data name="&gt;&gt;label15.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="label16.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label16.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 8.25pt</value>
-  </data>
-  <data name="label16.Location" type="System.Drawing.Point, System.Drawing">
-    <value>10, 17</value>
-  </data>
-  <data name="label16.Size" type="System.Drawing.Size, System.Drawing">
-    <value>35, 16</value>
-  </data>
-  <data name="label16.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label16.Text" xml:space="preserve">
-    <value>[mm]</value>
   </data>
   <data name="&gt;&gt;label16.Name" xml:space="preserve">
     <value>label16</value>
@@ -837,24 +693,6 @@
   <data name="&gt;&gt;pnlMT6.ZOrder" xml:space="preserve">
     <value>16</value>
   </data>
-  <data name="label11.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 12pt</value>
-  </data>
-  <data name="label11.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1, 0</value>
-  </data>
-  <data name="label11.Size" type="System.Drawing.Size, System.Drawing">
-    <value>54, 21</value>
-  </data>
-  <data name="label11.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label11.Text" xml:space="preserve">
-    <value>MT5</value>
-  </data>
-  <data name="label11.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>TopCenter</value>
-  </data>
   <data name="&gt;&gt;label11.Name" xml:space="preserve">
     <value>label11</value>
   </data>
@@ -866,24 +704,6 @@
   </data>
   <data name="&gt;&gt;label11.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="label14.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label14.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 8.25pt</value>
-  </data>
-  <data name="label14.Location" type="System.Drawing.Point, System.Drawing">
-    <value>10, 17</value>
-  </data>
-  <data name="label14.Size" type="System.Drawing.Size, System.Drawing">
-    <value>35, 16</value>
-  </data>
-  <data name="label14.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label14.Text" xml:space="preserve">
-    <value>[mm]</value>
   </data>
   <data name="&gt;&gt;label14.Name" xml:space="preserve">
     <value>label14</value>
@@ -918,24 +738,6 @@
   <data name="&gt;&gt;pnlMT5.ZOrder" xml:space="preserve">
     <value>17</value>
   </data>
-  <data name="label9.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 12pt</value>
-  </data>
-  <data name="label9.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1, 0</value>
-  </data>
-  <data name="label9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>54, 21</value>
-  </data>
-  <data name="label9.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label9.Text" xml:space="preserve">
-    <value>MT4</value>
-  </data>
-  <data name="label9.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>TopCenter</value>
-  </data>
   <data name="&gt;&gt;label9.Name" xml:space="preserve">
     <value>label9</value>
   </data>
@@ -947,24 +749,6 @@
   </data>
   <data name="&gt;&gt;label9.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="label10.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label10.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 8.25pt</value>
-  </data>
-  <data name="label10.Location" type="System.Drawing.Point, System.Drawing">
-    <value>10, 17</value>
-  </data>
-  <data name="label10.Size" type="System.Drawing.Size, System.Drawing">
-    <value>35, 16</value>
-  </data>
-  <data name="label10.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label10.Text" xml:space="preserve">
-    <value>[mm]</value>
   </data>
   <data name="&gt;&gt;label10.Name" xml:space="preserve">
     <value>label10</value>
@@ -999,24 +783,6 @@
   <data name="&gt;&gt;panel6.ZOrder" xml:space="preserve">
     <value>18</value>
   </data>
-  <data name="label7.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 12pt</value>
-  </data>
-  <data name="label7.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1, 0</value>
-  </data>
-  <data name="label7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>54, 21</value>
-  </data>
-  <data name="label7.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label7.Text" xml:space="preserve">
-    <value>MT3</value>
-  </data>
-  <data name="label7.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>TopCenter</value>
-  </data>
   <data name="&gt;&gt;label7.Name" xml:space="preserve">
     <value>label7</value>
   </data>
@@ -1028,24 +794,6 @@
   </data>
   <data name="&gt;&gt;label7.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="label8.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label8.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 8.25pt</value>
-  </data>
-  <data name="label8.Location" type="System.Drawing.Point, System.Drawing">
-    <value>10, 17</value>
-  </data>
-  <data name="label8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>35, 16</value>
-  </data>
-  <data name="label8.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label8.Text" xml:space="preserve">
-    <value>[mm]</value>
   </data>
   <data name="&gt;&gt;label8.Name" xml:space="preserve">
     <value>label8</value>
@@ -1080,24 +828,6 @@
   <data name="&gt;&gt;panel5.ZOrder" xml:space="preserve">
     <value>19</value>
   </data>
-  <data name="label3.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 12pt</value>
-  </data>
-  <data name="label3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1, 0</value>
-  </data>
-  <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>54, 21</value>
-  </data>
-  <data name="label3.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label3.Text" xml:space="preserve">
-    <value>MT2</value>
-  </data>
-  <data name="label3.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>TopCenter</value>
-  </data>
   <data name="&gt;&gt;label3.Name" xml:space="preserve">
     <value>label3</value>
   </data>
@@ -1109,24 +839,6 @@
   </data>
   <data name="&gt;&gt;label3.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="label5.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label5.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 8.25pt</value>
-  </data>
-  <data name="label5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>10, 17</value>
-  </data>
-  <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>35, 16</value>
-  </data>
-  <data name="label5.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label5.Text" xml:space="preserve">
-    <value>[mm]</value>
   </data>
   <data name="&gt;&gt;label5.Name" xml:space="preserve">
     <value>label5</value>
@@ -1161,24 +873,6 @@
   <data name="&gt;&gt;panel3.ZOrder" xml:space="preserve">
     <value>20</value>
   </data>
-  <data name="lb油泵A.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 10pt, style=Bold</value>
-  </data>
-  <data name="lb油泵A.Location" type="System.Drawing.Point, System.Drawing">
-    <value>8, 25</value>
-  </data>
-  <data name="lb油泵A.Size" type="System.Drawing.Size, System.Drawing">
-    <value>50, 23</value>
-  </data>
-  <data name="lb油泵A.TabIndex" type="System.Int32, mscorlib">
-    <value>87</value>
-  </data>
-  <data name="lb油泵A.Text" xml:space="preserve">
-    <value>油泵A</value>
-  </data>
-  <data name="lb油泵A.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
-  </data>
   <data name="&gt;&gt;lb油泵A.Name" xml:space="preserve">
     <value>lb油泵A</value>
   </data>
@@ -1190,27 +884,6 @@
   </data>
   <data name="&gt;&gt;lb油泵A.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="lbOilLevel.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="lbOilLevel.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 10pt</value>
-  </data>
-  <data name="lbOilLevel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>28, 66</value>
-  </data>
-  <data name="lbOilLevel.Size" type="System.Drawing.Size, System.Drawing">
-    <value>65, 20</value>
-  </data>
-  <data name="lbOilLevel.TabIndex" type="System.Int32, mscorlib">
-    <value>83</value>
-  </data>
-  <data name="lbOilLevel.Text" xml:space="preserve">
-    <value>液位正常</value>
-  </data>
-  <data name="lbOilLevel.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
   </data>
   <data name="&gt;&gt;lbOilLevel.Name" xml:space="preserve">
     <value>lbOilLevel</value>
@@ -1224,24 +897,6 @@
   <data name="&gt;&gt;lbOilLevel.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="txbOilTemp.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Comic Sans MS, 14pt, style=Bold</value>
-  </data>
-  <data name="txbOilTemp.Location" type="System.Drawing.Point, System.Drawing">
-    <value>12, 89</value>
-  </data>
-  <data name="txbOilTemp.Size" type="System.Drawing.Size, System.Drawing">
-    <value>61, 27</value>
-  </data>
-  <data name="txbOilTemp.TabIndex" type="System.Int32, mscorlib">
-    <value>79</value>
-  </data>
-  <data name="txbOilTemp.Text" xml:space="preserve">
-    <value>123.0</value>
-  </data>
-  <data name="txbOilTemp.TextAlign" type="System.Windows.Forms.HorizontalAlignment, System.Windows.Forms">
-    <value>Right</value>
-  </data>
   <data name="&gt;&gt;txbOilTemp.Name" xml:space="preserve">
     <value>txbOilTemp</value>
   </data>
@@ -1253,24 +908,6 @@
   </data>
   <data name="&gt;&gt;txbOilTemp.ZOrder" xml:space="preserve">
     <value>2</value>
-  </data>
-  <data name="txbPumpBSpd.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Comic Sans MS, 10.5pt, style=Bold</value>
-  </data>
-  <data name="txbPumpBSpd.Location" type="System.Drawing.Point, System.Drawing">
-    <value>67, 47</value>
-  </data>
-  <data name="txbPumpBSpd.Size" type="System.Drawing.Size, System.Drawing">
-    <value>52, 20</value>
-  </data>
-  <data name="txbPumpBSpd.TabIndex" type="System.Int32, mscorlib">
-    <value>84</value>
-  </data>
-  <data name="txbPumpBSpd.Text" xml:space="preserve">
-    <value>1234.0</value>
-  </data>
-  <data name="txbPumpBSpd.TextAlign" type="System.Windows.Forms.HorizontalAlignment, System.Windows.Forms">
-    <value>Center</value>
   </data>
   <data name="&gt;&gt;txbPumpBSpd.Name" xml:space="preserve">
     <value>txbPumpBSpd</value>
@@ -1284,21 +921,6 @@
   <data name="&gt;&gt;txbPumpBSpd.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
-  <data name="label4.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 15.75pt</value>
-  </data>
-  <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>73, 91</value>
-  </data>
-  <data name="label4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>37, 29</value>
-  </data>
-  <data name="label4.TabIndex" type="System.Int32, mscorlib">
-    <value>80</value>
-  </data>
-  <data name="label4.Text" xml:space="preserve">
-    <value>°C</value>
-  </data>
   <data name="&gt;&gt;label4.Name" xml:space="preserve">
     <value>label4</value>
   </data>
@@ -1310,24 +932,6 @@
   </data>
   <data name="&gt;&gt;label4.ZOrder" xml:space="preserve">
     <value>4</value>
-  </data>
-  <data name="txbPumpASpd.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Comic Sans MS, 10.5pt, style=Bold</value>
-  </data>
-  <data name="txbPumpASpd.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 47</value>
-  </data>
-  <data name="txbPumpASpd.Size" type="System.Drawing.Size, System.Drawing">
-    <value>52, 20</value>
-  </data>
-  <data name="txbPumpASpd.TabIndex" type="System.Int32, mscorlib">
-    <value>84</value>
-  </data>
-  <data name="txbPumpASpd.Text" xml:space="preserve">
-    <value>1234.0</value>
-  </data>
-  <data name="txbPumpASpd.TextAlign" type="System.Windows.Forms.HorizontalAlignment, System.Windows.Forms">
-    <value>Center</value>
   </data>
   <data name="&gt;&gt;txbPumpASpd.Name" xml:space="preserve">
     <value>txbPumpASpd</value>
@@ -1341,21 +945,6 @@
   <data name="&gt;&gt;txbPumpASpd.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
-  <data name="label22.Font" type="System.Drawing.Font, System.Drawing">
-    <value>AMGDT, 28pt</value>
-  </data>
-  <data name="label22.Location" type="System.Drawing.Point, System.Drawing">
-    <value>47, 14</value>
-  </data>
-  <data name="label22.Size" type="System.Drawing.Size, System.Drawing">
-    <value>27, 49</value>
-  </data>
-  <data name="label22.TabIndex" type="System.Int32, mscorlib">
-    <value>88</value>
-  </data>
-  <data name="label22.Text" xml:space="preserve">
-    <value>|</value>
-  </data>
   <data name="&gt;&gt;label22.Name" xml:space="preserve">
     <value>label22</value>
   </data>
@@ -1367,24 +956,6 @@
   </data>
   <data name="&gt;&gt;label22.ZOrder" xml:space="preserve">
     <value>6</value>
-  </data>
-  <data name="lb油泵B.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 11.25pt, style=Bold</value>
-  </data>
-  <data name="lb油泵B.Location" type="System.Drawing.Point, System.Drawing">
-    <value>69, 24</value>
-  </data>
-  <data name="lb油泵B.Size" type="System.Drawing.Size, System.Drawing">
-    <value>50, 23</value>
-  </data>
-  <data name="lb油泵B.TabIndex" type="System.Int32, mscorlib">
-    <value>86</value>
-  </data>
-  <data name="lb油泵B.Text" xml:space="preserve">
-    <value>油泵B</value>
-  </data>
-  <data name="lb油泵B.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
   </data>
   <data name="&gt;&gt;lb油泵B.Name" xml:space="preserve">
     <value>lb油泵B</value>
@@ -1422,24 +993,6 @@
   <data name="pnlPressure.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Zoom</value>
   </data>
-  <data name="label28.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label28.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 12pt</value>
-  </data>
-  <data name="label28.Location" type="System.Drawing.Point, System.Drawing">
-    <value>76, 90</value>
-  </data>
-  <data name="label28.Size" type="System.Drawing.Size, System.Drawing">
-    <value>41, 20</value>
-  </data>
-  <data name="label28.TabIndex" type="System.Int32, mscorlib">
-    <value>38</value>
-  </data>
-  <data name="label28.Text" xml:space="preserve">
-    <value>MPa</value>
-  </data>
   <data name="&gt;&gt;label28.Name" xml:space="preserve">
     <value>label28</value>
   </data>
@@ -1451,24 +1004,6 @@
   </data>
   <data name="&gt;&gt;label28.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="lb实际压力值.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Comic Sans MS, 19pt, style=Bold</value>
-  </data>
-  <data name="lb实际压力值.Location" type="System.Drawing.Point, System.Drawing">
-    <value>5, 78</value>
-  </data>
-  <data name="lb实际压力值.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 37</value>
-  </data>
-  <data name="lb实际压力值.TabIndex" type="System.Int32, mscorlib">
-    <value>84</value>
-  </data>
-  <data name="lb实际压力值.Text" xml:space="preserve">
-    <value>10.0</value>
-  </data>
-  <data name="lb实际压力值.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
   </data>
   <data name="&gt;&gt;lb实际压力值.Name" xml:space="preserve">
     <value>lb实际压力值</value>
@@ -1506,24 +1041,6 @@
   <data name="panel14.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>None</value>
   </data>
-  <data name="label31.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label31.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Calibri, 9pt</value>
-  </data>
-  <data name="label31.Location" type="System.Drawing.Point, System.Drawing">
-    <value>27, 2</value>
-  </data>
-  <data name="label31.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 14</value>
-  </data>
-  <data name="label31.TabIndex" type="System.Int32, mscorlib">
-    <value>81</value>
-  </data>
-  <data name="label31.Text" xml:space="preserve">
-    <value>&lt;-&gt;</value>
-  </data>
   <data name="&gt;&gt;label31.Name" xml:space="preserve">
     <value>label31</value>
   </data>
@@ -1535,24 +1052,6 @@
   </data>
   <data name="&gt;&gt;label31.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="lb纵切1S.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Calibri, 7pt</value>
-  </data>
-  <data name="lb纵切1S.Location" type="System.Drawing.Point, System.Drawing">
-    <value>2, 2</value>
-  </data>
-  <data name="lb纵切1S.Size" type="System.Drawing.Size, System.Drawing">
-    <value>12, 12</value>
-  </data>
-  <data name="lb纵切1S.TabIndex" type="System.Int32, mscorlib">
-    <value>44</value>
-  </data>
-  <data name="lb纵切1S.Text" xml:space="preserve">
-    <value>S</value>
-  </data>
-  <data name="lb纵切1S.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
   </data>
   <data name="&gt;&gt;lb纵切1S.Name" xml:space="preserve">
     <value>lb纵切1S</value>
@@ -1566,24 +1065,6 @@
   <data name="&gt;&gt;lb纵切1S.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="lb纵切1L.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Calibri, 7pt</value>
-  </data>
-  <data name="lb纵切1L.Location" type="System.Drawing.Point, System.Drawing">
-    <value>16, 2</value>
-  </data>
-  <data name="lb纵切1L.Size" type="System.Drawing.Size, System.Drawing">
-    <value>12, 12</value>
-  </data>
-  <data name="lb纵切1L.TabIndex" type="System.Int32, mscorlib">
-    <value>44</value>
-  </data>
-  <data name="lb纵切1L.Text" xml:space="preserve">
-    <value>L</value>
-  </data>
-  <data name="lb纵切1L.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
-  </data>
   <data name="&gt;&gt;lb纵切1L.Name" xml:space="preserve">
     <value>lb纵切1L</value>
   </data>
@@ -1596,24 +1077,6 @@
   <data name="&gt;&gt;lb纵切1L.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
-  <data name="lb纵切0L.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Calibri, 7pt</value>
-  </data>
-  <data name="lb纵切0L.Location" type="System.Drawing.Point, System.Drawing">
-    <value>47, 2</value>
-  </data>
-  <data name="lb纵切0L.Size" type="System.Drawing.Size, System.Drawing">
-    <value>12, 12</value>
-  </data>
-  <data name="lb纵切0L.TabIndex" type="System.Int32, mscorlib">
-    <value>44</value>
-  </data>
-  <data name="lb纵切0L.Text" xml:space="preserve">
-    <value>L</value>
-  </data>
-  <data name="lb纵切0L.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
-  </data>
   <data name="&gt;&gt;lb纵切0L.Name" xml:space="preserve">
     <value>lb纵切0L</value>
   </data>
@@ -1625,24 +1088,6 @@
   </data>
   <data name="&gt;&gt;lb纵切0L.ZOrder" xml:space="preserve">
     <value>3</value>
-  </data>
-  <data name="lb纵切0S.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Calibri, 7pt</value>
-  </data>
-  <data name="lb纵切0S.Location" type="System.Drawing.Point, System.Drawing">
-    <value>60, 2</value>
-  </data>
-  <data name="lb纵切0S.Size" type="System.Drawing.Size, System.Drawing">
-    <value>12, 12</value>
-  </data>
-  <data name="lb纵切0S.TabIndex" type="System.Int32, mscorlib">
-    <value>44</value>
-  </data>
-  <data name="lb纵切0S.Text" xml:space="preserve">
-    <value>S</value>
-  </data>
-  <data name="lb纵切0S.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
   </data>
   <data name="&gt;&gt;lb纵切0S.Name" xml:space="preserve">
     <value>lb纵切0S</value>
@@ -1680,24 +1125,6 @@
   <data name="panel8.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>None</value>
   </data>
-  <data name="lb钳口移动R.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 6.5pt</value>
-  </data>
-  <data name="lb钳口移动R.Location" type="System.Drawing.Point, System.Drawing">
-    <value>2, 2</value>
-  </data>
-  <data name="lb钳口移动R.Size" type="System.Drawing.Size, System.Drawing">
-    <value>12, 12</value>
-  </data>
-  <data name="lb钳口移动R.TabIndex" type="System.Int32, mscorlib">
-    <value>44</value>
-  </data>
-  <data name="lb钳口移动R.Text" xml:space="preserve">
-    <value>后</value>
-  </data>
-  <data name="lb钳口移动R.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
-  </data>
   <data name="&gt;&gt;lb钳口移动R.Name" xml:space="preserve">
     <value>lb钳口移动R</value>
   </data>
@@ -1710,24 +1137,6 @@
   <data name="&gt;&gt;lb钳口移动R.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="lb钳口移动M.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 6.5pt</value>
-  </data>
-  <data name="lb钳口移动M.Location" type="System.Drawing.Point, System.Drawing">
-    <value>16, 2</value>
-  </data>
-  <data name="lb钳口移动M.Size" type="System.Drawing.Size, System.Drawing">
-    <value>12, 12</value>
-  </data>
-  <data name="lb钳口移动M.TabIndex" type="System.Int32, mscorlib">
-    <value>44</value>
-  </data>
-  <data name="lb钳口移动M.Text" xml:space="preserve">
-    <value>中</value>
-  </data>
-  <data name="lb钳口移动M.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
-  </data>
   <data name="&gt;&gt;lb钳口移动M.Name" xml:space="preserve">
     <value>lb钳口移动M</value>
   </data>
@@ -1739,24 +1148,6 @@
   </data>
   <data name="&gt;&gt;lb钳口移动M.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="lb钳口移动F.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 6.5pt</value>
-  </data>
-  <data name="lb钳口移动F.Location" type="System.Drawing.Point, System.Drawing">
-    <value>30, 2</value>
-  </data>
-  <data name="lb钳口移动F.Size" type="System.Drawing.Size, System.Drawing">
-    <value>12, 12</value>
-  </data>
-  <data name="lb钳口移动F.TabIndex" type="System.Int32, mscorlib">
-    <value>44</value>
-  </data>
-  <data name="lb钳口移动F.Text" xml:space="preserve">
-    <value>前</value>
-  </data>
-  <data name="lb钳口移动F.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
   </data>
   <data name="&gt;&gt;lb钳口移动F.Name" xml:space="preserve">
     <value>lb钳口移动F</value>
@@ -1798,7 +1189,7 @@
     <value>714, 34</value>
   </data>
   <data name="richMsgInfo.ScrollBars" type="System.Windows.Forms.RichTextBoxScrollBars, System.Windows.Forms">
-    <value>None</value>
+    <value>Vertical</value>
   </data>
   <data name="richMsgInfo.Size" type="System.Drawing.Size, System.Drawing">
     <value>490, 98</value>
@@ -1823,21 +1214,6 @@
   </data>
   <data name="pnlOperator2.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Zoom</value>
-  </data>
-  <data name="panel11.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Zoom</value>
-  </data>
-  <data name="panel11.Location" type="System.Drawing.Point, System.Drawing">
-    <value>33, 0</value>
-  </data>
-  <data name="panel11.Size" type="System.Drawing.Size, System.Drawing">
-    <value>34, 39</value>
-  </data>
-  <data name="panel11.TabIndex" type="System.Int32, mscorlib">
-    <value>74</value>
-  </data>
-  <data name="panel11.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
   </data>
   <data name="&gt;&gt;panel11.Name" xml:space="preserve">
     <value>panel11</value>
@@ -1953,6 +1329,18 @@
   <data name="pnl重型.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Zoom</value>
   </data>
+  <data name="&gt;&gt;lbl重型覆盖.Name" xml:space="preserve">
+    <value>lbl重型覆盖</value>
+  </data>
+  <data name="&gt;&gt;lbl重型覆盖.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbl重型覆盖.Parent" xml:space="preserve">
+    <value>pnl重型</value>
+  </data>
+  <data name="&gt;&gt;lbl重型覆盖.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="pnl重型.Location" type="System.Drawing.Point, System.Drawing">
     <value>1242, 92</value>
   </data>
@@ -1976,6 +1364,18 @@
   </data>
   <data name="pnl轻型.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Zoom</value>
+  </data>
+  <data name="&gt;&gt;lbl轻型覆盖.Name" xml:space="preserve">
+    <value>lbl轻型覆盖</value>
+  </data>
+  <data name="&gt;&gt;lbl轻型覆盖.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbl轻型覆盖.Parent" xml:space="preserve">
+    <value>pnl轻型</value>
+  </data>
+  <data name="&gt;&gt;lbl轻型覆盖.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="pnl轻型.Location" type="System.Drawing.Point, System.Drawing">
     <value>1242, 50</value>
@@ -2406,24 +1806,6 @@
   <data name="&gt;&gt;lb下导_角度.ZOrder" xml:space="preserve">
     <value>45</value>
   </data>
-  <data name="lb下导_MT1.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 12pt</value>
-  </data>
-  <data name="lb下导_MT1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1, 0</value>
-  </data>
-  <data name="lb下导_MT1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>54, 21</value>
-  </data>
-  <data name="lb下导_MT1.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="lb下导_MT1.Text" xml:space="preserve">
-    <value>MT1</value>
-  </data>
-  <data name="lb下导_MT1.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>TopCenter</value>
-  </data>
   <data name="&gt;&gt;lb下导_MT1.Name" xml:space="preserve">
     <value>lb下导_MT1</value>
   </data>
@@ -2435,24 +1817,6 @@
   </data>
   <data name="&gt;&gt;lb下导_MT1.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="label13.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label13.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft YaHei UI, 8.25pt</value>
-  </data>
-  <data name="label13.Location" type="System.Drawing.Point, System.Drawing">
-    <value>10, 17</value>
-  </data>
-  <data name="label13.Size" type="System.Drawing.Size, System.Drawing">
-    <value>35, 16</value>
-  </data>
-  <data name="label13.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label13.Text" xml:space="preserve">
-    <value>[mm]</value>
   </data>
   <data name="&gt;&gt;label13.Name" xml:space="preserve">
     <value>label13</value>
@@ -2656,8 +2020,1271 @@
   <data name="&gt;&gt;panel1.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
+  <data name="label24.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 12pt</value>
+  </data>
+  <data name="label24.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, -3</value>
+  </data>
+  <data name="label24.Size" type="System.Drawing.Size, System.Drawing">
+    <value>54, 21</value>
+  </data>
+  <data name="label24.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label24.Text" xml:space="preserve">
+    <value>MT9</value>
+  </data>
+  <data name="label24.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="&gt;&gt;label24.Name" xml:space="preserve">
+    <value>label24</value>
+  </data>
+  <data name="&gt;&gt;label24.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label24.Parent" xml:space="preserve">
+    <value>pnlMT9</value>
+  </data>
+  <data name="&gt;&gt;label24.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label25.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label25.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 8.25pt</value>
+  </data>
+  <data name="label25.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 15</value>
+  </data>
+  <data name="label25.Size" type="System.Drawing.Size, System.Drawing">
+    <value>35, 16</value>
+  </data>
+  <data name="label25.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label25.Text" xml:space="preserve">
+    <value>[mm]</value>
+  </data>
+  <data name="&gt;&gt;label25.Name" xml:space="preserve">
+    <value>label25</value>
+  </data>
+  <data name="&gt;&gt;label25.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label25.Parent" xml:space="preserve">
+    <value>pnlMT9</value>
+  </data>
+  <data name="&gt;&gt;label25.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="label21.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 12pt</value>
+  </data>
+  <data name="label21.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, -3</value>
+  </data>
+  <data name="label21.Size" type="System.Drawing.Size, System.Drawing">
+    <value>54, 21</value>
+  </data>
+  <data name="label21.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label21.Text" xml:space="preserve">
+    <value>MT8</value>
+  </data>
+  <data name="label21.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="&gt;&gt;label21.Name" xml:space="preserve">
+    <value>label21</value>
+  </data>
+  <data name="&gt;&gt;label21.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label21.Parent" xml:space="preserve">
+    <value>pnlMT8</value>
+  </data>
+  <data name="&gt;&gt;label21.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label23.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label23.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 8.25pt</value>
+  </data>
+  <data name="label23.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 15</value>
+  </data>
+  <data name="label23.Size" type="System.Drawing.Size, System.Drawing">
+    <value>35, 16</value>
+  </data>
+  <data name="label23.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label23.Text" xml:space="preserve">
+    <value>[mm]</value>
+  </data>
+  <data name="&gt;&gt;label23.Name" xml:space="preserve">
+    <value>label23</value>
+  </data>
+  <data name="&gt;&gt;label23.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label23.Parent" xml:space="preserve">
+    <value>pnlMT8</value>
+  </data>
+  <data name="&gt;&gt;label23.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="label17.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 12pt</value>
+  </data>
+  <data name="label17.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 0</value>
+  </data>
+  <data name="label17.Size" type="System.Drawing.Size, System.Drawing">
+    <value>54, 21</value>
+  </data>
+  <data name="label17.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label17.Text" xml:space="preserve">
+    <value>MT7</value>
+  </data>
+  <data name="label17.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="&gt;&gt;label17.Name" xml:space="preserve">
+    <value>label17</value>
+  </data>
+  <data name="&gt;&gt;label17.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label17.Parent" xml:space="preserve">
+    <value>pnlMT7</value>
+  </data>
+  <data name="&gt;&gt;label17.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label18.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label18.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 8.25pt</value>
+  </data>
+  <data name="label18.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 17</value>
+  </data>
+  <data name="label18.Size" type="System.Drawing.Size, System.Drawing">
+    <value>35, 16</value>
+  </data>
+  <data name="label18.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label18.Text" xml:space="preserve">
+    <value>[mm]</value>
+  </data>
+  <data name="&gt;&gt;label18.Name" xml:space="preserve">
+    <value>label18</value>
+  </data>
+  <data name="&gt;&gt;label18.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label18.Parent" xml:space="preserve">
+    <value>pnlMT7</value>
+  </data>
+  <data name="&gt;&gt;label18.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="label15.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 12pt</value>
+  </data>
+  <data name="label15.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 0</value>
+  </data>
+  <data name="label15.Size" type="System.Drawing.Size, System.Drawing">
+    <value>54, 21</value>
+  </data>
+  <data name="label15.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label15.Text" xml:space="preserve">
+    <value>MT6</value>
+  </data>
+  <data name="label15.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="&gt;&gt;label15.Name" xml:space="preserve">
+    <value>label15</value>
+  </data>
+  <data name="&gt;&gt;label15.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label15.Parent" xml:space="preserve">
+    <value>pnlMT6</value>
+  </data>
+  <data name="&gt;&gt;label15.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label16.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label16.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 8.25pt</value>
+  </data>
+  <data name="label16.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 17</value>
+  </data>
+  <data name="label16.Size" type="System.Drawing.Size, System.Drawing">
+    <value>35, 16</value>
+  </data>
+  <data name="label16.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label16.Text" xml:space="preserve">
+    <value>[mm]</value>
+  </data>
+  <data name="&gt;&gt;label16.Name" xml:space="preserve">
+    <value>label16</value>
+  </data>
+  <data name="&gt;&gt;label16.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label16.Parent" xml:space="preserve">
+    <value>pnlMT6</value>
+  </data>
+  <data name="&gt;&gt;label16.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="label11.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 12pt</value>
+  </data>
+  <data name="label11.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 0</value>
+  </data>
+  <data name="label11.Size" type="System.Drawing.Size, System.Drawing">
+    <value>54, 21</value>
+  </data>
+  <data name="label11.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label11.Text" xml:space="preserve">
+    <value>MT5</value>
+  </data>
+  <data name="label11.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="&gt;&gt;label11.Name" xml:space="preserve">
+    <value>label11</value>
+  </data>
+  <data name="&gt;&gt;label11.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label11.Parent" xml:space="preserve">
+    <value>pnlMT5</value>
+  </data>
+  <data name="&gt;&gt;label11.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label14.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label14.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 8.25pt</value>
+  </data>
+  <data name="label14.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 17</value>
+  </data>
+  <data name="label14.Size" type="System.Drawing.Size, System.Drawing">
+    <value>35, 16</value>
+  </data>
+  <data name="label14.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label14.Text" xml:space="preserve">
+    <value>[mm]</value>
+  </data>
+  <data name="&gt;&gt;label14.Name" xml:space="preserve">
+    <value>label14</value>
+  </data>
+  <data name="&gt;&gt;label14.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label14.Parent" xml:space="preserve">
+    <value>pnlMT5</value>
+  </data>
+  <data name="&gt;&gt;label14.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="label9.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 12pt</value>
+  </data>
+  <data name="label9.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 0</value>
+  </data>
+  <data name="label9.Size" type="System.Drawing.Size, System.Drawing">
+    <value>54, 21</value>
+  </data>
+  <data name="label9.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label9.Text" xml:space="preserve">
+    <value>MT4</value>
+  </data>
+  <data name="label9.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="&gt;&gt;label9.Name" xml:space="preserve">
+    <value>label9</value>
+  </data>
+  <data name="&gt;&gt;label9.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label9.Parent" xml:space="preserve">
+    <value>panel6</value>
+  </data>
+  <data name="&gt;&gt;label9.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label10.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label10.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 8.25pt</value>
+  </data>
+  <data name="label10.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 17</value>
+  </data>
+  <data name="label10.Size" type="System.Drawing.Size, System.Drawing">
+    <value>35, 16</value>
+  </data>
+  <data name="label10.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label10.Text" xml:space="preserve">
+    <value>[mm]</value>
+  </data>
+  <data name="&gt;&gt;label10.Name" xml:space="preserve">
+    <value>label10</value>
+  </data>
+  <data name="&gt;&gt;label10.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label10.Parent" xml:space="preserve">
+    <value>panel6</value>
+  </data>
+  <data name="&gt;&gt;label10.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="label7.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 12pt</value>
+  </data>
+  <data name="label7.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 0</value>
+  </data>
+  <data name="label7.Size" type="System.Drawing.Size, System.Drawing">
+    <value>54, 21</value>
+  </data>
+  <data name="label7.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label7.Text" xml:space="preserve">
+    <value>MT3</value>
+  </data>
+  <data name="label7.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="&gt;&gt;label7.Name" xml:space="preserve">
+    <value>label7</value>
+  </data>
+  <data name="&gt;&gt;label7.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label7.Parent" xml:space="preserve">
+    <value>panel5</value>
+  </data>
+  <data name="&gt;&gt;label7.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label8.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label8.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 8.25pt</value>
+  </data>
+  <data name="label8.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 17</value>
+  </data>
+  <data name="label8.Size" type="System.Drawing.Size, System.Drawing">
+    <value>35, 16</value>
+  </data>
+  <data name="label8.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label8.Text" xml:space="preserve">
+    <value>[mm]</value>
+  </data>
+  <data name="&gt;&gt;label8.Name" xml:space="preserve">
+    <value>label8</value>
+  </data>
+  <data name="&gt;&gt;label8.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label8.Parent" xml:space="preserve">
+    <value>panel5</value>
+  </data>
+  <data name="&gt;&gt;label8.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="label3.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 12pt</value>
+  </data>
+  <data name="label3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 0</value>
+  </data>
+  <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>54, 21</value>
+  </data>
+  <data name="label3.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label3.Text" xml:space="preserve">
+    <value>MT2</value>
+  </data>
+  <data name="label3.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="&gt;&gt;label3.Name" xml:space="preserve">
+    <value>label3</value>
+  </data>
+  <data name="&gt;&gt;label3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label3.Parent" xml:space="preserve">
+    <value>panel3</value>
+  </data>
+  <data name="&gt;&gt;label3.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label5.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label5.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 8.25pt</value>
+  </data>
+  <data name="label5.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 17</value>
+  </data>
+  <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
+    <value>35, 16</value>
+  </data>
+  <data name="label5.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label5.Text" xml:space="preserve">
+    <value>[mm]</value>
+  </data>
+  <data name="&gt;&gt;label5.Name" xml:space="preserve">
+    <value>label5</value>
+  </data>
+  <data name="&gt;&gt;label5.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label5.Parent" xml:space="preserve">
+    <value>panel3</value>
+  </data>
+  <data name="&gt;&gt;label5.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="lb油泵A.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 10pt, style=Bold</value>
+  </data>
+  <data name="lb油泵A.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 25</value>
+  </data>
+  <data name="lb油泵A.Size" type="System.Drawing.Size, System.Drawing">
+    <value>50, 23</value>
+  </data>
+  <data name="lb油泵A.TabIndex" type="System.Int32, mscorlib">
+    <value>87</value>
+  </data>
+  <data name="lb油泵A.Text" xml:space="preserve">
+    <value>油泵A</value>
+  </data>
+  <data name="lb油泵A.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lb油泵A.Name" xml:space="preserve">
+    <value>lb油泵A</value>
+  </data>
+  <data name="&gt;&gt;lb油泵A.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb油泵A.Parent" xml:space="preserve">
+    <value>panel10</value>
+  </data>
+  <data name="&gt;&gt;lb油泵A.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lbOilLevel.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lbOilLevel.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 10pt</value>
+  </data>
+  <data name="lbOilLevel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>28, 66</value>
+  </data>
+  <data name="lbOilLevel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>65, 20</value>
+  </data>
+  <data name="lbOilLevel.TabIndex" type="System.Int32, mscorlib">
+    <value>83</value>
+  </data>
+  <data name="lbOilLevel.Text" xml:space="preserve">
+    <value>液位正常</value>
+  </data>
+  <data name="lbOilLevel.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lbOilLevel.Name" xml:space="preserve">
+    <value>lbOilLevel</value>
+  </data>
+  <data name="&gt;&gt;lbOilLevel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbOilLevel.Parent" xml:space="preserve">
+    <value>panel10</value>
+  </data>
+  <data name="&gt;&gt;lbOilLevel.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="txbOilTemp.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Comic Sans MS, 14pt, style=Bold</value>
+  </data>
+  <data name="txbOilTemp.Location" type="System.Drawing.Point, System.Drawing">
+    <value>12, 89</value>
+  </data>
+  <data name="txbOilTemp.Size" type="System.Drawing.Size, System.Drawing">
+    <value>61, 27</value>
+  </data>
+  <data name="txbOilTemp.TabIndex" type="System.Int32, mscorlib">
+    <value>79</value>
+  </data>
+  <data name="txbOilTemp.Text" xml:space="preserve">
+    <value>123.0</value>
+  </data>
+  <data name="txbOilTemp.TextAlign" type="System.Windows.Forms.HorizontalAlignment, System.Windows.Forms">
+    <value>Right</value>
+  </data>
+  <data name="&gt;&gt;txbOilTemp.Name" xml:space="preserve">
+    <value>txbOilTemp</value>
+  </data>
+  <data name="&gt;&gt;txbOilTemp.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txbOilTemp.Parent" xml:space="preserve">
+    <value>panel10</value>
+  </data>
+  <data name="&gt;&gt;txbOilTemp.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="txbPumpBSpd.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Comic Sans MS, 10.5pt, style=Bold</value>
+  </data>
+  <data name="txbPumpBSpd.Location" type="System.Drawing.Point, System.Drawing">
+    <value>67, 47</value>
+  </data>
+  <data name="txbPumpBSpd.Size" type="System.Drawing.Size, System.Drawing">
+    <value>52, 20</value>
+  </data>
+  <data name="txbPumpBSpd.TabIndex" type="System.Int32, mscorlib">
+    <value>84</value>
+  </data>
+  <data name="txbPumpBSpd.Text" xml:space="preserve">
+    <value>1234.0</value>
+  </data>
+  <data name="txbPumpBSpd.TextAlign" type="System.Windows.Forms.HorizontalAlignment, System.Windows.Forms">
+    <value>Center</value>
+  </data>
+  <data name="&gt;&gt;txbPumpBSpd.Name" xml:space="preserve">
+    <value>txbPumpBSpd</value>
+  </data>
+  <data name="&gt;&gt;txbPumpBSpd.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txbPumpBSpd.Parent" xml:space="preserve">
+    <value>panel10</value>
+  </data>
+  <data name="&gt;&gt;txbPumpBSpd.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="label4.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 15.75pt</value>
+  </data>
+  <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>73, 91</value>
+  </data>
+  <data name="label4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>37, 29</value>
+  </data>
+  <data name="label4.TabIndex" type="System.Int32, mscorlib">
+    <value>80</value>
+  </data>
+  <data name="label4.Text" xml:space="preserve">
+    <value>°C</value>
+  </data>
+  <data name="&gt;&gt;label4.Name" xml:space="preserve">
+    <value>label4</value>
+  </data>
+  <data name="&gt;&gt;label4.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label4.Parent" xml:space="preserve">
+    <value>panel10</value>
+  </data>
+  <data name="&gt;&gt;label4.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="txbPumpASpd.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Comic Sans MS, 10.5pt, style=Bold</value>
+  </data>
+  <data name="txbPumpASpd.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 47</value>
+  </data>
+  <data name="txbPumpASpd.Size" type="System.Drawing.Size, System.Drawing">
+    <value>52, 20</value>
+  </data>
+  <data name="txbPumpASpd.TabIndex" type="System.Int32, mscorlib">
+    <value>84</value>
+  </data>
+  <data name="txbPumpASpd.Text" xml:space="preserve">
+    <value>1234.0</value>
+  </data>
+  <data name="txbPumpASpd.TextAlign" type="System.Windows.Forms.HorizontalAlignment, System.Windows.Forms">
+    <value>Center</value>
+  </data>
+  <data name="&gt;&gt;txbPumpASpd.Name" xml:space="preserve">
+    <value>txbPumpASpd</value>
+  </data>
+  <data name="&gt;&gt;txbPumpASpd.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txbPumpASpd.Parent" xml:space="preserve">
+    <value>panel10</value>
+  </data>
+  <data name="&gt;&gt;txbPumpASpd.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="label22.Font" type="System.Drawing.Font, System.Drawing">
+    <value>AMGDT, 28pt</value>
+  </data>
+  <data name="label22.Location" type="System.Drawing.Point, System.Drawing">
+    <value>47, 14</value>
+  </data>
+  <data name="label22.Size" type="System.Drawing.Size, System.Drawing">
+    <value>27, 49</value>
+  </data>
+  <data name="label22.TabIndex" type="System.Int32, mscorlib">
+    <value>88</value>
+  </data>
+  <data name="label22.Text" xml:space="preserve">
+    <value>|</value>
+  </data>
+  <data name="&gt;&gt;label22.Name" xml:space="preserve">
+    <value>label22</value>
+  </data>
+  <data name="&gt;&gt;label22.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label22.Parent" xml:space="preserve">
+    <value>panel10</value>
+  </data>
+  <data name="&gt;&gt;label22.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="lb油泵B.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 11.25pt, style=Bold</value>
+  </data>
+  <data name="lb油泵B.Location" type="System.Drawing.Point, System.Drawing">
+    <value>69, 24</value>
+  </data>
+  <data name="lb油泵B.Size" type="System.Drawing.Size, System.Drawing">
+    <value>50, 23</value>
+  </data>
+  <data name="lb油泵B.TabIndex" type="System.Int32, mscorlib">
+    <value>86</value>
+  </data>
+  <data name="lb油泵B.Text" xml:space="preserve">
+    <value>油泵B</value>
+  </data>
+  <data name="lb油泵B.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lb油泵B.Name" xml:space="preserve">
+    <value>lb油泵B</value>
+  </data>
+  <data name="&gt;&gt;lb油泵B.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb油泵B.Parent" xml:space="preserve">
+    <value>panel10</value>
+  </data>
+  <data name="&gt;&gt;lb油泵B.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="label28.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label28.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 12pt</value>
+  </data>
+  <data name="label28.Location" type="System.Drawing.Point, System.Drawing">
+    <value>76, 90</value>
+  </data>
+  <data name="label28.Size" type="System.Drawing.Size, System.Drawing">
+    <value>41, 20</value>
+  </data>
+  <data name="label28.TabIndex" type="System.Int32, mscorlib">
+    <value>38</value>
+  </data>
+  <data name="label28.Text" xml:space="preserve">
+    <value>MPa</value>
+  </data>
+  <data name="&gt;&gt;label28.Name" xml:space="preserve">
+    <value>label28</value>
+  </data>
+  <data name="&gt;&gt;label28.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label28.Parent" xml:space="preserve">
+    <value>pnlPressure</value>
+  </data>
+  <data name="&gt;&gt;label28.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lb实际压力值.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Comic Sans MS, 19pt, style=Bold</value>
+  </data>
+  <data name="lb实际压力值.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 78</value>
+  </data>
+  <data name="lb实际压力值.Size" type="System.Drawing.Size, System.Drawing">
+    <value>87, 37</value>
+  </data>
+  <data name="lb实际压力值.TabIndex" type="System.Int32, mscorlib">
+    <value>84</value>
+  </data>
+  <data name="lb实际压力值.Text" xml:space="preserve">
+    <value>10.0</value>
+  </data>
+  <data name="lb实际压力值.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lb实际压力值.Name" xml:space="preserve">
+    <value>lb实际压力值</value>
+  </data>
+  <data name="&gt;&gt;lb实际压力值.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb实际压力值.Parent" xml:space="preserve">
+    <value>pnlPressure</value>
+  </data>
+  <data name="&gt;&gt;lb实际压力值.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="label31.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label31.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 9pt</value>
+  </data>
+  <data name="label31.Location" type="System.Drawing.Point, System.Drawing">
+    <value>27, 2</value>
+  </data>
+  <data name="label31.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 14</value>
+  </data>
+  <data name="label31.TabIndex" type="System.Int32, mscorlib">
+    <value>81</value>
+  </data>
+  <data name="label31.Text" xml:space="preserve">
+    <value>&lt;-&gt;</value>
+  </data>
+  <data name="&gt;&gt;label31.Name" xml:space="preserve">
+    <value>label31</value>
+  </data>
+  <data name="&gt;&gt;label31.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label31.Parent" xml:space="preserve">
+    <value>panel14</value>
+  </data>
+  <data name="&gt;&gt;label31.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lb纵切1S.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 7pt</value>
+  </data>
+  <data name="lb纵切1S.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 2</value>
+  </data>
+  <data name="lb纵切1S.Size" type="System.Drawing.Size, System.Drawing">
+    <value>12, 12</value>
+  </data>
+  <data name="lb纵切1S.TabIndex" type="System.Int32, mscorlib">
+    <value>44</value>
+  </data>
+  <data name="lb纵切1S.Text" xml:space="preserve">
+    <value>S</value>
+  </data>
+  <data name="lb纵切1S.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lb纵切1S.Name" xml:space="preserve">
+    <value>lb纵切1S</value>
+  </data>
+  <data name="&gt;&gt;lb纵切1S.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb纵切1S.Parent" xml:space="preserve">
+    <value>panel14</value>
+  </data>
+  <data name="&gt;&gt;lb纵切1S.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="lb纵切1L.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 7pt</value>
+  </data>
+  <data name="lb纵切1L.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 2</value>
+  </data>
+  <data name="lb纵切1L.Size" type="System.Drawing.Size, System.Drawing">
+    <value>12, 12</value>
+  </data>
+  <data name="lb纵切1L.TabIndex" type="System.Int32, mscorlib">
+    <value>44</value>
+  </data>
+  <data name="lb纵切1L.Text" xml:space="preserve">
+    <value>L</value>
+  </data>
+  <data name="lb纵切1L.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lb纵切1L.Name" xml:space="preserve">
+    <value>lb纵切1L</value>
+  </data>
+  <data name="&gt;&gt;lb纵切1L.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb纵切1L.Parent" xml:space="preserve">
+    <value>panel14</value>
+  </data>
+  <data name="&gt;&gt;lb纵切1L.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="lb纵切0L.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 7pt</value>
+  </data>
+  <data name="lb纵切0L.Location" type="System.Drawing.Point, System.Drawing">
+    <value>47, 2</value>
+  </data>
+  <data name="lb纵切0L.Size" type="System.Drawing.Size, System.Drawing">
+    <value>12, 12</value>
+  </data>
+  <data name="lb纵切0L.TabIndex" type="System.Int32, mscorlib">
+    <value>44</value>
+  </data>
+  <data name="lb纵切0L.Text" xml:space="preserve">
+    <value>L</value>
+  </data>
+  <data name="lb纵切0L.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lb纵切0L.Name" xml:space="preserve">
+    <value>lb纵切0L</value>
+  </data>
+  <data name="&gt;&gt;lb纵切0L.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb纵切0L.Parent" xml:space="preserve">
+    <value>panel14</value>
+  </data>
+  <data name="&gt;&gt;lb纵切0L.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="lb纵切0S.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 7pt</value>
+  </data>
+  <data name="lb纵切0S.Location" type="System.Drawing.Point, System.Drawing">
+    <value>60, 2</value>
+  </data>
+  <data name="lb纵切0S.Size" type="System.Drawing.Size, System.Drawing">
+    <value>12, 12</value>
+  </data>
+  <data name="lb纵切0S.TabIndex" type="System.Int32, mscorlib">
+    <value>44</value>
+  </data>
+  <data name="lb纵切0S.Text" xml:space="preserve">
+    <value>S</value>
+  </data>
+  <data name="lb纵切0S.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lb纵切0S.Name" xml:space="preserve">
+    <value>lb纵切0S</value>
+  </data>
+  <data name="&gt;&gt;lb纵切0S.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb纵切0S.Parent" xml:space="preserve">
+    <value>panel14</value>
+  </data>
+  <data name="&gt;&gt;lb纵切0S.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="lb钳口移动R.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 6.5pt</value>
+  </data>
+  <data name="lb钳口移动R.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 2</value>
+  </data>
+  <data name="lb钳口移动R.Size" type="System.Drawing.Size, System.Drawing">
+    <value>12, 12</value>
+  </data>
+  <data name="lb钳口移动R.TabIndex" type="System.Int32, mscorlib">
+    <value>44</value>
+  </data>
+  <data name="lb钳口移动R.Text" xml:space="preserve">
+    <value>后</value>
+  </data>
+  <data name="lb钳口移动R.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lb钳口移动R.Name" xml:space="preserve">
+    <value>lb钳口移动R</value>
+  </data>
+  <data name="&gt;&gt;lb钳口移动R.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb钳口移动R.Parent" xml:space="preserve">
+    <value>panel8</value>
+  </data>
+  <data name="&gt;&gt;lb钳口移动R.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lb钳口移动M.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 6.5pt</value>
+  </data>
+  <data name="lb钳口移动M.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 2</value>
+  </data>
+  <data name="lb钳口移动M.Size" type="System.Drawing.Size, System.Drawing">
+    <value>12, 12</value>
+  </data>
+  <data name="lb钳口移动M.TabIndex" type="System.Int32, mscorlib">
+    <value>44</value>
+  </data>
+  <data name="lb钳口移动M.Text" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="lb钳口移动M.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lb钳口移动M.Name" xml:space="preserve">
+    <value>lb钳口移动M</value>
+  </data>
+  <data name="&gt;&gt;lb钳口移动M.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb钳口移动M.Parent" xml:space="preserve">
+    <value>panel8</value>
+  </data>
+  <data name="&gt;&gt;lb钳口移动M.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="lb钳口移动F.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 6.5pt</value>
+  </data>
+  <data name="lb钳口移动F.Location" type="System.Drawing.Point, System.Drawing">
+    <value>30, 2</value>
+  </data>
+  <data name="lb钳口移动F.Size" type="System.Drawing.Size, System.Drawing">
+    <value>12, 12</value>
+  </data>
+  <data name="lb钳口移动F.TabIndex" type="System.Int32, mscorlib">
+    <value>44</value>
+  </data>
+  <data name="lb钳口移动F.Text" xml:space="preserve">
+    <value>前</value>
+  </data>
+  <data name="lb钳口移动F.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lb钳口移动F.Name" xml:space="preserve">
+    <value>lb钳口移动F</value>
+  </data>
+  <data name="&gt;&gt;lb钳口移动F.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb钳口移动F.Parent" xml:space="preserve">
+    <value>panel8</value>
+  </data>
+  <data name="&gt;&gt;lb钳口移动F.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="panel11.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Zoom</value>
+  </data>
+  <data name="panel11.Location" type="System.Drawing.Point, System.Drawing">
+    <value>33, 0</value>
+  </data>
+  <data name="panel11.Size" type="System.Drawing.Size, System.Drawing">
+    <value>34, 39</value>
+  </data>
+  <data name="panel11.TabIndex" type="System.Int32, mscorlib">
+    <value>74</value>
+  </data>
+  <data name="panel11.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;panel11.Name" xml:space="preserve">
+    <value>panel11</value>
+  </data>
+  <data name="&gt;&gt;panel11.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel11.Parent" xml:space="preserve">
+    <value>pnlOperator2</value>
+  </data>
+  <data name="&gt;&gt;panel11.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lbl重型覆盖.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="lbl重型覆盖.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="lbl重型覆盖.Size" type="System.Drawing.Size, System.Drawing">
+    <value>107, 32</value>
+  </data>
+  <data name="lbl重型覆盖.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lbl重型覆盖.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lbl重型覆盖.Name" xml:space="preserve">
+    <value>lbl重型覆盖</value>
+  </data>
+  <data name="&gt;&gt;lbl重型覆盖.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbl重型覆盖.Parent" xml:space="preserve">
+    <value>pnl重型</value>
+  </data>
+  <data name="&gt;&gt;lbl重型覆盖.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lbl轻型覆盖.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="lbl轻型覆盖.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="lbl轻型覆盖.Size" type="System.Drawing.Size, System.Drawing">
+    <value>107, 32</value>
+  </data>
+  <data name="lbl轻型覆盖.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lbl轻型覆盖.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lbl轻型覆盖.Name" xml:space="preserve">
+    <value>lbl轻型覆盖</value>
+  </data>
+  <data name="&gt;&gt;lbl轻型覆盖.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbl轻型覆盖.Parent" xml:space="preserve">
+    <value>pnl轻型</value>
+  </data>
+  <data name="&gt;&gt;lbl轻型覆盖.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lb下导_MT1.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 12pt</value>
+  </data>
+  <data name="lb下导_MT1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1, 0</value>
+  </data>
+  <data name="lb下导_MT1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>54, 21</value>
+  </data>
+  <data name="lb下导_MT1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lb下导_MT1.Text" xml:space="preserve">
+    <value>MT1</value>
+  </data>
+  <data name="lb下导_MT1.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="&gt;&gt;lb下导_MT1.Name" xml:space="preserve">
+    <value>lb下导_MT1</value>
+  </data>
+  <data name="&gt;&gt;lb下导_MT1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb下导_MT1.Parent" xml:space="preserve">
+    <value>panel4</value>
+  </data>
+  <data name="&gt;&gt;lb下导_MT1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label13.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label13.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft YaHei UI, 8.25pt</value>
+  </data>
+  <data name="label13.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 17</value>
+  </data>
+  <data name="label13.Size" type="System.Drawing.Size, System.Drawing">
+    <value>35, 16</value>
+  </data>
+  <data name="label13.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label13.Text" xml:space="preserve">
+    <value>[mm]</value>
+  </data>
+  <data name="&gt;&gt;label13.Name" xml:space="preserve">
+    <value>label13</value>
+  </data>
+  <data name="&gt;&gt;label13.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label13.Parent" xml:space="preserve">
+    <value>panel4</value>
+  </data>
+  <data name="&gt;&gt;label13.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
   <data name="panel2.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Zoom</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green4.Name" xml:space="preserve">
+    <value>lbLED_green4</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green4.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green4.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green4.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green3.Name" xml:space="preserve">
+    <value>lbLED_green3</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green3.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green3.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green2.Name" xml:space="preserve">
+    <value>lbLED_green2</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green2.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green2.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green1.Name" xml:space="preserve">
+    <value>lbLED_green1</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green1.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;lbLED_green1.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;lbLED_yellow.Name" xml:space="preserve">
+    <value>lbLED_yellow</value>
+  </data>
+  <data name="&gt;&gt;lbLED_yellow.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbLED_yellow.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;lbLED_yellow.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;lbLED_white.Name" xml:space="preserve">
+    <value>lbLED_white</value>
+  </data>
+  <data name="&gt;&gt;lbLED_white.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbLED_white.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;lbLED_white.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;lb激光挡指.Name" xml:space="preserve">
+    <value>lb激光挡指</value>
+  </data>
+  <data name="&gt;&gt;lb激光挡指.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb激光挡指.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;lb激光挡指.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="panel2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1772, 0</value>
+  </data>
+  <data name="panel2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>148, 909</value>
+  </data>
+  <data name="panel2.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;panel2.Name" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;panel2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel2.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;panel2.ZOrder" xml:space="preserve">
+    <value>2</value>
   </data>
   <data name="lbLED_green4.Location" type="System.Drawing.Point, System.Drawing">
     <value>13, 769</value>
@@ -2743,6 +3370,9 @@
   <data name="&gt;&gt;lbLED_green1.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
+  <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>113, 17</value>
+  </metadata>
   <data name="lbLED_yellow.Location" type="System.Drawing.Point, System.Drawing">
     <value>13, 268</value>
   </data>
@@ -2752,9 +3382,6 @@
   <data name="lbLED_yellow.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
   </data>
-  <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>113, 17</value>
-  </metadata>
   <data name="lbLED_yellow.ToolTip" xml:space="preserve">
     <value>压钳压力</value>
   </data>
@@ -2821,41 +3448,38 @@
   <data name="&gt;&gt;lb激光挡指.ZOrder" xml:space="preserve">
     <value>6</value>
   </data>
-  <data name="panel2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1772, 0</value>
+  <data name="&gt;&gt;panel12.Name" xml:space="preserve">
+    <value>panel12</value>
   </data>
-  <data name="panel2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>148, 909</value>
-  </data>
-  <data name="panel2.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
-  <data name="&gt;&gt;panel2.Name" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="&gt;&gt;panel2.Type" xml:space="preserve">
+  <data name="&gt;&gt;panel12.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;panel2.Parent" xml:space="preserve">
-    <value>$this</value>
+  <data name="&gt;&gt;panel12.Parent" xml:space="preserve">
+    <value>gpbSubWin</value>
   </data>
-  <data name="&gt;&gt;panel2.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;panel12.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="gpbSubWin.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="gpbSubWin.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1516, 909</value>
+  </data>
+  <data name="gpbSubWin.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
   </data>
-  <data name="sw单工双工.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>None</value>
+  <data name="&gt;&gt;gpbSubWin.Name" xml:space="preserve">
+    <value>gpbSubWin</value>
   </data>
-  <data name="sw单工双工.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
+  <data name="&gt;&gt;gpbSubWin.Type" xml:space="preserve">
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="sw单工双工.Location" type="System.Drawing.Point, System.Drawing">
-    <value>142, 12</value>
+  <data name="&gt;&gt;gpbSubWin.Parent" xml:space="preserve">
+    <value>$this</value>
   </data>
-  <data name="sw单工双工.Size" type="System.Drawing.Size, System.Drawing">
-    <value>89, 66</value>
-  </data>
-  <data name="sw单工双工.TabIndex" type="System.Int32, mscorlib">
-    <value>37</value>
+  <data name="&gt;&gt;gpbSubWin.ZOrder" xml:space="preserve">
+    <value>1</value>
   </data>
   <data name="&gt;&gt;sw单工双工.Name" xml:space="preserve">
     <value>sw单工双工</value>
@@ -2869,18 +3493,6 @@
   <data name="&gt;&gt;sw单工双工.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="pnl双工.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Zoom</value>
-  </data>
-  <data name="pnl双工.Location" type="System.Drawing.Point, System.Drawing">
-    <value>24, 12</value>
-  </data>
-  <data name="pnl双工.Size" type="System.Drawing.Size, System.Drawing">
-    <value>107, 32</value>
-  </data>
-  <data name="pnl双工.TabIndex" type="System.Int32, mscorlib">
-    <value>56</value>
-  </data>
   <data name="&gt;&gt;pnl双工.Name" xml:space="preserve">
     <value>pnl双工</value>
   </data>
@@ -2892,18 +3504,6 @@
   </data>
   <data name="&gt;&gt;pnl双工.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="pnl单工.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Zoom</value>
-  </data>
-  <data name="pnl单工.Location" type="System.Drawing.Point, System.Drawing">
-    <value>24, 47</value>
-  </data>
-  <data name="pnl单工.Size" type="System.Drawing.Size, System.Drawing">
-    <value>107, 32</value>
-  </data>
-  <data name="pnl单工.TabIndex" type="System.Int32, mscorlib">
-    <value>55</value>
   </data>
   <data name="&gt;&gt;pnl单工.Name" xml:space="preserve">
     <value>pnl单工</value>
@@ -2938,29 +3538,1037 @@
   <data name="&gt;&gt;panel12.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="gpbSubWin.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="sw单工双工.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>None</value>
+  </data>
+  <data name="sw单工双工.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="sw单工双工.Location" type="System.Drawing.Point, System.Drawing">
+    <value>142, 12</value>
+  </data>
+  <data name="sw单工双工.Size" type="System.Drawing.Size, System.Drawing">
+    <value>89, 66</value>
+  </data>
+  <data name="sw单工双工.TabIndex" type="System.Int32, mscorlib">
+    <value>37</value>
+  </data>
+  <data name="&gt;&gt;sw单工双工.Name" xml:space="preserve">
+    <value>sw单工双工</value>
+  </data>
+  <data name="&gt;&gt;sw单工双工.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;sw单工双工.Parent" xml:space="preserve">
+    <value>panel12</value>
+  </data>
+  <data name="&gt;&gt;sw单工双工.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="pnl双工.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Zoom</value>
+  </data>
+  <data name="&gt;&gt;lbl双工覆盖.Name" xml:space="preserve">
+    <value>lbl双工覆盖</value>
+  </data>
+  <data name="&gt;&gt;lbl双工覆盖.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbl双工覆盖.Parent" xml:space="preserve">
+    <value>pnl双工</value>
+  </data>
+  <data name="&gt;&gt;lbl双工覆盖.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="pnl双工.Location" type="System.Drawing.Point, System.Drawing">
+    <value>24, 12</value>
+  </data>
+  <data name="pnl双工.Size" type="System.Drawing.Size, System.Drawing">
+    <value>107, 32</value>
+  </data>
+  <data name="pnl双工.TabIndex" type="System.Int32, mscorlib">
+    <value>56</value>
+  </data>
+  <data name="&gt;&gt;pnl双工.Name" xml:space="preserve">
+    <value>pnl双工</value>
+  </data>
+  <data name="&gt;&gt;pnl双工.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnl双工.Parent" xml:space="preserve">
+    <value>panel12</value>
+  </data>
+  <data name="&gt;&gt;pnl双工.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="lbl双工覆盖.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="lbl双工覆盖.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
-  <data name="gpbSubWin.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1516, 909</value>
+  <data name="lbl双工覆盖.Size" type="System.Drawing.Size, System.Drawing">
+    <value>107, 32</value>
   </data>
-  <data name="gpbSubWin.TabIndex" type="System.Int32, mscorlib">
+  <data name="lbl双工覆盖.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lbl双工覆盖.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lbl双工覆盖.Name" xml:space="preserve">
+    <value>lbl双工覆盖</value>
+  </data>
+  <data name="&gt;&gt;lbl双工覆盖.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbl双工覆盖.Parent" xml:space="preserve">
+    <value>pnl双工</value>
+  </data>
+  <data name="&gt;&gt;lbl双工覆盖.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="pnl单工.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Zoom</value>
+  </data>
+  <data name="&gt;&gt;lbl单工覆盖.Name" xml:space="preserve">
+    <value>lbl单工覆盖</value>
+  </data>
+  <data name="&gt;&gt;lbl单工覆盖.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbl单工覆盖.Parent" xml:space="preserve">
+    <value>pnl单工</value>
+  </data>
+  <data name="&gt;&gt;lbl单工覆盖.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="pnl单工.Location" type="System.Drawing.Point, System.Drawing">
+    <value>24, 47</value>
+  </data>
+  <data name="pnl单工.Size" type="System.Drawing.Size, System.Drawing">
+    <value>107, 32</value>
+  </data>
+  <data name="pnl单工.TabIndex" type="System.Int32, mscorlib">
+    <value>55</value>
+  </data>
+  <data name="&gt;&gt;pnl单工.Name" xml:space="preserve">
+    <value>pnl单工</value>
+  </data>
+  <data name="&gt;&gt;pnl单工.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnl单工.Parent" xml:space="preserve">
+    <value>panel12</value>
+  </data>
+  <data name="&gt;&gt;pnl单工.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
-  <data name="&gt;&gt;gpbSubWin.Name" xml:space="preserve">
-    <value>gpbSubWin</value>
+  <data name="lbl单工覆盖.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
   </data>
-  <data name="&gt;&gt;gpbSubWin.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="lbl单工覆盖.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
   </data>
-  <data name="&gt;&gt;gpbSubWin.Parent" xml:space="preserve">
-    <value>$this</value>
+  <data name="lbl单工覆盖.Size" type="System.Drawing.Size, System.Drawing">
+    <value>107, 32</value>
   </data>
-  <data name="&gt;&gt;gpbSubWin.ZOrder" xml:space="preserve">
-    <value>1</value>
+  <data name="lbl单工覆盖.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lbl单工覆盖.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lbl单工覆盖.Name" xml:space="preserve">
+    <value>lbl单工覆盖</value>
+  </data>
+  <data name="&gt;&gt;lbl单工覆盖.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbl单工覆盖.Parent" xml:space="preserve">
+    <value>pnl单工</value>
+  </data>
+  <data name="&gt;&gt;lbl单工覆盖.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="panel7.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Zoom</value>
+  </data>
+  <data name="&gt;&gt;btn登录.Name" xml:space="preserve">
+    <value>btn登录</value>
+  </data>
+  <data name="&gt;&gt;btn登录.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn登录.Parent" xml:space="preserve">
+    <value>plload</value>
+  </data>
+  <data name="&gt;&gt;btn登录.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;tbload.Name" xml:space="preserve">
+    <value>tbload</value>
+  </data>
+  <data name="&gt;&gt;tbload.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tbload.Parent" xml:space="preserve">
+    <value>plload</value>
+  </data>
+  <data name="&gt;&gt;tbload.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="plload.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 215</value>
+  </data>
+  <data name="plload.Size" type="System.Drawing.Size, System.Drawing">
+    <value>230, 45</value>
+  </data>
+  <data name="plload.TabIndex" type="System.Int32, mscorlib">
+    <value>85</value>
+  </data>
+  <data name="plload.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;plload.Name" xml:space="preserve">
+    <value>plload</value>
+  </data>
+  <data name="&gt;&gt;plload.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;plload.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;plload.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;txb锥度长度.Name" xml:space="preserve">
+    <value>txb锥度长度</value>
+  </data>
+  <data name="&gt;&gt;txb锥度长度.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txb锥度长度.Parent" xml:space="preserve">
+    <value>pnl锥度设定</value>
+  </data>
+  <data name="&gt;&gt;txb锥度长度.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lb锥度设定.Name" xml:space="preserve">
+    <value>lb锥度设定</value>
+  </data>
+  <data name="&gt;&gt;lb锥度设定.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb锥度设定.Parent" xml:space="preserve">
+    <value>pnl锥度设定</value>
+  </data>
+  <data name="&gt;&gt;lb锥度设定.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;lb锥度单位.Name" xml:space="preserve">
+    <value>lb锥度单位</value>
+  </data>
+  <data name="&gt;&gt;lb锥度单位.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb锥度单位.Parent" xml:space="preserve">
+    <value>pnl锥度设定</value>
+  </data>
+  <data name="&gt;&gt;lb锥度单位.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;lb锥度设定状态.Name" xml:space="preserve">
+    <value>lb锥度设定状态</value>
+  </data>
+  <data name="&gt;&gt;lb锥度设定状态.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb锥度设定状态.Parent" xml:space="preserve">
+    <value>pnl锥度设定</value>
+  </data>
+  <data name="&gt;&gt;lb锥度设定状态.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;sw锥度设定.Name" xml:space="preserve">
+    <value>sw锥度设定</value>
+  </data>
+  <data name="&gt;&gt;sw锥度设定.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;sw锥度设定.Parent" xml:space="preserve">
+    <value>pnl锥度设定</value>
+  </data>
+  <data name="&gt;&gt;sw锥度设定.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="pnl锥度设定.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 519</value>
+  </data>
+  <data name="pnl锥度设定.Size" type="System.Drawing.Size, System.Drawing">
+    <value>230, 41</value>
+  </data>
+  <data name="pnl锥度设定.TabIndex" type="System.Int32, mscorlib">
+    <value>81</value>
+  </data>
+  <data name="&gt;&gt;pnl锥度设定.Name" xml:space="preserve">
+    <value>pnl锥度设定</value>
+  </data>
+  <data name="&gt;&gt;pnl锥度设定.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnl锥度设定.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;pnl锥度设定.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;label2.Name" xml:space="preserve">
+    <value>label2</value>
+  </data>
+  <data name="&gt;&gt;label2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label2.Parent" xml:space="preserve">
+    <value>panel9</value>
+  </data>
+  <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;btn导航_分条.Name" xml:space="preserve">
+    <value>btn导航_分条</value>
+  </data>
+  <data name="&gt;&gt;btn导航_分条.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn导航_分条.Parent" xml:space="preserve">
+    <value>panel9</value>
+  </data>
+  <data name="&gt;&gt;btn导航_分条.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;label1.Name" xml:space="preserve">
+    <value>label1</value>
+  </data>
+  <data name="&gt;&gt;label1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label1.Parent" xml:space="preserve">
+    <value>panel9</value>
+  </data>
+  <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;btn导航_手动.Name" xml:space="preserve">
+    <value>btn导航_手动</value>
+  </data>
+  <data name="&gt;&gt;btn导航_手动.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn导航_手动.Parent" xml:space="preserve">
+    <value>panel9</value>
+  </data>
+  <data name="&gt;&gt;btn导航_手动.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;btn导航_设置.Name" xml:space="preserve">
+    <value>btn导航_设置</value>
+  </data>
+  <data name="&gt;&gt;btn导航_设置.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn导航_设置.Parent" xml:space="preserve">
+    <value>panel9</value>
+  </data>
+  <data name="&gt;&gt;btn导航_设置.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;btn导航_自动.Name" xml:space="preserve">
+    <value>btn导航_自动</value>
+  </data>
+  <data name="&gt;&gt;btn导航_自动.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn导航_自动.Parent" xml:space="preserve">
+    <value>panel9</value>
+  </data>
+  <data name="&gt;&gt;btn导航_自动.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;btn导航_库.Name" xml:space="preserve">
+    <value>btn导航_库</value>
+  </data>
+  <data name="&gt;&gt;btn导航_库.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn导航_库.Parent" xml:space="preserve">
+    <value>panel9</value>
+  </data>
+  <data name="&gt;&gt;btn导航_库.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="panel9.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 40</value>
+  </data>
+  <data name="panel9.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 165</value>
+  </data>
+  <data name="panel9.TabIndex" type="System.Int32, mscorlib">
+    <value>75</value>
+  </data>
+  <data name="&gt;&gt;panel9.Name" xml:space="preserve">
+    <value>panel9</value>
+  </data>
+  <data name="&gt;&gt;panel9.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel9.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;panel9.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_比例.Name" xml:space="preserve">
+    <value>lb工作单_比例</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_比例.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_比例.Parent" xml:space="preserve">
+    <value>pnl角度尺寸</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_比例.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_角度.Name" xml:space="preserve">
+    <value>lb工作单_角度</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_角度.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_角度.Parent" xml:space="preserve">
+    <value>pnl角度尺寸</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_角度.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_尺寸.Name" xml:space="preserve">
+    <value>lb工作单_尺寸</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_尺寸.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_尺寸.Parent" xml:space="preserve">
+    <value>pnl角度尺寸</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_尺寸.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_角度尺寸.Name" xml:space="preserve">
+    <value>lb工作单_角度尺寸</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_角度尺寸.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_角度尺寸.Parent" xml:space="preserve">
+    <value>pnl角度尺寸</value>
+  </data>
+  <data name="&gt;&gt;lb工作单_角度尺寸.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;btn角度尺寸.Name" xml:space="preserve">
+    <value>btn角度尺寸</value>
+  </data>
+  <data name="&gt;&gt;btn角度尺寸.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn角度尺寸.Parent" xml:space="preserve">
+    <value>pnl角度尺寸</value>
+  </data>
+  <data name="&gt;&gt;btn角度尺寸.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="pnl角度尺寸.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 390</value>
+  </data>
+  <data name="pnl角度尺寸.Size" type="System.Drawing.Size, System.Drawing">
+    <value>230, 120</value>
+  </data>
+  <data name="pnl角度尺寸.TabIndex" type="System.Int32, mscorlib">
+    <value>59</value>
+  </data>
+  <data name="&gt;&gt;pnl角度尺寸.Name" xml:space="preserve">
+    <value>pnl角度尺寸</value>
+  </data>
+  <data name="&gt;&gt;pnl角度尺寸.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnl角度尺寸.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;pnl角度尺寸.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;lb自动_折弯生产.Name" xml:space="preserve">
+    <value>lb自动_折弯生产</value>
+  </data>
+  <data name="&gt;&gt;lb自动_折弯生产.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb自动_折弯生产.Parent" xml:space="preserve">
+    <value>pnl自动4视图</value>
+  </data>
+  <data name="&gt;&gt;lb自动_折弯生产.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lb自动_折弯预览.Name" xml:space="preserve">
+    <value>lb自动_折弯预览</value>
+  </data>
+  <data name="&gt;&gt;lb自动_折弯预览.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb自动_折弯预览.Parent" xml:space="preserve">
+    <value>pnl自动4视图</value>
+  </data>
+  <data name="&gt;&gt;lb自动_折弯预览.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;lb自动_快速构图.Name" xml:space="preserve">
+    <value>lb自动_快速构图</value>
+  </data>
+  <data name="&gt;&gt;lb自动_快速构图.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb自动_快速构图.Parent" xml:space="preserve">
+    <value>pnl自动4视图</value>
+  </data>
+  <data name="&gt;&gt;lb自动_快速构图.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;lb自动_工作单设定.Name" xml:space="preserve">
+    <value>lb自动_工作单设定</value>
+  </data>
+  <data name="&gt;&gt;lb自动_工作单设定.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lb自动_工作单设定.Parent" xml:space="preserve">
+    <value>pnl自动4视图</value>
+  </data>
+  <data name="&gt;&gt;lb自动_工作单设定.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;btn自动_工作单选.Name" xml:space="preserve">
+    <value>btn自动_工作单选</value>
+  </data>
+  <data name="&gt;&gt;btn自动_工作单选.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn自动_工作单选.Parent" xml:space="preserve">
+    <value>pnl自动4视图</value>
+  </data>
+  <data name="&gt;&gt;btn自动_工作单选.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="pnl自动4视图.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 266</value>
+  </data>
+  <data name="pnl自动4视图.Size" type="System.Drawing.Size, System.Drawing">
+    <value>230, 112</value>
+  </data>
+  <data name="pnl自动4视图.TabIndex" type="System.Int32, mscorlib">
+    <value>59</value>
+  </data>
+  <data name="&gt;&gt;pnl自动4视图.Name" xml:space="preserve">
+    <value>pnl自动4视图</value>
+  </data>
+  <data name="&gt;&gt;pnl自动4视图.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pnl自动4视图.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;pnl自动4视图.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="btn重置视图.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn重置视图.Font" type="System.Drawing.Font, System.Drawing">
+    <value>宋体, 10pt</value>
+  </data>
+  <data name="btn重置视图.Location" type="System.Drawing.Point, System.Drawing">
+    <value>134, 626</value>
+  </data>
+  <data name="btn重置视图.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 54</value>
+  </data>
+  <data name="btn重置视图.TabIndex" type="System.Int32, mscorlib">
+    <value>54</value>
+  </data>
+  <data name="btn重置视图.Text" xml:space="preserve">
+    <value> 重置
+ 视图</value>
+  </data>
+  <data name="btn重置视图.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btn重置视图.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;btn重置视图.Name" xml:space="preserve">
+    <value>btn重置视图</value>
+  </data>
+  <data name="&gt;&gt;btn重置视图.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn重置视图.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;btn重置视图.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="btn发送到半自动.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn发送到半自动.Font" type="System.Drawing.Font, System.Drawing">
+    <value>宋体, 10pt</value>
+  </data>
+  <data name="btn发送到半自动.Location" type="System.Drawing.Point, System.Drawing">
+    <value>134, 692</value>
+  </data>
+  <data name="btn发送到半自动.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 54</value>
+  </data>
+  <data name="btn发送到半自动.TabIndex" type="System.Int32, mscorlib">
+    <value>54</value>
+  </data>
+  <data name="btn发送到半自动.Text" xml:space="preserve">
+    <value>发送到
+半自动</value>
+  </data>
+  <data name="btn发送到半自动.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btn发送到半自动.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;btn发送到半自动.Name" xml:space="preserve">
+    <value>btn发送到半自动</value>
+  </data>
+  <data name="&gt;&gt;btn发送到半自动.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn发送到半自动.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;btn发送到半自动.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="btn颜色侧翻.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn颜色侧翻.Font" type="System.Drawing.Font, System.Drawing">
+    <value>宋体, 10pt</value>
+  </data>
+  <data name="btn颜色侧翻.Location" type="System.Drawing.Point, System.Drawing">
+    <value>132, 758</value>
+  </data>
+  <data name="btn颜色侧翻.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 54</value>
+  </data>
+  <data name="btn颜色侧翻.TabIndex" type="System.Int32, mscorlib">
+    <value>54</value>
+  </data>
+  <data name="btn颜色侧翻.Text" xml:space="preserve">
+    <value> 颜色
+ 翻面</value>
+  </data>
+  <data name="btn颜色侧翻.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btn颜色侧翻.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;btn颜色侧翻.Name" xml:space="preserve">
+    <value>btn颜色侧翻</value>
+  </data>
+  <data name="&gt;&gt;btn颜色侧翻.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn颜色侧翻.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;btn颜色侧翻.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="btn另存为.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn另存为.Font" type="System.Drawing.Font, System.Drawing">
+    <value>宋体, 10pt</value>
+  </data>
+  <data name="btn另存为.Location" type="System.Drawing.Point, System.Drawing">
+    <value>132, 824</value>
+  </data>
+  <data name="btn另存为.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 54</value>
+  </data>
+  <data name="btn另存为.TabIndex" type="System.Int32, mscorlib">
+    <value>54</value>
+  </data>
+  <data name="btn另存为.Text" xml:space="preserve">
+    <value>另存为</value>
+  </data>
+  <data name="btn另存为.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btn另存为.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;btn另存为.Name" xml:space="preserve">
+    <value>btn另存为</value>
+  </data>
+  <data name="&gt;&gt;btn另存为.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn另存为.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;btn另存为.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="btn条款确定.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn条款确定.Font" type="System.Drawing.Font, System.Drawing">
+    <value>宋体, 10pt</value>
+  </data>
+  <data name="btn条款确定.Location" type="System.Drawing.Point, System.Drawing">
+    <value>75, 591</value>
+  </data>
+  <data name="btn条款确定.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 54</value>
+  </data>
+  <data name="btn条款确定.TabIndex" type="System.Int32, mscorlib">
+    <value>53</value>
+  </data>
+  <data name="btn条款确定.Text" xml:space="preserve">
+    <value> 确定</value>
+  </data>
+  <data name="btn条款确定.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btn条款确定.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;btn条款确定.Name" xml:space="preserve">
+    <value>btn条款确定</value>
+  </data>
+  <data name="&gt;&gt;btn条款确定.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn条款确定.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;btn条款确定.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
+  <data name="btn构图完成.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn构图完成.Font" type="System.Drawing.Font, System.Drawing">
+    <value>宋体, 10pt</value>
+  </data>
+  <data name="btn构图完成.Location" type="System.Drawing.Point, System.Drawing">
+    <value>75, 564</value>
+  </data>
+  <data name="btn构图完成.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 54</value>
+  </data>
+  <data name="btn构图完成.TabIndex" type="System.Int32, mscorlib">
+    <value>53</value>
+  </data>
+  <data name="btn构图完成.Text" xml:space="preserve">
+    <value> 完成</value>
+  </data>
+  <data name="btn构图完成.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btn构图完成.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;btn构图完成.Name" xml:space="preserve">
+    <value>btn构图完成</value>
+  </data>
+  <data name="&gt;&gt;btn构图完成.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn构图完成.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;btn构图完成.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="btn折弯预览.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn折弯预览.Font" type="System.Drawing.Font, System.Drawing">
+    <value>宋体, 10pt</value>
+  </data>
+  <data name="btn折弯预览.Location" type="System.Drawing.Point, System.Drawing">
+    <value>15, 626</value>
+  </data>
+  <data name="btn折弯预览.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 54</value>
+  </data>
+  <data name="btn折弯预览.TabIndex" type="System.Int32, mscorlib">
+    <value>53</value>
+  </data>
+  <data name="btn折弯预览.Text" xml:space="preserve">
+    <value> 折弯
+预览</value>
+  </data>
+  <data name="btn折弯预览.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btn折弯预览.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;btn折弯预览.Name" xml:space="preserve">
+    <value>btn折弯预览</value>
+  </data>
+  <data name="&gt;&gt;btn折弯预览.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn折弯预览.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;btn折弯预览.ZOrder" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="btn三维.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn三维.Font" type="System.Drawing.Font, System.Drawing">
+    <value>宋体, 10pt</value>
+  </data>
+  <data name="btn三维.Location" type="System.Drawing.Point, System.Drawing">
+    <value>15, 692</value>
+  </data>
+  <data name="btn三维.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 54</value>
+  </data>
+  <data name="btn三维.TabIndex" type="System.Int32, mscorlib">
+    <value>53</value>
+  </data>
+  <data name="btn三维.Text" xml:space="preserve">
+    <value>3D预览</value>
+  </data>
+  <data name="btn三维.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btn三维.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;btn三维.Name" xml:space="preserve">
+    <value>btn三维</value>
+  </data>
+  <data name="&gt;&gt;btn三维.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn三维.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;btn三维.ZOrder" xml:space="preserve">
+    <value>12</value>
+  </data>
+  <data name="btn旋转.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn旋转.Font" type="System.Drawing.Font, System.Drawing">
+    <value>宋体, 10pt</value>
+  </data>
+  <data name="btn旋转.Location" type="System.Drawing.Point, System.Drawing">
+    <value>13, 758</value>
+  </data>
+  <data name="btn旋转.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 54</value>
+  </data>
+  <data name="btn旋转.TabIndex" type="System.Int32, mscorlib">
+    <value>53</value>
+  </data>
+  <data name="btn旋转.Text" xml:space="preserve">
+    <value> 旋转</value>
+  </data>
+  <data name="btn旋转.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btn旋转.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;btn旋转.Name" xml:space="preserve">
+    <value>btn旋转</value>
+  </data>
+  <data name="&gt;&gt;btn旋转.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn旋转.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;btn旋转.ZOrder" xml:space="preserve">
+    <value>13</value>
+  </data>
+  <data name="btn保存.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn保存.Font" type="System.Drawing.Font, System.Drawing">
+    <value>宋体, 10pt</value>
+  </data>
+  <data name="btn保存.Location" type="System.Drawing.Point, System.Drawing">
+    <value>13, 824</value>
+  </data>
+  <data name="btn保存.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 54</value>
+  </data>
+  <data name="btn保存.TabIndex" type="System.Int32, mscorlib">
+    <value>53</value>
+  </data>
+  <data name="btn保存.Text" xml:space="preserve">
+    <value> 保存</value>
+  </data>
+  <data name="btn保存.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btn保存.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;btn保存.Name" xml:space="preserve">
+    <value>btn保存</value>
+  </data>
+  <data name="&gt;&gt;btn保存.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn保存.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;btn保存.ZOrder" xml:space="preserve">
+    <value>14</value>
+  </data>
+  <data name="btn手动强制.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn手动强制.Font" type="System.Drawing.Font, System.Drawing">
+    <value>宋体, 10pt</value>
+  </data>
+  <data name="btn手动强制.Location" type="System.Drawing.Point, System.Drawing">
+    <value>134, 598</value>
+  </data>
+  <data name="btn手动强制.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 54</value>
+  </data>
+  <data name="btn手动强制.TabIndex" type="System.Int32, mscorlib">
+    <value>82</value>
+  </data>
+  <data name="btn手动强制.Text" xml:space="preserve">
+    <value>手动
+强制</value>
+  </data>
+  <data name="btn手动强制.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btn手动强制.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;btn手动强制.Name" xml:space="preserve">
+    <value>btn手动强制</value>
+  </data>
+  <data name="&gt;&gt;btn手动强制.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn手动强制.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;btn手动强制.ZOrder" xml:space="preserve">
+    <value>15</value>
+  </data>
+  <data name="btnFeed.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btnFeed.Font" type="System.Drawing.Font, System.Drawing">
+    <value>宋体, 10pt</value>
+  </data>
+  <data name="btnFeed.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACYAAAAmCAYAAACoPemuAAAABGdBTUEAALGPC/xhBQAAA51JREFUWEft
+        VktLW1EQdtM/UOi+22677KLQTXdd2qIr3RTETf6AhqIYiRQEEdGFgWhUfKIGY0V8P6IEja8Yje9H4qut
+        0nahjTmdbzhze01qqSVVofeD4Z7HnJkvc2bmJMOCBQsWLNxTHB0dKZGTk5MnevlucHx8/DQSiQQPDw8N
+        Utvb22ptbS2xubl5GQ6HO7Tq7aGgoOCt3+8/7+7u/jI3N8ekamtrVW9vr+rq6uL53t5eYn9/Pz41NfVe
+        H/u3gNPGxsaLjY0NJpCdnc3f0dFRNTIyosbHx3kuQpEFye8U2ZfaRHpBxl+PjY21DQ8Pv8GVCSkhtrCw
+        oOrr69XMzEzKHq4bBDHW5tIDInUMo5Q3ccmpaDR6gS9kfX0ducUElpeXld1uV5RnPHY6naqyspL1YrEY
+        f5eWlpza9M2hlHpAvzJBpOKtra1fhQSi0NfXx2OSz7Ozs5/Me5Dc3FzZVxMTE8Y68nFnZ4fXdQSfa3e/
+        BxF4Rfnjo2uJ4TAlrhEVMW4W2UMFDgwMMPny8nJVUlKSoltYWKioYNT8/LxxjqpaTU5OnlKRuDSFX2Nx
+        cTHU0dFhHIS43e4UJx6P54qOSCAQCFKEeWzWb2pqUnl5eWpwcFD19/ermpoa43qJlJqenk5sbW3FV1dX
+        vZrKVVDYP0AZ+XFwcMAH0QbMTrAmYl6XPToX7enpiZh1hoaG+FtaWqpcLhdfZ3t7O6+1tbUZ9oj0KVW3
+        R9P5CUreZ7u7uxxySm5VUVGhVlZWjIMiVVVVBplkER0676bI0vCIicAurg5FgiKArlQ3BP2P8jVBwQlr
+        Oqmggz6pvs7OTiU9C5JMJFlETwSvQ0tLyznGxcXFrEMNmvdAEhHDWlZWFldxZmbmI03jetD9++laz0GS
+        ioLbAgwikc1kRLAnP8i8BiGCHyXxEUEiq2w2m8rJyWGCWKdKtWvXfwb6Jd+am5vZEVrFdc7Na8li1pEb
+        oCftEl8i9EK7uhkoed+hoqgxspOioiKjH4k4HI4UMiKig9wFKarAAOZ0G0Ht4u9BSekgchE81DBKxrn0
+        fT4fz3EtyYTQarAXCoVUfn6+kOJnCYXGhtMFei9tcIZ2UlZWxlFoaGhQwWCQSQgpjEGkurqaxyYZ1KbS
+        D6qch1S5j8UZWouM0WDx3NAP4Lk0Uog+fjs4Ozt7SNeSgGNULSoPV4y5FIlWvRuAABpmXV1d1Ov1+mie
+        0Fv3A/hXoocWLFiw8J8jI+MHauEKlgju2oYAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="btnFeed.Location" type="System.Drawing.Point, System.Drawing">
+    <value>134, 658</value>
+  </data>
+  <data name="btnFeed.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 54</value>
+  </data>
+  <data name="btnFeed.TabIndex" type="System.Int32, mscorlib">
+    <value>84</value>
+  </data>
+  <data name="btnFeed.Text" xml:space="preserve">
+    <value> 自动  进料
+</value>
+  </data>
+  <data name="btnFeed.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btnFeed.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;btnFeed.Name" xml:space="preserve">
+    <value>btnFeed</value>
+  </data>
+  <data name="&gt;&gt;btnFeed.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnFeed.Parent" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;btnFeed.ZOrder" xml:space="preserve">
+    <value>16</value>
+  </data>
+  <data name="panel7.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1513, 0</value>
+  </data>
+  <data name="panel7.Size" type="System.Drawing.Size, System.Drawing">
+    <value>256, 909</value>
+  </data>
+  <data name="panel7.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;panel7.Name" xml:space="preserve">
+    <value>panel7</value>
+  </data>
+  <data name="&gt;&gt;panel7.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel7.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;panel7.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="btn登录.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Stretch</value>
@@ -3024,30 +4632,6 @@
   </data>
   <data name="&gt;&gt;tbload.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="plload.Location" type="System.Drawing.Point, System.Drawing">
-    <value>9, 215</value>
-  </data>
-  <data name="plload.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 45</value>
-  </data>
-  <data name="plload.TabIndex" type="System.Int32, mscorlib">
-    <value>85</value>
-  </data>
-  <data name="plload.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;plload.Name" xml:space="preserve">
-    <value>plload</value>
-  </data>
-  <data name="&gt;&gt;plload.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;plload.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;plload.ZOrder" xml:space="preserve">
-    <value>0</value>
   </data>
   <data name="txb锥度长度.Font" type="System.Drawing.Font, System.Drawing">
     <value>Calibri, 13pt</value>
@@ -3199,27 +4783,6 @@
   </data>
   <data name="&gt;&gt;sw锥度设定.ZOrder" xml:space="preserve">
     <value>4</value>
-  </data>
-  <data name="pnl锥度设定.Location" type="System.Drawing.Point, System.Drawing">
-    <value>9, 519</value>
-  </data>
-  <data name="pnl锥度设定.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 41</value>
-  </data>
-  <data name="pnl锥度设定.TabIndex" type="System.Int32, mscorlib">
-    <value>81</value>
-  </data>
-  <data name="&gt;&gt;pnl锥度设定.Name" xml:space="preserve">
-    <value>pnl锥度设定</value>
-  </data>
-  <data name="&gt;&gt;pnl锥度设定.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;pnl锥度设定.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;pnl锥度设定.ZOrder" xml:space="preserve">
-    <value>1</value>
   </data>
   <data name="label2.Font" type="System.Drawing.Font, System.Drawing">
     <value>Wingdings 3, 12.75pt</value>
@@ -3434,27 +4997,6 @@
   <data name="&gt;&gt;btn导航_库.ZOrder" xml:space="preserve">
     <value>6</value>
   </data>
-  <data name="panel9.Location" type="System.Drawing.Point, System.Drawing">
-    <value>9, 40</value>
-  </data>
-  <data name="panel9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 165</value>
-  </data>
-  <data name="panel9.TabIndex" type="System.Int32, mscorlib">
-    <value>75</value>
-  </data>
-  <data name="&gt;&gt;panel9.Name" xml:space="preserve">
-    <value>panel9</value>
-  </data>
-  <data name="&gt;&gt;panel9.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panel9.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;panel9.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="lb工作单_比例.Font" type="System.Drawing.Font, System.Drawing">
     <value>宋体, 12.75pt</value>
   </data>
@@ -3601,27 +5143,6 @@
   </data>
   <data name="&gt;&gt;btn角度尺寸.ZOrder" xml:space="preserve">
     <value>4</value>
-  </data>
-  <data name="pnl角度尺寸.Location" type="System.Drawing.Point, System.Drawing">
-    <value>9, 390</value>
-  </data>
-  <data name="pnl角度尺寸.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 120</value>
-  </data>
-  <data name="pnl角度尺寸.TabIndex" type="System.Int32, mscorlib">
-    <value>59</value>
-  </data>
-  <data name="&gt;&gt;pnl角度尺寸.Name" xml:space="preserve">
-    <value>pnl角度尺寸</value>
-  </data>
-  <data name="&gt;&gt;pnl角度尺寸.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;pnl角度尺寸.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;pnl角度尺寸.ZOrder" xml:space="preserve">
-    <value>3</value>
   </data>
   <data name="lb自动_折弯生产.Font" type="System.Drawing.Font, System.Drawing">
     <value>宋体, 12.75pt</value>
@@ -3770,509 +5291,11 @@
   <data name="&gt;&gt;btn自动_工作单选.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
-  <data name="pnl自动4视图.Location" type="System.Drawing.Point, System.Drawing">
-    <value>9, 266</value>
-  </data>
-  <data name="pnl自动4视图.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 112</value>
-  </data>
-  <data name="pnl自动4视图.TabIndex" type="System.Int32, mscorlib">
-    <value>59</value>
-  </data>
-  <data name="&gt;&gt;pnl自动4视图.Name" xml:space="preserve">
-    <value>pnl自动4视图</value>
-  </data>
-  <data name="&gt;&gt;pnl自动4视图.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;pnl自动4视图.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;pnl自动4视图.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="btn重置视图.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn重置视图.Font" type="System.Drawing.Font, System.Drawing">
-    <value>宋体, 10pt</value>
-  </data>
-  <data name="btn重置视图.Location" type="System.Drawing.Point, System.Drawing">
-    <value>134, 626</value>
-  </data>
-  <data name="btn重置视图.Size" type="System.Drawing.Size, System.Drawing">
-    <value>113, 54</value>
-  </data>
-  <data name="btn重置视图.TabIndex" type="System.Int32, mscorlib">
-    <value>54</value>
-  </data>
-  <data name="btn重置视图.Text" xml:space="preserve">
-    <value> 重置
-视图</value>
-  </data>
-  <data name="btn重置视图.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="btn重置视图.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;btn重置视图.Name" xml:space="preserve">
-    <value>btn重置视图</value>
-  </data>
-  <data name="&gt;&gt;btn重置视图.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btn重置视图.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;btn重置视图.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
-  <data name="btn发送到半自动.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn发送到半自动.Font" type="System.Drawing.Font, System.Drawing">
-    <value>宋体, 10pt</value>
-  </data>
-  <data name="btn发送到半自动.Location" type="System.Drawing.Point, System.Drawing">
-    <value>134, 692</value>
-  </data>
-  <data name="btn发送到半自动.Size" type="System.Drawing.Size, System.Drawing">
-    <value>113, 54</value>
-  </data>
-  <data name="btn发送到半自动.TabIndex" type="System.Int32, mscorlib">
-    <value>54</value>
-  </data>
-  <data name="btn发送到半自动.Text" xml:space="preserve">
-    <value>发送到
-半自动</value>
-  </data>
-  <data name="btn发送到半自动.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="btn发送到半自动.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;btn发送到半自动.Name" xml:space="preserve">
-    <value>btn发送到半自动</value>
-  </data>
-  <data name="&gt;&gt;btn发送到半自动.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btn发送到半自动.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;btn发送到半自动.ZOrder" xml:space="preserve">
-    <value>6</value>
-  </data>
-  <data name="btn重复.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn重复.Font" type="System.Drawing.Font, System.Drawing">
-    <value>宋体, 10pt</value>
-  </data>
-  <data name="btn重复.Location" type="System.Drawing.Point, System.Drawing">
-    <value>132, 758</value>
-  </data>
-  <data name="btn重复.Size" type="System.Drawing.Size, System.Drawing">
-    <value>113, 54</value>
-  </data>
-  <data name="btn重复.TabIndex" type="System.Int32, mscorlib">
-    <value>54</value>
-  </data>
-  <data name="btn重复.Text" xml:space="preserve">
-    <value>重复</value>
-  </data>
-  <data name="btn重复.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="btn重复.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;btn重复.Name" xml:space="preserve">
-    <value>btn重复</value>
-  </data>
-  <data name="&gt;&gt;btn重复.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btn重复.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;btn重复.ZOrder" xml:space="preserve">
-    <value>7</value>
-  </data>
-  <data name="btn另存为.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn另存为.Font" type="System.Drawing.Font, System.Drawing">
-    <value>宋体, 10pt</value>
-  </data>
-  <data name="btn另存为.Location" type="System.Drawing.Point, System.Drawing">
-    <value>132, 824</value>
-  </data>
-  <data name="btn另存为.Size" type="System.Drawing.Size, System.Drawing">
-    <value>113, 54</value>
-  </data>
-  <data name="btn另存为.TabIndex" type="System.Int32, mscorlib">
-    <value>54</value>
-  </data>
-  <data name="btn另存为.Text" xml:space="preserve">
-    <value>另存为</value>
-  </data>
-  <data name="btn另存为.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="btn另存为.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;btn另存为.Name" xml:space="preserve">
-    <value>btn另存为</value>
-  </data>
-  <data name="&gt;&gt;btn另存为.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btn另存为.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;btn另存为.ZOrder" xml:space="preserve">
-    <value>8</value>
-  </data>
-  <data name="btn条款确定.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn条款确定.Font" type="System.Drawing.Font, System.Drawing">
-    <value>宋体, 10pt</value>
-  </data>
-  <data name="btn条款确定.Location" type="System.Drawing.Point, System.Drawing">
-    <value>75, 591</value>
-  </data>
-  <data name="btn条款确定.Size" type="System.Drawing.Size, System.Drawing">
-    <value>113, 54</value>
-  </data>
-  <data name="btn条款确定.TabIndex" type="System.Int32, mscorlib">
-    <value>53</value>
-  </data>
-  <data name="btn条款确定.Text" xml:space="preserve">
-    <value> 确定</value>
-  </data>
-  <data name="btn条款确定.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="btn条款确定.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;btn条款确定.Name" xml:space="preserve">
-    <value>btn条款确定</value>
-  </data>
-  <data name="&gt;&gt;btn条款确定.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btn条款确定.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;btn条款确定.ZOrder" xml:space="preserve">
-    <value>9</value>
-  </data>
-  <data name="btn构图完成.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn构图完成.Font" type="System.Drawing.Font, System.Drawing">
-    <value>宋体, 10pt</value>
-  </data>
-  <data name="btn构图完成.Location" type="System.Drawing.Point, System.Drawing">
-    <value>75, 564</value>
-  </data>
-  <data name="btn构图完成.Size" type="System.Drawing.Size, System.Drawing">
-    <value>113, 54</value>
-  </data>
-  <data name="btn构图完成.TabIndex" type="System.Int32, mscorlib">
-    <value>53</value>
-  </data>
-  <data name="btn构图完成.Text" xml:space="preserve">
-    <value> 完成</value>
-  </data>
-  <data name="btn构图完成.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="btn构图完成.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;btn构图完成.Name" xml:space="preserve">
-    <value>btn构图完成</value>
-  </data>
-  <data name="&gt;&gt;btn构图完成.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btn构图完成.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;btn构图完成.ZOrder" xml:space="preserve">
-    <value>10</value>
-  </data>
-  <data name="btn折弯预览.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn折弯预览.Font" type="System.Drawing.Font, System.Drawing">
-    <value>宋体, 10pt</value>
-  </data>
-  <data name="btn折弯预览.Location" type="System.Drawing.Point, System.Drawing">
-    <value>15, 626</value>
-  </data>
-  <data name="btn折弯预览.Size" type="System.Drawing.Size, System.Drawing">
-    <value>113, 54</value>
-  </data>
-  <data name="btn折弯预览.TabIndex" type="System.Int32, mscorlib">
-    <value>53</value>
-  </data>
-  <data name="btn折弯预览.Text" xml:space="preserve">
-    <value> 折弯
-预览</value>
-  </data>
-  <data name="btn折弯预览.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="btn折弯预览.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;btn折弯预览.Name" xml:space="preserve">
-    <value>btn折弯预览</value>
-  </data>
-  <data name="&gt;&gt;btn折弯预览.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btn折弯预览.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;btn折弯预览.ZOrder" xml:space="preserve">
-    <value>11</value>
-  </data>
-  <data name="btn颜色侧翻.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn颜色侧翻.Font" type="System.Drawing.Font, System.Drawing">
-    <value>宋体, 10pt</value>
-  </data>
-  <data name="btn颜色侧翻.Location" type="System.Drawing.Point, System.Drawing">
-    <value>15, 692</value>
-  </data>
-  <data name="btn颜色侧翻.Size" type="System.Drawing.Size, System.Drawing">
-    <value>113, 54</value>
-  </data>
-  <data name="btn颜色侧翻.TabIndex" type="System.Int32, mscorlib">
-    <value>53</value>
-  </data>
-  <data name="btn颜色侧翻.Text" xml:space="preserve">
-    <value> 颜色
-侧翻</value>
-  </data>
-  <data name="btn颜色侧翻.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="btn颜色侧翻.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;btn颜色侧翻.Name" xml:space="preserve">
-    <value>btn颜色侧翻</value>
-  </data>
-  <data name="&gt;&gt;btn颜色侧翻.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btn颜色侧翻.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;btn颜色侧翻.ZOrder" xml:space="preserve">
-    <value>12</value>
-  </data>
-  <data name="btn撤消.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn撤消.Font" type="System.Drawing.Font, System.Drawing">
-    <value>宋体, 10pt</value>
-  </data>
-  <data name="btn撤消.Location" type="System.Drawing.Point, System.Drawing">
-    <value>13, 758</value>
-  </data>
-  <data name="btn撤消.Size" type="System.Drawing.Size, System.Drawing">
-    <value>113, 54</value>
-  </data>
-  <data name="btn撤消.TabIndex" type="System.Int32, mscorlib">
-    <value>53</value>
-  </data>
-  <data name="btn撤消.Text" xml:space="preserve">
-    <value> 撤消</value>
-  </data>
-  <data name="btn撤消.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="btn撤消.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;btn撤消.Name" xml:space="preserve">
-    <value>btn撤消</value>
-  </data>
-  <data name="&gt;&gt;btn撤消.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btn撤消.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;btn撤消.ZOrder" xml:space="preserve">
-    <value>13</value>
-  </data>
-  <data name="btn保存.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn保存.Font" type="System.Drawing.Font, System.Drawing">
-    <value>宋体, 10pt</value>
-  </data>
-  <data name="btn保存.Location" type="System.Drawing.Point, System.Drawing">
-    <value>13, 824</value>
-  </data>
-  <data name="btn保存.Size" type="System.Drawing.Size, System.Drawing">
-    <value>113, 54</value>
-  </data>
-  <data name="btn保存.TabIndex" type="System.Int32, mscorlib">
-    <value>53</value>
-  </data>
-  <data name="btn保存.Text" xml:space="preserve">
-    <value> 保存</value>
-  </data>
-  <data name="btn保存.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="btn保存.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;btn保存.Name" xml:space="preserve">
-    <value>btn保存</value>
-  </data>
-  <data name="&gt;&gt;btn保存.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btn保存.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;btn保存.ZOrder" xml:space="preserve">
-    <value>14</value>
-  </data>
-  <data name="btn手动强制.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn手动强制.Font" type="System.Drawing.Font, System.Drawing">
-    <value>宋体, 10pt</value>
-  </data>
-  <data name="btn手动强制.Location" type="System.Drawing.Point, System.Drawing">
-    <value>134, 598</value>
-  </data>
-  <data name="btn手动强制.Size" type="System.Drawing.Size, System.Drawing">
-    <value>113, 54</value>
-  </data>
-  <data name="btn手动强制.TabIndex" type="System.Int32, mscorlib">
-    <value>82</value>
-  </data>
-  <data name="btn手动强制.Text" xml:space="preserve">
-    <value>手动
-强制</value>
-  </data>
-  <data name="btn手动强制.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="btn手动强制.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;btn手动强制.Name" xml:space="preserve">
-    <value>btn手动强制</value>
-  </data>
-  <data name="&gt;&gt;btn手动强制.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btn手动强制.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;btn手动强制.ZOrder" xml:space="preserve">
-    <value>15</value>
-  </data>
-  <data name="btnFeed.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btnFeed.Font" type="System.Drawing.Font, System.Drawing">
-    <value>宋体, 10pt</value>
-  </data>
-  <data name="btnFeed.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACYAAAAmCAYAAACoPemuAAAABGdBTUEAALGPC/xhBQAAA51JREFUWEft
-        VktLW1EQdtM/UOi+22677KLQTXdd2qIr3RTETf6AhqIYiRQEEdGFgWhUfKIGY0V8P6IEja8Yje9H4qut
-        0nahjTmdbzhze01qqSVVofeD4Z7HnJkvc2bmJMOCBQsWLNxTHB0dKZGTk5MnevlucHx8/DQSiQQPDw8N
-        Utvb22ptbS2xubl5GQ6HO7Tq7aGgoOCt3+8/7+7u/jI3N8ekamtrVW9vr+rq6uL53t5eYn9/Pz41NfVe
-        H/u3gNPGxsaLjY0NJpCdnc3f0dFRNTIyosbHx3kuQpEFye8U2ZfaRHpBxl+PjY21DQ8Pv8GVCSkhtrCw
-        oOrr69XMzEzKHq4bBDHW5tIDInUMo5Q3ccmpaDR6gS9kfX0ducUElpeXld1uV5RnPHY6naqyspL1YrEY
-        f5eWlpza9M2hlHpAvzJBpOKtra1fhQSi0NfXx2OSz7Ozs5/Me5Dc3FzZVxMTE8Y68nFnZ4fXdQSfa3e/
-        BxF4Rfnjo2uJ4TAlrhEVMW4W2UMFDgwMMPny8nJVUlKSoltYWKioYNT8/LxxjqpaTU5OnlKRuDSFX2Nx
-        cTHU0dFhHIS43e4UJx6P54qOSCAQCFKEeWzWb2pqUnl5eWpwcFD19/ermpoa43qJlJqenk5sbW3FV1dX
-        vZrKVVDYP0AZ+XFwcMAH0QbMTrAmYl6XPToX7enpiZh1hoaG+FtaWqpcLhdfZ3t7O6+1tbUZ9oj0KVW3
-        R9P5CUreZ7u7uxxySm5VUVGhVlZWjIMiVVVVBplkER0676bI0vCIicAurg5FgiKArlQ3BP2P8jVBwQlr
-        Oqmggz6pvs7OTiU9C5JMJFlETwSvQ0tLyznGxcXFrEMNmvdAEhHDWlZWFldxZmbmI03jetD9++laz0GS
-        ioLbAgwikc1kRLAnP8i8BiGCHyXxEUEiq2w2m8rJyWGCWKdKtWvXfwb6Jd+am5vZEVrFdc7Na8li1pEb
-        oCftEl8i9EK7uhkoed+hoqgxspOioiKjH4k4HI4UMiKig9wFKarAAOZ0G0Ht4u9BSekgchE81DBKxrn0
-        fT4fz3EtyYTQarAXCoVUfn6+kOJnCYXGhtMFei9tcIZ2UlZWxlFoaGhQwWCQSQgpjEGkurqaxyYZ1KbS
-        D6qch1S5j8UZWouM0WDx3NAP4Lk0Uog+fjs4Ozt7SNeSgGNULSoPV4y5FIlWvRuAABpmXV1d1Ov1+mie
-        0Fv3A/hXoocWLFiw8J8jI+MHauEKlgju2oYAAAAASUVORK5CYII=
-</value>
-  </data>
-  <data name="btnFeed.Location" type="System.Drawing.Point, System.Drawing">
-    <value>134, 658</value>
-  </data>
-  <data name="btnFeed.Size" type="System.Drawing.Size, System.Drawing">
-    <value>113, 54</value>
-  </data>
-  <data name="btnFeed.TabIndex" type="System.Int32, mscorlib">
-    <value>84</value>
-  </data>
-  <data name="btnFeed.Text" xml:space="preserve">
-    <value> 自动  进料
-</value>
-  </data>
-  <data name="btnFeed.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="btnFeed.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="&gt;&gt;btnFeed.Name" xml:space="preserve">
-    <value>btnFeed</value>
-  </data>
-  <data name="&gt;&gt;btnFeed.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btnFeed.Parent" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;btnFeed.ZOrder" xml:space="preserve">
-    <value>16</value>
-  </data>
-  <data name="panel7.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1513, 0</value>
-  </data>
-  <data name="panel7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>256, 909</value>
-  </data>
-  <data name="panel7.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
-  </data>
-  <data name="&gt;&gt;panel7.Name" xml:space="preserve">
-    <value>panel7</value>
-  </data>
-  <data name="&gt;&gt;panel7.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panel7.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;panel7.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <metadata name="timer1s.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
+  </metadata>
+  <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>113, 17</value>
   </metadata>
   <metadata name="saveFileDialog1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>214, 17</value>
@@ -4281,7 +5304,7 @@
     <value>True</value>
   </metadata>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>26</value>
+    <value>32</value>
   </metadata>
   <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
     <value>7, 17</value>

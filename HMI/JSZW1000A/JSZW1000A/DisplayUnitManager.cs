@@ -4,7 +4,7 @@ namespace JSZW1000A
 {
     internal static class DisplayUnitManager
     {
-        private static readonly string DefaultConfigPath = Path.Combine(Application.StartupPath, "Config.ini");
+        private static readonly string DefaultConfigPath = RuntimeConfigPaths.MainConfigFile;
         private const string ConfigKey = "DisplayUnit";
 
         public static DisplayLengthUnit CurrentDisplayUnit { get; private set; } = DisplayLengthUnit.Millimeter;

@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
+  <DUT Name="ST_FolderPara" Id="{060268cd-8e08-450b-b2c5-370962be85d2}">
+    <Declaration><![CDATA[TYPE ST_FolderPara :
+STRUCT
+	//[GlobalSwitch]
+	swLightHeavy,swSimplexDuplex	:BOOL;
+	swSlitterVelocity,swLoadingTable,swAngleDisplay	:BOOL;
+	swLightCurtainEn	:BOOL;
+	swClampOpen_InManual,swClampOpen_InAuto	:BOOL;
+	swFeedMechanism:BOOL;
+	// [ClampHeight]
+	Clamp_LowPos,Clamp_MidPos,Clamp_HighPos	:REAL;
+	Clamp_MaxPos,ClampHalfPos	:REAL;
+	Clamp_PressFlat,Clamp_FoldEnd	:REAL;
+	Clamp_FeedPos:REAL;
+	// [BackgaugeApron]
+	BackgaugeMaxPos,BackgaugeMinPos		:REAL;
+	SlitterOffset	:REAL;			(*钳口－切刀的距离*)
+	BtmApronZeroPosition,TopApronZeroPosition	:REAL;
+	SquashBackstop_Top,SquashBackstop_Btm,SquashBackstop_External	:REAL;
+	SquashBackstop_OpenUp,SquashBackstop_OpenDown	:REAL;
+	T1_BackstopZero,T2_BackstopZero,T3_BackstopZero,T4_BackstopZero	:REAL;
+	T5_BackstopZero,T6_BackstopZero,T7_BackstopZero,T8_BackstopZero	:REAL;
+	T9_BackstopZero	:REAL;
+	Flip_TableToClampDistance	:REAL;
+	Flip_SuctionCupInstallPos	:REAL;
+	Flip_PickupClampHeight		:REAL;
+	Flip_TopApronPickupAngle	:REAL;
+	Flip_TablePickupOffset		:REAL;
+
+	//[ManualOldSelect]
+	FoldMode,PosDatumPoint	:BOOL;
+	SetFoldAngle,SetMoveBackgauge,SetTopApronSlide,SetBtmApronSlide,SetLoadingTable	:REAL;
+	AngleAdditSel_id 		:REAL;
+
+	
+	bSemiAuto_Step,bSemiAuto_Slitter,bSemiAuto_BackGauge	:BOOL;
+	
+	//	[FEED]
+	FeedOffset,FeedPosition	:REAL;
+	SetMoveFeed	:REAL;
+		
+	
+	BackGauge_MaxPos,	BackGauge_MinPos	:REAL;
+	
+	TopAngleAddit,BtmAngleAddit		:ARRAY[0..14] OF REAL;
+
+	// [OUTFEED]
+	swOutFeedEnable,	OF_SlopeValveValidated	:BOOL;
+	OF_LiftLow,	OF_LiftWork,	OF_LiftSoftMin,	OF_LiftSoftMax	:REAL;
+	OF_LiftVelo,	OF_LiftAcc,	OF_LiftDec,	OF_LiftJogVelo	:LREAL;
+	OF_LiftInPosTol	:REAL;
+	OF_RollerSpeed,	OF_RollerJogVelo	:LREAL;
+	OF_RollerDist,	OF_RollerTime	:REAL;
+	OF_PushTimeout,	OF_LiftTimeout,	OF_RollerTimeout,	OF_TransferTimeout	:TIME := T#5S;
+	OF_SlopeUpDelay,	OF_SlopeDownDelay	:TIME := T#1S;
+	OF_SensorConfirmTime	:TIME := T#100MS;
+
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="FB_HydShadowCoordinator" Id="{e2ca0bbb-9122-4e9a-877f-5c8d18b78c28}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_HydShadowCoordinator
+VAR_INPUT
+	Enable			: BOOL;
+	TopSlideFwd		: BOOL;
+	TopSlideBwd		: BOOL;
+	BtmSlideFwd		: BOOL;
+	BtmSlideBwd		: BOOL;
+	TopFoldFwd		: BOOL;
+	TopFoldBwd		: BOOL;
+	BtmFoldFwd		: BOOL;
+	BtmFoldBwd		: BOOL;
+	ClampUp			: BOOL;
+	ClampDown		: BOOL;
+	Gauging			: BOOL;
+	RopeStop		: BOOL;
+	FoldHoldActive	: BOOL;
+	PumpASetVal		: REAL;
+	PumpBSetVal		: REAL;
+	PumpAPressSet	: REAL;
+	PumpBPressSet	: REAL;
+	PumpAccStep		: REAL;
+	PumpDecStep		: REAL;
+	FoldHoldTime	: TIME;
+	FoldHoldPress	: REAL;
+	ExistingFlowA	: INT;
+	ExistingFlowB	: INT;
+	ExistingPressA	: INT;
+	ExistingPressB	: INT;
+END_VAR
+
+VAR_OUTPUT
+	Cmd				: ST_HydCommand;
+	ActiveAction	: E_HydAction;
+	HydState		: E_HydState;
+	PumpSelect		: E_HydPumpSelect;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[Cmd.ActiveAction		:= E_HydAction.eHydAct_None;
+Cmd.State				:= E_HydState.eHydState_Idle;
+Cmd.PumpSelect			:= E_HydPumpSelect.eHydPump_None;
+Cmd.Profile.HydAction	:= E_HydAction.eHydAct_None;
+Cmd.Profile.PumpSelect	:= E_HydPumpSelect.eHydPump_None;
+Cmd.Profile.DecelMode	:= E_HydDecelMode.eHydDecel_None;
+Cmd.Profile.DoneMode	:= E_HydDoneMode.eHydDone_None;
+Cmd.Profile.FlowA_Set	:= PumpASetVal;
+Cmd.Profile.FlowB_Set	:= PumpBSetVal;
+Cmd.Profile.PressA_Set	:= PumpAPressSet;
+Cmd.Profile.PressB_Set	:= PumpBPressSet;
+Cmd.Profile.AccStep		:= PumpAccStep;
+Cmd.Profile.DecStep		:= PumpDecStep;
+Cmd.Profile.HoldTime	:= T#0S;
+Cmd.Profile.HoldPress	:= 0.0;
+Cmd.Profile.IsClosedLoop:= FALSE;
+Cmd.Profile.IsSafety	:= FALSE;
+Cmd.LoadA				:= FALSE;
+Cmd.LoadB				:= FALSE;
+Cmd.FlowA_Target		:= PumpASetVal;
+Cmd.FlowB_Target		:= PumpBSetVal;
+Cmd.PressA_Target		:= PumpAPressSet;
+Cmd.PressB_Target		:= PumpBPressSet;
+Cmd.ExistingFlowA_Raw	:= ExistingFlowA;
+Cmd.ExistingFlowB_Raw	:= ExistingFlowB;
+Cmd.ExistingPressA_Raw	:= ExistingPressA;
+Cmd.ExistingPressB_Raw	:= ExistingPressB;
+
+IF Enable THEN
+	IF RopeStop THEN
+		Cmd.ActiveAction	:= E_HydAction.eHydAct_RopeStop;
+		Cmd.PumpSelect		:= E_HydPumpSelect.eHydPump_AB;
+	ELSIF TopSlideFwd THEN
+		Cmd.ActiveAction	:= E_HydAction.eHydAct_TopSlideFwd;
+		Cmd.PumpSelect		:= E_HydPumpSelect.eHydPump_A;
+	ELSIF TopSlideBwd THEN
+		Cmd.ActiveAction	:= E_HydAction.eHydAct_TopSlideBwd;
+		Cmd.PumpSelect		:= E_HydPumpSelect.eHydPump_A;
+	ELSIF BtmSlideFwd THEN
+		Cmd.ActiveAction	:= E_HydAction.eHydAct_BtmSlideFwd;
+		Cmd.PumpSelect		:= E_HydPumpSelect.eHydPump_B;
+	ELSIF BtmSlideBwd THEN
+		Cmd.ActiveAction	:= E_HydAction.eHydAct_BtmSlideBwd;
+		Cmd.PumpSelect		:= E_HydPumpSelect.eHydPump_B;
+	ELSIF TopFoldFwd THEN
+		Cmd.ActiveAction	:= E_HydAction.eHydAct_TopFoldFwd;
+		Cmd.PumpSelect		:= E_HydPumpSelect.eHydPump_B;
+	ELSIF TopFoldBwd THEN
+		Cmd.ActiveAction	:= E_HydAction.eHydAct_TopFoldBwd;
+		Cmd.PumpSelect		:= E_HydPumpSelect.eHydPump_B;
+	ELSIF BtmFoldFwd THEN
+		Cmd.ActiveAction	:= E_HydAction.eHydAct_BtmFoldFwd;
+		Cmd.PumpSelect		:= E_HydPumpSelect.eHydPump_A;
+	ELSIF BtmFoldBwd THEN
+		Cmd.ActiveAction	:= E_HydAction.eHydAct_BtmFoldBwd;
+		Cmd.PumpSelect		:= E_HydPumpSelect.eHydPump_A;
+	ELSIF ClampUp THEN
+		Cmd.ActiveAction	:= E_HydAction.eHydAct_ClampUp;
+		Cmd.PumpSelect		:= E_HydPumpSelect.eHydPump_AB;
+	ELSIF ClampDown THEN
+		Cmd.ActiveAction	:= E_HydAction.eHydAct_ClampDown;
+		Cmd.PumpSelect		:= E_HydPumpSelect.eHydPump_AB;
+	ELSIF Gauging THEN
+		Cmd.ActiveAction	:= E_HydAction.eHydAct_Gauging;
+		Cmd.PumpSelect		:= E_HydPumpSelect.eHydPump_B;
+	END_IF
+END_IF
+
+IF NOT Enable THEN
+	Cmd.State	:= E_HydState.eHydState_Idle;
+ELSIF Cmd.ActiveAction = E_HydAction.eHydAct_RopeStop THEN
+	Cmd.State	:= E_HydState.eHydState_Abort;
+ELSIF Cmd.ActiveAction = E_HydAction.eHydAct_None THEN
+	Cmd.State	:= E_HydState.eHydState_Idle;
+ELSIF FoldHoldActive THEN
+	Cmd.State	:= E_HydState.eHydState_Hold;
+ELSE
+	Cmd.State	:= E_HydState.eHydState_Active;
+END_IF
+
+Cmd.Profile.HydAction	:= Cmd.ActiveAction;
+Cmd.Profile.PumpSelect	:= Cmd.PumpSelect;
+
+CASE Cmd.ActiveAction OF
+	E_HydAction.eHydAct_TopSlideFwd,
+	E_HydAction.eHydAct_TopSlideBwd,
+	E_HydAction.eHydAct_BtmSlideFwd,
+	E_HydAction.eHydAct_BtmSlideBwd:
+		Cmd.Profile.DecelMode	:= E_HydDecelMode.eHydDecel_PositionSlow;
+		Cmd.Profile.DoneMode	:= E_HydDoneMode.eHydDone_LimitSwitch;
+
+	E_HydAction.eHydAct_TopFoldFwd,
+	E_HydAction.eHydAct_TopFoldBwd,
+	E_HydAction.eHydAct_BtmFoldFwd,
+	E_HydAction.eHydAct_BtmFoldBwd:
+		Cmd.Profile.DecelMode	:= E_HydDecelMode.eHydDecel_PIDPreClose;
+		Cmd.Profile.DoneMode	:= E_HydDoneMode.eHydDone_PIDAtTarget;
+		Cmd.Profile.HoldTime	:= FoldHoldTime;
+		Cmd.Profile.HoldPress	:= FoldHoldPress;
+		Cmd.Profile.IsClosedLoop:= TRUE;
+
+	E_HydAction.eHydAct_ClampUp,
+	E_HydAction.eHydAct_ClampDown:
+		Cmd.Profile.DecelMode	:= E_HydDecelMode.eHydDecel_PositionSlow;
+		Cmd.Profile.DoneMode	:= E_HydDoneMode.eHydDone_LimitSwitch;
+
+	E_HydAction.eHydAct_Gauging:
+		Cmd.Profile.DecelMode	:= E_HydDecelMode.eHydDecel_Ramp;
+		Cmd.Profile.DoneMode	:= E_HydDoneMode.eHydDone_LimitSwitch;
+
+	E_HydAction.eHydAct_RopeStop:
+		Cmd.Profile.DecelMode	:= E_HydDecelMode.eHydDecel_None;
+		Cmd.Profile.DoneMode	:= E_HydDoneMode.eHydDone_None;
+		Cmd.Profile.IsSafety	:= TRUE;
+END_CASE
+
+CASE Cmd.PumpSelect OF
+	E_HydPumpSelect.eHydPump_A:
+		Cmd.LoadA := TRUE;
+	E_HydPumpSelect.eHydPump_B:
+		Cmd.LoadB := TRUE;
+	E_HydPumpSelect.eHydPump_AB:
+		Cmd.LoadA := TRUE;
+		Cmd.LoadB := TRUE;
+END_CASE
+
+ActiveAction	:= Cmd.ActiveAction;
+HydState		:= Cmd.State;
+PumpSelect		:= Cmd.PumpSelect;
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

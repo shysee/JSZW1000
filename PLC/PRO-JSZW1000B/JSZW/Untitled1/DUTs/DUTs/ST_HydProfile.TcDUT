@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="ST_HydProfile" Id="{77d4bce0-88f5-43c9-8f16-85c1f15620af}">
+    <Declaration><![CDATA[TYPE ST_HydProfile :
+STRUCT
+	HydAction		: E_HydAction;
+	PumpSelect		: E_HydPumpSelect;
+	DecelMode		: E_HydDecelMode;
+	DoneMode		: E_HydDoneMode;
+	FlowA_Set		: REAL;
+	FlowB_Set		: REAL;
+	PressA_Set		: REAL;
+	PressB_Set		: REAL;
+	AccStep			: REAL;
+	DecStep			: REAL;
+	HoldTime		: TIME;
+	HoldPress		: REAL;
+	IsClosedLoop	: BOOL;
+	IsSafety		: BOOL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

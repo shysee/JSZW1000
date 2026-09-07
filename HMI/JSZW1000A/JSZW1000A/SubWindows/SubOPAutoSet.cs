@@ -9,6 +9,7 @@ namespace JSZW1000A.SubWindows
         private bool initialized;
         private readonly List<PointF> pxListZoom = new();
         private readonly Dictionary<int, PointF> anchors = new();
+        private readonly HashSet<int> foldButtonCoordinateIndexes = new();
         private readonly List<MainFrm.SemiAutoType> draftSemiAutoSteps = new();
         private readonly List<MainFrm.SemiAutoType> originalSemiAutoSteps = new();
         private double zoom = 1.0;
@@ -18,8 +19,6 @@ namespace JSZW1000A.SubWindows
         private double db松开高度子项 = 0;
         private double db内外选择子项 = 0;
         private double db折弯方向子项 = 0;
-        private string originalPlanOrigin = MainFrm.SemiAutoPlanOriginGeneratedSelected;
-        private bool originalManualEdited;
         private bool layoutConfirmed;
 
         public SubOPAutoSet()
@@ -33,12 +32,18 @@ namespace JSZW1000A.SubWindows
             mf = fm1;
         }
 
+        public SubOPAutoSet(MainFrm fm1, int initialFoldOrder) : this(fm1)
+        {
+            sel折弯序号 = initialFoldOrder;
+        }
+
         private void InitializePage()
         {
             if (initialized)
                 return;
 
             initialized = true;
+            panel8.Visible = false;
             Load += SubOPAutoSet_Load;
             ParentChanged += SubOPAutoSet_ParentChanged;
             panel1.Paint += panel1_Paint;
@@ -91,8 +96,6 @@ namespace JSZW1000A.SubWindows
             originalSemiAutoSteps.AddRange(CloneSteps(MainFrm.CurtOrder.lstSemiAuto));
             draftSemiAutoSteps.Clear();
             draftSemiAutoSteps.AddRange(CloneSteps(MainFrm.CurtOrder.lstSemiAuto));
-            originalPlanOrigin = MainFrm.CurtOrder.SemiAutoPlanOrigin;
-            originalManualEdited = mf?.HasManualSemiAutoEdits() ?? false;
             layoutConfirmed = false;
         }
 
@@ -111,11 +114,8 @@ namespace JSZW1000A.SubWindows
 
         private void RestoreOriginalLayoutState()
         {
-            if (mf == null)
-                return;
-
-            mf.RestoreSemiAutoPlanEditingState(originalSemiAutoSteps, originalManualEdited, originalPlanOrigin);
-            CaptureLayoutDraft();
+            draftSemiAutoSteps.Clear();
+            draftSemiAutoSteps.AddRange(CloneSteps(originalSemiAutoSteps));
             RefreshLayoutSetting();
         }
 
@@ -162,7 +162,7 @@ namespace JSZW1000A.SubWindows
             btnMoveRear.Text = Strings.Get("AutoView.Action.MoveRear");
             btnMoveFront.Text = Strings.Get("AutoView.Action.MoveFront");
             button2.Text = MainFrm.Lang == 0 ? "重置\r\n布置" : "Reset\r\nlayout";
-            btnConfirmLayout.Text = MainFrm.Lang == 0 ? "确\r\n认" : "OK";
+            btnConfirmLayout.Text = MainFrm.Lang == 0 ? "确 认" : "OK";
 
             label28.Text = Strings.Get("AutoSet.Label.FeedColorSide");
             label29.Text = Strings.Get("AutoSet.Label.FoldSequence");
@@ -268,9 +268,9 @@ namespace JSZW1000A.SubWindows
             int displayIndex = 1;
             int firstFoldOrder = 0;
 
-            for (int i = 0; i < MainFrm.CurtOrder.lstSemiAuto.Count; i++)
+            for (int i = 0; i < WorkingSteps.Count; i++)
             {
-                MainFrm.SemiAutoType step = MainFrm.CurtOrder.lstSemiAuto[i];
+                MainFrm.SemiAutoType step = WorkingSteps[i];
                 if (step.行动类型 != MainFrm.SemiAutoActionFold)
                     continue;
 
@@ -296,6 +296,7 @@ namespace JSZW1000A.SubWindows
         private void RebuildFoldButtons()
         {
             anchors.Clear();
+            foldButtonCoordinateIndexes.Clear();
             panel1.Controls.Clear();
             if (pxListZoom.Count <= 0)
                 return;
@@ -304,15 +305,16 @@ namespace JSZW1000A.SubWindows
             float cy = panel1.Height / 2f;
             int displayIndex = 1;
 
-            for (int i = 0; i < MainFrm.CurtOrder.lstSemiAuto.Count; i++)
+            for (int i = 0; i < WorkingSteps.Count; i++)
             {
-                MainFrm.SemiAutoType step = MainFrm.CurtOrder.lstSemiAuto[i];
+                MainFrm.SemiAutoType step = WorkingSteps[i];
                 if (step.行动类型 != MainFrm.SemiAutoActionFold)
                     continue;
 
                 int pxIdx = Math.Clamp(step.坐标序号, 0, pxListZoom.Count - 1);
                 PointF anchor = pxListZoom[pxIdx];
                 anchors[step.折弯序号] = anchor;
+                foldButtonCoordinateIndexes.Add(pxIdx);
 
                 Button btn = new Button
                 {
@@ -366,12 +368,12 @@ namespace JSZW1000A.SubWindows
         {
             MainFrm.SemiAutoType step = default;
             bool found = false;
-            for (int i = 0; i < MainFrm.CurtOrder.lstSemiAuto.Count; i++)
+            for (int i = 0; i < WorkingSteps.Count; i++)
             {
-                if (MainFrm.CurtOrder.lstSemiAuto[i].折弯序号 != sel折弯序号)
+                if (WorkingSteps[i].折弯序号 != sel折弯序号)
                     continue;
 
-                step = MainFrm.CurtOrder.lstSemiAuto[i];
+                step = WorkingSteps[i];
                 found = true;
                 break;
             }
@@ -453,6 +455,7 @@ namespace JSZW1000A.SubWindows
             for (int i = 1; i < pxListZoom.Count; i++)
                 e.Graphics.DrawLine(profilePen, pxListZoom[i - 1], pxListZoom[i]);
 
+            PreviewDrawingHelpers.DrawColorSideIndicator(e.Graphics, pxListZoom, MainFrm.CurtOrder.st色下);
             DrawSquash(e.Graphics);
 
             using Pen connectorPen = new(Color.PeachPuff, 1);
@@ -463,11 +466,42 @@ namespace JSZW1000A.SubWindows
                 e.Graphics.DrawLine(connectorPen, anchor, GetConnectorPoint(btn.Bounds, anchor));
             }
 
+            DrawUnlabeledFoldPoints(e.Graphics);
+
             using SolidBrush aBrush = new(Color.FromArgb(128, 255, 128));
             using SolidBrush bBrush = new(Color.FromArgb(255, 128, 0));
             using Font pointFont = new("Arial", 21.75F, FontStyle.Regular, GraphicsUnit.Point);
             e.Graphics.DrawString("A", pointFont, aBrush, pxListZoom[0].X - 40, pxListZoom[0].Y);
             e.Graphics.DrawString("B", pointFont, bBrush, pxListZoom[^1].X + 10, pxListZoom[^1].Y);
+        }
+
+        private void DrawUnlabeledFoldPoints(Graphics g)
+        {
+            if (pxListZoom.Count <= 2)
+                return;
+
+            using Font markerFont = new("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            using Pen markerPen = new(Color.FromArgb(255, 190, 90), 1);
+            using SolidBrush markerBackBrush = new(Color.FromArgb(33, 40, 48));
+            using SolidBrush markerTextBrush = new(Color.FromArgb(255, 190, 90));
+
+            float cx = panel1.Width / 2f;
+            float cy = panel1.Height / 2f;
+            for (int i = 1; i < pxListZoom.Count - 1; i++)
+            {
+                if (foldButtonCoordinateIndexes.Contains(i))
+                    continue;
+
+                PointF point = pxListZoom[i];
+                float dx = point.X < cx ? -38 : 10;
+                float dy = point.Y < cy ? -24 : 8;
+                RectangleF labelBounds = new(point.X + dx, point.Y + dy, 34, 18);
+
+                g.FillEllipse(markerTextBrush, point.X - 3, point.Y - 3, 6, 6);
+                g.FillRectangle(markerBackBrush, labelBounds);
+                g.DrawRectangle(markerPen, labelBounds.X, labelBounds.Y, labelBounds.Width, labelBounds.Height);
+                g.DrawString("P" + i.ToString("D2"), markerFont, markerTextBrush, labelBounds.X + 3, labelBounds.Y + 2);
+            }
         }
 
         private void DrawSquash(Graphics g)
@@ -488,7 +522,11 @@ namespace JSZW1000A.SubWindows
 
                 PointF s0;
                 PointF s1;
-                if (MainFrm.CurtOrder.lengAngle[0].Angle == 2 || MainFrm.CurtOrder.lengAngle[0].Angle == 4)
+                // 外侧挤压(5–8)：相对常规 1–4 把绘制偏置方向放反（挤压边在折弯点另一侧）。
+                bool reverseOffset = MainFrm.IsOuterSquashEndAngle(MainFrm.CurtOrder.lengAngle[0].Angle);
+                int family0 = MainFrm.ToFamilySquashEndAngle(MainFrm.CurtOrder.lengAngle[0].Angle);
+                bool usePositiveOffset = (family0 == MainFrm.SquashEndAngleClosedDown || family0 == MainFrm.SquashEndAngleOpenDown) ^ reverseOffset;
+                if (usePositiveOffset)
                 {
                     s0 = new PointF(p0.X + (float)deltaX, p0.Y + (float)deltaY);
                     s1 = new PointF(s0.X + (float)stepX, s0.Y + (float)stepY);
@@ -515,7 +553,10 @@ namespace JSZW1000A.SubWindows
 
                 PointF s0;
                 PointF s1;
-                if (MainFrm.CurtOrder.lengAngle[99].Angle == 2 || MainFrm.CurtOrder.lengAngle[99].Angle == 4)
+                bool reverseOffset = MainFrm.IsOuterSquashEndAngle(MainFrm.CurtOrder.lengAngle[99].Angle);
+                int family99 = MainFrm.ToFamilySquashEndAngle(MainFrm.CurtOrder.lengAngle[99].Angle);
+                bool usePositiveOffset = (family99 == MainFrm.SquashEndAngleClosedDown || family99 == MainFrm.SquashEndAngleOpenDown) ^ reverseOffset;
+                if (usePositiveOffset)
                 {
                     s0 = new PointF(p1.X + (float)deltaX, p1.Y + (float)deltaY);
                     s1 = new PointF(s0.X - (float)stepX, s0.Y - (float)stepY);
@@ -556,45 +597,45 @@ namespace JSZW1000A.SubWindows
             if (selStep <= 1)
                 return;
 
-            for (int i = 0; i < MainFrm.CurtOrder.lstSemiAuto.Count; i++)
+            for (int i = 0; i < WorkingSteps.Count; i++)
             {
-                if (MainFrm.CurtOrder.lstSemiAuto[i].折弯序号 != sel折弯序号)
+                if (WorkingSteps[i].折弯序号 != sel折弯序号)
                     continue;
 
                 if (i <= 0)
                     return;
 
-                i上移步 = (MainFrm.CurtOrder.lstSemiAuto[i - 1].行动类型 == MainFrm.SemiAutoActionSquash
-                        || MainFrm.CurtOrder.lstSemiAuto[i - 1].行动类型 == MainFrm.SemiAutoActionOpenSquash) ? 2 : 1;
-                i移动量 = (MainFrm.CurtOrder.lstSemiAuto[i].折弯角度 == 3.99 || MainFrm.CurtOrder.lstSemiAuto[i].折弯角度 == 3.001) ? 2 : 1;
+                i上移步 = (WorkingSteps[i - 1].行动类型 == MainFrm.SemiAutoActionSquash
+                        || WorkingSteps[i - 1].行动类型 == MainFrm.SemiAutoActionOpenSquash) ? 2 : 1;
+                i移动量 = (WorkingSteps[i].折弯角度 == 3.99 || WorkingSteps[i].折弯角度 == 3.001) ? 2 : 1;
                 break;
             }
 
-            for (int i = 0; i < MainFrm.CurtOrder.lstSemiAuto.Count; i++)
+            for (int i = 0; i < WorkingSteps.Count; i++)
             {
-                if (MainFrm.CurtOrder.lstSemiAuto[i].折弯序号 != sel折弯序号)
+                if (WorkingSteps[i].折弯序号 != sel折弯序号)
                     continue;
 
-                var temp1 = MainFrm.CurtOrder.lstSemiAuto[i];
+                var temp1 = WorkingSteps[i];
                 temp1.折弯序号 -= i上移步;
-                MainFrm.CurtOrder.lstSemiAuto[i] = temp1;
+                WorkingSteps[i] = temp1;
 
                 if (i移动量 == 2)
                 {
-                    var temp2 = MainFrm.CurtOrder.lstSemiAuto[i + 1];
+                    var temp2 = WorkingSteps[i + 1];
                     temp2.折弯序号 -= i上移步;
-                    MainFrm.CurtOrder.lstSemiAuto[i + 1] = temp2;
+                    WorkingSteps[i + 1] = temp2;
                 }
 
-                var temp21 = MainFrm.CurtOrder.lstSemiAuto[i - i上移步];
+                var temp21 = WorkingSteps[i - i上移步];
                 temp21.折弯序号 += i移动量;
-                MainFrm.CurtOrder.lstSemiAuto[i - i上移步] = temp21;
+                WorkingSteps[i - i上移步] = temp21;
 
                 if (i上移步 == 2)
                 {
-                    var temp22 = MainFrm.CurtOrder.lstSemiAuto[i - i上移步 + 1];
+                    var temp22 = WorkingSteps[i - i上移步 + 1];
                     temp22.折弯序号 += i移动量;
-                    MainFrm.CurtOrder.lstSemiAuto[i - i上移步 + 1] = temp22;
+                    WorkingSteps[i - i上移步 + 1] = temp22;
                 }
 
                 sel折弯序号 -= i上移步;
@@ -602,8 +643,7 @@ namespace JSZW1000A.SubWindows
             }
 
             SortSemiLst();
-            MainFrm.RebuildSemiAutoDerivedState(ref MainFrm.CurtOrder);
-            mf?.MarkSemiAutoStepsManuallyEdited();
+            RecalculateDraftDerivedState();
             RefreshLayoutSetting();
         }
 
@@ -611,54 +651,54 @@ namespace JSZW1000A.SubWindows
         {
             int i下移量 = 0;
             int i上移量 = 0;
-            if (sel折弯序号 >= MainFrm.CurtOrder.lstSemiAuto.Count)
+            if (sel折弯序号 >= WorkingSteps.Count)
                 return;
 
-            for (int i = 0; i < MainFrm.CurtOrder.lstSemiAuto.Count; i++)
+            for (int i = 0; i < WorkingSteps.Count; i++)
             {
-                if (MainFrm.CurtOrder.lstSemiAuto[i].折弯序号 != sel折弯序号)
+                if (WorkingSteps[i].折弯序号 != sel折弯序号)
                     continue;
 
-                if (MainFrm.CurtOrder.lstSemiAuto[i].折弯角度 == 3.99 || MainFrm.CurtOrder.lstSemiAuto[i].折弯角度 == 3.001)
+                if (WorkingSteps[i].折弯角度 == 3.99 || WorkingSteps[i].折弯角度 == 3.001)
                 {
                     i下移量 = 2;
-                    i上移量 = ((i + 2) < MainFrm.CurtOrder.lstSemiAuto.Count
-                        && (MainFrm.CurtOrder.lstSemiAuto[i + 2].折弯角度 == 3.99 || MainFrm.CurtOrder.lstSemiAuto[i + 2].折弯角度 == 3.001)) ? 2 : 1;
+                    i上移量 = ((i + 2) < WorkingSteps.Count
+                        && (WorkingSteps[i + 2].折弯角度 == 3.99 || WorkingSteps[i + 2].折弯角度 == 3.001)) ? 2 : 1;
                 }
                 else
                 {
                     i下移量 = 1;
-                    i上移量 = ((i + 1) < MainFrm.CurtOrder.lstSemiAuto.Count
-                        && (MainFrm.CurtOrder.lstSemiAuto[i + 1].折弯角度 == 3.99 || MainFrm.CurtOrder.lstSemiAuto[i + 1].折弯角度 == 3.001)) ? 2 : 1;
+                    i上移量 = ((i + 1) < WorkingSteps.Count
+                        && (WorkingSteps[i + 1].折弯角度 == 3.99 || WorkingSteps[i + 1].折弯角度 == 3.001)) ? 2 : 1;
                 }
                 break;
             }
 
-            for (int i = MainFrm.CurtOrder.lstSemiAuto.Count - 1; i >= 0; i--)
+            for (int i = WorkingSteps.Count - 1; i >= 0; i--)
             {
-                if (MainFrm.CurtOrder.lstSemiAuto[i].折弯序号 != sel折弯序号)
+                if (WorkingSteps[i].折弯序号 != sel折弯序号)
                     continue;
 
-                var temp11 = MainFrm.CurtOrder.lstSemiAuto[i];
+                var temp11 = WorkingSteps[i];
                 temp11.折弯序号 += i上移量;
-                MainFrm.CurtOrder.lstSemiAuto[i] = temp11;
+                WorkingSteps[i] = temp11;
 
                 if (i下移量 == 2)
                 {
-                    var temp12 = MainFrm.CurtOrder.lstSemiAuto[i + 1];
+                    var temp12 = WorkingSteps[i + 1];
                     temp12.折弯序号 += i上移量;
-                    MainFrm.CurtOrder.lstSemiAuto[i + 1] = temp12;
+                    WorkingSteps[i + 1] = temp12;
                 }
 
-                var temp21 = MainFrm.CurtOrder.lstSemiAuto[i + i下移量];
+                var temp21 = WorkingSteps[i + i下移量];
                 temp21.折弯序号 -= i下移量;
-                MainFrm.CurtOrder.lstSemiAuto[i + i下移量] = temp21;
+                WorkingSteps[i + i下移量] = temp21;
 
                 if (i上移量 == 2)
                 {
-                    var temp22 = MainFrm.CurtOrder.lstSemiAuto[i + i下移量 + 1];
+                    var temp22 = WorkingSteps[i + i下移量 + 1];
                     temp22.折弯序号 -= i下移量;
-                    MainFrm.CurtOrder.lstSemiAuto[i + i下移量 + 1] = temp22;
+                    WorkingSteps[i + i下移量 + 1] = temp22;
                 }
 
                 sel折弯序号 += i下移量;
@@ -666,25 +706,24 @@ namespace JSZW1000A.SubWindows
             }
 
             SortSemiLst();
-            MainFrm.RebuildSemiAutoDerivedState(ref MainFrm.CurtOrder);
-            mf?.MarkSemiAutoStepsManuallyEdited();
+            RecalculateDraftDerivedState();
             RefreshLayoutSetting();
         }
 
         private void SortSemiLst()
         {
-            for (int i = 0; i < MainFrm.CurtOrder.lstSemiAuto.Count - 1; i++)
+            for (int i = 0; i < WorkingSteps.Count - 1; i++)
             {
                 int minIndex = i;
-                for (int j = i + 1; j < MainFrm.CurtOrder.lstSemiAuto.Count; j++)
+                for (int j = i + 1; j < WorkingSteps.Count; j++)
                 {
-                    if (MainFrm.CurtOrder.lstSemiAuto[j].折弯序号 < MainFrm.CurtOrder.lstSemiAuto[minIndex].折弯序号)
+                    if (WorkingSteps[j].折弯序号 < WorkingSteps[minIndex].折弯序号)
                         minIndex = j;
                 }
 
-                var temp = MainFrm.CurtOrder.lstSemiAuto[minIndex];
-                MainFrm.CurtOrder.lstSemiAuto[minIndex] = MainFrm.CurtOrder.lstSemiAuto[i];
-                MainFrm.CurtOrder.lstSemiAuto[i] = temp;
+                var temp = WorkingSteps[minIndex];
+                WorkingSteps[minIndex] = WorkingSteps[i];
+                WorkingSteps[i] = temp;
             }
         }
 
@@ -813,15 +852,14 @@ namespace JSZW1000A.SubWindows
 
         private void UpdateSelectedFoldStep(Func<MainFrm.SemiAutoType, MainFrm.SemiAutoType> updater, bool recalcBackGauge)
         {
-            for (int i = 0; i < MainFrm.CurtOrder.lstSemiAuto.Count; i++)
+            for (int i = 0; i < WorkingSteps.Count; i++)
             {
-                if (MainFrm.CurtOrder.lstSemiAuto[i].折弯序号 != sel折弯序号)
+                if (WorkingSteps[i].折弯序号 != sel折弯序号)
                     continue;
 
-                MainFrm.CurtOrder.lstSemiAuto[i] = updater(MainFrm.CurtOrder.lstSemiAuto[i]);
+                WorkingSteps[i] = updater(WorkingSteps[i]);
                 if (recalcBackGauge)
-                    MainFrm.RebuildSemiAutoDerivedState(ref MainFrm.CurtOrder);
-                mf?.MarkSemiAutoStepsManuallyEdited();
+                    RecalculateDraftDerivedState();
                 break;
             }
 
@@ -831,15 +869,16 @@ namespace JSZW1000A.SubWindows
         private void sw正逆序_Click(object? sender, EventArgs e)
         {
             MainFrm.CurtOrder.st逆序 = !MainFrm.CurtOrder.st逆序;
-            mf?.create生产序列();
+            mf?.create生产序列(showFailureMessage: false);
             RefreshLayoutSetting();
         }
 
         private void sw颜色面_Click(object? sender, EventArgs e)
         {
             MainFrm.CurtOrder.st色下 = !MainFrm.CurtOrder.st色下;
-            mf?.create生产序列();
+            mf?.create生产序列(showFailureMessage: false);
             RefreshLayoutSetting();
+            panel1.Refresh();
         }
 
         private void lb正逆序_Click(object? sender, EventArgs e)
@@ -871,26 +910,8 @@ namespace JSZW1000A.SubWindows
             if (mf == null)
                 return;
 
-            MainFrm.SemiAutoPlanValidationResult validation = mf.ValidateCurrentFormalSemiAutoPlan(MainFrm.CurtOrder.lstSemiAuto);
-            if (!validation.IsAccepted)
-            {
-                MessageBox.Show(validation.Message, "布置确认失败", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (validation.RequiresConfirmation)
-            {
-                DialogResult confirm = MessageBox.Show(
-                    validation.Message + "\r\n\r\n是否仍然确认当前布置？",
-                    "布置风险确认",
-                    MessageBoxButtons.OKCancel,
-                    MessageBoxIcon.Warning);
-                if (confirm != DialogResult.OK)
-                    return;
-            }
-
-            MainFrm.RebuildSemiAutoDerivedState(ref MainFrm.CurtOrder);
-            mf.MarkSemiAutoStepsManuallyEdited();
+            SortSemiLst();
+            mf.ApplyManualSemiAutoSnapshot(WorkingSteps);
             mf.subOPManual?.LoadGridFromCurrentOrder();
             layoutConfirmed = true;
             mf.ReturnToFoldPreviewFromLayout();
